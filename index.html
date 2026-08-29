@@ -3422,7 +3422,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
           <span class="way-cta">Open AutoEDSSguide →</span>
         </button>
         <a class="way-card hub-card" href="scores.html" style="text-decoration:none;" aria-label="Open MS Score Hub">
-          <span class="badge" style="background:#2a9d8f;color:white;">30 tools</span>
+          <span class="badge" style="background:#2a9d8f;color:white;">31 tools</span>
           <h3>📊 MS Score Hub</h3>
           <div class="way-sub">SDMT · BVMT-R · CVLT-II · PDDS · MFIS · FSS · PHQ-9 · GAD-7 · MSWS-12 · MSIS-29 · MSQOL-54 · PROMIS-29 · T25FW · 9-HPT · PASAT-3 · BICAMS · MSFC · SymptoMScreen · 6MWT · FSMC · MS severity</div>
           <p>Stateless calculators &amp; questionnaires for cognition, fatigue, mood and quality of life - each with plain-language interpretation and optional normalization.</p>
@@ -3498,8 +3498,8 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
         <summary>References &amp; scoring sources</summary>
         <div class="ref-item" style="margin-top:12px;"><span class="ref-name">EDSS / Neurostatus</span><span class="ref-cite">Kurtzke JF. <em>Neurology</em> 1983;33:1444&ndash;52. &middot; Kappos L. Neurostatus Scoring Definitions (v04/10.2), 2011.</span></div>
         <div class="ref-item"><span class="ref-name">Combination algorithm</span><span class="ref-cite">Fouad S et al. <em>Mult Scler J&ndash;ETC</em> 2023. DOI:10.1177/20552173231155055.</span></div>
-        <div class="ref-item"><span class="ref-name">Clinical (sEDSS)</span><span class="ref-cite">Baldassari LE et al. <em>Mult Scler J</em> 2017.</span></div>
-        <div class="ref-item"><span class="ref-name">Quick Check (ePR-EDSS)</span><span class="ref-cite">Romeo AR et al. <em>Mult Scler</em> 2021;27(9):1432&ndash;41.</span></div>
+        <div class="ref-item"><span class="ref-name">Clinical (sEDSS)</span><span class="ref-cite">Baldassari LE, Salter AR, Longbrake EE, Cross AH, Naismith RT. <em>Mult Scler J</em> 2018;24(10):1347&ndash;55. DOI:10.1177/1352458517721357.</span></div>
+        <div class="ref-item"><span class="ref-name">Quick Check (based on ePR-EDSS)</span><span class="ref-cite">Romeo AR et al. <em>Mult Scler</em> 2021;27(9):1432&ndash;41.</span></div>
       </details>
     </div>
     <p style="margin-top:16px;color:var(--ink-faint);font-size:12px;text-align:center;">MSpectrum computes outcome-measure scores and applies published diagnostic criteria, explaining what the results mean. <b style="color:var(--ink-soft)">It supports clinical judgement but does not itself diagnose.</b> Interpretation, diagnosis and treatment remain the decision of a qualified clinician. All computation is local; nothing is stored.</p>
@@ -3533,8 +3533,8 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
       <div class="ref-cat">EDSS - AutoEDSSguide</div>
       <div class="ref-item"><span class="ref-name">EDSS / Neurostatus</span><span class="ref-cite">Kurtzke JF. <em>Neurology</em> 1983;33:1444&ndash;52. &middot; Kappos L. Neurostatus Scoring Definitions (v04/10.2), 2011.</span></div>
       <div class="ref-item"><span class="ref-name">Combination algorithm</span><span class="ref-cite">Fouad S et al. <em>Mult Scler J&ndash;ETC</em> 2023. DOI:10.1177/20552173231155055.</span></div>
-      <div class="ref-item"><span class="ref-name">Clinical (sEDSS)</span><span class="ref-cite">Baldassari LE et al. <em>Mult Scler J</em> 2017.</span></div>
-      <div class="ref-item"><span class="ref-name">Quick Check (ePR-EDSS)</span><span class="ref-cite">Romeo AR et al. <em>Mult Scler</em> 2021;27(9):1432&ndash;41.</span></div>
+      <div class="ref-item"><span class="ref-name">Clinical (sEDSS)</span><span class="ref-cite">Baldassari LE, Salter AR, Longbrake EE, Cross AH, Naismith RT. <em>Mult Scler J</em> 2018;24(10):1347&ndash;55. DOI:10.1177/1352458517721357.</span></div>
+      <div class="ref-item"><span class="ref-name">Quick Check (based on ePR-EDSS)</span><span class="ref-cite">Romeo AR et al. <em>Mult Scler</em> 2021;27(9):1432&ndash;41.</span></div>
       <div class="ref-cat">MS Score Hub</div>
       <div class="ref-item"><span class="ref-name">SDMT</span><span class="ref-cite">Smith A. Symbol Digit Modalities Test. Western Psychological Services, 1982. US norms: Strober LB et al. <em>Mult Scler Relat Disord</em> 2020;43:102154 (oral); Smith A. SDMT Manual (WPS) 1982 (written).</span></div>
       <div class="ref-item"><span class="ref-name">BVMT-R</span><span class="ref-cite">Benedict RHB. Brief Visuospatial Memory Test&ndash;Revised. PAR, 1997. US MS regression norms: Marrie RA et al. <em>Front Neurol</em> 2021;11:621010. LDFR T: Parmenter BA et al. <em>J Int Neuropsychol Soc</em> 2010;16(1):6&ndash;16.</span></div>
@@ -7645,7 +7645,29 @@ function explainRule(r) {
 // Walking is special: assistance type → AS branch logic.
 // All other systems map answer index → FS-shaped inputs.
 
+// ============================================================
+// Quick Check questions — FAITHFUL to the ePR-EDSS (Romeo 2021).
+// Q1–Q4 (ambulation): the published ePR uses walk-ability + distance +
+//   %-time-per-aid. Our engine needs assistance-type + distance, so this block
+//   is an intentional, documented adaptation of ePR Q1–Q4 that also drives the
+//   early-exit shortcut (a severely limited walker is scored straight away).
+// Q5–Q23: verbatim ePR item text + answer wording, mapped to the shared
+//   Neurostatus engine. Multi-limb ePR items are grouped by region (arms/legs)
+//   or worst side, which the FS logic (worst-limb) preserves.
+// Documented-only (not scored, mirrors the clinician "documented only" items):
+//   Q5 daily activities, Q23 mood (PHQ-2) — collected for completeness.
+// Q16 hearing is deliberately down-weighted (ePR found hearing over-scores).
+// ============================================================
 const QC_QUESTIONS = [] /* removed from history: third-party copyrighted content */;
+
+// A patient already at a wheelchair/bedbound level (EDSS ≥7) has their score set
+// by ambulation; the detailed FS questions can't lower it, so we skip them (the
+// user's "if walking is bad from the start, compute like we do" shortcut).
+function qcIsSevereWalker(answers) {
+  const a = answers.qc_walk_assist;
+  if (!a) return false;
+  return ["wheelchair_indep", "wheelchair_help", "bedbound"].includes(a.mapping.amb_assistance);
+}
 
 // ---- Quick Check state ----
 let QC_ANSWERS = {};   // { question_id: option_object }
@@ -7679,8 +7701,9 @@ function qcCheckEarlyExit() {
     ? { as:7, edss:6.0, label:"Bilateral aid, ≥120 m",  isBedbound:false }
     : { as:9, edss:6.5, label:"Bilateral aid, 5–120 m", isBedbound:false };
   if ((assist === "none" || !assist) && dist !== undefined && dist < 100)
-    // FIX (review): unaided <100 m = AS5 -> EDSS floor 5.5 (6.0 requires unilateral aid).
-    return { as:5, edss:5.5, label:"Walks <100 m without aid", isBedbound:false };
+    // Neurostatus Ambulation Score: AS5 = walking range <100 m WITHOUT assistance = EDSS 6.0
+    // (neurostatus.net Definitions; matches the shared engine's calcEDSSStep AS5→6.0).
+    return { as:5, edss:6.0, label:"Walks <100 m without aid", isBedbound:false };
   return null;
 }
 
@@ -7707,8 +7730,13 @@ function qcRender() {
     `${((QC_INDEX) / visible.length) * 100}%`;
 
   const stage = document.getElementById("qc-stage");
-  const opts = q.dynamicOptions ? q.dynamicOptions(QC_ANSWERS) : q.options;
+  const isParts = Array.isArray(q.parts);   // merged multi-row question (e.g. arms+legs)
+  const opts = isParts ? null : (q.dynamicOptions ? q.dynamicOptions(QC_ANSWERS) : q.options);
   const selectedIdx = QC_ANSWERS[q.id]?.idx;
+  const partsAns = QC_ANSWERS[q.id]?.parts || {};
+  const qAnswered = isParts
+    ? q.parts.every(p => partsAns[p.key] !== undefined)
+    : (QC_ANSWERS[q.id] !== undefined);
 
   // Early-exit banner: show after Q1 (wheelchair) or Q2 (walking-aid/distance)
   const _exit = qcCheckEarlyExit();
@@ -7729,25 +7757,34 @@ function qcRender() {
     </div>
   ` : "";
 
-  stage.innerHTML = earlyExitBanner + `
-    <div class="qc-question" data-q="${q.id}">
-      <div class="qc-question-num">Question ${QC_INDEX + 1} · ${q.id.replace("qc_", "").replace("_", " ")}</div>
-      <h2 class="qc-question-text">${q.title}</h2>
-      <p class="qc-question-help">${q.help}</p>
-      <div class="qc-options">
-        ${opts.map((o, i) => `
+  const optionsHTML = isParts
+    ? q.parts.map(p => `
+        <div class="qc-part">
+          <div class="qc-part-label" style="font-weight:700;margin:16px 0 8px;color:var(--accent-ink);font-size:14px;">${p.label}</div>
+          ${q.scale.map((o, i) => `
+            <button type="button" class="qc-option qc-part-opt ${partsAns[p.key]?.idx === i ? 'selected' : ''}" data-part="${p.key}" data-opt="${i}">
+              <span class="qc-option-icon">${o.icon}</span>
+              <span class="qc-option-text"><span class="qc-option-title">${o.title}</span>${o.desc ? `<span class="qc-option-desc">${o.desc}</span>` : ""}</span>
+            </button>`).join("")}
+        </div>`).join("")
+    : opts.map((o, i) => `
           <button type="button" class="qc-option ${selectedIdx === i ? 'selected' : ''}" data-opt="${i}">
             <span class="qc-option-icon">${o.icon}</span>
             <span class="qc-option-text">
               <span class="qc-option-title">${o.title}</span>
               <span class="qc-option-desc">${o.desc}</span>
             </span>
-          </button>
-        `).join("")}
-      </div>
+          </button>`).join("");
+
+  stage.innerHTML = earlyExitBanner + `
+    <div class="qc-question" data-q="${q.id}">
+      <div class="qc-question-num">Question ${QC_INDEX + 1} · ${q.id.replace("qc_", "").replace(/_/g, " ")}</div>
+      <h2 class="qc-question-text">${q.title}</h2>
+      <p class="qc-question-help">${q.help}</p>
+      <div class="qc-options">${optionsHTML}</div>
       <div class="qc-nav">
         <button type="button" class="qc-btn" id="qc-back" ${QC_INDEX === 0 ? "disabled" : ""}>← Back</button>
-        <button type="button" class="qc-btn qc-btn-primary" id="qc-next" ${QC_ANSWERS[q.id] === undefined ? "disabled" : ""}>
+        <button type="button" class="qc-btn qc-btn-primary" id="qc-next" ${qAnswered ? "" : "disabled"}>
           ${QC_INDEX === visible.length - 1 ? "See my estimated EDSS →" : "Next →"}
         </button>
       </div>
@@ -7764,12 +7801,23 @@ function qcRender() {
     if (b) b.style.display = "none";
   });
 
-  // Wire option clicks
-  stage.querySelectorAll(".qc-option").forEach(btn => {
+  // Wire single-option clicks
+  stage.querySelectorAll(".qc-option:not(.qc-part-opt)").forEach(btn => {
     btn.addEventListener("click", () => {
       const idx = parseInt(btn.dataset.opt, 10);
       const optionObj = (q.dynamicOptions ? q.dynamicOptions(QC_ANSWERS) : q.options)[idx];
       QC_ANSWERS[q.id] = { idx, mapping: optionObj.mapping, label: optionObj.title };
+      qcRender();
+    });
+  });
+  // Wire multi-row (part) clicks
+  stage.querySelectorAll(".qc-part-opt").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const pk = btn.dataset.part, idx = parseInt(btn.dataset.opt, 10);
+      const part = q.parts.find(p => p.key === pk);
+      const cur = Object.assign({}, QC_ANSWERS[q.id]?.parts || {});
+      cur[pk] = { idx, mapping: part.optionMaps[idx] };
+      QC_ANSWERS[q.id] = { parts: cur };
       qcRender();
     });
   });
@@ -7789,12 +7837,14 @@ function qcRender() {
 }
 
 function qcComputeEDSS() {
-  // Merge all mappings into a flat input dict and feed the engine
+  // Merge all mappings into a flat input dict and feed the engine.
+  // Multi-row (part) questions store their answers under ans.parts.
   const inputs = {};
   for (const q of QC_QUESTIONS) {
     const ans = QC_ANSWERS[q.id];
     if (!ans) continue;
-    Object.assign(inputs, ans.mapping);
+    if (ans.parts) { for (const pk in ans.parts) Object.assign(inputs, ans.parts[pk].mapping || {}); }
+    if (ans.mapping) Object.assign(inputs, ans.mapping);
   }
   return calculateFullEDSS(inputs);
 }
@@ -8123,16 +8173,15 @@ function clinBuildSteps() {
     {
       id: "pyr",
       system: "💪 Pyramidal",
-      q: "Worst limb strength and corticospinal signs?",
-      hint: "Ignore isolated abnormal reflexes - they don't contribute (Baldassari). Score the single most-affected limb. Test fine finger movement and hopping if power is 5/5 throughout.",
+      q: "Strength and corticospinal function (score the worst finding)?",
+      hint: "sEDSS scores STRENGTH only - not reflexes, not spasticity (Baldassari). A limb counts as weak only when ≥2 muscle groups in it are weak. If power is 5/5 everywhere, test fine finger movements and hopping.",
       options: [
-        { key: "0", title: "Normal",                  desc: "Power 5/5 all limbs. Fine finger movement and hopping normal.", badge: "normal", score: 0 },
-        { key: "1", title: "Subtle CST signs only",   desc: "Power 5/5 but fine finger movement or hopping impaired. No functional weakness.", badge: "mild",   score: 1 },
-        { key: "2", title: "Mild weakness (4+/5 or 4/5)", desc: "≥2 weak muscles in one limb; not disabling.", badge: "mild",   score: 2 },
-        { key: "3", title: "Moderate weakness (3/5)", desc: "One or more limbs. Disabling but some useful movement.", badge: "mod",    score: 3 },
-        { key: "4", title: "Marked weakness (2/5)",   desc: "Severe - some voluntary movement preserved.", badge: "severe", score: 4 },
-        { key: "5", title: "Monoplegia / paraplegia", desc: "One or both lower limbs plegic.", badge: "severe", score: 5 },
-        { key: "6", title: "Quadriplegia",            desc: "All four limbs essentially plegic.", badge: "severe", score: 6 },
+        { key: "0", title: "Normal", desc: "Power 5/5 in all limbs; fine finger movements and hopping normal.", badge: "normal", score: 0 },
+        { key: "1", title: "Subtle", desc: "Motor fatigability, OR grade 4/5 in a single muscle of 1–2 limbs, OR isolated impaired fine-finger movements or hopping with otherwise full power.", badge: "mild", score: 1 },
+        { key: "2", title: "Minimal", desc: "Grade 4/5 in ≥2 muscles of one limb, OR grade 4/5 in a single muscle across 3+ limbs.", badge: "mild", score: 2 },
+        { key: "3", title: "Mild", desc: "Grade 4/5 in ≥2 muscles of 2+ limbs, OR grade 3/5 in ≥2 muscles of one limb.", badge: "mod", score: 3 },
+        { key: "4", title: "Moderate", desc: "Grade 3/5 in ≥2 muscles of 2+ limbs, OR severe (grade 0–2/5) in ≥2 muscles of one limb.", badge: "severe", score: 4 },
+        { key: "5", title: "Severe", desc: "Grade 0–2/5 in ≥2 muscles of 2+ limbs (e.g. paraparesis, hemiparesis, or worse).", badge: "severe", score: 5 },
       ]
     },
     // ── CEREBELLAR ─────────────────────────────────────────────────────────────
@@ -8141,15 +8190,14 @@ function clinBuildSteps() {
     {
       id: "cer",
       system: "🔄 Cerebellar",
-      q: "Cerebellar function - ataxia, tremor, coordination?",
-      hint: "Finger-nose, heel-shin, tandem gait. Severe gait ataxia alone can score 3–4. Tremor at rest or with intention both count.",
+      q: "Cerebellar function - limb ataxia, tremor, tandem and gait?",
+      hint: "sEDSS scores upper-limb ataxia/intention tremor, tandem gait, and gait ataxia (finger-nose, heel-shin). Severe gait ataxia alone can reach grade 4. Romberg is scored under Sensory, not here.",
       options: [
-        { key: "0", title: "Normal",                  desc: "No ataxia, tremor, or dysmetria.", badge: "normal", score: 0 },
-        { key: "1", title: "Signs without disability", desc: "Subtle dysmetria or tremor - no functional impact.", badge: "mild",   score: 1 },
-        { key: "2", title: "Mild ataxia",             desc: "Noticeable coordination deficit; some functional impact.", badge: "mild",   score: 2 },
-        { key: "3", title: "Moderate ataxia",         desc: "Significant disability from tremor or gait ataxia.", badge: "mod",    score: 3 },
-        { key: "4", title: "Severe ataxia",           desc: "Unable to perform coordinated movements in most limbs.", badge: "severe", score: 4 },
-        { key: "5", title: "Unable to coordinate",    desc: "All four limbs. Essentially unable to perform any coordinated task.", badge: "severe", score: 5 },
+        { key: "0", title: "Normal", desc: "No ataxia, dysmetria, or intention tremor; tandem and gait normal.", badge: "normal", score: 0 },
+        { key: "1", title: "Subtle", desc: "Signs on exam only (minor dysmetria, tremor, or subtle gait/tandem impairment) - no effect on function.", badge: "mild", score: 1 },
+        { key: "2", title: "Mild", desc: "Mild limb ataxia, mildly wide-based gait, or extra steps on turns - some functional impact.", badge: "mild", score: 2 },
+        { key: "3", title: "Moderate", desc: "Moderate limb ataxia that clearly interferes with function, OR moderately wide / unsafe gait.", badge: "mod", score: 3 },
+        { key: "4", title: "Severe", desc: "Severe / non-functional limb ataxia, OR unable to walk more than a few steps unassisted because of ataxia.", badge: "severe", score: 4 },
       ]
     },
     // ── BRAINSTEM ──────────────────────────────────────────────────────────────
@@ -8159,15 +8207,13 @@ function clinBuildSteps() {
     {
       id: "bst",
       system: "🧠 Brainstem",
-      q: "Brainstem - eye movements, speech, swallowing, face?",
-      hint: "Check: nystagmus, INO/diplopia, gaze palsy, facial sensation/weakness, dysarthria, dysphagia. Exclude hearing unless clearly MS-related.",
+      q: "Brainstem - eye movements, nystagmus, face, speech, swallowing?",
+      hint: "sEDSS combines EOM, nystagmus, trigeminal sensation, facial weakness, dysarthria, and 'other' (dysphagia/hearing) into a single 0–3 score. Take the worst category. Hearing loss alone tends to over-score - include only if clearly MS-related.",
       options: [
-        { key: "0", title: "Normal",                  desc: "No brainstem signs on exam.", badge: "normal", score: 0 },
-        { key: "1", title: "Signs only, no disability", desc: "Nystagmus, subtle INO, or minor facial finding - no functional impact.", badge: "mild",   score: 1 },
-        { key: "2", title: "Moderate dysfunction",    desc: "Intermittent diplopia, mild dysarthria, or mild facial weakness.", badge: "mild",   score: 2 },
-        { key: "3", title: "Significant dysfunction", desc: "Marked dysarthria, dysphagia, or sustained gaze palsy.", badge: "mod",    score: 3 },
-        { key: "4", title: "Severe dysfunction",      desc: "Major disability - near-inability to speak or swallow.", badge: "severe", score: 4 },
-        { key: "5", title: "Complete dysfunction",    desc: "Unable to swallow or speak intelligibly.", badge: "severe", score: 5 },
+        { key: "0", title: "Normal", desc: "No brainstem signs.", badge: "normal", score: 0 },
+        { key: "1", title: "Subtle", desc: "Signs the patient is unaware of: mild gaze-evoked nystagmus, subtle EOM limitation, or diminished facial sensation - no functional impact.", badge: "mild", score: 1 },
+        { key: "2", title: "Mild", desc: "Patient-aware findings: nystagmus at 30°, mild facial weakness, detectable dysarthria, or facial numbness the patient notices.", badge: "mild", score: 2 },
+        { key: "3", title: "Moderate/severe", desc: "Nystagmus in primary gaze or oscillopsia, active trigeminal neuralgia, incomplete/complete facial palsy, moderate-severe dysarthria, or dysphagia.", badge: "severe", score: 3 },
       ]
     },
     // ── SENSORY ────────────────────────────────────────────────────────────────
@@ -8177,16 +8223,14 @@ function clinBuildSteps() {
     {
       id: "sen",
       system: "✋ Sensory",
-      q: "Sensory loss - vibration (worst limb) and light touch?",
-      hint: "Use tuning fork for vibration; pinprick or light touch for superficial. Proprioception not needed (redundant with vibration). Score worst region and extent.",
+      q: "Sensory function - superficial sensation and vibration (worst area)?",
+      hint: "sEDSS scores superficial sensation (touch/pin) and vibration (Rydel-Seiffer 64 Hz fork: normal UE ≥7/8, LE ≥6/8). Proprioception is dropped (redundant with vibration). Score by severity AND number of limbs; a positive Romberg is captured here.",
       options: [
-        { key: "0", title: "Normal",                  desc: "No sensory loss in any modality.", badge: "normal", score: 0 },
-        { key: "1", title: "Decreased vibration in 1–2 limbs", desc: "Mild, no functional impact.", badge: "mild",   score: 1 },
-        { key: "2", title: "Mild touch/pain loss in 1–2 limbs", desc: "Noticeable but limited.", badge: "mild",   score: 2 },
-        { key: "3", title: "Moderate loss in 3–4 limbs OR severe in 1–2", desc: "Including any trunk involvement.", badge: "mod",    score: 3 },
-        { key: "4", title: "Severe loss in most limbs, including trunk", desc: "Marked anesthesia below neck.", badge: "severe", score: 4 },
-        { key: "5", title: "Loss of sensation below the neck", desc: "Essentially anesthetic trunk and limbs.", badge: "severe", score: 5 },
-        { key: "6", title: "Loss including head/face", desc: "Anesthesia extending above the neck.", badge: "severe", score: 6 },
+        { key: "0", title: "Normal", desc: "Normal touch, pin, and vibration in all limbs.", badge: "normal", score: 0 },
+        { key: "1", title: "Subtle", desc: "Diminished touch/pin the patient is unaware of, OR mild vibration loss (UE 4–6/8, LE 3–5/8) in 1–2 limbs.", badge: "mild", score: 1 },
+        { key: "2", title: "Mild", desc: "Patient-aware diminished touch/pin in 1–2 limbs, OR moderate vibration loss in 1–2 limbs, OR positive Romberg (unstable eyes-closed).", badge: "mild", score: 2 },
+        { key: "3", title: "Moderate", desc: "Diminished sensation in 3–4 limbs, impaired sharp/dull discrimination, OR absent vibration in 1–2 limbs.", badge: "mod", score: 3 },
+        { key: "4", title: "Severe", desc: "Unable to feel touch or discriminate sharp/dull in several limbs, OR absent vibration in 3+ limbs.", badge: "severe", score: 4 },
       ]
     },
     // ── VISUAL ─────────────────────────────────────────────────────────────────
@@ -8195,25 +8239,15 @@ function clinBuildSteps() {
     {
       id: "vis",
       system: "👁️ Visual",
-      q: "Best-corrected visual acuity - worse eye?",
-      hint: "20/25 is NORMAL unless there is a known history of optic neuritis in that eye (Baldassari). Do not score disc pallor alone.",
+      q: "Best-corrected acuity (worse eye) and visual fields?",
+      hint: "sEDSS uses corrected acuity + fields/scotoma only (disc pallor dropped). 20/25 counts as NORMAL unless there is a history of optic neuritis in that eye (Baldassari).",
       options: [
-        { key: "0", title: "20/20 – 20/25",           desc: "Normal (or 20/25 with no prior optic neuritis).", badge: "normal", score: 0 },
-        { key: "1", title: "20/30 – 20/59",           desc: "Mild impairment.", badge: "mild",   score: 1 },
-        { key: "2", title: "20/60 – 20/99",           desc: "Moderate impairment.", badge: "mod",    score: 2 },
-        { key: "3", title: "20/100 – 20/199",         desc: "Severe impairment.", badge: "severe", score: 3 },
-        { key: "4", title: "≤ 20/200 in worse eye",   desc: "Functional blindness in one eye.", badge: "severe", score: 4 },
-        { key: "5", title: "≤ 20/200 in both eyes",   desc: "Functional blindness bilaterally.", badge: "severe", score: 5 },
-      ],
-      optional: {
-        label: "Visual fields (improves accuracy - check worse eye)",
-        id: "vis_vf",
-        options: [
-          { key: "0", title: "Normal",                score: 0 },
-          { key: "1", title: "Scotoma or partial VF defect", score: 1 },
-          { key: "2", title: "Hemianopia or severe VF loss", score: 2 },
-        ]
-      }
+        { key: "0", title: "Normal", desc: "20/20–20/25 with no field defect (and no prior optic neuritis in that eye).", badge: "normal", score: 0 },
+        { key: "1", title: "Grade 1", desc: "20/25 with a history of optic neuritis, OR a scotoma/field defect the patient is aware of but that is not functionally limiting.", badge: "mild", score: 1 },
+        { key: "2", title: "Grade 2", desc: "Worse-eye acuity 20/30–20/99, OR a functionally limiting field defect/scotoma (e.g. affects driving or reading).", badge: "mod", score: 2 },
+        { key: "3", title: "Grade 3", desc: "Worse-eye acuity 20/100 or worse (better eye still better than 20/60).", badge: "severe", score: 3 },
+        { key: "4", title: "Grade 4", desc: "Worse-eye acuity 20/200 or worse AND better eye 20/60 or worse.", badge: "severe", score: 4 },
+      ]
     },
     // ── BOWEL & BLADDER ────────────────────────────────────────────────────────
     // Baldassari: bladder symptoms only in sEDSS (bowel eliminated - accounted for
@@ -8221,16 +8255,15 @@ function clinBuildSteps() {
     // but bladder drives the score. "Must use pads" rubric (Romeo ePR-EDSS) is useful.
     {
       id: "bb",
-      system: "🚻 Bladder / Bowel",
-      q: "Urinary dysfunction? (Bowel symptoms if present)",
-      hint: "Bladder scores drive this FS. Urgency, hesitancy, incontinence, retention, catheter use. Note: bowel was excluded from sEDSS (Baldassari) - only include if clearly MS-related and severe.",
+      system: "🚻 Bladder",
+      q: "Urinary function - hesitancy/retention and urgency/incontinence?",
+      hint: "sEDSS scores bladder only (bowel dropped - Baldassari). Combine hesitancy/retention with urgency/incontinence and take the worst. The 'must wear pads' rubric helps grade leakage.",
       options: [
-        { key: "0", title: "Normal",                  desc: "No urinary or bowel symptoms.", badge: "normal", score: 0 },
-        { key: "1", title: "Mild urgency or hesitancy", desc: "No incontinence. No catheter.", badge: "mild",   score: 1 },
-        { key: "2", title: "Moderate urgency / occasional leakage", desc: "Uses pads sometimes. No catheter.", badge: "mild",   score: 2 },
-        { key: "3", title: "Frequent incontinence or intermittent catheter", desc: "Significantly affecting daily life.", badge: "mod",    score: 3 },
-        { key: "4", title: "Near-constant catheterisation or severe dysfunction", desc: "Indwelling catheter or complete retention.", badge: "severe", score: 4 },
-        { key: "5", title: "Loss of bladder and bowel control", desc: "Complete incontinence or dependence.", badge: "severe", score: 5 },
+        { key: "0", title: "Normal", desc: "No urinary symptoms.", badge: "normal", score: 0 },
+        { key: "1", title: "Mild", desc: "Mild urgency or hesitancy; no impact on lifestyle; no incontinence or catheter.", badge: "mild", score: 1 },
+        { key: "2", title: "Moderate", desc: "Needs to push/strain or has recurrent UTIs, OR moderate urgency with occasional leakage (pad ≤ once/week).", badge: "mild", score: 2 },
+        { key: "3", title: "Severe", desc: "Requires intermittent catheterisation, OR frequent incontinence (> once/week).", badge: "mod", score: 3 },
+        { key: "4", title: "Loss of function", desc: "Indwelling catheter, OR incontinence requiring diapers / near-total loss of control.", badge: "severe", score: 4 },
       ]
     },
     // ── CEREBRAL ───────────────────────────────────────────────────────────────
@@ -8240,39 +8273,40 @@ function clinBuildSteps() {
     {
       id: "cbr",
       system: "🧩 Cerebral",
-      q: "MS-related fatigue or cognitive symptoms?",
-      hint: "Score 1 for MS fatigue alone. Cognitive impairment adds. Do NOT score depression or generalized fatigue as cerebral FS (Baldassari).",
+      q: "Mentation and MS-related fatigue?",
+      hint: "sEDSS combines mentation and fatigue and takes the worse. Score MS-related fatigue (grade 1 if fatigue only). Do NOT score depression or mood (dropped in sEDSS).",
       options: [
-        { key: "0", title: "None",                    desc: "No MS-related cognitive or fatigue symptoms.", badge: "normal", score: 0 },
-        { key: "1", title: "MS fatigue only",         desc: "Fatigue clearly attributable to MS; no cognitive deficit.", badge: "mild",   score: 1 },
-        { key: "2", title: "Mild cognitive symptoms", desc: "Word-finding difficulty, slowed processing - not disabling.", badge: "mild",   score: 2 },
-        { key: "3", title: "Moderate cognitive impairment", desc: "Memory or executive dysfunction affecting daily activities.", badge: "mod",    score: 3 },
-        { key: "4", title: "Severe cognitive impairment", desc: "Major disability from cognitive MS involvement.", badge: "severe", score: 4 },
-        { key: "5", title: "Dementia",                desc: "Severe MS-related cognitive failure.", badge: "severe", score: 5 },
+        { key: "0", title: "Normal", desc: "Normal mentation; no MS fatigue beyond normal for age.", badge: "normal", score: 0 },
+        { key: "1", title: "Grade 1", desc: "Subtle mentation change (multitasking, occasional word-finding), OR mild MS fatigue that doesn't interfere with activities.", badge: "mild", score: 1 },
+        { key: "2", title: "Grade 2", desc: "Mild but clearly abnormal mentation (slowed processing, needs lists), OR moderate fatigue limiting < 50% of activities.", badge: "mild", score: 2 },
+        { key: "3", title: "Grade 3", desc: "Moderate mentation impairment affecting work or relationships, OR severe fatigue limiting ≥ 50% of activities.", badge: "mod", score: 3 },
+        { key: "4", title: "Grade 4", desc: "Marked cognitive impairment - unable to work, may need supervision.", badge: "severe", score: 4 },
       ]
     },
   ];
 }
 
 function clinCalcEDSS() {
+  // UNIFIED: Clinical mode now feeds the SAME audited engine as System view
+  // (calcAmbulationScore + calcEDSSStep). The 7 FS grades collected here are the
+  // sEDSS-capped Baldassari subscale scores; they map 1:1 onto the Neurostatus
+  // FS→EDSS derivation. Bedbound/wheelchair keep their detail sub-steps for 7.0–9.5.
   const amb     = CLIN_STATE.amb     ?? 0;
-  const amb_dist = CLIN_STATE.amb_dist ?? null;  // 0-4, null if not asked
+  const amb_dist = CLIN_STATE.amb_dist ?? null;  // integer band, null if not asked
   const pyr  = CLIN_STATE.pyr  ?? 0;
   const cer  = CLIN_STATE.cer  ?? 0;
   const bst  = CLIN_STATE.bst  ?? 0;
   const sen  = CLIN_STATE.sen  ?? 0;
-  const vis  = Math.max(CLIN_STATE.vis ?? 0, CLIN_STATE.vis_vf ?? 0);
+  const vis  = CLIN_STATE.vis  ?? 0;
   const bb   = CLIN_STATE.bb   ?? 0;
   const cbr  = CLIN_STATE.cbr  ?? 0;
 
   const fs = [pyr, cer, bst, sen, vis, bb, cbr];
+  const fsObj = { pyramidal: pyr, cerebellar: cer, brainstem: bst,
+                  sensory: sen, visual: vis, bb: bb, cerebral: cbr };
 
-  // Map clinical amb scores to Neurostatus AS values:
-  // amb=5 (bedbound) → EDSS 8.0-9.5 range (use FS for precision, but AS=12 as floor)
-  // amb=4 (WC help) → AS 11 → EDSS 7.5
-  // amb=3 (WC indep) → AS 10 → EDSS 7.0
+  // Bedbound (amb=4): AS 12 → EDSS 8.0–9.5 via bed_detail sub-step.
   if (amb === 4) {
-    // Bedbound
     const detail = CLIN_STATE.bed_detail ?? 0;
     const edssMap = [8.0, 8.5, 9.0, 9.5];
     const lblMap  = ["Restricted to bed/chair - effective arm use",
@@ -8281,72 +8315,37 @@ function clinCalcEDSS() {
                      "Totally helpless - cannot communicate or eat"];
     return { edss: edssMap[detail], fs, label: lblMap[detail] };
   }
+  // Wheelchair (amb=3): wc_detail 0 → AS 10 (EDSS 7.0), 1 → AS 11 (EDSS 7.5).
   if (amb === 3) {
-    // Wheelchair: wc_detail 0=indep(7.0), 1=needs help(7.5)
     const detail = CLIN_STATE.wc_detail ?? 0;
-    return detail === 0
-      ? { edss: 7.0, fs, label: "Wheelchair - self-propelling, transfers alone" }
-      : { edss: 7.5, fs, label: "Wheelchair - needs help to wheel or transfer" };
+    const as = detail === 0 ? 10 : 11;
+    const edss = calcEDSSStep(fsObj, as);
+    return { edss, fs, label: detail === 0
+      ? "Wheelchair - self-propelling, transfers alone"
+      : "Wheelchair - needs help to wheel or transfer" };
   }
 
-  // Aided walkers: use amb_dist to determine exact AS
-  // amb=2 (bilateral): dist=0 (≥120m) → AS7 → EDSS 6.0; dist=1 (<120m) → AS9 → EDSS 6.5
-  // FIX (Bug 4): removed stale duplicate comment that said "≥20m"; Neurostatus
-  // bilateral threshold is 120 m (>120 m -> 6.0, 10-120 m -> 6.5). Code already correct.
-  if (amb === 2) {
-    const as = (amb_dist === null || amb_dist === 0) ? 7 : 9;
-    const edssVal = as === 7 ? 6.0 : 6.5;
-    return { edss: edssVal, fs, label: as === 7 ? "Bilateral aid - walks ≥ 120 m" : "Bilateral aid - walks < 120 m" };
-  }
-  // amb=1 (unilateral): dist=0 (≥50m) → AS6 → EDSS 6.0; dist=1 (<50m) → AS8 → EDSS 6.5
-  if (amb === 1) {
-    const as = (amb_dist === null || amb_dist === 0) ? 6 : 8;
-    const edssVal = as === 6 ? 6.0 : 6.5;
-    return { edss: edssVal, fs, label: as === 6 ? "Unilateral aid - walks ≥ 50 m" : "Unilateral aid - walks < 50 m" };
-  }
-
-  // amb=0 (unaided): use amb_dist to set AS and floor
-  // dist: 0=unrestricted→AS0, 1=≥500m restricted→AS1, 2=300-500m→AS2, 3=200-300m→AS3, 4=100-200m→AS4, 5=<100m→AS5
-  const asFromDist = (amb_dist !== null) ? amb_dist : 0;
-  const distFloor = [0, 2.0, 4.5, 5.0, 5.0, 5.5][asFromDist] ?? 0;
-
-  // FS-dominant range
-  const N  = Math.max(...fs);
-  const nN = fs.filter(x => x === N).length;
-  const others = fs.filter(x => x !== N);
-  const anyOtherGt1 = others.some(x => x > 1);
-  const anyOtherGt0 = others.some(x => x > 0);
-
-  // Override for ambulation score 2 (< 200m unaided) → EDSS ≥ 4.0
-  let edss = 0;
-
-  if (N === 0) { edss = 0; }
-  else if (N === 1) { edss = nN >= 2 ? 2.0 : 1.0; }
-  else if (N === 2) {
-    if (nN >= 5) edss = 5.0;
-    else if (nN >= 3) edss = anyOtherGt1 ? 3.5 : 3.0;
-    else if (nN === 2) edss = anyOtherGt1 ? 3.0 : 2.5;
-    else edss = anyOtherGt0 ? 2.5 : 2.0;
-  }
-  else if (N === 3) {
-    if (nN >= 3) edss = anyOtherGt1 ? 5.0 : 4.5;
-    else if (nN === 2) edss = anyOtherGt1 ? 4.5 : 4.0;
-    else edss = anyOtherGt1 ? 4.0 : 3.5;
-  }
-  else if (N === 4) {
-    edss = nN >= 2 ? (anyOtherGt1 ? 6.0 : 5.5) : (anyOtherGt1 ? 5.5 : 5.0);
-  }
-  else if (N === 5) { edss = nN >= 2 ? 6.5 : 6.0; }
-  else { edss = 7.0; }
-
-  // Ambulation override: apply distance-based floor
-  if (distFloor && edss < distFloor) edss = distFloor;
-  // Legacy fallback if amb_dist not collected
-  if (amb_dist === null) {
-    if (amb === 2 && edss < 4.0) edss = 4.0;
-    if (amb === 1 && edss < 2.0) edss = 2.0;
+  // Ambulatory paths (amb 0/1/2): translate to the calcAmbulationScore contract,
+  // then let the audited engine derive AS and EDSS.
+  let assistance = "none", distance_m = null, is_normal = false;
+  if (amb === 1) {            // unilateral aid: band 0 = ≥50 m, band 1 = <50 m
+    assistance = "unilateral";
+    distance_m = (amb_dist === 1) ? 25 : 80;
+  } else if (amb === 2) {     // bilateral aid: band 0 = ≥120 m, band 1 = <120 m
+    assistance = "bilateral";
+    distance_m = (amb_dist === 1) ? 60 : 150;
+  } else {                    // amb === 0, unaided
+    assistance = "none";
+    if (amb_dist === null || amb_dist === 0) {
+      is_normal = true;       // unrestricted for age → AS 0
+    } else {
+      // bands: 1=≥500m, 2=300–500m, 3=200–300m, 4=100–200m, 5=<100m
+      distance_m = [null, 500, 400, 250, 150, 60][amb_dist] ?? null;
+    }
   }
 
+  const as = calcAmbulationScore({ assistance, distance_m, is_normal });
+  const edss = calcEDSSStep(fsObj, as ?? 0);
   const label = clinEdssLabel(edss);
   return { edss, fs, label };
 }
