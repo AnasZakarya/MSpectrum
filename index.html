@@ -7761,7 +7761,7 @@ function qcRender() {
     ? q.parts.map(p => `
         <div class="qc-part">
           <div class="qc-part-label" style="font-weight:700;margin:16px 0 8px;color:var(--accent-ink);font-size:14px;">${p.label}</div>
-          ${q.scale.map((o, i) => `
+          ${(p.scale || q.scale).map((o, i) => `
             <button type="button" class="qc-option qc-part-opt ${partsAns[p.key]?.idx === i ? 'selected' : ''}" data-part="${p.key}" data-opt="${i}">
               <span class="qc-option-icon">${o.icon}</span>
               <span class="qc-option-text"><span class="qc-option-title">${o.title}</span>${o.desc ? `<span class="qc-option-desc">${o.desc}</span>` : ""}</span>
@@ -7846,7 +7846,18 @@ function qcComputeEDSS() {
     if (ans.parts) { for (const pk in ans.parts) Object.assign(inputs, ans.parts[pk].mapping || {}); }
     if (ans.mapping) Object.assign(inputs, ans.mapping);
   }
+  _qcReconcile(inputs);
   return calculateFullEDSS(inputs);
+}
+
+// Fold paired self-report rows that map to the same engine key (take the worst),
+// since Object.assign would otherwise let the later row overwrite the earlier one.
+function _qcReconcile(inp) {
+  if (inp.bb_urg2 !== undefined) { inp.bb_urg = Math.max(inp.bb_urg || 0, inp.bb_urg2); delete inp.bb_urg2; }
+  if (inp.bb_bowel2 !== undefined) { inp.bb_bowel = Math.max(inp.bb_bowel || 0, inp.bb_bowel2); delete inp.bb_bowel2; }
+  // "Must wear a pad" (ePR) floors urinary urgency at moderate.
+  if (inp.bb_pad) { inp.bb_urg = Math.max(inp.bb_urg || 0, 2); delete inp.bb_pad; }
+  return inp;
 }
 
 function qcInterpretation(edss) {
