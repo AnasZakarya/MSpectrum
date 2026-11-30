@@ -12,23 +12,23 @@ How to read the "Use in MSpectrum" column:
 
 | Instrument | Owner / source | Status | Use in MSpectrum | Notice shown |
 |---|---|---|---|---|
-| EDSS (Kurtzke) | Kurtzke JF. Neurology 1983;33:1444-52 | Public domain per Kurtzke 2015 (VA work) and Kappos et al. 2015 | Method only; FS definitions are summaries written by the MSpectrum authors | Citation |
-| Standardized EDSS scoring rules | Kurtzke 1983 and 1989 (US Government work, public domain per Kurtzke 2015); Kappos et al. 2015; Sen 2018; Piri Çınar 2018; Fouad 2023 (CC BY-NC 4.0); edss (MIT) | Neurostatus booklet, form, name and certification belong to Neurostatus-UHB AG; its authors state they claim no rights on the EDSS or its FS, only on their training and documentation tools (Kappos et al. 2015) | Scoring rules only, implemented from published papers; MSpectrum's own wording, labels and record layout; no Neurostatus form or text copied | Trademark and non-affiliation notice; trials need their own Neurostatus licence and certification |
+| EDSS (Kurtzke) | Kurtzke JF. Neurology 1983;33:1444-52 | Published scale | Method only; FS definitions are summaries written by the MSpectrum authors | Citation |
+| Standardized EDSS scoring rules | Kurtzke 1983 and 1989; Kappos et al. 2015; Sen 2018; Piri Çınar 2018; Fouad 2023 (CC BY-NC 4.0); edss (MIT) | Neurostatus booklet, form, name and certification belong to Neurostatus-UHB AG; its authors state they claim no rights on the EDSS or its FS, only on their training and documentation tools (Kappos et al. 2015) | Scoring rules only, implemented from published papers; MSpectrum's own wording, labels and record layout; no Neurostatus form or text copied | Trademark and non-affiliation notice; trials need their own Neurostatus licence and certification |
 | Algorithmic EDSS rules | Fouad AM et al. Mult Scler J Exp Transl Clin 2023;9(1):20552173231155055 | CC BY-NC 4.0 | Method only | Citation |
-| Visual and Bowel/Bladder conversion, worked cases | Şen S. Arch Neuropsychiatry 2018;55(Suppl 1):S80-S83; Piri Çınar B, Güven Yorgun Y. Arch Neuropsychiatry 2018;55(Suppl 1):S69-S75 | Open-access articles | Method only | Citation |
+| Visual and Bowel/Bladder conversion, worked cases | Şen S. Arch Neuropsychiatry 2018;55(Suppl 1):S80-S83; Piri Çınar B, Güven Yorgun Y. Arch Neuropsychiatry 2018;55(Suppl 1):S69-S75 | Free-to-read articles (copyright Turkish Neuropsychiatric Society) | Method only | Citation |
 | sEDSS (Clinical mode) | Baldassari LE et al. Mult Scler 2018;24(10):1347-55, Supplementary Appendix 1 | Published method | Same scoring and subscores; wording and order are MSpectrum's own | Citation |
 | SRDSS (Quick Check) | Kaufmann M et al. Mult Scler Relat Disord 2020;42:102148 | CC BY-NC-ND 4.0 | Three questions and the decision tree used unchanged (category only: ≤3.5 / 4-6.5 / ≥7) | Citation and licence |
-| PDDS (Quick Check and Score Hub) | Hohol MJ et al. Neurology 1995;45:251-5; NARCOMS Registry | Not copyrighted; credit line requested | Full text | NARCOMS credit line |
+| PDDS (Quick Check and Score Hub) | Hohol MJ et al. Neurology 1995;45:251-5; NARCOMS Registry | Free to use; NARCOMS credit line | Full text | NARCOMS credit line |
 
 ## MS Score Hub (scores.html)
 
 | Instrument | Owner / source | Status | Use in MSpectrum | Notice shown |
 |---|---|---|---|---|
-| PHQ-9, GAD-7 | Pfizer | No permission required | Full text | Citation |
-| MFIS | Fisk JD et al. 1994; MSQLI (NMSS) | Public domain | Full text | Citation |
+| PHQ-9, GAD-7 | Pfizer | Copyright Pfizer Inc.; no permission required to reproduce, translate, display or distribute | Full text | Citation |
+| MFIS | Fisk JD et al. 1994; MSQLI (NMSS) | Free; distributed in the National MS Society MSQLI manual (1997) | Full text | Citation |
 | FES-I | Yardley L et al. 2005 | Free when referenced | Full text (official 16 items, order and instructions) | Citation |
-| SymptoMScreen | Green R et al. Appl Neuropsychol Adult 2016/2017 | CC BY 4.0 ("freely available for use to clinicians and researchers, with attributions") | Full text as in the article's Figure 1 (domains, descriptors, answer options, instruction) | Citation and licence |
-| MSQLI: PES, BLCS, BWCS, IVIS, SSS, PDQ, MHI-18, MOS-SSS | Ritvo PG et al. MSQLI User's Manual, National MS Society, 1997 ("copies of all the MSQLI scales are included so that the user can photocopy these and use them immediately"). Source instruments: PDQ (Sullivan 1990), MHI (Veit & Ware 1983, RAND), MOS Social Support Survey (Sherbourne & Stewart 1991, RAND) | Free NMSS manual | Full text, scored as in the manual | Citation and NMSS non-affiliation line |
+| SymptoMScreen | Green R et al. Appl Neuropsychol Adult 2016/2017 | Free to use (symptomscreen.org), with attribution | Full text as in the article's Figure 1 (domains, descriptors, answer options, instruction) | Citation and licence |
+| MSQLI: PES, BLCS, BWCS, IVIS, SSS, PDQ, MHI-18, MOS-SSS | Ritvo PG et al. MSQLI User's Manual, National MS Society, 1997 ("copies of all the MSQLI scales are included so that the user can photocopy these and use them immediately"). Source instruments: PDQ (Sullivan 1990), MHI (Veit & Ware 1983, RAND), MOS Social Support Survey (Sherbourne & Stewart 1991, RAND) | Free NMSS manual; PES, MHI-18 and MOS-SSS also free for non-commercial use (RAND) | Full text, scored as in the manual | Citation and NMSS non-affiliation line |
 | SDMT | Smith A; Western Psychological Services | Copyrighted test | Numbers only | WPS non-affiliation line |
 | SDMT oral norms | Strober LB et al. Mult Scler Relat Disord 2020;43:102154 | Published article | Method only (published tables) | Citation |
 | SDMT reliable change | Strober LB et al. Mult Scler Relat Disord 2022;57:103405 | Published article | Method only (published thresholds) | Citation |
@@ -37,7 +37,7 @@ How to read the "Use in MSpectrum" column:
 | CVLT-II | Delis DC et al.; Pearson | Copyrighted test | Numbers only; norms from peer-reviewed papers, not the manual | Pearson non-affiliation line |
 | BVMT-R / CVLT-II norms | Parmenter BA et al. J Int Neuropsychol Soc 2010;16(1):6-16 (US MACFIMS regression) | Published articles | Method only | Citation |
 | PASAT-3, T25FW, 9-HPT, MSFC | Fischer JS et al. 1999 / 2001; NMSS Task Force | Published method | Method only | Citation and NMSS non-affiliation line |
-| RAND-36 | RAND Health Care; items in Hays RD et al. Health Econ 1993 (Appendix); RAND scoring instructions | RAND: "No further written permission is needed for use of this Health Survey"; credit line required; changes must be identified | Full text, scored with RAND Tables 1-2 | RAND credit line; electronic format noted; not affiliated with RAND |
+| RAND-36 | RAND Health Care; items in Hays RD et al. Health Econ 1993 (Appendix); RAND scoring instructions | Free for non-commercial use (RAND); RAND: "No further written permission is needed for use of this Health Survey"; credit line required; changes must be identified | Full text, scored with RAND Tables 1-2 | RAND credit line; electronic format noted; not affiliated with RAND |
 | Sleep Condition Indicator (SCI) | Espie CA et al. BMJ Open 2014 (Appendix); copyright Sleepio Limited | Licensed free for non-commercial use under CC BY-NC 4.0 | Full text, unchanged | Copyright and licence line; not affiliated with Sleepio/Big Health |
 | P-MSSS | Kister I et al. Neurology 2013;80(11):1018-24, Figure 2 | Published reference table (factual values), same basis as the MSSS table | Values used for lookup only; the table is not displayed | Citation |
 | TUG | Podsiadlo D, Richardson S. J Am Geriatr Soc 1991;39(2):142-8 | Published method | Method only; MS reference values from Kalron 2017 and Nilsagård 2007 | Citation |

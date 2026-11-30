@@ -103,6 +103,28 @@ rec('PIRA: confirmation inside a relapse window is skipped; later clean visit co
 const cw2 = pc && pc(sv([['2024-01-01',2.0],['2024-03-01',3.0],['2024-06-10',3.0]]), [D('2024-06-01')], false);
 rec('PIRA: only confirmation inside a relapse window -> unclassified, reference not raised', cw2 && cw2.events.some(e => e.type === 'unclassified') && !cw2.events.some(e => e.type === 'PIRA'));
 
+
+// v37 (E12, Muller 2023 "Proposal of Harmonized Definition of PIRA" and Figure 3)
+rec('E12c: PIRA confirmation interval is 90 days (3 months)', /PIRA_CONF_DAYS=90;/.test(html) && !/PIRA_CONF_DAYS=84/.test(html));
+const c85 = pc && pc(sv([['2024-01-01',2.0],['2024-03-01',3.0],['2024-05-25',3.0]]), [], false);   // 85 days
+const c90 = pc && pc(sv([['2024-01-01',2.0],['2024-03-01',3.0],['2024-05-30',3.0]]), [], false);   // 90 days
+rec('E12c: 85 days later = not confirmed (pending)', c85 && c85.events.some(e => e.type === 'pending') && !c85.events.some(e => e.type === 'PIRA'));
+rec('E12c: 90 days later = confirmed PIRA', c90 && c90.events.some(e => e.type === 'PIRA' && e.i === 1 && e.j === 2));
+rec('E12c: rules text says 3 months (90 days), not 12 weeks', /at least 3 months \(90 days\) later/.test(html) && !/at least 3 months \(12 weeks\) later/.test(html));
+rec('E12c: CDP tool keeps its 12/24/48-week options', /Confirmed at 12 weeks/.test(html));
+const prr = pc && pc(sv([['2024-01-01',3.0],['2024-02-01',3.0],['2024-02-11',2.0],['2024-06-01',2.0]]), [D('2024-02-01')], false);
+rec('E12b: lower EDSS 10 days after a relapse onset, lower again at the next visit, resets the reference', prr && prr.events.some(e => e.type === 'ref' && e.i === 2 && e.x === 2.0));
+rec('E12b: no post-relapse exclusion left in the code', !/postRel/.test(html) && !/not inside 30 days after a relapse onset/.test(html));
+const sYes = pc && pc(sv([['2024-01-01',2.0],['2024-03-01',3.0],['2024-07-01',3.0],['2025-03-01',3.0]]), [], false);
+const sNo  = pc && pc(sv([['2024-01-01',2.0],['2024-03-01',3.0],['2024-07-01',3.0],['2025-03-01',2.5]]), [], false);
+const sTE  = pc && pc(sv([['2024-01-01',2.0],['2024-03-01',3.0],['2024-07-01',3.0],['2024-12-01',3.0]]), [], false);
+const sOf = p => { const e = p && p.events.find(x => x.type === 'PIRA'); return e && e.sust; };
+rec('E12d: sustained (last visit 12 months later, still above threshold)', sOf(sYes) === 'yes');
+rec('E12d: not sustained (EDSS back below the threshold at a later visit)', sOf(sNo) === 'no');
+rec('E12d: too early to judge (last visit under 12 months later)', sOf(sTE) === 'too_early');
+rec('E12d: label, CSV column and rules line present', /too early to judge \(needs 12 months\)/.test(html) && /"pira_sustained"/.test(html) && /Sustained: still above the threshold at every later visit, with the last visit at least 12 months later \(M&uuml;ller 2023\)\./.test(html));
+rec('E12d: label only, PIRA count unchanged', sYes && sNo && sYes.events.filter(e => e.type === 'PIRA').length === 1 && sNo.events.filter(e => e.type === 'PIRA').length === 1);
+
 const cfe = G('_convFieldErr');
 const mqv = V.CONV_EG && V.CONV_EG.msqol.split(/[\s,]+/); const mqBad = mqv && mqv.slice(); if (mqBad) mqBad[52] = '99';
 rec('Converter MSQOL-54: example accepted, item 53 = 99 rejected', cfe && cfe('msqol', mqv) === null && /item 53/.test(cfe('msqol', mqBad)));

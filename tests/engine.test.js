@@ -46,10 +46,10 @@ eq('pyramidal equivocal plantar(1) not counted', full({ p_plantar_R: 1 }).pyrami
 eq('pyramidal monoplegia (all UE_R <=1) -> FS4', full({
   p_str_deltoid_R: 1, p_str_biceps_R: 1, p_str_triceps_R: 1, p_str_wflex_R: 0, p_str_wext_R: 1,
 }).pyramidal_fs, 4);
-// Severe monoparesis: one limb with BMRC <=2 in >=2 groups exceeds the FS3 "one group" limit -> FS4.
-eq('pyramidal severe monoparesis (>=2 groups <=2 in one limb) -> FS4', full({
+// v37 (E10d): severe monoparesis, one limb with BMRC <=2 in >=2 groups (not plegic) is closest to FS 3 "severe monoparesis".
+eq('pyramidal severe monoparesis (>=2 groups <=2 in one limb) -> FS3', full({
   p_str_hipflex_R: 3, p_str_kneeflex_R: 2, p_str_kneeext_R: 2, p_str_ankdorsi_R: 1, p_str_ankplant_R: 1,
-}).pyramidal_fs, 4);
+}).pyramidal_fs, 3);
 eq('pyramidal single group <=2 (one muscle) stays FS3', full({ p_str_ankdorsi_R: 2 }).pyramidal_fs, 3);
 eq('pyramidal single weak muscle BMRC3 -> FS3', full({ p_str_deltoid_R: 3 }).pyramidal_fs, 3);
 eq('pyramidal BMRC4 one group -> FS2', full({ p_str_deltoid_R: 4 }).pyramidal_fs, 2);
@@ -180,11 +180,12 @@ eq('two aids, exactly 5 m -> AS 9', E.calcAmbulationScore({ assistance: 'bilater
 {
   const notes = inp => { const r = E.calculateFullEDSS(inp); return { r, n: E.edssRuleNotes(inp, r).map(x => x.msg).join(' | ') }; };
   let t = notes({ p_str_deltoid_R: 2, p_str_biceps_R: 2 });
-  eq('note: severe monoparesis FS 4', t.r.pyramidal_fs, 4); eq('note text: monoparesis', /exceeds the FS 3 definition/.test(t.n), true);
+  eq('note: severe monoparesis FS 3', t.r.pyramidal_fs, 3); eq('note text: monoparesis', /closest to severe monoparesis/.test(t.n), true);
+  eq('note text: no exceed wording', /exceed/.test(t.n), false);
   t = notes({ p_str_hipflex_R: 3, p_str_hipflex_L: 3, p_str_deltoid_R: 3 });
   eq('note: one weak group = weak limb, FS 4', t.r.pyramidal_fs, 4); eq('note text: limb counted', /counted as weak/.test(t.n), true);
   t = notes({ p_str_hipflex_R: 3, p_str_kneeflex_R: 3, p_str_ankdorsi_R: 3 });
-  eq('note: BMRC 3 in 3 groups, 1 limb = FS 3', t.r.pyramidal_fs, 3); eq('note text: kept at 3', /kept at FS 3/.test(t.n), true);
+  eq('note: BMRC 3 in 3 groups, 1 limb = FS 3', t.r.pyramidal_fs, 3); eq('note text: closest to moderate paresis', /closest to moderate paresis \(FS 3\)/.test(t.n), true);
   t = notes({ s_pos_ue_R: 3, s_pos_le_R: 3, s_pos_le_L: 3 });
   eq('note: position 3 limbs', /more than two limbs = FS 4/.test(t.n), true);
   t = notes({ b_eom: 2 });

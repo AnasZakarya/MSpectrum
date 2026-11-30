@@ -3,7 +3,7 @@
 // Each suite is run in an isolated child process so DOM stubs never collide.
 const { execFileSync } = require('child_process');
 const path = require('path');
-const suites = ['engine.test.js', 'v29.test.js', 'scorehub.test.js', 'convert.test.js', 'promis.test.js', 'norms.test.js', 'v33_scorehub.test.js', 'v34_scorehub.test.js', 'v36_scorehub.test.js', 'mcdonald.test.js', 'disclaimer.test.js', 'checkmyms.test.js', 'edss_record.test.js', 'fscalc.test.js'];
+const suites = ['engine.test.js', 'v29.test.js', 'scorehub.test.js', 'convert.test.js', 'promis.test.js', 'norms.test.js', 'v33_scorehub.test.js', 'v34_scorehub.test.js', 'v36_scorehub.test.js', 'mcdonald.test.js', 'disclaimer.test.js', 'checkmyms.test.js', 'edss_record.test.js', 'fscalc.test.js', 'v37.test.js'];
 let failed = 0;
 for (const s of suites) {
   console.log('\n=== ' + s + ' ===');
@@ -14,6 +14,12 @@ for (const s of suites) {
 console.log('\n=== parity_check.py (JS vs edss_calc.py) ===');
 for (const py of ['python3', 'python']) {
   try { console.log(execFileSync(py, [path.join(__dirname, 'parity_check.py'), '2000'], { encoding: 'utf8' }).trim()); break; }
+  catch (e) { if (e.code === 'ENOENT') { if (py === 'python') console.log('skipped (python not found)'); continue; } failed++; console.log((e.stdout||'').trim()); break; }
+}
+// v37: random JS-Python check of the single FS functions (dense inputs for rare patterns)
+console.log('\n=== fs_parity_check.py (FS functions, JS vs Python) ===');
+for (const py of ['python3', 'python']) {
+  try { console.log(execFileSync(py, [path.join(__dirname, 'fs_parity_check.py'), '3000'], { encoding: 'utf8' }).trim()); break; }
   catch (e) { if (e.code === 'ENOENT') { if (py === 'python') console.log('skipped (python not found)'); continue; } failed++; console.log((e.stdout||'').trim()); break; }
 }
 console.log('\n' + '='.repeat(40));

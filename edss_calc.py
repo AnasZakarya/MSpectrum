@@ -4,7 +4,7 @@ MSpectrum AutoEDSSguide - EDSS calculation engine (Python reference)
 
 Pure Python port of the JavaScript engine in index.html (calculateFullEDSS and
 the functions it calls). Kept line-by-line in sync with the JS engine (currently
-"MSpectrum scoring rules v3.4", MSpectrum v36) and locked by tests/parity_check.py, which runs
+"MSpectrum scoring rules v3.5", MSpectrum v37) and locked by tests/parity_check.py, which runs
 the same inputs through both engines and requires identical results.
 
 Scoring sources:
@@ -24,7 +24,7 @@ Conventions:
 from typing import Optional, Dict, Any
 from dataclasses import dataclass
 
-ENGINE_VERSION = "MSpectrum scoring rules v3.4 (Kurtzke EDSS; published standardized rules)"
+ENGINE_VERSION = "MSpectrum scoring rules v3.5 (Kurtzke EDSS; published standardized rules)"
 
 
 # ============================================================
@@ -167,9 +167,12 @@ def calc_pyramidal_fs(strength: Optional[Dict[str, Dict[str, int]]] = None,
             return 4
         if len([x for x in limbs if x <= 3]) >= 3:
             return 4
+        # v37: BMRC <=2 in two or more groups of one limb (not plegic) is closest to
+        # FS 3 "severe monoparesis"; no escalation to 4, except marked hemiparesis:
+        # that limb plus BMRC <=3 in the other limb on the same side (same as the JS engine).
         leq2 = lambda ms, side: sum(1 for m in ms if side_val(m, side) <= 2)
-        if leq2(UE_MUSCLES, "R") >= 2 or leq2(UE_MUSCLES, "L") >= 2 or \
-           leq2(LE_MUSCLES, "R") >= 2 or leq2(LE_MUSCLES, "L") >= 2:
+        if (leq2(UE_MUSCLES, "R") >= 2 and LE_R <= 3) or (leq2(LE_MUSCLES, "R") >= 2 and UE_R <= 3) or \
+           (leq2(UE_MUSCLES, "L") >= 2 and LE_L <= 3) or (leq2(LE_MUSCLES, "L") >= 2 and UE_L <= 3):
             return 4
         # Each side is its own muscle group.
         vals = [side_val(m, s) for m in muscle_min for s in ("R", "L")]
@@ -229,8 +232,8 @@ def calc_cerebellar_fs(head_tremor=None, truncal_ataxia=None,
         return 5
     if n_severe >= 3 and (gait >= 4 or trunc >= 4):
         return 4
-    if limb_overall >= 3 or gait >= 3 or trunc >= 3:
-        return 3
+    if limb_overall >= 3 or gait >= 3 or trunc >= 3 or _safe(romberg) >= 3:
+        return 3  # v37: Romberg unstable with eyes open (3) = FS 3
     if limb_overall == 2 or _safe(romberg) >= 2 or _safe(tandem) >= 2 or trunc == 2 or gait == 2:
         return 2
     if limb_overall >= 1 or _safe(romberg) >= 1 or _safe(tandem) >= 1 or \
@@ -252,6 +255,9 @@ def _superficial_score(sup_ue_R=None, sup_ue_L=None, sup_trunk_R=None, sup_trunk
     n_at_max = len([x for x in limbs if x == top])
     n_above_2 = len([x for x in limbs if x >= 2])
     if top >= 5:
+        return 5
+    # v37: moderate or worse in all four limbs and both trunk sides = most of the body below the head = FS 5
+    if all(x >= 3 for x in limbs) and _safe(sup_trunk_R) >= 3 and _safe(sup_trunk_L) >= 3:
         return 5
     if top == 4:
         return 4 if n_at_max <= 2 else 5

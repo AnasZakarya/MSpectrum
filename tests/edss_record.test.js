@@ -7,7 +7,7 @@ const rowsSrc = s.slice(s.indexOf('const ER_ROWS = ['), s.indexOf('const ER_SEC 
 const covered = new Set([...rowsSrc.matchAll(/"([a-z]+(?:-[a-z0-9]+)+)"/g)].map(m => m[1]));
 const sheet = s.slice(s.indexOf('id="sc-review"'), s.indexOf('<!-- Results -->', s.indexOf('id="sc-review"')));
 const ids = [...sheet.matchAll(/<input[^>]*\bid="([^"]+)"/g)].map(m => m[1]);
-const skip = /^(syn-|fs-|edss-step-val|dob-|doe-|study-name|patient-id|centre-nr|rater-name|sc-amb-score-display)/;
+const skip = /^(syn-|fs-|edss-step-val|dob-|doe-|study-name|patient-id|centre-nr|rater-name|sc-amb-score-display|sc-relapse-exam)/;
 const missing = ids.filter(id => !skip.test(id) && !covered.has(id));
 ok(ids.length > 100, 'sheet inputs found (' + ids.length + ')');
 ok(missing.length === 0, 'every sheet value box is in the transcription list; missing: ' + missing.join(','));

@@ -727,8 +727,8 @@ class TestNeurostatusForumVerified(unittest.TestCase):
 
     def test_marked_hemiparesis_returns_pyramidal_fs_4(self):
         """Forum training case: RLE 2/5 all groups + RUE 3/5 all groups,
-        LUE/LLE 5/5 -> Pyramidal FS 4 (marked hemiparesis / severe
-        monoparesis exceeding FS-3 limit)."""
+        LUE/LLE 5/5 -> Pyramidal FS 4 (marked hemiparesis; kept at FS 4 in v37,
+        decided by Nour 2026-11-30)."""
         strength = {m: {"R": 5, "L": 5} for m in MUSCLE_KEYS}
         for m in ["deltoid", "biceps", "triceps", "wflex", "wext"]:
             strength[m]["R"] = 3
@@ -743,6 +743,83 @@ class TestNeurostatusForumVerified(unittest.TestCase):
         self.assertEqual(calc_edss_step(FSScores(), ambulation_score=1), 2.0)
 
 
+
+
+class TestV37(unittest.TestCase):
+    """v37 engine changes (E10a, E10b, E10d) and the worked examples of E10e
+    (Fouad 2023 lecture, MOD II workshop) that agree with the standardized rules.
+    Mirrors tests/v37.test.js."""
+
+    @staticmethod
+    def _str(spec):
+        ue = ["deltoid", "biceps", "triceps", "wflex", "wext"]
+        le = ["hipflex", "kneeflex", "kneeext", "ankdorsi", "ankplant"]
+        s = {}
+        for k, v in spec.items():
+            side, m = k.split(":")
+            muscles = ue if m == "UE" else le if m == "LE" else [m]
+            sides = ["R", "L"] if side == "B" else [side]
+            for mm in muscles:
+                s.setdefault(mm, {"R": 5, "L": 5})
+                for sd in sides:
+                    s[mm][sd] = v
+        return s
+
+    def test_pyramidal(self):
+        P = lambda spec, **kw: calc_pyramidal_fs(strength=self._str(spec), **kw)
+        self.assertEqual(P({"B:LE": 0}), 5)
+        self.assertEqual(P({"B:LE": 2}), 4)
+        self.assertEqual(calc_pyramidal_fs(reflexes={"knee_L": 3}), 1)
+        self.assertEqual(P({"L:UE": 0}), 4)
+        self.assertEqual(calc_pyramidal_fs(overall_motor=1), 2)
+        self.assertEqual(P({"L:deltoid": 3, "L:biceps": 3, "L:triceps": 3}), 3)   # Fouad gives 4
+        self.assertEqual(P({"L:hipflex": 4, "L:ankdorsi": 4}), 2)
+        self.assertEqual(P({"R:deltoid": 2, "R:biceps": 2}), 3)                   # E10d
+        self.assertEqual(P({"R:hipflex": 3, "R:kneeflex": 2, "R:kneeext": 2, "R:ankdorsi": 1, "R:ankplant": 1}), 3)
+        self.assertEqual(P({"R:LE": 2, "R:UE": 3}), 4)                            # marked hemiparesis
+        self.assertEqual(P({"R:LE": 2, "L:UE": 3}), 3)
+
+    def test_cerebellar(self):
+        self.assertEqual(calc_cerebellar_fs(tremor_ue_R=1), 1)
+        self.assertEqual(calc_cerebellar_fs(romberg=3), 3)                        # E10a
+        self.assertEqual(calc_cerebellar_fs(romberg=2), 2)
+
+    def test_sensory(self):
+        self.assertEqual(calc_sensory_fs(sup_le_R=3, sup_le_L=3), 3)
+        self.assertEqual(calc_sensory_fs(sup_ue_L=4), 4)
+        self.assertEqual(calc_sensory_fs(vib_le_R=3, vib_le_L=3), 3)
+        self.assertEqual(calc_sensory_fs(vib_le_L=2, pos_le_L=1), 2)
+        four = dict(sup_ue_R=3, sup_ue_L=3, sup_le_R=3, sup_le_L=3)
+        self.assertEqual(calc_sensory_fs(sup_trunk_R=3, sup_trunk_L=3, **four), 5)   # E10b
+        self.assertEqual(calc_sensory_fs(sup_trunk_R=2, sup_trunk_L=2, **four), 4)
+        self.assertEqual(calc_sensory_fs(sup_trunk_R=3, **four), 4)
+        self.assertEqual(calc_sensory_fs(sup_ue_R=3, sup_le_R=3, sup_le_L=3, sup_trunk_R=3, sup_trunk_L=3), 4)
+
+    def test_brainstem(self):
+        self.assertEqual(calc_brainstem_fs(nystagmus=3, trigeminal=2), 3)
+        self.assertEqual(calc_brainstem_fs(eom=3, facial=4), 4)
+
+    def test_visual_converted(self):
+        vc = lambda a, b: visual_fs_converted(calc_visual_fs(va_od=a, va_os=b))
+        self.assertEqual(vc("20/20", "20/30"), 2)
+        self.assertEqual(vc("20/30", "20/60"), 2)
+        self.assertEqual(vc("20/60", "20/100"), 3)
+        self.assertEqual(vc("20/400", "20/400"), 4)
+
+    def test_steps(self):
+        cases = [((2, 0, 1, 2, 3, 0, 0), 0, 3.5), ((2, 0, 2, 2, 1, 0, 0), 0, 3.0), ((2, 0, 3, 2, 3, 0, 0), 0, 4.0),
+                 ((2, 0, 3, 2, 4, 0, 0), 0, 4.5), ((2, 0, 4, 2, 4, 0, 0), 0, 5.0), ((0, 0, 1, 1, 3, 0, 0), 0, 3.0),
+                 ((0, 2, 1, 1, 2, 0, 0), 0, 2.5), ((0, 0, 1, 1, 5, 0, 0), 0, 5.0), ((0, 2, 1, 1, 1, 2, 0), 0, 2.5),
+                 ((0, 0, 3, 0, 3, 0, 0), 0, 3.5), ((0, 0, 0, 0, 3, 0, 0), 1, 3.0), ((2, 3, 0, 0, 0, 0, 0), 0, 3.5),
+                 ((0, 0, 0, 0, 2, 0, 0), 0, 2.0), ((0, 2, 1, 2, 2, 0, 0), 0, 3.0)]
+        for (v, bs, p, c, s, bb, cer), AS, want in cases:
+            fs = FSScores(visual=v, brainstem=bs, pyramidal=p, cerebellar=c, sensory=s, bb=bb, cerebral=cer)
+            self.assertEqual(calc_edss_step(fs, ambulation_score=AS), want, (v, bs, p, c, s, bb, cer, AS))
+
+    def test_relapse_flag_does_not_change_score(self):
+        a = calculate_full_edss({"p_str_deltoid_R": 3})
+        b = calculate_full_edss({"p_str_deltoid_R": 3, "pt_relapse_exam": True})
+        self.assertEqual(a["edss_step"], b["edss_step"])
 
 
 class TestStandardizedTable(unittest.TestCase):

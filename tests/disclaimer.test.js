@@ -23,7 +23,7 @@ for (const k of Object.keys(boxes)) {
   ok(/<span>Use and limitations<\/span>/.test(b.body), k + ': title');
   ok(JSON.stringify(li(b.body).slice(-3)) === JSON.stringify(shared), k + ': same 3 shared points, same order, at the end');
   ok(li(b.body).length === (k === 'mcd' ? 3 : 4), k + ': at most one page point');
-  ok(/&copy; 2026 Anas Z\. Nourelden/.test(b.foot) && /#about-disclaimer">Full disclaimer</.test(b.foot) && /#cite"/.test(b.foot) && /mailto:/.test(b.foot), k + ': copyright and links inside the box');
+  ok(/&copy; 2026 Wayne State University/.test(b.foot) && /#about-disclaimer">Full disclaimer</.test(b.foot) && /#cite"/.test(b.foot) && /mailto:/.test(b.foot), k + ': copyright and links inside the box');
 }
 ok(!/Neurostatus/.test(boxes.edss.body) && /Kurtzke/.test(boxes.edss.body), 'AutoEDSSguide box cites Kurtzke and published rules, no Neurostatus name');
 ok(!/Centre Nr\/Country|Name of EDSS rater|v04\/10\.2|Not an official Neurostatus form/.test(files['index.html']), 'no Neurostatus form labels or booklet citation');
