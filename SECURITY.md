@@ -22,7 +22,7 @@ in, and that data stays on the user's device.
   allow-list for the few library origins the OCR needs. `scores.html` and
   `mcdonald.html` load **no external origins at all**.
 
-> `'unsafe-eval'` is kept in `index.html` and `scores.html` because it is genuinely required: `html2pdf.bundle` uses `Function("...")` (global detection, jsPDF cell rendering) and the OCR WASM libraries need it. Dropping it breaks PDF export and the scanner, so it stays.
+> `'unsafe-eval'` is kept only in `index.html`, because the OCR libraries need it. Since v37.1 `scores.html` no longer loads `html2pdf.bundle` (it was never called; the Score Hub saves images with html2canvas and PDFs through the browser's print dialog), so its CSP drops `'unsafe-eval'`.
 - **`<meta name="referrer" content="no-referrer">`** so URLs are never leaked.
 - Fonts are **self-hosted** (`fonts/`); the app makes **no request to Google
   Fonts** or any font CDN.

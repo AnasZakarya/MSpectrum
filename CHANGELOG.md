@@ -1,5 +1,15 @@
 # Changelog
 
+## v37.1 (2026-11-30): full code review fixes
+
+- **Sheet transfer (bug):** the guided exam's walking levels "in bed much of the day", "helpless bed patient" and "cannot communicate or eat" (AS 13 to 15, EDSS 8.5 to 9.5) were read back from the EDSS record / Sheet Scanner as bed or chair-bound (AS 12) or as no aid. "Unrestricted" walking was also lost when a distance was entered. One mapper (`_scAssistFromText`) now reads the sheet text; a random check of 600 guided exams now gives the same FS grades, AS and EDSS before and after the transfer.
+- **Walking aid:** in the Sheet Scanner, "brace" no longer counts as a one-sided aid (an ankle-foot orthosis alone counts as no aid, as in the guided exam). The numeric codes 0/1/2 written on paper sheets are now read as the comment said.
+- **Score Hub EDSS meaning:** the step text now uses the same Kurtzke step wording as the EDSS page (2.5 was "moderate disability"; 4.5 was "walking limited"). No colour bands, as there are no published cut-offs.
+- **MFIS:** with blank items and a partial total under 38, no verdict is shown until all 21 items are answered (it used to say "below the cut-off").
+- **Security:** `scores.html` no longer loads html2pdf.js, which was never called; its CSP drops `'unsafe-eval'`. The vendored html2pdf bundle is removed (SBOM, vendor README, DEVELOPER and SECURITY notes updated).
+- **Cleanup:** dead code removed (`scAmbSync`, the unused MSQOL/PROMIS quick-fill helpers). DEVELOPER.md no longer says the OCR libraries load from a CDN (they are self-hosted with CDN fallback).
+- sw.js cache mspectrum-v37.1; tool version MSpectrum-v37.1. Tests: v37 checks extended (sheet mapper, Score Hub fixes).
+
 ## v37 (2026-11-30): IP wording (WSU OTC), licence wording, EDSS rule review
 
 - Copyright line changed to Wayne State University (per WSU OTC); Kurtzke attribution wording; norm-source labels on SDMT, BVMT-R and CVLT-II.

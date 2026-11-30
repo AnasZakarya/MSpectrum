@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <link rel="preload" href="fonts/fraunces-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style id="mspectrum-fonts">/* self-hosted fonts (privacy-first, no third-party requests) */
@@ -2109,7 +2109,8 @@ function readMFIS(){ const o={}; for(let i=1;i<=21;i++){o[i]=_num(el("mf_"+i).va
 function calcMFIS(){ const o=readMFIS(); const answered=Object.values(o).filter(v=>v!==null).length; const r=scoreMFIS(o); _flagScale("mf_",1,21,answered>0&&answered<21);
   let cls = r.total>=38?"warn":"good";
   let msg = r.total>=38 ? "Total ≥ 38 - suggests clinically significant fatigue (cut-off from Flachenecker 2002)." : "Below the 38 cut-off for significant fatigue (Flachenecker 2002).";
-  if(answered<21) msg = "⚠ Only "+answered+"/21 items answered - blanks count as 0 and lower the total. "+msg;
+  if(answered<21 && r.total<38){ cls="neutral"; msg = "Only "+answered+" of 21 items answered (partial total "+r.total+"). The cut-off of 38 can be judged once all items are answered."; }
+  else if(answered<21) msg = "⚠ Only "+answered+"/21 items answered - blanks count as 0 and lower the total. "+msg;
   el("mfis_out").innerHTML='<div class="scoreline"><div class="bigscore">'+r.total+'<small> / 84 Total</small></div></div><div class="chips"><span class="chip">Physical <b>'+r.phys+'</b><small> /36</small></span><span class="chip">Cognitive <b>'+r.cog+'</b><small> /40</small></span><span class="chip">Psychosocial <b>'+r.psy+'</b><small> /8</small></span></div>'+interp(cls,msg)+'<div class="note">Higher = greater impact of fatigue. Subscales are simple sums of their items (no recoding).</div>';
 }
 function fillMFIS(v){ _fillScale("mf_",1,21,v); calcMFIS(); }
@@ -2137,13 +2138,6 @@ function _grpBar(base, idx){
     +'<button class="gbtn" onclick="'+base+'Max('+idx+')">Max</button>'
     +'<button class="gbtn" onclick="'+base+'Reset('+idx+')">Reset</button></span>';
 }
-function _msqNormResp(i){ if(i===53) return 10; const m=MSQOL_RECODE[i]; const mx=Math.max.apply(null,Object.values(m)); return +Object.keys(m).find(k=>m[k]===mx); }
-function _msqMaxResp(i){ if(i===53) return 0; const m=MSQOL_RECODE[i]; const mn=Math.min.apply(null,Object.values(m)); return +Object.keys(m).find(k=>m[k]===mn); }
-function msqApply(si,mode){ const ids=MSQOL_FORM[si][1]; for(const i of ids){ const e=el("mq_"+i); if(!e) continue; e.value = mode==="reset"?"":(mode==="normal"?_msqNormResp(i):_msqMaxResp(i)); } calcMSQOL(); }
-function msqNormal(gi){msqApply(gi,"normal");} function msqMax(gi){msqApply(gi,"max");} function msqReset(gi){msqApply(gi,"reset");}
-function prApply(di,mode){ const d=PROMIS_DOMAINS[di]; const hb=d[3]; const nV=hb?5:1, xV=hb?1:5;
-  for(const i of d[2]){ const e=el("pr_"+i); if(!e) continue; e.value = mode==="reset"?"":(mode==="normal"?nV:xV); } calcPROMIS(); }
-function prNormal(di){prApply(di,"normal");} function prMax(di){prApply(di,"max");} function prReset(di){prApply(di,"reset");}
 
 const _O={
  health:["Excellent","Very good","Good","Fair","Poor"],
@@ -2691,8 +2685,10 @@ function computeMSSSupd(edss,dur){ return _msssLookup(GLOBAL_MSSS_UPD,edss,dur);
 function computeMSSSorig(edss,dur){ return _msssLookup(GLOBAL_MSSS_ORIG,edss,dur); }
 function calcEDSSage(){ const e=el("edss_v").value, ag=_num(el("edss_age").value);
   if(e===""){ el("edss_out").innerHTML=""; return; }
-  const ed=Number(e); const cls=ed<=2?"good":ed<=4.5?"warn":"bad";
-  const meaning=ed<=2?"Minimal or no disability":ed<=4?"Moderate disability, fully able to walk":ed<=5.5?"Walking limited without aid":ed<=6.5?"Needs a walking aid (cane/crutch)":ed<=7.5?"Mainly uses a wheelchair":"Restricted to bed";
+  const ed=Number(e); const cls="neutral";   // v37.1: no colour bands (no published cut-offs)
+  // Same step wording as the EDSS page (Kurtzke 1983 step definitions)
+  const EDSS_MEANING={0:"Normal neurological examination",1:"No disability, minimal signs in one functional system",1.5:"No disability, minimal signs in more than one functional system",2:"Minimal disability in one functional system",2.5:"Minimal disability in two functional systems",3:"Moderate disability in one functional system, or mild disability in three or four, while fully ambulatory",3.5:"Fully ambulatory, with moderate disability in one or two functional systems and milder disability in others",4:"Fully ambulatory without aid despite relatively severe disability",4.5:"Fully ambulatory without aid for about 300 m, with relatively severe disability",5:"Walks about 200 m without aid; disability limits full daily activities",5.5:"Walks about 100 m without aid; disability prevents full daily activities",6:"Walks less than 100 m without aid, or needs one aid for 50 m or more, or two aids for 120 m or more",6.5:"Needs one aid and walks less than 50 m, or needs two aids to walk about 5 to 119 m",7:"Essentially restricted to a wheelchair",7.5:"Restricted to a wheelchair; may need help to transfer",8:"Essentially restricted to bed or chair",8.5:"In bed much of the day",9:"Helpless in bed; can communicate and eat",9.5:"Totally helpless; cannot communicate effectively or eat/swallow"};
+  const meaning=EDSS_MEANING[ed]||"";
   const dur=_num(el("edss_dur")?el("edss_dur").value:null);
   const sev=computeARMSS(ed,ag), mu=computeMSSSupd(ed,dur), mo=computeMSSSorig(ed,dur);
   const sevCls="neutral"; // ARMSS has no published cut-offs
@@ -3058,7 +3054,6 @@ function buildClinReport(){
 function clinReportPDF(){ var r=el("clin_out"); if(!r||!r.textContent.trim())return; el("pc_title").textContent="MS clinical summary"; el("pc_date").textContent=new Date().toLocaleDateString(); el("pc_body").innerHTML=r.cloneNode(true).innerHTML; el("printcard").classList.add("show"); }
 </script>
 <script src="vendor/html2canvas.min.js"></script>
-<script src="vendor/html2pdf.bundle.min.js"></script>
 <script>
 /* ── Animation observers ── */
 (function(){

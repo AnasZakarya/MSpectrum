@@ -8057,7 +8057,8 @@ function syncFinalSheet(inp, r) {
     "bed_helpless": "Helpless bed patient",
     "bed_nocomm": "Cannot communicate or eat"
   };
-  setVal("amb-assistance-text", assistMap[inp.amb_assistance] || inp.amb_assistance || "");
+  const _ambNormal = inp.amb_is_normal === true || inp.amb_is_normal === "true";
+  setVal("amb-assistance-text", (_ambNormal && (!inp.amb_assistance || inp.amb_assistance === "none")) ? "None - unrestricted (normal)" : (assistMap[inp.amb_assistance] || inp.amb_assistance || ""));
   // Show auto-calculated AS in display field
   const el = document.getElementById("sc-amb-score-display");
   if (el) el.value = r.ambulation_score !== null && r.ambulation_score !== undefined ? r.ambulation_score : "-";
@@ -8115,43 +8116,6 @@ function syncFinalSheet(inp, r) {
   // ── Final sheet = MSpectrum EDSS record (summary + transcription list), built from the sheet values ──
   const container = document.getElementById("fs-sheet-container");
   if (container) { _ensureErCss(); container.innerHTML = buildEdssRecordHTML(r); }
-}
-
-// ============================================================
-// Ambulation sheet sync - simplified sheet → EDSS engine
-// ============================================================
-function scAmbSync() {
-  const distReported = document.getElementById("amb-meters-reported")?.value || "";
-  const distActual   = document.getElementById("amb-meters-actual")?.value || "";
-  const assistText   = (document.getElementById("amb-assistance-text")?.value || "").toLowerCase();
-
-  // Map assistance text to engine keys
-  let assist = "none";
-  if (assistText.includes("bilateral") || assistText.includes("walker") || assistText.includes("two")) assist = "bilateral";
-  else if (assistText.includes("unilateral") || assistText.includes("cane") || assistText.includes("crutch")) assist = "unilateral";
-  else if (assistText.includes("wheelchair") && assistText.includes("help")) assist = "wheelchair_help";
-  else if (assistText.includes("wheelchair")) assist = "wheelchair_indep";
-  else if (assistText.includes("bed") || assistText.includes("chair-bound")) assist = "bedbound";
-
-  // Prefer measured distance for AS calc
-  const d = parseFloat(distActual || distReported || "");
-
-  const AS = calcAmbulationScore({ assistance: assist, distance_m: isNaN(d) ? null : d, is_normal: /unrestrict|normal/.test(assistText) });
-  const el = document.getElementById("sc-amb-score-display");
-  if (el) el.value = AS !== null ? AS : "-";
-
-  // Trigger a full EDSS recalc through the sheet wrapper
-  if (typeof scSheetCalc === "function") scSheetCalc();
-  // Keep the bottom results table in sync when ambulation changes after a calculation.
-  try {
-    if (document.getElementById("sc-results")?.classList.contains("active")) {
-      const _r = calculateFullEDSS(scSheetToEngineInputs());
-      const _re = document.getElementById("sc-res-edss");
-      if (_re && _r.edss_step != null) _re.textContent = _r.edss_step.toFixed(1);
-      const _ae = document.getElementById("sc-tbl-as");
-      if (_ae) _ae.textContent = (_r.ambulation_score != null ? String(_r.ambulation_score) : "-");
-    }
-  } catch (e) {}
 }
 
 // ============================================================
@@ -10288,7 +10252,7 @@ function buildFlatRecord() {
     // v37 addition (appended)
     during_relapse: (g("pt_relapse_exam") === true || g("pt_relapse_exam") === "true") ? 1 : 0,
     // Metadata
-    tool_version: "MSpectrum-v37",
+    tool_version: "MSpectrum-v37.1",
     export_timestamp: new Date().toISOString(),
     engine_version: ENGINE_VERSION,
     edss_source: EDSS_SOURCE,
@@ -11341,6 +11305,25 @@ function scDecimalToSnellen(v) {
 }
 
 // Read the scanner sheet DOM and build a calculateFullEDSS() input object.
+// v37.1: one mapper for the sheet's assistance text. The most specific bed levels are checked
+// before "bed" (they were all read as bed/chair-bound, AS 12). A brace alone is not an aid
+// (an ankle-foot orthosis alone counts as no aid, as in the guided exam).
+function _scAssistFromText(t) {
+  t = String(t || "").toLowerCase().trim();
+  if (!t) return "none";
+  if (t === "0") return "none";
+  if (t === "1") return "unilateral";
+  if (t === "2") return "bilateral";
+  if (t.includes("cannot communicate") || t.includes("communicate or eat")) return "bed_nocomm";
+  if (t.includes("helpless")) return "bed_helpless";
+  if (t.includes("much of the day")) return "bed_much";
+  if (t.includes("bilateral") || t.includes("walker") || t.includes("two")) return "bilateral";
+  if (t.includes("unilateral") || t.includes("cane") || t.includes("crutch")) return "unilateral";
+  if (t.includes("wheelchair") && t.includes("help")) return "wheelchair_help";
+  if (t.includes("wheelchair")) return "wheelchair_indep";
+  if (t.includes("bed") || t.includes("chair-bound")) return "bedbound";
+  return "none";
+}
 function scSheetToEngineInputs() {
   const inp = {};
   const val = id => { const e = document.getElementById(id); return e ? e.value : ""; };
@@ -11417,22 +11400,13 @@ function scSheetToEngineInputs() {
   // Cerebral
   setn("m_ment","cb-mentation"); setn("m_fat","cb-fatigue"); setn("m_depress","cb-depression"); setn("m_euph","cb-euphoria");
 
-  // Ambulation. Mirror scAmbSync(): map the free-text
-  // assistance field to the engine enum, accepting BOTH words and numeric codes
-  // (0=none, 1=unilateral, 2=bilateral) as written on the paper sheet.
+  // Ambulation: map the free-text assistance field to the engine enum, accepting BOTH words
+  // and numeric codes (0=none, 1=unilateral, 2=bilateral) as written on the paper sheet.
   (function(){
     const distReported = val("amb-meters-reported");
     const distActual   = val("amb-meters-actual");
     const rawAssist    = (val("amb-assistance-text") || "").toLowerCase().trim();
-    let assist = "none";
-    if (rawAssist) {
-      if (rawAssist.includes("bilateral") || rawAssist.includes("walker") || rawAssist.includes("two")) assist = "bilateral";
-      else if (rawAssist.includes("unilateral") || rawAssist.includes("cane") || rawAssist.includes("crutch") || rawAssist.includes("brace")) assist = "unilateral";
-      else if (rawAssist.includes("wheelchair") && rawAssist.includes("help")) assist = "wheelchair_help";
-      else if (rawAssist.includes("wheelchair")) assist = "wheelchair_indep";
-      else if (rawAssist.includes("bed") || rawAssist.includes("chair-bound")) assist = "bedbound";
-    }
-    inp.amb_assistance = assist;
+    inp.amb_assistance = _scAssistFromText(rawAssist);
     if (distReported !== "") inp.amb_distance_reported = distReported;
     if (distActual   !== "") inp.amb_distance_measured = distActual;
     inp.amb_is_normal = /unrestrict|normal/.test(rawAssist);   // "none - unrestricted (normal)" -> AS 0

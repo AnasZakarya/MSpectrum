@@ -24,7 +24,7 @@ edss_calc.py          Python reference port of the scoring engine
 test_edss_calc.py     Python parity/UI tests
 tests/                Node test harness (zero-dep): `node tests/run.js`
 fonts/                self-hosted woff2 + OFL licenses (replaces Google Fonts)
-vendor/               self-hosted html2canvas / jsPDF / html2pdf.js (MIT)
+vendor/               self-hosted html2canvas / jsPDF (MIT) and the OCR libraries (vendor/ocr)
 deploy/               nginx + apache security-header samples
 _headers              Netlify / Cloudflare Pages header rules
 sw.js                 service worker (network-first PWA cache)
@@ -129,12 +129,11 @@ load with no page errors is the real check).
 
 - Fonts: `fonts/` (Fraunces + IBM Plex, latin subset, OFL). No Google Fonts.
   `@font-face` is inlined per page in `<style id="mspectrum-fonts">`.
-- Export libs: `vendor/` (html2canvas, jsPDF, html2pdf.js). `scores.html` loads
-  only these local copies; `index.html` loads local-first with a cdnjs fallback.
-- OCR libs (OpenCV.js, Tesseract.js, onnxruntime-web, pdf.js) still load from
-  CDN in `index.html`. To self-host them, run `node tools/fetch-vendor.mjs`
-  (uncomment the OCR jobs) and re-point the loaders (notes in that script), then
-  browser-test the Sheet Scanner.
+- Export libs: `vendor/` (html2canvas, jsPDF). `scores.html` loads only the local
+  html2canvas; `index.html` loads local-first with a cdnjs fallback. html2pdf.js was
+  removed in v37.1 (it was loaded on the Score Hub but never called).
+- OCR libs (OpenCV.js, Tesseract.js, onnxruntime-web, pdf.js) are self-hosted in
+  `vendor/ocr/` and load local-first; the CDN URLs in `index.html` are fallbacks only.
 - Refresh vendored assets with the `npm pack` commands in `fonts/README.md` and
   `vendor/README.md`.
 

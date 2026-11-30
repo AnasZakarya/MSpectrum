@@ -8,7 +8,7 @@
     "component": {
       "type": "application",
       "name": "MSpectrum",
-      "version": "37",
+      "version": "37.1",
       "licenses": [
         {
           "license": {
@@ -67,31 +67,6 @@
         {
           "alg": "SHA-256",
           "content": "e6551fcdc32f09d6853b2c5126d18d01d9447e0da618a41a11ebeee0f6c20d54"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "html2pdf.js",
-      "version": "0.14.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:npm/html2pdf.js@0.14.0",
-      "properties": [
-        {
-          "name": "mspectrum:delivery",
-          "value": "vendored: vendor/html2pdf.bundle.min.js"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-256",
-          "content": "9563c45f032179c73454293a649929e60fc24c05a326e8ab2811cfa8f25c3607"
         }
       ]
     },

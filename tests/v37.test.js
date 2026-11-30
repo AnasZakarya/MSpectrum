@@ -132,6 +132,32 @@ eq('E10e V: 20/400 both = 4', VC('20/400', '20/400'), 4);
   eq('E10g: calculator CSV column', /"cerebellar_x", "during_relapse"/.test(idx), true);
 }
 
+// ---------- v37.1: scanner assistance text mapper ----------
+{
+  const idx = read('index.html');
+  const src = idx.slice(idx.indexOf('function _scAssistFromText'), idx.indexOf('function scSheetToEngineInputs'));
+  const map = new Function(src + '; return _scAssistFromText;')();
+  const cases = [['', 'none'], ['0', 'none'], ['1', 'unilateral'], ['2', 'bilateral'], ['None - unrestricted (normal)', 'none'],
+    ['Unilateral (cane/crutch)', 'unilateral'], ['Bilateral (walker/two canes)', 'bilateral'], ['Wheelchair - independent', 'wheelchair_indep'],
+    ['Wheelchair - with help', 'wheelchair_help'], ['Bed / chair-bound, arms effective', 'bedbound'], ['In bed much of the day', 'bed_much'],
+    ['Helpless bed patient', 'bed_helpless'], ['Cannot communicate or eat', 'bed_nocomm'], ['AFO brace', 'none']];
+  for (const [t, want] of cases) eq(`v37.1 sheet assistance "${t}"`, map(t), want);
+  eq('v37.1: dead scAmbSync removed', /function scAmbSync\(/.test(idx), false);
+}
+
+// ---------- v37.1: Score Hub review fixes ----------
+{
+  const sc = read('scores.html');
+  eq('v37.1 EDSS meaning 2.5 = Kurtzke wording', /2\.5:"Minimal disability in two functional systems"/.test(sc), true);
+  eq('v37.1 EDSS meaning 4.5 fully ambulatory', /4\.5:"Fully ambulatory without aid for about 300 m/.test(sc), true);
+  eq('v37.1 old EDSS bands gone', /Mainly uses a wheelchair|Minimal or no disability/.test(sc), false);
+  eq('v37.1 MFIS: no verdict below 38 while incomplete', /The cut-off of 38 can be judged once all items are answered/.test(sc), true);
+  eq('v37.1 dead quick-fill helpers removed', /function msqApply|function prApply/.test(sc), false);
+  eq('v37.1 html2pdf not loaded', /html2pdf/.test(sc), false);
+  eq("v37.1 scores CSP without 'unsafe-eval'", /<meta http-equiv="Content-Security-Policy"[^>]*'unsafe-eval'/.test(sc), false);
+  eq('v37.1 sw.js does not cache html2pdf', /html2pdf/.test(read('sw.js')), false);
+}
+
 // ---------- E6: Kurtzke attribution ----------
 {
   const idx = read('index.html');
