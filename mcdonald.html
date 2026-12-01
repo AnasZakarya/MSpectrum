@@ -1408,7 +1408,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
               </div>
               <div class="x-checkbox-row">
                 <input type="checkbox" id="bio_kflc">
-                <label for="bio_kflc">Elevated CSF kappa free light chain (k-FLC) index <span class="help-icon" data-tooltip="Index above your local laboratory cut-off (commonly &gt; 5.8&ndash;6.1). Interchangeable with OCB in the 2024 criteria.">?</span></label>
+                <label for="bio_kflc">Elevated CSF kappa free light chain (k-FLC) index <span class="help-icon" data-tooltip="Index above your local laboratory cut-off (consensus cut-off 6.1; Hegen H et al. 2023). Interchangeable with OCB in the 2024 criteria.">?</span></label>
               </div>
               <details class="kflc-calc" style="margin:4px 0 10px 28px;font-size:13px">
                 <summary style="cursor:pointer">k-FLC index calculator (optional)</summary>
@@ -2471,6 +2471,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
         else if (attacks >= 2 && clinicalDis) {
           status = "2024 McDonald criteria met";
           basis.push("Met clinically: &ge; 2 clinical attacks (relapses) with objective clinical evidence of &ge; 2 lesions (multifocal examination signs). Brain MRI is still recommended to support the diagnosis and exclude alternatives.");
+          if (!hasMri) basis.push("No MRI: the 2024 criteria (Panel 1) accept a diagnosis without MRI only in exceptional circumstances.");
         } 
         else if (disMet) {
           const hasDit = isDitMet;

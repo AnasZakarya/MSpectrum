@@ -178,6 +178,32 @@ ok('Strober 2022 reliable change values', JSON.stringify(A.SDMT_RCI) === JSON.st
   ok('Fellows 2020 Appendix equation: male, age 70, 12 y, raw 60 gives z 2.0158', b && near(b.z, 2.015806, 0.0005));
 }
 
+// ---------- v37.2 decisions settled by the sources ----------
+{
+  const idx = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const mcd = fs.readFileSync(path.join(__dirname, '..', 'mcdonald.html'), 'utf8');
+  // ms.sev 1.0.4 global_armss(): row = floor(age - 17), so age 45.9 uses the age-45 row (EDSS 3.0, age 45 = 4.11 in globalArmss.txt)
+  const ca = G('computeARMSS');
+  ok('ARMSS uses completed years (ms.sev floor): EDSS 3.0 at age 45.9 = age-45 cell', ca && ca(3.0, 45.9) === ca(3.0, 45) && ca(3.0, 45.9) !== ca(3.0, 46));
+  ok('ARMSS: age 17.9 gives no value (matrix starts at 18)', ca && ca(3.0, 17.9) == null);
+  ok('index.html ARMSS lookup also uses floor', /let a=Math\.floor\(age\); if\(a<18\|\|a>75\)/.test(idx));
+  // Krupp 1989 Table 3: MS 4.8 +/- 1.3, SLE 4.7 +/- 1.5, controls 2.3 +/- 0.7
+  ok('FSS: MS mean shown as 4.8 (Krupp 1989 Table 3), not 4.7', /people with MS 4\.8/.test(html) && !/MS patients &asymp; 4\.7|MS about 4\.7/.test(html));
+  // Costelloe 2007 Table 1: minimally important MSIS-29 physical change 7 (EDSS 0-5) and 8 (EDSS 5.5-8.5)
+  ok('MSIS-29: change of 7 (EDSS 0 to 5) and 8 (EDSS 5.5 to 8.5) (Costelloe 2007 Table 1)', /7 points at EDSS 0 to 5, 8 points at EDSS 5\.5 to 8\.5/.test(html));
+  ok('Pain NRS: no unsourced "warrants clinical review"', !/[Ww]arrants clinical review/.test(html));
+  ok('PASAT: neutral display (MS reference cohort, no published impairment band)', /const z=zPasat\(p\); const cls="neutral";/.test(html));
+  ok('MAS: neutral display with Bohannon & Smith grade definitions', /var cls="neutral";\s*var MAS_DEF=/.test(html));
+  ok('CVLT-II FC: cut-off attributed to Schwartz 2016 and Erdodi 2018, not the manual', /Schwartz ES et al\./.test(html) && /Erdodi LA et al\./.test(html) && !/CVLT-II Manual validity cut-off/.test(html) && !/or &le;13/.test(html));
+  ok('BICAMS: impairment definition attributed to Parmenter 2010', /Parmenter 2010 definition: more than 1\.5 SD below the control mean/.test(html));
+  ok('McDonald: k-FLC tooltip gives the 6.1 consensus cut-off only', /consensus cut-off 6\.1; Hegen H et al\. 2023/.test(mcd) && !/5\.8&ndash;6\.1/.test(mcd));
+  ok('McDonald: clinical-only path without MRI says exceptional circumstances (Panel 1)', /if \(!hasMri\) basis\.push\("No MRI: the 2024 criteria \(Panel 1\) accept a diagnosis without MRI only in exceptional circumstances\."\)/.test(mcd));
+  // Baldassari 2018 Appendix 1: pace 100 / 50 / 30 m/min; nystagmus 2 = "at 30 degrees but not primary gaze"
+  ok('sEDSS: walking pace 100/50/30 m/min (Baldassari 2018 Appendix 1)', /<option value="100">Brisk pace \(100 m\/min\)<\/option><option value="50" selected>Leisurely pace \(50 m\/min\)<\/option><option value="30">/.test(idx));
+  ok('sEDSS: nystagmus grade 2 wording follows Appendix 1 (no "sustained")', /"Nystagmus at 30° gaze, none in primary gaze"/.test(idx) && !/Sustained nystagmus on 30/.test(idx));
+  ok('sEDSS: indwelling catheter = bladder subscore 4 (Appendix 1)', /"Severe: requires intermittent catheterization",\s*"Indwelling catheter",/.test(idx));
+}
+
 // ---------- FES-I scoring instructions (University of Manchester): missing items ----------
 {
   const fz = (A.CONV || {}).fesi;
