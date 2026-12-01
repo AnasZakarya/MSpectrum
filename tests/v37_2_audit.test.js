@@ -161,6 +161,23 @@ ok('Strober 2022 reliable change values', JSON.stringify(A.SDMT_RCI) === JSON.st
   ok('ARMSS / MSSS rise with EDSS in every row, except the 2 published original-MSSS cells', down.join(',') === 'ORIG:0:9.0,ORIG:1:9.0');
 }
 
+// ---------- Fellows 2020 (Arch Clin Neuropsychol 35:105-115) Table 2 written column and Appendix equation ----------
+{
+  // Table 2, written column: [scaled, lo, hi] typed from the PDF (p. 109); <=25 -> 1, >=84 -> 18
+  const W = expand([[1,0,25],[2,26,27],[3,28,30],[4,31,34],[5,35,37],[6,38,40],[7,41,44],[8,45,47],[9,48,50],[10,51,53],[11,54,57],[12,58,60],[13,61,66],[14,67,69],[15,70,74],[16,75,80],[17,81,83],[18,84,110]]);
+  const fn = G('sdmtWrittenScaled');
+  const bad = fn ? Object.keys(W).filter(r => fn(+r) !== W[r]) : ['missing'];
+  ok('Fellows 2020 Table 2 written: every raw 0-110 maps to the published scaled score', bad.length === 0);
+  // Appendix: T = 50 + 10*[SS - (9.194523 - 0.105976*agec - 0.001265*agec^2 + 0.125023*edu - 0.471566*sex)]/2.22686,
+  // agec = age - 52.509328, sex 1 = female, 2 = male. Expected z computed by hand from the paper's constants:
+  // raw 45 -> SS 8; age 52.509328 (agec 0), 16 y education, female: pred 10.723325, z = -1.222944.
+  // raw 60 -> SS 12; age 70 (agec 17.490672), 12 y, male: pred 9.194523-1.853607-0.386996+1.500276-0.943132 = 7.511082, z = 2.015806.
+  const fw = G('sdmtWrittenFellows');
+  const a = fw && fw(45, 52.509328, 'F', 16), b = fw && fw(60, 70, 'M', 12);
+  ok('Fellows 2020 Appendix equation: female, mean age, 16 y, raw 45 gives z -1.2229', a && near(a.z, -1.222944, 0.0005));
+  ok('Fellows 2020 Appendix equation: male, age 70, 12 y, raw 60 gives z 2.0158', b && near(b.z, 2.015806, 0.0005));
+}
+
 // ---------- FES-I scoring instructions (University of Manchester): missing items ----------
 {
   const fz = (A.CONV || {}).fesi;
