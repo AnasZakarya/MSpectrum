@@ -204,6 +204,47 @@ ok('Strober 2022 reliable change values', JSON.stringify(A.SDMT_RCI) === JSON.st
   ok('sEDSS: indwelling catheter = bladder subscore 4 (Appendix 1)', /"Severe: requires intermittent catheterization",\s*"Indwelling catheter",/.test(idx));
 }
 
+// ---------- v37.2 text sweep (claude/MSpectrum_v37.2_text_sweep_issues.md) ----------
+{
+  const idx = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const rd = fs.readFileSync(path.join(__dirname, '..', 'README.md'), 'utf8');
+  const lic = fs.readFileSync(path.join(__dirname, '..', 'LICENSES-INSTRUMENTS.md'), 'utf8');
+  ok('#1 Strober 2020 authors as on the paper', /Strober LB, Bruce JM, Arnett PA, Alschuler KN, Lebkuecher A, Di Benedetto M, Cozart J, Thelen J, Guty E, Roman C/.test(html) && !/DeLuca J, Benedict RHB, Jacobs A/.test(html));
+  ok('#2 Strober 2020 normative N = 663 (675 enrolled)', /663 healthy US adults/.test(html) && !/675 healthy US adults|N=675/.test(html));
+  ok('#3 Strober 2022 confidence levels stated', (html.match(/70% to 90% confidence/g) || []).length >= 2);
+  ok('#4/#16 BVMT-R, CVLT-II and BICAMS age hints show the Parmenter 20-60 range', /id="bvmt_age"/.test(html) && /norms 20&ndash;60<\/span><\/label><input type="number" id="bvmt_age"/.test(html) && /norms 20&ndash;60<\/span><\/label><input type="number" id="cvlt_age"/.test(html) && /CVLT-II\/BVMT-R 20&ndash;60<\/span><\/label><input type="number" id="bic_age"/.test(html));
+  ok('#5 BVMT-R figure scoring 0-2', /each of the 6 figures is scored 0&ndash;2 per trial/.test(html));
+  ok('#6 PROMIS social roles option "Usually" (form wording)', /\["Usually",2\]/.test(html) && !/\["Often",2\],\["Always",1\]/.test(html));
+  ok('#7 no "Hobart/Thompson" copyright line', !/Hobart\/Thompson/.test(html));
+  ok('#8 pain intensity cited to Cella 2019, not the pain interference bank', /Value Health<\/em> 2019;22\(5\):537/.test(html) && !/Amtmann D et al\. <em>Pain<\/em> 2010;150\(1\):173&ndash;82 \(Global07/.test(html));
+  ok('#9 MSQOL-54 weights attributed to the MSQOL-54 manual', /Composite weights: MSQOL-54 scoring manual/.test(html));
+  ok('#10 global MSSS attributed to Manouchehrinia 2017', /global matrix of Manouchehrinia A et al/.test(html));
+  const br = (html.match(/function buildReport\(\)[\s\S]*?\n}\n/) || [''])[0];
+  ok('#11-13 Check my MS: EDSS, ARMSS, MSSS, PDDS rows neutral, no PDDS flag', /"neutral", edssDesc\]/.test(br) && !/ed<=2\?"good"/.test(br) && !/sev>=7\?"bad"/.test(br) && !/mu>=7\?"bad"/.test(br) && !/n<=1\?"good"/.test(br) && !/Disability self-rating \(PDDS "\+n/.test(br));
+  ok('#14 Check my MS: FES-I prorated with up to 4 blanks', /if\(fAns>=12\)\{ const raw=/.test(br) && /Math\.ceil\(raw\/fAns\*16\)/.test(br));
+  ok('#15 BICAMS: no "97 countries" claim', !/97 countries/.test(html));
+  ok('#17 BICAMS: impaired-patient rule sentence without an unsourced claim', !/Most BICAMS validation studies/.test(html));
+  ok('#18 PASAT panel: no impairment band', !/z &le; &minus;1\.5 = below expected range/.test(html));
+  const ca = (A.CONV || {}).abc;
+  ok('#19 ABC: 12-of-16 rule removed; all 16 needed (mean of 16 items)', !/At least 12 of 16/.test(html) && ca && !!ca.score(Array(15).fill('50'))._err && ca.score(Array(16).fill('50'))['Mean %'] === '50.0');
+  ok('#20 ABC result uses the Myers 1998 physical-functioning groups', /the range Myers 1998 found in older adults with a high level/.test(html));
+  ok('#21 no z bar for PASAT', !/pasat_out:\{z:true\}/.test(html));
+  const zp = G('_zPlain');
+  ok('#22 borderline = 0.5 to 1.5 SD below (Parmenter 2010)', /\[-0\.5,"Borderline","w"\]/.test(html) && zp && /borderline/.test(zp(-0.7)) && /normal range/.test(zp(-0.4)) && /impaired/.test(zp(-1.6)));
+  ok('#23 no coloured EDSS bar', !/edss_out:\{min:0,max:10,bands/.test(html));
+  ok('#24 T25FW and 9-HPT z lines neutral', !/interp\(zw>=0\?"good"/.test(html) && !/interp\(zp>=0\?"good"/.test(html));
+  ok('#25 9-HPT entry check without an unsourced number', !/implausibly fast/.test(html));
+  ok('#26 converter PROMIS-29 format says "as printed on the form"', /each 1-5 as printed on the form/.test(html));
+  ok('#27/#28 Sensory FS descriptions use "and/or" as in the definitions', /moderate touch\/pain and\/or marked proprioceptive loss in >2 limbs/.test(idx) && /and\/or loss of proprioception for most of the body below the head/.test(idx) && /moderate loss in all proprioceptive tests in >2 limbs/.test(idx) && !/touch\/pain \+ marked proprioception/.test(idx));
+  ok('#29 ambulation list "500 m or more"', !/>500m and not normal/.test(idx));
+  ok('#30 Train cases name Sen 2018 Table 3 rows', /Sen 2018 Table 3, row 8/.test(idx) && !/Sen 2018, example/.test(idx));
+  ok('#31 Scanner X flag keeps the grade', /Write the grade with the X/.test(idx) && !/not scored for cerebellar FS/.test(idx));
+  ok('#33/#34 README: seven modes; v31 extras under AutoEDSSguide', /seven ways to use it/.test(rd) && rd.indexOf('AutoEDSSguide extras (v31)') < rd.indexOf('## MS Score Hub'));
+  ok('#35/#36 LICENSES: version 37.2; Enright 1998 in the 6MWT row', /version 37\.2/.test(lic) && /6MWT % predicted: Enright PL, Sherrill DL/.test(lic));
+  const H = G('promisHMcsv');
+  ok('PROMIS HealthMeasures upload file: header and row', H && H([{ pin: 'A1', resp: [5, 5, 5, 5, 1, 1, 2, 2, 1, 1, 1, 1, 2, 1, 2, 2, 2, 2, 2, 1, 5, 5, 5, 5, 1, 1, 1, null] }]) === 'PIN,Assmnt,pfa11,pfa21,pfa23,pfa53,edanx01,edanx40,edanx41,edanx53,eddep04,eddep06,eddep29,eddep41,hi7,an3,fatexp41,fatexp40,sleep109,sleep116,sleep20,sleep44,srpper11_caps,srpper18_caps,srpper23_caps,srpper46_caps,painin9,painin22,painin31,painin34\r\nA1,1,5,5,5,5,1,1,2,2,1,1,1,1,2,1,2,2,2,2,2,1,5,5,5,5,1,1,1,\r\n');
+}
+
 // ---------- FES-I scoring instructions (University of Manchester): missing items ----------
 {
   const fz = (A.CONV || {}).fesi;

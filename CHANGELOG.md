@@ -1,5 +1,19 @@
 # Changelog
 
+## v37.2 (2026-12-01): source audit and text sweep
+
+Every number and every sentence that explains a score was checked against the original paper or manual. No EDSS or FS result changes. Calculation changes are listed first.
+
+- **ABC:** the score needs all 16 items (mean of the 16 items, Powell and Myers 1995). The "at least 12 of 16" rule had no source and is removed from the tool and the bulk converter. Result wording uses the Myers 1998 physical-functioning groups.
+- **Cognitive z-scores:** the plain-language bands follow Parmenter 2010: impaired = more than 1.5 SD below, borderline = 0.5 to 1.5 SD below, otherwise within the normal range (the old "borderline" was 1 to 1.5 SD below).
+- **ARMSS lookup:** age is taken in completed years (age 45.9 uses the age-45 row), as in the authors' ms.sev R package (`global_armss()`); it was rounded before.
+- **Check my MS report:** EDSS, ARMSS, MSSS and PDDS rows are shown without colour (no published cut-offs) and use the Kurtzke step wording, the percentile meaning of ARMSS/MSSS and the official PDDS labels. FES-I is prorated with up to 4 blank items, as in the FES-I instructions.
+- **PROMIS-29:** new button that writes the upload file for the free HealthMeasures Scoring Service (official T-scores and SE); the bulk converter makes the same file for many patients. Social-roles option "Often" corrected to "Usually" (form wording).
+- **Neutral displays:** no coloured EDSS bar; no z bar or impairment band for the PASAT (MS reference cohort, not healthy norms); T25FW and 9-HPT z lines neutral; MAS shown with its grade definitions only.
+- **References and wording:** Strober 2020 author list and normative N (663); Strober 2022 confidence levels; FSS validation means (MS 4.8, controls 2.3; Krupp 1989 Table 3); MSIS-29 change thresholds by EDSS group; Parmenter norm age range (20 to 60) shown for BVMT-R, CVLT-II and BICAMS; BVMT-R figure scoring 0 to 2; CVLT-II forced choice attributed to Schwartz 2016 and Erdodi 2018; global MSSS attributed to Manouchehrinia 2017; MSQOL-54 weights to the scoring manual; pain intensity to Cella 2019; unsourced statements removed (BICAMS "97 countries", "implausibly fast" 9-HPT number, "warrants clinical review" for pain).
+- **AutoEDSSguide:** sensory FS descriptions match the definitions ("and/or", the missing grade 3 clause); ambulation 1 reads "500 m or more"; Train cases name the Sen 2018 Table 3 rows; the Sheet Scanner X note keeps the grade written with the X (for example 2X).
+- **Docs and tests:** README (seven modes; v31 extras under AutoEDSSguide), LICENSES-INSTRUMENTS (version 37.2; Enright 1998 for the 6MWT). New paper-based audit suite (93 checks), engine monotonicity test, JS/Python parity 5000/5000.
+
 ## v37.1 (2026-11-30): full code review fixes
 
 - **Sheet transfer (bug):** the guided exam's walking levels "in bed much of the day", "helpless bed patient" and "cannot communicate or eat" (AS 13 to 15, EDSS 8.5 to 9.5) were read back from the EDSS record / Sheet Scanner as bed or chair-bound (AS 12) or as no aid. "Unrestricted" walking was also lost when a distance was entered. One mapper (`_scAssistFromText`) now reads the sheet text; a random check of 600 guided exams now gives the same FS grades, AS and EDSS before and after the transfer.

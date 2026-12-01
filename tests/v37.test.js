@@ -224,7 +224,7 @@ eq('E10e V: 20/400 both = 4', VC('20/400', '20/400'), 4);
   // v37.1 literature pass: no unsourced raw-SDMT bands; ABC bands worded as balance confidence (Myers 1998)
   eq('v37.1 SDMT: no unsourced raw bands', /typical adult range|low-average/.test(sc), false);
   eq('v37.1 ABC: bands do not claim fall risk', /physical functioning \/ (low|moderate|high) fall risk/.test(sc), false);
-  eq('v37.1 ABC: Myers bands present', /High balance confidence \(above 80%\)/.test(sc) && /Moderate balance confidence \(50% to 80%\)/.test(sc), true);
+  eq('v37.2 ABC: Myers 1998 physical-functioning groups (same wording as the panel)', /Above 80%: the range Myers 1998 found/.test(sc) && /50% to 80%: the range Myers 1998 found/.test(sc), true);
   eq('No Neurostatus in v37 strings', /Neurostatus/.test([E.RELAPSE_EXAM_NOTE, E.EDSS_SOURCE].join(' ') + E.edssNoEntryNotes({ p_str_deltoid_R: 4 }).map(x => x.msg).join(' ')), false);
 }
 

@@ -1,6 +1,6 @@
 # Instruments: owners, status and how MSpectrum uses them
 
-The AGPL-3.0 licence covers MSpectrum's own code and interface only. Each instrument below stays the property of its authors or publisher. This table is MSpectrum's own reading of the published terms (version 36.3, November 2026). It is not legal advice. If you reuse MSpectrum, you are responsible for each instrument's own terms, licences and rater certification.
+The AGPL-3.0 licence covers MSpectrum's own code and interface only. Each instrument below stays the property of its authors or publisher. This table is MSpectrum's own reading of the published terms (version 37.2, December 2026). It is not legal advice. If you reuse MSpectrum, you are responsible for each instrument's own terms, licences and rater certification.
 
 How to read the "Use in MSpectrum" column:
 
@@ -41,7 +41,7 @@ How to read the "Use in MSpectrum" column:
 | Sleep Condition Indicator (SCI) | Espie CA et al. BMJ Open 2014 (Appendix); copyright Sleepio Limited | Licensed free for non-commercial use under CC BY-NC 4.0 | Full text, unchanged | Copyright and licence line; not affiliated with Sleepio/Big Health |
 | P-MSSS | Kister I et al. Neurology 2013;80(11):1018-24, Figure 2 | Published reference table (factual values), same basis as the MSSS table | Values used for lookup only; the table is not displayed | Citation |
 | TUG | Podsiadlo D, Richardson S. J Am Geriatr Soc 1991;39(2):142-8 | Published method | Method only; MS reference values from Kalron 2017 and Nilsagård 2007 | Citation |
-| 2MWT, 6MWT | Published methods; Scalzitti DA et al. Int J MS Care 2018;20(4):158-63 | Published method | Method only | Citation |
+| 2MWT, 6MWT | Published methods; Scalzitti DA et al. Int J MS Care 2018;20(4):158-63; 6MWT % predicted: Enright PL, Sherrill DL. Am J Respir Crit Care Med 1998;158(5):1384-7 | Published method | Method only | Citation |
 | FSS, MSWS-12, MSIS-29, MSQOL-54, ABC, FSMC | Their authors or publishers | Copyrighted | Numbers only (short topic labels) | Citation |
 | PROMIS-29 v2.1, PROMIS Cognitive Function 4a, PROMIS pain intensity | HealthMeasures / PROMIS Health Organization | Item text and T-score tables copyrighted | Numbers only; raw sums only, no T-scores | PROMIS trademark line |
 | LCVA (Sloan) | Balcer LJ et al. Mult Scler 2017;23(5):734-47 | Charts are commercial products | Numbers only | Citation |
@@ -68,6 +68,6 @@ All norms and reference values come from peer-reviewed articles or from the free
 
 ## Not included, and why
 
-- PROMIS T-score and SE tables: HealthMeasures claims copyright on them, so MSpectrum reports raw sums only. They would be added only with written permission.
+- PROMIS T-score and SE tables: HealthMeasures claims copyright on them, so MSpectrum reports raw sums only. They would be added only with written permission. For official T-scores, MSpectrum writes the upload file for the free HealthMeasures Scoring Service.
 - Written SDMT norms: MSpectrum uses the published regression norms of Fellows 2020, not tables taken from or based on the test manual.
 - Patient-reported EDSS questionnaires other than the SRDSS: their full items or scoring are not openly published under terms that allow reuse.

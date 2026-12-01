@@ -5656,7 +5656,7 @@ const CARDS = {
         allow_clear: true,
         options: [
           $(0, "0 - Unrestricted"),
-          $(1, "1 - Fully ambulatory but >500m and not normal"),
+          $(1, "1 - Fully ambulatory, 500 m or more, but not normal"),
           $(2, "2 - 300–499 m without help (→ EDSS ≥4.5)"),
           $(3, "3 - 200–299 m without help (→ EDSS ≥5.0)"),
           $(4, "4 - 100–199 m without help (→ EDSS 5.5)"),
@@ -7215,9 +7215,9 @@ const FS_SCORE_REF = {
     [0,"Normal"],
     [1,"Mild vibration/figure-writing/temp decrease in 1–2 limbs only"],
     [2,"Mild touch/pain/position or moderate vibration in 1–2 limbs; or mild vibration in >2 limbs"],
-    [3,"Moderate touch/pain/position or marked vibration in 1–2 limbs; or mild touch/pain in >2 limbs"],
-    [4,"Marked decrease in touch/pain in 1–2 limbs; or moderate touch/pain + marked proprioception in >2 limbs"],
-    [5,"Loss of sensation in 1–2 limbs; or moderate touch + loss of proprioception for most body below head"],
+    [3,"Moderate touch/pain/position or marked vibration in 1–2 limbs; or mild touch/pain and/or moderate loss in all proprioceptive tests in >2 limbs"],
+    [4,"Marked decrease in touch/pain or loss of proprioception in 1–2 limbs; or moderate touch/pain and/or marked proprioceptive loss in >2 limbs"],
+    [5,"Loss of sensation in 1–2 limbs; or moderate touch/pain and/or loss of proprioception for most of the body below the head"],
     [6,"Sensation essentially lost below the head"],
   ],
   bb: [
@@ -7262,7 +7262,7 @@ const FS_INTERP = {
   brainstem: ["Normal","Signs only","Moderate nystagmus/EOM impairment or other mild CN disability","Severe nystagmus, marked EOM weakness, or moderate other CN disability","Marked dysarthria or other marked CN disability","Unable to swallow or speak"],
   pyramidal: ["Normal","Signs only - no disability","Minimal: motor fatigability or BMRC 4 in 1–2 groups","Mild-moderate paraparesis/hemiparesis or severe monoparesis (BMRC ≤2 in 1 group)","Marked paraparesis/hemiparesis (BMRC 2 in 2 limbs) or monoplegia or moderate tetraparesis","Paraplegia (BMRC 0–1 all LL groups), marked tetraparesis, or hemiplegia","Tetraplegia (BMRC 0–1 all UL and LL groups)"],
   cerebellar: ["Normal","Abnormal signs, no disability","Mild ataxia, clear Romberg instability, or unable to tandem walk","Moderate truncal or limb ataxia, or Romberg unstable with eyes open","Severe ataxia in 3–4 limbs","Unable to perform coordinated movements due to ataxia"],
-  sensory: ["Normal","Mild vibration in 1–2 limbs only","Mild touch/pain/position or moderate vibration in 1–2 limbs; or mild vibration in >2 limbs","Moderate touch/pain/position or marked vibration in 1–2 limbs; or mild touch/pain in >2 limbs","Marked decrease in touch/pain in 1–2 limbs; or moderate touch/pain + marked proprioception in >2 limbs","Loss of sensation in 1–2 limbs; or moderate touch + marked proprioception for most body below head","Sensation lost below the head"],
+  sensory: ["Normal","Mild vibration in 1–2 limbs only","Mild touch/pain/position or moderate vibration in 1–2 limbs; or mild vibration in >2 limbs","Moderate touch/pain/position or marked vibration in 1–2 limbs; or mild touch/pain and/or moderate loss in all proprioceptive tests in >2 limbs","Marked decrease in touch/pain or loss of proprioception in 1–2 limbs; or moderate touch/pain and/or marked proprioceptive loss in >2 limbs","Loss of sensation in 1–2 limbs; or moderate touch/pain and/or loss of proprioception for most of the body below the head","Sensation lost below the head"],
   bb: ["Normal","Mild urinary hesitancy/urgency or constipation","Moderate hesitancy/urgency or rare incontinence (<1×/week); or moderate bowel problem (pads or lifestyle change)","Frequent urinary incontinence, or intermittent self-catheterisation, or enemas/manual help for bowels","Almost constant catheterisation needed","Loss of bladder or bowel function","Loss of both bladder and bowel function"],
   cerebral: ["Normal","Mild fatigue, or a mentation change seen only on testing (depression or euphoria is recorded but not counted)","Mild mentation decrease; or moderate-severe fatigue","Moderate mentation decrease","Marked mentation decrease (disoriented in 1–2 spheres)","Dementia"],
   ambulation: ["Unrestricted","Fully ambulatory, 500 m or more, but walking is not fully normal","300–499 m unaided → EDSS ≥4.5","200–299 m unaided → EDSS 5.0","100–199 m unaided → EDSS 5.5","<100 m unaided → EDSS 6.0","Unilateral assistance 50 m or more → EDSS 6.0","Bilateral assistance 120 m or more → EDSS 6.0","Unilateral assistance <50 m → EDSS 6.5","Bilateral assistance about 5–119 m → EDSS 6.5","Wheelchair independent → EDSS 7.0","Wheelchair with help → EDSS 7.5","Bed/chair-bound, uses arms → EDSS 8.0","In bed much of the day, some arm use → EDSS 8.5","Helpless in bed, can communicate and eat → EDSS 9.0","Cannot communicate effectively or eat/swallow → EDSS 9.5"],
@@ -9082,10 +9082,10 @@ const TRAIN_CASES = [
   { title: "Walks 200 to 299 m", fs: { visual: 0, brainstem: 1, pyramidal: 3, cerebellar: 2, sensory: 1, bb: 1, cerebral: 0 }, as: 3, note: "Without aid or rest for about 250 m." },
   { title: "Unilateral aid, 50 m or more", fs: { visual: 0, brainstem: 1, pyramidal: 3, cerebellar: 3, sensory: 2, bb: 2, cerebral: 0 }, as: 6, note: "Needs one cane to walk about 100 m." },
   { title: "Wheelchair, transfers alone", fs: { visual: 1, brainstem: 2, pyramidal: 4, cerebellar: 3, sensory: 3, bb: 3, cerebral: 1 }, as: 10, note: "Walks no more than a few steps; wheels the chair and transfers without help." },
-  { title: "Brainstem grade 3 alone (Sen 2018, example 1)", fs: { visual: 0, brainstem: 3, pyramidal: 0, cerebellar: 0, sensory: 0, bb: 0, cerebral: 0 }, as: 0, src: "Sen 2018", note: "Marked cranial-nerve findings, every other system normal, walking unrestricted." },
-  { title: "Brainstem 3 with minimal signs elsewhere (Sen 2018, example 3)", fs: { visual: 1, brainstem: 3, pyramidal: 1, cerebellar: 1, sensory: 0, bb: 0, cerebral: 1 }, as: 0, src: "Sen 2018", note: "Grade 1 signs in visual, pyramidal, cerebellar and cerebral systems next to the brainstem grade 3." },
-  { title: "Pyramidal 4 with cerebellar 2 (Sen 2018, example 4)", fs: { visual: 0, brainstem: 1, pyramidal: 4, cerebellar: 2, sensory: 1, bb: 0, cerebral: 0 }, as: 0, src: "Sen 2018", note: "Marked paraparesis plus mild ataxia; still walks 500 m or more without aid or rest." },
-  { title: "Two systems at grade 4 (Sen 2018, example 5)", fs: { visual: 0, brainstem: 1, pyramidal: 4, cerebellar: 3, sensory: 4, bb: 1, cerebral: 1 }, as: 0, src: "Sen 2018", note: "Pyramidal 4, sensory 4 and cerebellar 3 with unrestricted walking. The FS pattern alone never exceeds 5.0; steps 5.5 and above are set by ambulation." },
+  { title: "Brainstem grade 3 alone (Sen 2018 Table 3, row 1)", fs: { visual: 0, brainstem: 3, pyramidal: 0, cerebellar: 0, sensory: 0, bb: 0, cerebral: 0 }, as: 0, src: "Sen 2018", note: "Marked cranial-nerve findings, every other system normal, walking unrestricted." },
+  { title: "Brainstem 3 with minimal signs elsewhere (Sen 2018 Table 3, row 3)", fs: { visual: 1, brainstem: 3, pyramidal: 1, cerebellar: 1, sensory: 0, bb: 0, cerebral: 1 }, as: 0, src: "Sen 2018", note: "Grade 1 signs in visual, pyramidal, cerebellar and cerebral systems next to the brainstem grade 3." },
+  { title: "Pyramidal 4 with cerebellar 2 (Sen 2018 Table 3, row 8)", fs: { visual: 0, brainstem: 1, pyramidal: 4, cerebellar: 2, sensory: 1, bb: 0, cerebral: 0 }, as: 0, src: "Sen 2018", note: "Marked paraparesis plus mild ataxia; still walks 500 m or more without aid or rest." },
+  { title: "Two systems at grade 4 (Sen 2018 Table 3, row 10)", fs: { visual: 0, brainstem: 1, pyramidal: 4, cerebellar: 3, sensory: 4, bb: 1, cerebral: 1 }, as: 0, src: "Sen 2018", note: "Pyramidal 4, sensory 4 and cerebellar 3 with unrestricted walking. The FS pattern alone never exceeds 5.0; steps 5.5 and above are set by ambulation." },
   { title: "One system at grade 3 with two at grade 2", fs: { visual: 0, brainstem: 2, pyramidal: 3, cerebellar: 0, sensory: 2, bb: 0, cerebral: 0 }, as: 0, note: "Moderate disability in one system, mild in two; fully ambulatory." },
   { title: "Grade 5 in one system, walking 100 to 199 m", fs: { visual: 0, brainstem: 0, pyramidal: 5, cerebellar: 2, sensory: 2, bb: 2, cerebral: 0 }, as: 4, note: "Paraplegia-range weakness; walks about 150 m without aid or rest." },
   { title: "Bilateral aid, about 5 to 119 m", fs: { visual: 0, brainstem: 1, pyramidal: 4, cerebellar: 3, sensory: 3, bb: 3, cerebral: 1 }, as: 9, note: "Two crutches for about 60 m." }
@@ -10252,7 +10252,7 @@ function buildFlatRecord() {
     // v37 addition (appended)
     during_relapse: (g("pt_relapse_exam") === true || g("pt_relapse_exam") === "true") ? 1 : 0,
     // Metadata
-    tool_version: "MSpectrum-v37.1",
+    tool_version: "MSpectrum-v37.2",
     export_timestamp: new Date().toISOString(),
     engine_version: ENGINE_VERSION,
     edss_source: EDSS_SOURCE,
@@ -11083,8 +11083,8 @@ function scRunFlags(fs, edss, ambScore) {
     // Cerebellar sheet fields
     const cerebellarX = ["c-tremor-ue-r","c-tremor-ue-l","c-tremor-le-r","c-tremor-le-l","c-ram-ue-r","c-ram-le-r","c-tandem-walk","c-gait-ataxia","c-romberg"]
       .map(id => { const el=document.getElementById(id); return el?.value.trim().toUpperCase(); })
-      .filter(v => v === "X").length;
-    if (cerebellarX > 0) flags.push({ type:"warn", title:"Cerebellar X (weakness-excluded ataxia)", body:"Some cerebellar signs marked X - these indicate ataxia present but attributed to weakness, not scored for cerebellar FS.", targetId:"c-tremor-ue-r" });
+      .filter(v => /^\d?X$/.test(v || "")).length;   // "X" or a grade with X (e.g. "2X")
+    if (cerebellarX > 0) flags.push({ type:"warn", title:"Cerebellar X (weakness-excluded ataxia)", body:"Some cerebellar cells are marked X: weakness or sensory loss limits cerebellar testing (Kurtzke 1983). Write the grade with the X (for example 2X); an X alone gives no grade for that sign.", targetId:"c-tremor-ue-r" });
   }
   if (pFS >= 4 && sFS === 0) flags.push({ type:"warn", title:"Pyramidal–Sensory dissociation", body:`Pyramidal FS=${pFS} but Sensory FS=0. Uncommon combination - verify sensory exam.`, targetId:"fs-sensory" });
   if (mFS >= 2 && !fs.slice(0,6).some(v=>v>=2)) flags.push({ type:"info", title:"Cerebral-only disability", body:"Cerebral FS ≥2 with no other FS ≥2. Ensure depression/fatigue items (+) are not driving this unintentionally.", targetId:"fs-cerebral" });

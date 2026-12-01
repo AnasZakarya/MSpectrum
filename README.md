@@ -21,7 +21,7 @@ No installation. No login. Works in any modern browser.
 
 ---
 
-## AutoEDSSguide: six ways to use it
+## AutoEDSSguide: seven ways to use it
 
 | Mode | For whom | What it is |
 |------|----------|------------|
@@ -32,6 +32,8 @@ No installation. No login. Works in any modern browser.
 | **Quick Check** | People with MS | Four published self-report questions: SRDSS (Kaufmann 2020) gives an EDSS range; PDDS adds the disease step. |
 | **Sheet Scanner** | Raters | Upload or photograph a completed EDSS scoring sheet (standard research layout); fields are OCR-extracted and scored. |
 | **Train mode** | Raters in training | 20 reference cases (four are the published worked examples in Sen 2018): read the FS grades and Ambulation Score, pick the EDSS, and compare with the engine step and the rule behind it. A practice aid, not a certification. |
+
+**AutoEDSSguide extras (v31):** copy a paste-ready EMR note; ARMSS/MSSS next to the EDSS; change vs a baseline EDSS (possible RAW / PIRA, needs a confirming visit); a batch CSV scorer for research cohorts; a REDCap data dictionary with coded choices; Snellen labels with 6 m and decimal equivalents; OCR libraries self-hosted for offline use.
 
 All modes compute through a **single shared engine**, so the header, roadmap, printed sheet, and scanner always produce identical EDSS values.
 
@@ -62,8 +64,6 @@ Stateless calculators and full questionnaires. Results show the raw score and, w
 Extras: result charts (BICAMS and MSFC z-scores, SDMT reliable change, ARMSS/MSSS position, RAND-36 and MSQOL-54 profiles); paste-answers box on number-entry questionnaires; demographics entered once drive the cognitive z-scores; CVLT-II recognition sub-scores (SDFR, LDFR, d′, discriminability, Forced-Choice validity); a guided **Check my MS** patient pathway with a plain-language report; a **Clinician summary** that compiles all entered tools; out-of-range input flagging; unanswered-item highlighting; an **"ℹ How it works"** helper on every tool; **Export CSV** per tool. Self-report questionnaires can be filled by the patient; performance tests and composites are clinician-administered.
 
 ### Score & norm converter (bulk)
-
-**AutoEDSSguide extras (v31):** copy a paste-ready EMR note; ARMSS/MSSS next to the EDSS; change vs a baseline EDSS (possible RAW / PIRA, needs a confirming visit); a batch CSV scorer for research cohorts; a REDCap data dictionary with coded choices; Snellen labels with 6 m and decimal equivalents; OCR libraries self-hosted for offline use.
 
 A **Score & norm converter** turns a whole list of patients into finished scores at once: pick a questionnaire or test, paste one patient per line (values separated by comma, space or tab, with an optional leading ID), and get a downloadable results table. It covers **34 instruments** in eight groups: patient-reported questionnaires (PHQ-9, GAD-7, MFIS, FSS, MSWS-12, MSIS-29, MSQOL-54, SymptoMScreen, FSMC, PDDS, ABC, FES-I), the eight MSQLI scales (PES, BLCS, BWCS, IVIS, SSS, PDQ, MHI-18, MOS-SSS), RAND-36 and the Sleep Condition Indicator, P-MSSS from PDDS, norm-based cognitive tests that use age/sex/education (SDMT, BVMT-R, CVLT-II), cognitive/motor tests scored against a fixed reference (PASAT-3, T25FW, 9-HPT), PROMIS (raw sums per domain for PROMIS-29 and PROMIS Cognitive 4a), and disease severity (ARMSS, MSSS). This complements data platforms such as **REDCap**, giving the norm-based z/T scores those platforms store the answers for but do not compute. For a single patient with the full breakdown and interpretation, each tool's own page is used instead. Everything runs in the browser; nothing is uploaded.
 
@@ -131,7 +131,7 @@ The AGPL-3.0 licence covers MSpectrum's own code, algorithms and interface - **n
 - **Item wording shown in full, with citation** (free to use): PHQ-9, GAD-7 (copyright Pfizer Inc.; no permission required to reproduce, translate, display or distribute), MFIS (free; distributed in the National MS Society MSQLI manual, 1997), PDDS (free to use; NARCOMS credit line), SymptoMScreen (free to use, symptomscreen.org, with attribution), FES-I (free when referenced), the MSQLI scales (NMSS 1997 manual, provided for photocopying and use), the RAND-36 (RAND: no written permission needed; credit line given), the Sleep Condition Indicator (Sleepio, CC BY-NC 4.0) and the 0-10 pain rating. See [LICENSES-INSTRUMENTS.md](LICENSES-INSTRUMENTS.md) for one row per instrument.
 - **Number-entry only, item wording not reproduced** (copyrighted; short topic labels only): FSS, MSQOL-54, ABC, MSWS-12, MSIS-29, PROMIS-29 and PROMIS Cognitive Function 4a, plus the licensed performance tests SDMT, BVMT-R, CVLT-II, LCVA/Sloan and FSMC. Enter answers from your own copy of the official form.
 
-PROMIS T-scores are not computed: HealthMeasures holds copyright in the scoring tables, so MSpectrum shows raw sums only until written permission is given. PROMIS® is a registered trademark of the U.S. Department of Health and Human Services. BVMT-R and CVLT-II norms come from peer-reviewed papers (Parmenter 2010), not from the test manuals. If you reuse MSpectrum, you are responsible for complying with each instrument's own terms.
+PROMIS T-scores are not computed: HealthMeasures holds copyright in the scoring tables, so MSpectrum shows raw sums only until written permission is given. The PROMIS-29 tool and the bulk converter can write the upload file for the free HealthMeasures Scoring Service, which returns the official T-scores. PROMIS® is a registered trademark of the U.S. Department of Health and Human Services. BVMT-R and CVLT-II norms come from peer-reviewed papers (Parmenter 2010), not from the test manuals. If you reuse MSpectrum, you are responsible for complying with each instrument's own terms.
 
 ---
 
