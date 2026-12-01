@@ -153,6 +153,11 @@ ok('Strober 2022 reliable change values', JSON.stringify(A.SDMT_RCI) === JSON.st
   const down = [];
   for (const [n, T] of Object.entries(M)) { if (!T) continue; const E = Object.keys(T).sort((a, b) => a - b);
     for (const r of Object.keys(T[E[0]])) for (let i = 1; i < E.length; i++) if (T[E[i]][r] < T[E[i - 1]][r]) down.push(n + ':' + r + ':' + E[i]); }
+  // Worked example in Manouchehrinia 2017 (Application section): EDSS 3.0 at age 53 -> global ARMSS 3.51
+  ok('Manouchehrinia 2017 worked example: EDSS 3.0 at age 53 -> ARMSS 3.51', G('computeARMSS') && G('computeARMSS')(3.0, 53) === 3.51);
+  // Authors' online calculator (aliman.shinyapps.io/ARMSS, checked 2026-11-30): age 40, duration 10, EDSS 3 ->
+  // ARMSS 5.78, updated MSSS 4.92, original MSSS 3.789
+  ok("Authors' online calculator: age 40, duration 10 y, EDSS 3 -> 5.78 / 4.92 / 3.789", G('computeARMSS')(3, 40) === 5.78 && G('computeMSSSupd')(3, 10) === 4.92 && G('computeMSSSorig')(3, 10) === 3.789);
   ok('ARMSS / MSSS rise with EDSS in every row, except the 2 published original-MSSS cells', down.join(',') === 'ORIG:0:9.0,ORIG:1:9.0');
 }
 
