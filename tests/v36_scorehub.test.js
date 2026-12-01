@@ -130,6 +130,15 @@ const mqv = V.CONV_EG && V.CONV_EG.msqol.split(/[\s,]+/); const mqBad = mqv && m
 rec('Converter MSQOL-54: example accepted, item 53 = 99 rejected', cfe && cfe('msqol', mqv) === null && /item 53/.test(cfe('msqol', mqBad)));
 rec('Converter BVMT-R trial 99 rejected; ARMSS EDSS 4.2 rejected', cfe && /value 1/.test(cfe('bvmt', ['99','10','10','10','40','F','16'])) && /0.5 steps/.test(cfe('armss', ['4.2','45'])) && cfe('armss', ['4.5','45']) === null);
 
+// v37.1: FES-I converter follows the official missing-item rule (up to 4 blank: prorate, round up; 5 or more: no score)
+const CONVx = V.CONV;
+const fz = CONVx && CONVx.fesi && CONVx.fesi.score;
+const f16 = fz && fz(Array(16).fill('2'));
+const f13 = fz && fz(Array(13).fill('2').concat(['','','']));
+const f11 = fz && fz(Array(11).fill('2').concat(['','','','','']));
+rec('FES-I converter: complete, prorated (13 answered -> 32) and 5 missing rejected', f16 && f16['Total (16-64)'] === 32 && f13 && f13['Total (16-64)'] === 32 && f11 && /cannot be scored/.test(f11._err || ''));
+rec('FES-I converter: prorate rounds up (15 answered, sum 16 -> 16/15*16 = 17.07 -> 18)', fz && fz(Array(14).fill('1').concat(['2','']))['Total (16-64)'] === 18);
+
 // Gemini round-5 fixes: quick-fill buttons hidden in the patient flow, readable scale labels.
 rec('PROMIS Cog, ABC and FES-I quick-fill rows hidden in patient flow', ['fillPromisCog(5)','fillABC(100)','fillFesi(1)'].every(f => new RegExp('<div class="actions fill-row">\\s*<button class="btn" onclick="' + f.replace(/[()]/g, '\\$&')).test(html)));
 rec('Scale labels at least 9.5px', /\.scale \.sc-t\{font-size:9\.5px/.test(html));

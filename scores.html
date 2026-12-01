@@ -2392,7 +2392,7 @@ const CONV={
  pdds:{label:"PDDS - disease steps", n:1, fmt:"1 value, 0-8.", score:v=>{const st=_cvNum(v[0]); return {Step:(st==null?"":st), Level:(PDDS_LABELS[st]||"")};}},
  pmsss:{label:"P-MSSS - PDDS ranked by disease duration", n:2, fmt:"PDDS step (0-8), years since first MS symptoms (0-45) - e.g. <code>3, 12</code>. Kister 2013 P-MSSS Table.", score:v=>{const st=_cvNum(v[0]), y=_cvNum(v[1]); if(st==null||y==null||st<0||st>8||st%1) return {_err:"PDDS must be 0-8 and duration given"}; const r=pmsss(st,y); return {PDDS:st, "Years":Math.floor(y), "P-MSSS":(r&&!r.oor)?r.v.toFixed(2):"outside 0-45 y"};}},
  abc:{label:"ABC - balance confidence", n:16, fmt:"16 answers, each 0-100 (%).", score:v=>{let sum=0,nn=0; for(let i=0;i<16;i++){const x=_cvNum(v[i]); if(x!=null){sum+=x;nn++;}} return {"Mean %":nn?_fx(sum/nn,1):""};}},
- fesi:{label:"FES-I - fear of falling", n:16, fmt:"16 answers, each 1-4.", score:v=>{let t=0; for(let i=0;i<16;i++)t+=(_cvNum(v[i])||0); return {"Total (16-64)":t, Concern:(t>=28?"High":t>=20?"Moderate":"Low")};}},
+ fesi:{label:"FES-I - fear of falling", n:16, fmt:"16 answers, each 1-4 (up to 4 may be blank).", score:v=>{let t=0,nn=0; for(let i=0;i<16;i++){const x=_cvNum(v[i]); if(x!=null){ if(x<1||x>4||x%1) return {_err:"every answer must be 1-4"}; t+=x; nn++; }} if(nn<12) return {_err:"5 or more items missing: FES-I cannot be scored"}; if(nn<16) t=Math.ceil(t/nn*16); return {"Total (16-64)":t, Concern:(t>=28?"High":t>=20?"Moderate":"Low")};}},
  sdmt:{label:"SDMT (oral) - processing speed", n:4, fmt:"raw, age, sex (M/F), education years - e.g. <code>45, 52, F, 16</code>. Strober 2020 US norms (stratified by age × sex × education, ages 18-74; published paper, not test manual).", score:v=>{const raw=_cvNum(v[0]),age=_cvNum(v[1]),sex=_cvSex(v[2]),edu=_cvNum(v[3]); if(raw==null||age==null)return{Raw:(raw==null?"":raw),z:"?",Percentile:"",Norms:""}; if(sex&&edu!=null&&age>=18&&age<=74){const eb=edu<16?"lo":"hi";const ms=SDMT_NORM[eb][sex.s][_ageBand(age)];const z=(raw-ms[0])/ms[1];const pct=Math.max(1,Math.min(99,Math.round(_normCDF(z)*100)));return {Raw:raw, z:_fx(z,2), T:_fx(50+10*z,0), Percentile:pct, Norms:"Strober 2020 (published paper; not test manual)"};} if(age<18||age>74)return{Raw:raw,z:"age 18-74 only",Percentile:"",Norms:""}; return{Raw:raw,z:"need sex & education",Percentile:"",Norms:""};}},
  sdmt_w:{label:"SDMT (written) - processing speed", n:4, fmt:"raw, age, sex (M/F), education years - e.g. <code>45, 52, F, 16</code>. Fellows 2020 US regression norms (ages 18-91; published paper, not test manual).", score:v=>{const raw=_cvNum(v[0]),age=_cvNum(v[1]),sx=_cvSex(v[2]),edu=_cvNum(v[3]); if(raw==null||age==null||!sx||edu==null)return{Raw:(raw==null?"":raw),z:"?",Percentile:"",Norms:""}; const r=sdmtWrittenFellows(raw,age,sx.s,edu); if(!r||r.oor)return{Raw:raw,z:"age 18-91 only",Percentile:"",Norms:""}; return {Raw:raw, z:_fx(r.z,2), T:_fx(50+10*r.z,0), Percentile:r.pct, Norms:"Fellows 2020 (published paper; not test manual)"};}},
  bvmt:{label:"BVMT-R - visual memory", n:7, fmt:"trial1, trial2, trial3, delayed, age, sex (M/F), education - e.g. <code>10,11,12,10,40,F,16</code>. Parmenter 2010 MACFIMS (MS-validated US norms; published paper, not test manual).", score:v=>{const t1=_cvNum(v[0]),t2=_cvNum(v[1]),t3=_cvNum(v[2]),dl=_cvNum(v[3]),age=_cvNum(v[4]),sx=_cvSex(v[5]),edu=_cvNum(v[6]); if([t1,t2,t3,age].some(x=>x==null)||!sx)return{Total:"","z (Parmenter)":"?"}; const total=t1+t2+t3, learn=Math.max(t2,t3)-t1; const nmP=bvmtNormPar(total,age,sx.n,edu); return {Total:total, "z (Parmenter)":nmP?_fx(nmP.z,2):"", "T (Parmenter)":nmP?_fx(_zT(nmP.z),0):"", "Learning (raw)":learn, "Delayed T (Parmenter)":(dl!=null&&edu!=null)?_fx(bvmtDrT(dl,age,sx.n,edu),0):"", "Parmenter range":_parRange(age,edu)};}},
@@ -3285,12 +3285,15 @@ function calcFesi() {
   if (answered === 0) { el("fesi_out").innerHTML = ""; return; }
   _flagScale("fesi_", 1, 16, answered < 16);
   
-  if (answered < 16) {
-    el("fesi_out").innerHTML = interp("neutral", `Answered ${answered}/16. The FES-I scale requires all 16 items to be answered.`);
+  // Missing items (FES-I scoring instructions, University of Manchester): 5 or more missing, no score;
+  // up to 4 missing, total = sum / answered x 16, rounded up to the next whole number.
+  if (answered < 12) {
+    el("fesi_out").innerHTML = interp("neutral", `Answered ${answered}/16. FES-I cannot be scored with 5 or more items missing.`);
     return;
   }
   
-  const sum = Object.values(o).reduce((a, b) => a + b, 0);
+  const raw = Object.values(o).filter(v => v != null).reduce((a, b) => a + b, 0);
+  const sum = answered === 16 ? raw : Math.ceil(raw / answered * 16);
   
   let cls = "good", desc = "Low concern of falling.";
   if (sum >= 28) {
@@ -3306,7 +3309,7 @@ function calcFesi() {
       <div class="bigscore">${sum}<small> / 64</small></div>
     </div>
     ${interp(cls, `Concern about falling: <b>${desc}</b>`)}
-    <div class="note">FES-I total ranges from 16 to 64. Higher sum = more concern about falling during daily physical and social activities.</div>
+    <div class="note">${answered < 16 ? `${answered}/16 answered: total prorated (sum / ${answered} &times; 16, rounded up). ` : ""}FES-I total ranges from 16 to 64. Higher sum = more concern about falling during daily physical and social activities. Bands: 16&ndash;19 low, 20&ndash;27 moderate, 28&ndash;64 high (Delbaere 2010).</div>
   `;
 }
 
