@@ -8,7 +8,11 @@
 - **MFIS:** with blank items and a partial total under 38, no verdict is shown until all 21 items are answered (it used to say "below the cut-off").
 - **Security:** `scores.html` no longer loads html2pdf.js, which was never called; its CSP drops `'unsafe-eval'`. The vendored html2pdf bundle is removed (SBOM, vendor README, DEVELOPER and SECURITY notes updated).
 - **Cleanup:** dead code removed (`scAmbSync`, the unused MSQOL/PROMIS quick-fill helpers). DEVELOPER.md no longer says the OCR libraries load from a CDN (they are self-hosted with CDN fallback).
-- sw.js cache mspectrum-v37.1; tool version MSpectrum-v37.1. Tests: v37 checks extended (sheet mapper, Score Hub fixes).
+- **BVMT-R Total Learning (bug):** the raw-to-scaled table was shifted one step from raw 20 upward (for example raw 20 to 22 gave 8, not 7). It now matches Parmenter 2010 (MACFIMS) Table 1 for every raw score; the Score Hub and the bulk converter share the one function. CVLT-II, CVLT-II delayed recall and BVMT-R delayed recall tables and all Table 4 regressions re-checked against the paper: unchanged.
+- **SDMT:** the raw-score bands ("typical adult range", "low-average", "low") had no published source and are removed. Without age, sex and education the page shows the raw score only and asks for them.
+- **ABC:** band wording follows Myers 1998 (above 80% high, 50% to 80% moderate, below 50% the range seen in homebound older adults) and no longer calls each band a fall-risk level; the below-67% fall note (Lajoie 2004) is unchanged.
+- **Literature re-check (no change needed):** P-MSSS table (Kister 2013, all 46 x 9 cells), ARMSS and both MSSS matrices (every cell against the ms.sev reference tables), RAND-36 recoding, scales and reference means, MSQOL-54 recodes, subscales and both composite weights, MSQLI scales (PES, BLCS, BWCS, IVIS, SSS, PDQ, MHI-18, Modified Social Support Survey), SymptoMScreen, MFIS, SDMT oral norms (Strober 2020), MSFC reference values.
+- sw.js cache mspectrum-v37.1; tool version MSpectrum-v37.1. Tests: v37 checks extended (sheet mapper, Score Hub fixes, literature pass); norms tests cover the full BVMT-R and CVLT-II Table 1.
 
 ## v37 (2026-11-30): IP wording (WSU OTC), licence wording, EDSS rule review
 

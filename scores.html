@@ -1944,9 +1944,7 @@ function calcSDMT(){ const r=_num(el("sdmt_raw").value);
   const ver=el("sdmt_ver")?el("sdmt_ver").value:"oral";
   let msg,cls;
   if(nm&&!nm.oor){cls="neutral";msg="Raw score. The norm-adjusted result is below.";}
-  else if(r>=55){cls="neutral";msg="Unadjusted raw score in the typical adult range. Enter age, sex and education for the adjusted result.";}
-  else if(r>=40){cls="neutral";msg="Unadjusted raw score, low-average. Enter age, sex and education for the adjusted result.";}
-  else {cls="warn";msg="Unadjusted raw score, low. Enter age, sex and education for the adjusted result and compare with prior scores.";}
+  else {cls="neutral";msg="Unadjusted raw score. Raw SDMT has no fixed cut-off; enter age, sex and education for the norm-adjusted result, and compare with prior scores.";}
   let out='<div class="scoreline"><div class="bigscore">'+r+'<small> correct</small></div></div>'+interp(cls,msg);
   _flagIds(["sdmt_age","sdmt_sex","sdmt_edu"], (r!==null && nm===null));
   if(nm&&nm.oor){ out+='<div class="note">Norms cover ages '+(nm.range||"18-78")+'; enter an age in range for an automatic z-score.</div>'; }
@@ -2033,7 +2031,7 @@ function calcPDDS(){ const v=el("pdds_v").value;
 // Primary MS-research norms: regression equations from 100 healthy US controls, N=395 MS validation sample
 // Uses raw (uncentered) age; sex coded 1=male, 2=female
 function cvltScaledPar(r){ if(r<32)return 2; if(r<=35)return 4; if(r<=43)return 5; if(r<=46)return 6; if(r<=48)return 7; if(r<=51)return 8; if(r<=53)return 9; if(r<=57)return 10; if(r<=60)return 11; if(r<=63)return 12; if(r<=66)return 13; if(r<=70)return 14; if(r<=73)return 15; if(r<=74)return 16; return 18; }
-function bvmtScaledPar(r){ if(r<13)return 2; if(r<=13)return 3; if(r<=15)return 4; if(r<=16)return 5; if(r<=19)return 6; if(r<=22)return 8; if(r<=24)return 9; if(r<=26)return 10; if(r<=28)return 11; if(r<=30)return 12; if(r<=31)return 13; if(r<=32)return 14; if(r<=33)return 15; if(r<=35)return 16; return 18; }
+function bvmtScaledPar(r){ /* Parmenter 2010 Table 1, BVMT-R Total Learning raw to scaled */ if(r<=12)return 2; if(r<=13)return 3; if(r<=15)return 4; if(r<=16)return 5; if(r<=19)return 6; if(r<=22)return 7; if(r<=24)return 8; if(r<=26)return 9; if(r<=28)return 10; if(r<=30)return 11; if(r<=31)return 12; if(r<=32)return 13; if(r<=33)return 14; if(r<=35)return 15; return 18; }
 function cvltNormPar(raw,age,sex,edu){ if(raw==null||age==null||!sex||edu==null) return null; const sc=cvltScaledPar(raw); const pred=5.533+(-0.038)*age+0*age*age+2.451*sex+0.093*edu; const sd=2.8248; return {scaled:sc, z:(sc-pred)/sd}; }
 function bvmtNormPar(raw,age,sex,edu){ if(raw==null||age==null||!sex||edu==null) return null; const sc=bvmtScaledPar(raw); const pred=(-3.216)+0.437*age+(-0.006)*age*age+0.844*sex+0.391*edu; const sd=2.70744; return {scaled:sc, z:(sc-pred)/sd}; }
 function _zT(z){ return 50+10*z; }
@@ -3207,13 +3205,14 @@ function calcABC() {
   const sum = Object.values(o).filter(v => v != null).reduce((a, b) => a + b, 0);
   const score = sum / answered;
   
-  let cls = "good", desc = "High physical functioning / low fall risk.";
+  // Bands: above 80% high confidence; below 50% matches homebound older adults (Myers 1998).
+  let cls = "good", desc = "High balance confidence (above 80%).";
   if (score < 50) {
     cls = "bad";
-    desc = "Low level of physical functioning / high fall risk.";
+    desc = "Low balance confidence (below 50%, the range seen in homebound older adults).";
   } else if (score <= 80) {
     cls = "warn";
-    desc = "Moderate level of physical functioning / moderate fall risk.";
+    desc = "Moderate balance confidence (50% to 80%).";
   }
   
   // Specific MS/Older adult cutoff

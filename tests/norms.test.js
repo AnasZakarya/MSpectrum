@@ -87,6 +87,18 @@ zclose('CVLT LDFR T (Parmenter regression) raw12/age40/M/edu12 = 49.37', global.
   inputs.sdmt_ver='oral';
 })();
 
+// --- v37.1: BVMT-R Total Learning raw->scaled = Parmenter 2010 MACFIMS Table 1 (full table, every raw 0-36) ---
+(function(){
+  const band=[[0,12,2],[13,13,3],[14,15,4],[16,16,5],[17,19,6],[20,22,7],[23,24,8],[25,26,9],[27,28,10],[29,30,11],[31,31,12],[32,32,13],[33,33,14],[34,35,15],[36,36,18]];
+  let ok=true; for(const [a,b,sc] of band) for(let r=a;r<=b;r++) if(global.bvmtScaledPar(r)!==sc) ok=false;
+  results.push({name:'BVMT-R TL raw->scaled matches MACFIMS Table 1 (raw 0-36)', ok});
+  const cv=[[31,2],[32,4],[35,4],[36,5],[43,5],[44,6],[46,6],[47,7],[48,7],[49,8],[51,8],[52,9],[53,9],[54,10],[57,10],[58,11],[60,11],[61,12],[63,12],[64,13],[66,13],[67,14],[70,14],[71,15],[73,15],[74,16],[75,18]];
+  results.push({name:'CVLT-II TL raw->scaled matches MACFIMS Table 1', ok: cv.every(([r,sc])=>global.cvltScaledPar(r)===sc)});
+  const n=global.bvmtNormPar(21,40,1,12); // scaled 7; pred = -3.216+0.437*40-0.006*1600+0.844*1+0.391*12
+  const pred=-3.216+0.437*40-0.006*1600+0.844+0.391*12;
+  results.push({name:'BVMT-R TL raw21/age40/M/edu12: scaled 7, z from Table 4', ok: n && n.scaled===7 && Math.abs(n.z-(7-pred)/2.70744)<1e-9});
+})();
+
 module.exports = { results };
 if (require.main === module) {
   for (const r of results) if(!r.ok) console.log(`  FAIL ${r.name}`);
