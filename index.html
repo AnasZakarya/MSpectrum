@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com https://docs.opencv.org; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com https://tessdata.projectnaptha.com https://docs.opencv.org; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="description" content="MSpectrum - a free, browser-based hub for multiple sclerosis outcome measures and diagnosis: the full EDSS plus cognition, fatigue, mood, walking, quality-of-life and disease-severity scores, a guided patient report, and a 2024 McDonald-criteria diagnostic checker.">
 <title>MSpectrum - Comprehensive MS scoring & diagnosis (EDSS & beyond)</title>
 <meta name="keywords" content="multiple sclerosis, MS, EDSS, EDSS calculator, MS outcome measures, MS scores, SDMT, BICAMS, MSFC, PDDS, MSSS, ARMSS, MFIS, FSS, MSWS-12, PROMIS-29, MSQOL-54, MSQLI, MHI-18, RAND-36, Sleep Condition Indicator, P-MSSS, TUG, 2MWT, sEDSS, SRDSS, kappa free light chain index, McDonald criteria 2024, MS diagnosis">
@@ -261,7 +261,7 @@ html[data-theme="dark"] .tool-disclaimer b{color:var(--ink)}
   --paper-tint: #fdfbf6;
   --ink: #1a1f2e;
   --ink-soft: #4a5060;
-  --ink-faint: #8a8f9d;
+  --ink-faint: #5f6573;
   --rule: #e6e2d6;
   --rule-strong: #c8c2b0;
   --accent: #1e4a6e;
@@ -7837,7 +7837,7 @@ const ER_CSS = '<style id="er-css">' +
  '.er-sec{margin-bottom:8px;break-inside:avoid}.er-sec h4{margin:0 0 2px;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:#1e4a6e;display:flex;justify-content:space-between;border-bottom:1px solid #c9d2dc;padding-bottom:2px}' +
  '.er-sec h4 span{color:#1a1f2e;letter-spacing:0;text-transform:none}' +
  '.er-sec table{width:100%;border-collapse:collapse;font-size:10.5px}.er-sec td{padding:1.5px 4px;border-bottom:1px solid #f0f2f5;vertical-align:top}' +
- '.er-sec td.n{width:22px;color:#8a8f9d;text-align:right}.er-sec td.v{width:40px;text-align:center;font-weight:600}.er-sec th{font-size:9px;color:#8a8f9d;font-weight:500;text-align:center}' +
+ '.er-sec td.n{width:22px;color:#5f6573;text-align:right}.er-sec td.v{width:40px;text-align:center;font-weight:600}.er-sec th{font-size:9px;color:#5f6573;font-weight:500;text-align:center}' +
  '.er-sec tr.ab td{background:#fff3e6}' +
  '.er-sum{display:flex;gap:8px;flex-wrap:wrap;font-size:11px;margin-top:6px}.er-sum div{border:1px solid #c9d2dc;border-radius:6px;padding:3px 9px}' +
  '@media (max-width:700px){.er-page{padding:16px 14px}.er-meta{grid-template-columns:1fr 1fr}.er-result{grid-template-columns:1fr}.er-amb{grid-template-columns:1fr 1fr}.er-fs{grid-template-columns:110px 1fr 60px}.er-find,.er-cols{grid-template-columns:1fr}}' +
@@ -7893,7 +7893,7 @@ function buildEdssRecordHTML(r, opts) {
   p1 += '<div class="er-h">Functional systems (Kurtzke order)</div><div class="er-fs">' + ER_KURTZKE_ORDER.map(function (k, i) {
     const n = fsNum[i], pct = Math.max(0, Math.min(100, n / ER_FSMAX[k] * 100));
     return '<div>' + ER_SEC[k] + '</div><div class="er-bar' + (n > 0 && n === fsMax ? " hi" : "") + '"><i style="width:' + pct.toFixed(0) + '%"></i></div><div class="er-val">' + (fsv[k] === "" ? "&ndash;" : E(fsv[k])) + ' <small>/' + ER_FSMAX[k] + conv(k) + '</small></div>';
-  }).join("") + '</div><div style="font-size:9.5px;color:#8a8f9d;margin-top:3px">&rarr; = value used for the EDSS step (Visual and Bowel &amp; bladder conversion).</div>';
+  }).join("") + '</div><div style="font-size:9.5px;color:#5f6573;margin-top:3px">&rarr; = value used for the EDSS step (Visual and Bowel &amp; bladder conversion).</div>';
   const normalSecs = [];
   const cards = ER_KURTZKE_ORDER.map(function (k) {
     const ab = rows.filter(function (x) { return x.sec === k && x.abn; });
@@ -8366,8 +8366,8 @@ async function emailFinalSheet() {
   if (!pages.length) { showToast("Open the Final Sheet tab first, then press Email again."); return; }
   try {
     showToast("Preparing the PDF\u2026");
-    try { await _loadScriptOnce("vendor/html2canvas.min.js"); } catch (e) { await _loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"); }
-    try { await _loadScriptOnce("vendor/jspdf.umd.min.js"); } catch (e) { await _loadScriptOnce("https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js"); }
+    await _loadScriptOnce("vendor/html2canvas.min.js");   // self-hosted only (v37.1)
+    await _loadScriptOnce("vendor/jspdf.umd.min.js");
     const JsPDF = (window.jspdf && window.jspdf.jsPDF) ? window.jspdf.jsPDF : null;
     if (!JsPDF || typeof html2canvas === "undefined") throw new Error("libs missing");
     const pdf = new JsPDF({ orientation: "p", unit: "mm", format: "a4", compress: true });
@@ -8952,7 +8952,7 @@ function qcSaveAsImage(edssText, meaningText) {
   ctx.beginPath(); ctx.moveTo(280, 290); ctx.lineTo(W - 280, 290); ctx.stroke();
 
   // Label
-  ctx.fillStyle = "#8a8f9d";
+  ctx.fillStyle = "#5f6573";
   ctx.font = "600 22px 'IBM Plex Sans', sans-serif";
   ctx.textAlign = "center";
   // Approximate small caps via uppercase + letter-spacing trick
@@ -8997,7 +8997,7 @@ function qcSaveAsImage(edssText, meaningText) {
     210, dY + 64, W - 420, 26, "left");
 
   // Footer
-  ctx.fillStyle = "#8a8f9d";
+  ctx.fillStyle = "#5f6573";
   ctx.font = "italic 16px 'Fraunces', Georgia, serif";
   ctx.textAlign = "center";
   const dt = new Date();
@@ -9712,7 +9712,7 @@ function clinSaveAsImage(edssText, labelText, fs, collectedIds) {
   ctx.beginPath(); ctx.moveTo(240, 268); ctx.lineTo(W-240, 268); ctx.stroke();
 
   // Label
-  ctx.fillStyle = "#8a8f9d";
+  ctx.fillStyle = "#5f6573";
   ctx.font = "600 20px 'IBM Plex Sans', sans-serif";
   drawSpacedText(ctx, "sEDSS", W/2, 320, 4);
 
@@ -10664,12 +10664,12 @@ async function scRenderPdf(file, bar, lbl){
   if (!window.pdfjsLib) {
     await new Promise((res,rej) => {
       const sc = document.createElement("script");
-      sc.src = "vendor/ocr/pdfjs/pdf.min.js";   // v31: self-hosted first, CDN as a fallback
-      sc.onload = () => { window.__pdfLocal = true; res(); };
-      sc.onerror = () => { const c2 = document.createElement("script"); c2.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"; c2.onload = res; c2.onerror = rej; document.head.appendChild(c2); };
+      sc.src = "vendor/ocr/pdfjs/pdf.min.js";   // self-hosted only (v37.1: CDN fallback removed)
+      sc.onload = res;
+      sc.onerror = () => rej(new Error("pdf.js failed to load"));
       document.head.appendChild(sc);
     });
-    pdfjsLib.GlobalWorkerOptions.workerSrc = window.__pdfLocal ? "vendor/ocr/pdfjs/pdf.worker.min.js" : "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/ocr/pdfjs/pdf.worker.min.js";
   }
   if (bar) bar.style.width = "20%";
   if (lbl) lbl.textContent = "Rendering PDF pages…";
@@ -11027,16 +11027,10 @@ function scLoadOneScript(src) {
 }
 async function scLoadTesseract() {
   if (window.Tesseract) return;
-  try { await scLoadOneScript("vendor/ocr/tesseract/tesseract.min.js"); if (window.Tesseract) { window.__tessLocal = true; return; } } catch (e) {}
-  const urls = [
-    "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.0/dist/tesseract.min.js",
-    "https://unpkg.com/tesseract.js@5.1.0/dist/tesseract.min.js",
-    "https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.0/tesseract.min.js"
-  ];
-  for (const u of urls) {
-    try { await scLoadOneScript(u); if (window.Tesseract) return; } catch (e) {}
-  }
-  throw new Error("Tesseract failed to load from all CDNs");
+  // Self-hosted only (v37.1: CDN fallbacks removed; the files ship with the site and the service worker caches them).
+  try { await scLoadOneScript("vendor/ocr/tesseract/tesseract.min.js"); } catch (e) {}
+  if (window.Tesseract) { window.__tessLocal = true; return; }
+  throw new Error("Tesseract failed to load");
 }
 
 function scCalculate() {
@@ -11514,7 +11508,7 @@ function cvReady(){return new Promise(r=>{ if(window.cv&&cv.Mat){_cvReady=true;r
   const t=setInterval(()=>{ if(window.cv&&cv.Mat){clearInterval(t);_cvReady=true;r();} },80); }); }
 async function session(){
   if(_sess) return _sess;
-  ort.env.wasm.wasmPaths = window.__ortLocal ? new URL('vendor/ocr/ort/', location.href).href : 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.2/dist/';
+  ort.env.wasm.wasmPaths = new URL('vendor/ocr/ort/', location.href).href;
   ort.env.wasm.numThreads=1;              // avoid SharedArrayBuffer / cross-origin-isolation requirement
   ort.env.wasm.proxy=false;
   const b64=MODEL_B64;
@@ -11609,13 +11603,9 @@ const ANCH=['REFLEXES','LIMB','SPASTICITY','Biceps','Triceps','Brachioradialis',
  'Extraocular','Lhermitte','Sexual','Hesitancy'];
 let _tw=null;
 async function tworker(){ if(_tw) return _tw;
-  // v31: self-hosted worker, core and English data first; CDN defaults as a fallback.
-  if (window.__tessLocal) {
-    try { const u = p => new URL(p, location.href).href;
-      _tw = await Tesseract.createWorker('eng', 1, { workerPath: u('vendor/ocr/tesseract/worker.min.js'), corePath: u('vendor/ocr/tesseract-core'), langPath: u('vendor/ocr/tessdata') });
-    } catch (e) { console.warn('local tesseract failed, using CDN', e); _tw = null; }
-  }
-  if (!_tw) _tw = await Tesseract.createWorker('eng');
+  // v31: self-hosted worker, core and English data. v37.1: the CDN default fallback is removed.
+  const u = p => new URL(p, location.href).href;
+  _tw = await Tesseract.createWorker('eng', 1, { workerPath: u('vendor/ocr/tesseract/worker.min.js'), corePath: u('vendor/ocr/tesseract-core'), langPath: u('vendor/ocr/tessdata') });
   try{ await _tw.setParameters({tessedit_pageseg_mode:'11'}); }catch(e){}
   return _tw; }
 window._diag={0:'',1:''};
@@ -11935,12 +11925,12 @@ window.scExtractAllZones = async function(){
   const setL=t=>{ if(lbl) lbl.textContent=t; };
   setL("On-device OCR - loading vision engine…");
   // v31: self-hosted copies first (offline, works behind hospital firewalls), CDN only as a fallback.
+  // v37.1: the CDN fallbacks are removed; only the self-hosted copies load.
   // OpenCV: docs.opencv.org has no 4.10.0 build (404), so the self-hosted file is the 4.x build the app was validated with.
   await _ocr2EnsureLib("vendor/ocr/opencv/opencv.js", ()=>window.cv&&window.cv.Mat);
-  if(!(window.cv&&window.cv.Mat)) await _ocr2EnsureLib("https://docs.opencv.org/4.x/opencv.js", ()=>window.cv&&window.cv.Mat);
   await _ocr2EnsureLib("vendor/ocr/ort/ort.min.js", ()=>window.ort);
   if(window.ort) window.__ortLocal = true;
-  else await _ocr2EnsureLib("https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.2/dist/ort.min.js", ()=>window.ort);
+  if(!window.cv||!window.ort){ setL("Vision engine unavailable - enter values manually."); return; }
   try{ await cvReady(); }catch(e){}
   try{ if(typeof scLoadTesseract==="function"){ setL("Loading text reader…"); await scLoadTesseract(); } }catch(e){ console.warn("tesseract load",e); }
   try{ await session(); }catch(e){ console.error("model load",e); setL("Model unavailable - enter values manually."); }

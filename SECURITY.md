@@ -47,22 +47,12 @@ These add HSTS, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`
 
 ## Third-party code (OCR only, `index.html`)
 
-The Sheet Scanner loads these version-pinned libraries from public CDNs on first
-use; they process the uploaded sheet image **in the browser** and send nothing
-back:
-
-| Library | Purpose | Origin |
-|---|---|---|
-| OpenCV.js | image geometry / deskew | docs.opencv.org |
-| Tesseract.js | text recognition | jsDelivr / unpkg / cdnjs (fallback chain) |
-| onnxruntime-web | digit CNN | jsDelivr |
-| pdf.js | render uploaded PDF sheets | cdnjs |
-
-**Hardening path (recommended, not yet applied):** vendor these into `vendor/`
-so the OCR is fully self-contained and offline, removing the last third-party
-requests. A helper is provided at `tools/fetch-vendor.mjs`. This was left as a
-follow-up because it needs browser testing of the OCR flow after re-pointing the
-loaders.
+The Sheet Scanner uses OpenCV.js, Tesseract.js (with its core and English data),
+onnxruntime-web and pdf.js. All are version-pinned and self-hosted in
+`vendor/ocr/` (see `vendor/README.md`). Since v37.1 there is no CDN fallback and
+the page CSP allows no third-party script or connect origin, so the OCR makes no
+third-party requests. The uploaded sheet image is processed **in the browser**
+and nothing is sent back.
 
 ## Reporting a vulnerability
 

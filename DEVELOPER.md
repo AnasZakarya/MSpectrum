@@ -130,10 +130,11 @@ load with no page errors is the real check).
 - Fonts: `fonts/` (Fraunces + IBM Plex, latin subset, OFL). No Google Fonts.
   `@font-face` is inlined per page in `<style id="mspectrum-fonts">`.
 - Export libs: `vendor/` (html2canvas, jsPDF). `scores.html` loads only the local
-  html2canvas; `index.html` loads local-first with a cdnjs fallback. html2pdf.js was
+  html2canvas; `index.html` loads only the local files (v37.1: cdnjs fallback removed). html2pdf.js was
   removed in v37.1 (it was loaded on the Score Hub but never called).
 - OCR libs (OpenCV.js, Tesseract.js, onnxruntime-web, pdf.js) are self-hosted in
-  `vendor/ocr/` and load local-first; the CDN URLs in `index.html` are fallbacks only.
+  `vendor/ocr/` and load only from there (v37.1: the CDN fallbacks and the CDN hosts in
+  the CSP are removed).
 - Refresh vendored assets with the `npm pack` commands in `fonts/README.md` and
   `vendor/README.md`.
 
@@ -158,5 +159,5 @@ there. On a headers-capable host, add the transport headers:
 `deploy/apache.htaccess`. Always serve over HTTPS. See `SECURITY.md`.
 
 Other static hosts: Netlify (drag the folder), Cloudflare Pages (upload assets).
-Local (no internet): open `index.html` directly; the OCR needs internet on first
-use until its CDN libs are cached (or vendored).
+Local (no internet): serve the folder from a local web server; the OCR libraries
+are vendored, so no internet is needed.

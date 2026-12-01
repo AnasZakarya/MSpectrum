@@ -75,7 +75,7 @@ A **Score & norm converter** turns a whole list of patients into finished scores
 
 Works fully offline once loaded (open `index.html` directly). No account, no tracking, nothing uploaded; nothing is saved unless you press "Save to browser" in AutoEDSSguide. Do not enter patient names or identifiers (PHI); use a non-identifying code.
 
-Fonts, the PDF/export libraries and the OCR libraries are **self-hosted**, so a normal session makes no third-party requests. Public CDN copies are used only as a fallback if a self-hosted file fails to load; images are always processed in the browser. Saved data lives only in your browser; a **Clear saved data** button wipes it, which is useful on shared computers. For the deployment security model and a HIPAA-conscious usage guide, see [SECURITY.md](SECURITY.md) and [PRIVACY-and-HIPAA.md](PRIVACY-and-HIPAA.md).
+Fonts, the PDF/export libraries and the OCR libraries are **self-hosted**, so a normal session makes no third-party requests. There is no CDN fallback; images are always processed in the browser. Saved data lives only in your browser; a **Clear saved data** button wipes it, which is useful on shared computers. For the deployment security model and a HIPAA-conscious usage guide, see [SECURITY.md](SECURITY.md) and [PRIVACY-and-HIPAA.md](PRIVACY-and-HIPAA.md).
 
 ---
 

@@ -14,12 +14,12 @@ v37.1: `html2pdf.bundle.min.js` (html2pdf.js 0.14.0) was removed. `scores.html` 
 Fetched from npm at the pinned versions above. v28 (2026-11): jsPDF 2.5.1 -> 4.2.1 and html2pdf.js 0.10.1 -> 0.14.0 to clear CVE-2025-29907 and later jsPDF advisories.
 
 - `scores.html` now loads **only these local files** - no external origin.
-- `index.html` loads the local copy first and falls back to the cdnjs URL if the
-  local file is missing (e.g. not uploaded to the deploy root).
+- `index.html` loads only the local copy (v37.1: the cdnjs fallback is removed;
+  upload the whole `vendor/` folder to the deploy root).
 
 ## OCR libraries (v31, `vendor/ocr/`)
 
-The Sheet Scanner now loads these self-hosted copies first and falls back to the CDN only if a file is missing, so OCR works offline and behind hospital firewalls that block CDNs.
+The Sheet Scanner loads only these self-hosted copies (v37.1: the CDN fallbacks and the CDN hosts in the CSP are removed), so OCR works offline and behind hospital firewalls that block CDNs.
 
 | Folder | Library | Version | License |
 |---|---|---|---|
