@@ -443,6 +443,8 @@ html[data-theme="dark"] .site-foot{background:transparent!important;border-top-c
       box-shadow: var(--shadow-md);
       margin-top: 18px;
     }
+    /* v37.1: dark mode accent is light blue, so the button text is dark (WCAG AA) */
+    html[data-theme="dark"] .btn-cta { color: #0f1420; }
     .btn-cta:hover {
       background: var(--accent-ink);
       border-color: var(--accent-ink);
@@ -1038,7 +1040,7 @@ html[data-theme="dark"] .site-foot{background:transparent!important;border-top-c
 #fab-dock > *{ position:static !important; top:auto !important; right:auto !important; bottom:auto !important; left:auto !important; margin:0 !important; }
 #fab-dock #theme-toggle{ border-radius:24px !important; padding:10px 14px !important; gap:6px !important; font-size:13px !important; font-weight:700 !important; line-height:1 !important; border:none !important; box-shadow:0 2px 8px rgba(0,0,0,.25) !important; }
 #theme-toggle[data-mode="light"]{ background:#1e4a6e !important; color:#fff !important; }
-#theme-toggle[data-mode="dark"]{ background:var(--hl) !important; color:#fff !important; }
+#theme-toggle[data-mode="dark"]{ background:var(--hl) !important; color:#1a1f2e !important; }
 #fab-dock #theme-toggle #theme-toggle-lbl{ display:inline !important; }
 body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
 </style>

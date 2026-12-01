@@ -142,7 +142,7 @@ eq('E10e V: 20/400 both = 4', VC('20/400', '20/400'), 4);
     ['Wheelchair - with help', 'wheelchair_help'], ['Bed / chair-bound, arms effective', 'bedbound'], ['In bed much of the day', 'bed_much'],
     ['Helpless bed patient', 'bed_helpless'], ['Cannot communicate or eat', 'bed_nocomm'], ['AFO brace', 'none']];
   for (const [t, want] of cases) eq(`v37.1 sheet assistance "${t}"`, map(t), want);
-  eq('v37.1: dead scAmbSync removed', /function scAmbSync\(/.test(idx), false);
+  eq('v37.1: scAmbSync kept (sheet oninput handlers) and uses the shared mapper', /function scAmbSync\(\)[\s\S]{0,600}_scAssistFromText\(assistText\)/.test(idx), true);
 }
 
 // ---------- v37.1: Score Hub review fixes ----------
@@ -152,7 +152,14 @@ eq('E10e V: 20/400 both = 4', VC('20/400', '20/400'), 4);
   eq('v37.1 EDSS meaning 4.5 fully ambulatory', /4\.5:"Fully ambulatory without aid for about 300 m/.test(sc), true);
   eq('v37.1 old EDSS bands gone', /Mainly uses a wheelchair|Minimal or no disability/.test(sc), false);
   eq('v37.1 MFIS: no verdict below 38 while incomplete', /The cut-off of 38 can be judged once all items are answered/.test(sc), true);
-  eq('v37.1 dead quick-fill helpers removed', /function msqApply|function prApply/.test(sc), false);
+  eq('v37.1 MSQOL/PROMIS group Normal/Max/Reset helpers present (built by _grpBar)', /function msqNormal\(/.test(sc) && /function prReset\(/.test(sc), true);
+  // Every inline handler name on the 3 pages resolves to a defined function
+  for (const f of ['index.html', 'scores.html', 'mcdonald.html']) {
+    const h = read(f); const code = [...h.matchAll(/<script(?![^>]*src)[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]).join('\n');
+    const names = new Set(); for (const m of h.matchAll(/\son[a-z]+\s*=\s*"([A-Za-z_$][\w$]*)\s*\(/g)) names.add(m[1]);
+    const miss = [...names].filter(n => !['if', 'return', 'typeof'].includes(n) && !new RegExp('function\\s+' + n + '\\s*\\(|(?:window\\.|\\b(?:var|let|const)\\s+)' + n + '\\s*=').test(code));
+    eq(`v37.1 ${f}: every inline handler is defined`, miss.join(','), '');
+  }
   eq('v37.1 html2pdf not loaded', /html2pdf/.test(sc), false);
   eq("v37.1 scores CSP without 'unsafe-eval'", /<meta http-equiv="Content-Security-Policy"[^>]*'unsafe-eval'/.test(sc), false);
   eq('v37.1 sw.js does not cache html2pdf', /html2pdf/.test(read('sw.js')), false);

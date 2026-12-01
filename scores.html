@@ -572,7 +572,7 @@ footer{max-width:860px;margin:32px auto 0;padding:16px 22px 8px;border-top:1px s
 #fab-dock > *{ position:static !important; top:auto !important; right:auto !important; bottom:auto !important; left:auto !important; margin:0 !important; }
 #fab-dock #theme-toggle{ border-radius:24px !important; padding:10px 14px !important; gap:6px !important; font-size:13px !important; font-weight:700 !important; line-height:1 !important; border:none !important; box-shadow:0 2px 8px rgba(0,0,0,.25) !important; }
 #theme-toggle[data-mode="light"]{ background:#1e4a6e !important; color:#fff !important; }
-#theme-toggle[data-mode="dark"]{ background:var(--hl) !important; color:#fff !important; }
+#theme-toggle[data-mode="dark"]{ background:var(--hl) !important; color:#1a1f2e !important; }
 #fab-dock #theme-toggle #theme-toggle-lbl{ display:inline !important; }
 body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
 </style>
@@ -2136,6 +2136,13 @@ function _grpBar(base, idx){
     +'<button class="gbtn" onclick="'+base+'Max('+idx+')">Max</button>'
     +'<button class="gbtn" onclick="'+base+'Reset('+idx+')">Reset</button></span>';
 }
+function _msqNormResp(i){ if(i===53) return 10; const m=MSQOL_RECODE[i]; const mx=Math.max.apply(null,Object.values(m)); return +Object.keys(m).find(k=>m[k]===mx); }
+function _msqMaxResp(i){ if(i===53) return 0; const m=MSQOL_RECODE[i]; const mn=Math.min.apply(null,Object.values(m)); return +Object.keys(m).find(k=>m[k]===mn); }
+function msqApply(si,mode){ const ids=MSQOL_FORM[si][1]; for(const i of ids){ const e=el("mq_"+i); if(!e) continue; e.value = mode==="reset"?"":(mode==="normal"?_msqNormResp(i):_msqMaxResp(i)); } calcMSQOL(); }
+function msqNormal(gi){msqApply(gi,"normal");} function msqMax(gi){msqApply(gi,"max");} function msqReset(gi){msqApply(gi,"reset");}
+function prApply(di,mode){ const d=PROMIS_DOMAINS[di]; const hb=d[3]; const nV=hb?5:1, xV=hb?1:5;
+  for(const i of d[2]){ const e=el("pr_"+i); if(!e) continue; e.value = mode==="reset"?"":(mode==="normal"?nV:xV); } calcPROMIS(); }
+function prNormal(di){prApply(di,"normal");} function prMax(di){prApply(di,"max");} function prReset(di){prApply(di,"reset");}
 
 const _O={
  health:["Excellent","Very good","Good","Fair","Poor"],

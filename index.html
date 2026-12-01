@@ -3576,7 +3576,7 @@ html[data-theme="dark"] .way-card.checker-card:hover .way-cta{color:#bcd6f0 !imp
 #fab-dock > *{ position:static !important; top:auto !important; right:auto !important; bottom:auto !important; left:auto !important; margin:0 !important; }
 #fab-dock #theme-toggle{ border-radius:24px !important; padding:10px 14px !important; gap:6px !important; font-size:13px !important; font-weight:700 !important; line-height:1 !important; border:none !important; box-shadow:0 2px 8px rgba(0,0,0,.25) !important; }
 #theme-toggle[data-mode="light"]{ background:#1e4a6e !important; color:#fff !important; }
-#theme-toggle[data-mode="dark"]{ background:var(--hl) !important; color:#fff !important; }
+#theme-toggle[data-mode="dark"]{ background:var(--hl) !important; color:#1a1f2e !important; }
 #fab-dock #theme-toggle #theme-toggle-lbl{ display:inline !important; }
 body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
 
@@ -11317,6 +11317,39 @@ function _scAssistFromText(t) {
   if (t.includes("wheelchair")) return "wheelchair_indep";
   if (t.includes("bed") || t.includes("chair-bound")) return "bedbound";
   return "none";
+}
+
+// ============================================================
+// Ambulation sheet sync - simplified sheet → EDSS engine
+// ============================================================
+// Called from the oninput handlers of the sheet's assistance and distance fields.
+function scAmbSync() {
+  const distReported = document.getElementById("amb-meters-reported")?.value || "";
+  const distActual   = document.getElementById("amb-meters-actual")?.value || "";
+  const assistText   = (document.getElementById("amb-assistance-text")?.value || "").toLowerCase();
+
+  // Map assistance text to engine keys (v37.1: the shared mapper, same as scSheetToEngineInputs)
+  const assist = _scAssistFromText(assistText);
+
+  // Prefer measured distance for AS calc
+  const d = parseFloat(distActual || distReported || "");
+
+  const AS = calcAmbulationScore({ assistance: assist, distance_m: isNaN(d) ? null : d, is_normal: /unrestrict|normal/.test(assistText) });
+  const el = document.getElementById("sc-amb-score-display");
+  if (el) el.value = AS !== null ? AS : "-";
+
+  // Trigger a full EDSS recalc through the sheet wrapper
+  if (typeof scSheetCalc === "function") scSheetCalc();
+  // Keep the bottom results table in sync when ambulation changes after a calculation.
+  try {
+    if (document.getElementById("sc-results")?.classList.contains("active")) {
+      const _r = calculateFullEDSS(scSheetToEngineInputs());
+      const _re = document.getElementById("sc-res-edss");
+      if (_re && _r.edss_step != null) _re.textContent = _r.edss_step.toFixed(1);
+      const _ae = document.getElementById("sc-tbl-as");
+      if (_ae) _ae.textContent = (_r.ambulation_score != null ? String(_r.ambulation_score) : "-");
+    }
+  } catch (e) {}
 }
 function scSheetToEngineInputs() {
   const inp = {};
