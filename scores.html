@@ -1713,7 +1713,7 @@ const TOOLS=[
   {id:"abc", ic:"⚖️", name:"ABC Scale", tag:"Balance Confidence", desc:"Activities-specific Balance Confidence Scale (16 items, 0-100%)."},
   {id:"fesi", ic:"🚶", name:"FES-I", tag:"Fear of Falls", desc:"Falls Efficacy Scale-International: concern of falling (16-64)."},
   {id:"tug", ic:"🪑", name:"TUG", tag:"Timed Up and Go", desc:"Stand, walk 3 m, turn, return and sit (seconds)."},
-  {id:"hauserai", ic:"🦯", name:"Hauser Ambulation Index", tag:"Walking ability", desc:"Ambulation Index, grades 0–9 (Hauser 1983)."},
+  {id:"hauserai", ic:"🦯", name:"Ambulation Index", tag:"Walking ability · Hauser", desc:"Hauser Ambulation Index, grades 0 to 9 (Hauser 1983)."},
   {id:"twomwt", ic:"⏱️", name:"2MWT", tag:"2-Minute Walk Test", desc:"Distance walked in 2 minutes (m)."},
   {id:"pes", ic:"🩹", name:"PES", tag:"Pain effects (MSQLI)", desc:"MOS Pain Effects Scale: 6 items, 6-30."},
   {id:"blcs", ic:"🚻", name:"BLCS", tag:"Bladder control (MSQLI)", desc:"Bladder Control Scale: 4 items, 0-22."},
@@ -1728,9 +1728,9 @@ const TOOLS=[
   {id:"lcva", ic:"👁️", name:"LCVA Sloan Letters", tag:"Visual Function", desc:"Low-Contrast Visual Acuity (0 to 70 letters correct for Sloan 2.5% and 1.25%)."},
   {id:"mas", ic:"💪", name:"Modified Ashworth", tag:"Spasticity · muscle tone", desc:"Modified Ashworth Scale: clinician-rated muscle tone (0-4) for key muscle groups."},
   {id:"arr", ic:"🔁", name:"ARR", tag:"Relapse rate", desc:"Annualized Relapse Rate (relapses per year)."},
-  {id:"cdp", ic:"📈", name:"CDP", tag:"EDSS progression", desc:"Confirmed Disability Progression from baseline & follow-up EDSS."},
+  {id:"cdp", ic:"📈", name:"CDP", tag:"Disability progression", desc:"Confirmed Disability Progression: EDSS alone, or composite with T25FW and 9&#8209;HPT."},
   {id:"pira", ic:"📉", name:"PIRA / RAW", tag:"Worsening across visits", desc:"Classify confirmed worsening over many visits as PIRA or RAW (Müller 2023)."},
-  {id:"magnims", ic:"🧲", name:"MAGNIMS score", tag:"Treatment response", desc:"Relapses + new T2 lesions over 12 months on a DMT (0–2)."},
+  {id:"magnims", ic:"🧲", name:"MAGNIMS score", tag:"Treatment response", desc:"Score 0 to 2 from relapses and new T2 lesions over 12 months on a DMT."},
   {id:"snfl", ic:"🩸", name:"sNfL Z-score band", tag:"Blood biomarker", desc:"Serum neurofilament light chain vs age- and BMI-matched controls."},
   {id:"neda", ic:"🎯", name:"NEDA-3 / NEDA-4", tag:"Disease activity", desc:"No Evidence of Disease Activity status."},
   {id:"batch", ic:"📥", name:"Score &amp; norm converter", tag:"Raw answers → scores, in bulk", desc:"Convert a spreadsheet of raw questionnaire answers into finished scores - totals, subscales and norm-based scores - for every patient at once."}
@@ -1815,7 +1815,7 @@ function filterTools(q){
 const _TMAP=Object.fromEntries(TOOLS.map(t=>[t.id,t]));
 const GROUPS=[
  {name:"Disability &amp; severity", sub:"Overall disability, and how it compares to others (ARMSS / MSSS).", ids:["edss","pdds"]},
- {name:"Disease activity &amp; progression", sub:"Relapse rate, confirmed disability worsening (EDSS or composite with T25FW and 9-HPT), PIRA / RAW across visits, NEDA status, the MAGNIMS treatment-response score and the sNfL Z-score band - computed, no questionnaire.", ids:["arr","cdp","pira","neda","magnims","snfl"]},
+ {name:"Disease activity &amp; progression", sub:"Relapse rate, confirmed disability progression (EDSS or composite), PIRA / RAW across visits, NEDA status, the MAGNIMS score and the sNfL Z-score band - computed, no questionnaire.", ids:["arr","cdp","pira","neda","magnims","snfl"]},
  {name:"Cognition - BICAMS battery", sub:"Clinician-administered tests: processing speed + verbal &amp; visual memory; impaired at z &le; -1.5. PROMIS Cognitive 4a and PDQ are self-report.", ids:["bicams","sdmt","cvlt","bvmt","pasat","promiscog","pdq"]},
  {name:"Fatigue", sub:"Self-report.", ids:["mfis","fss","fsmc"]},
  {name:"Mood", sub:"Self-report screens and the MSQLI Mental Health Inventory.", ids:["phq9","gad7","mhi"]},
