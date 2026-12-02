@@ -1,6 +1,6 @@
 # Instruments: owners, status and how MSpectrum uses them
 
-The AGPL-3.0 licence covers MSpectrum's own code and interface only. Each instrument below stays the property of its authors or publisher. This table is MSpectrum's own reading of the published terms (version 37.2, December 2026). It is not legal advice. If you reuse MSpectrum, you are responsible for each instrument's own terms, licences and rater certification.
+The AGPL-3.0 licence covers MSpectrum's own code and interface only. Each instrument below stays the property of its authors or publisher. This table is MSpectrum's own reading of the published terms (version 38.0, December 2026). It is not legal advice. If you reuse MSpectrum, you are responsible for each instrument's own terms, licences and rater certification.
 
 How to read the "Use in MSpectrum" column:
 
@@ -48,6 +48,10 @@ How to read the "Use in MSpectrum" column:
 | Modified Ashworth Scale | Bohannon RW, Smith MB. Phys Ther 1987;67(2):206-7 | Published method | Grade definitions summarized, with citation | Citation |
 | ARR, NEDA-3/4 | Published methods | Published method | Method only | Citation |
 | CDP, change vs baseline, PIRA / RAW across visits | Müller J et al. JAMA Neurol 2023;80(11):1232-45; Kappos L et al. JAMA Neurol 2020 | Published method | Method only (thresholds, windows, roving reference) | Citation |
+| Composite CDP (EDSS, T25FW, 9-HPT) | Müller J et al. JAMA Neurol 2023 (thresholds); Hauser SL et al. Lancet 2026;407(10544):2180-94, MUSETTE/GAVOTTE (CC BY-NC-ND 4.0); ASCEND, ClinicalTrials.gov NCT01416181 | Published endpoint definitions | Method only (thresholds); trial differences described in MSpectrum's own words | Citation |
+| MAGNIMS score | Sormani MP et al. Neurology 2016;87(2):134-40; Kunchok A et al. Mult Scler 2021;27(5):695-705 | Published scoring rule and results | Method only (scoring rule; published risks and hazard ratios quoted with citation) | Citation |
+| sNfL Z-score band | Benkert P et al. Lancet Neurol 2022;21(3):246-57, Supplementary Table 3 and Supplementary Methods (publisher copyright; green open access copy at UCL Discovery) | Published reference table (factual values), same basis as the P-MSSS and MSSS tables | Values used only to place a result between two Z-scores; the table is not displayed; plasma-to-serum formula from the same paper | Citation |
+| Hauser Ambulation Index | Hauser SL et al. N Engl J Med 1983;308(4):173-80, Appendix 2 | Published scale | Grade definitions summarized in MSpectrum's own words, with citation | Citation |
 | ARMSS | Manouchehrinia A et al. Mult Scler 2017;23(14):1938-46, Supplementary Files 1 and 2 | CC BY-NC 4.0 | Published lookup data | Citation and licence |
 | MSSS | Roxburgh RH et al. Neurology 2005 (original); updated global matrix from Manouchehrinia A et al. Mult Scler 2017 | Published method; updated matrix CC BY-NC 4.0 | Published lookup data | Citation and licence |
 
@@ -63,11 +67,13 @@ Note on MSQOL-54: its 54 items are the 36 RAND-36 items plus 18 MS-specific item
 
 ## Norms and reference values
 
-All norms and reference values come from peer-reviewed articles or from the free NMSS MSFC Scoring Manual (Fischer 2001); none are taken from commercial test manuals. Regression norms (Fellows 2020; Parmenter 2010) are applied as published formulas, and published lookup tables (Strober 2020; ARMSS; MSSS; P-MSSS) are used only to calculate the result.
+All norms and reference values come from peer-reviewed articles or from the free NMSS MSFC Scoring Manual (Fischer 2001); none are taken from commercial test manuals. Regression norms (Fellows 2020; Parmenter 2010) are applied as published formulas, and published lookup tables (Strober 2020; ARMSS; MSSS; P-MSSS; sNfL reference values, Benkert 2022) are used only to calculate the result.
 
 
 ## Not included, and why
 
 - PROMIS T-score and SE tables: HealthMeasures claims copyright on them, so MSpectrum reports raw sums only. They would be added only with written permission. For official T-scores, MSpectrum writes the upload file for the free HealthMeasures Scoring Service.
 - Written SDMT norms: MSpectrum uses the published regression norms of Fellows 2020, not tables taken from or based on the test manual.
+- MSNQ (Benedict 2003/2004): the form is copyrighted by its author; not added without permission.
+- sGFAP Z-scores: no published reference table (only the authors' online calculator), so no values to use.
 - Patient-reported EDSS questionnaires other than the SRDSS: their full items or scoring are not openly published under terms that allow reuse.

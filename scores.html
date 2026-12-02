@@ -1276,16 +1276,24 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
   <section class="panel" id="p_cdp">
     <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
     <h2>Confirmed Disability Progression (CDP)</h2>
-    <p class="lead">Whether the change between a baseline and a follow-up EDSS meets the standard trial threshold for disability progression, and whether it was confirmed over time.</p>
+    <p class="lead">Whether the change between a baseline and a follow-up EDSS meets the standard trial threshold for disability progression, and whether it was confirmed over time. Add T25FW and 9-HPT times for the composite version used in recent trials.</p>
     <div class="row">
-      <div class="fld"><label>Baseline EDSS</label><select id="cdp_base" oninput="calcCDP()"><option value="">- select -</option><option value="0">0</option><option value="1">1</option><option value="1.5">1.5</option><option value="2">2</option><option value="2.5">2.5</option><option value="3">3</option><option value="3.5">3.5</option><option value="4">4</option><option value="4.5">4.5</option><option value="5">5</option><option value="5.5">5.5</option><option value="6">6</option><option value="6.5">6.5</option><option value="7">7</option><option value="7.5">7.5</option><option value="8">8</option><option value="8.5">8.5</option><option value="9">9</option><option value="9.5">9.5</option></select></div>
-      <div class="fld"><label>Follow-up EDSS</label><select id="cdp_fu" oninput="calcCDP()"><option value="">- select -</option><option value="0">0</option><option value="1">1</option><option value="1.5">1.5</option><option value="2">2</option><option value="2.5">2.5</option><option value="3">3</option><option value="3.5">3.5</option><option value="4">4</option><option value="4.5">4.5</option><option value="5">5</option><option value="5.5">5.5</option><option value="6">6</option><option value="6.5">6.5</option><option value="7">7</option><option value="7.5">7.5</option><option value="8">8</option><option value="8.5">8.5</option><option value="9">9</option><option value="9.5">9.5</option></select></div>
-      <div class="fld"><label>Confirmation interval</label><select id="cdp_conf" oninput="calcCDP()"><option value="">Not confirmed / single visit</option><option value="12">Confirmed at 12 weeks</option><option value="24">Confirmed at 24 weeks</option><option value="48">Confirmed at 48 weeks</option></select></div>
+      <div class="fld"><label for="cdp_base">Baseline EDSS</label><select id="cdp_base" oninput="calcCDP()"><option value="">- select -</option><option value="0">0</option><option value="1">1</option><option value="1.5">1.5</option><option value="2">2</option><option value="2.5">2.5</option><option value="3">3</option><option value="3.5">3.5</option><option value="4">4</option><option value="4.5">4.5</option><option value="5">5</option><option value="5.5">5.5</option><option value="6">6</option><option value="6.5">6.5</option><option value="7">7</option><option value="7.5">7.5</option><option value="8">8</option><option value="8.5">8.5</option><option value="9">9</option><option value="9.5">9.5</option></select></div>
+      <div class="fld"><label for="cdp_fu">Follow-up EDSS</label><select id="cdp_fu" oninput="calcCDP()"><option value="">- select -</option><option value="0">0</option><option value="1">1</option><option value="1.5">1.5</option><option value="2">2</option><option value="2.5">2.5</option><option value="3">3</option><option value="3.5">3.5</option><option value="4">4</option><option value="4.5">4.5</option><option value="5">5</option><option value="5.5">5.5</option><option value="6">6</option><option value="6.5">6.5</option><option value="7">7</option><option value="7.5">7.5</option><option value="8">8</option><option value="8.5">8.5</option><option value="9">9</option><option value="9.5">9.5</option></select></div>
+      <div class="fld"><label for="cdp_conf">Confirmation interval</label><select id="cdp_conf" oninput="calcCDP()"><option value="">Not confirmed / single visit</option><option value="12">Confirmed at 12 weeks</option><option value="24">Confirmed at 24 weeks</option><option value="48">Confirmed at 48 weeks</option></select></div>
+    </div>
+    <div class="subhead">Composite CDP (optional): timed tests</div>
+    <div class="row">
+      <div class="fld"><label for="cdp_t25b">T25FW baseline (s)</label><input type="number" id="cdp_t25b" min="0" step="0.1" oninput="calcCDP()"></div>
+      <div class="fld"><label for="cdp_t25f">T25FW follow-up (s)</label><input type="number" id="cdp_t25f" min="0" step="0.1" oninput="calcCDP()"></div>
+      <div class="fld"><label for="cdp_hptb">9-HPT baseline (s) <span class="hint">mean of both hands</span></label><input type="number" id="cdp_hptb" min="0" step="0.1" oninput="calcCDP()"></div>
+      <div class="fld"><label for="cdp_hptf">9-HPT follow-up (s) <span class="hint">mean of both hands</span></label><input type="number" id="cdp_hptf" min="0" step="0.1" oninput="calcCDP()"></div>
     </div>
     <div class="result" id="cdp_out"></div>
     <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
       <b>Progression threshold (increase from baseline EDSS):</b> baseline 0 &rarr; &ge; 1.5; baseline 1.0&ndash;5.0 &rarr; &ge; 1.0; baseline 5.5 or more &rarr; &ge; 0.5 (harmonized definition, M&uuml;ller 2023).<br>
-      <b>Confirmed</b> means the higher EDSS is sustained at a repeat assessment no earlier than 3 months later (preferably 6 or 12 months); a single-visit increase is only <em>possible</em> progression. Older trials used 1.0&ndash;5.5 / 6.0 or more, so cut-offs vary slightly between studies. Reference definition, not a diagnosis.
+      <b>Confirmed</b> means the higher EDSS is sustained at a repeat assessment no earlier than 3 months later (preferably 6 or 12 months); a single-visit increase is only <em>possible</em> progression. Older trials used 1.0&ndash;5.5 / 6.0 or more, so cut-offs vary slightly between studies. Reference definition, not a diagnosis.<br>
+      <b>Composite CDP (cCDP):</b> progression on <em>any one</em> of EDSS (thresholds above), T25FW or 9-HPT. For the timed tests MSpectrum uses the harmonized threshold of more than 20% slower than baseline (M&uuml;ller 2023), the same rule as the PIRA / RAW tool; the 9-HPT value is the mean of both hands. Trials use the same three components with small differences: MUSETTE / GAVOTTE counted an EDSS increase of at least 1.0 from a baseline of 5.5 or less (0.5 above 5.5) or an increase of at least 20% in T25FW or 9-HPT, confirmed at 12 weeks (Hauser SL et al. <em>Lancet</em> 2026;407:2180&ndash;94); ASCEND assessed the 9-HPT on each hand and confirmed it on the same hand (ClinicalTrials.gov NCT01416181).
     </div></details>
     <div class="actions no-print"><button class="btn" onclick="patientSummary('cdp','CDP')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('cdp','CDP')">Researcher: CSV</button></div>
   </section>
@@ -1333,6 +1341,67 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     <div class="actions no-print"><button class="btn" onclick="patientSummary('neda','NEDA')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('neda','NEDA')">Researcher: CSV</button></div>
   </section>
 
+  <!-- PANEL: MAGNIMS score (v38) -->
+  <section class="panel" id="p_magnims">
+    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <h2>MAGNIMS score</h2>
+    <p class="lead">A simple score of response in the first year of a disease-modifying therapy (DMT) in relapsing-remitting MS, from relapses and new T2 lesions on brain MRI. Higher scores were linked to a higher risk of later disability worsening.</p>
+    <div class="row">
+      <div class="fld"><label for="magnims_rel">Relapses in the first 12 months of treatment</label><select id="magnims_rel" oninput="calcMAGNIMS()"><option value="">- select -</option><option value="0">0</option><option value="1">1</option><option value="2">2 or more</option></select></div>
+      <div class="fld"><label for="magnims_t2">New T2 lesions <span class="hint">brain MRI about 12 months after starting, vs the earlier scan</span></label><input type="number" id="magnims_t2" min="0" step="1" oninput="calcMAGNIMS()"></div>
+    </div>
+    <div class="result" id="magnims_out"></div>
+    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+      <b>Score:</b> 0 = no relapse and fewer than 3 new T2 lesions; 1 = 1 relapse, or 3 or more new T2 lesions; 2 = 1 relapse and 3 or more new T2 lesions, or 2 or more relapses. Relapses and lesions are counted over the first year on the same DMT.<br>
+      <b>Original study:</b> 1,280 patients with relapsing-remitting MS on interferon-beta in 9 MAGNIMS centres. At 3 years, treatment failure (EDSS worsening or a switch for lack of effect) was 17%, 27% and 48% for scores 0, 1 and 2; EDSS worsening alone was 15%, 22% and 29% (Sormani MP et al. <em>Neurology</em> 2016;87(2):134&ndash;40).<br>
+      <b>Validation:</b> 2,293 patients in MSBase, mainly on interferon-beta, natalizumab, fingolimod or glatiramer acetate, followed for 4 years. Score 2 was linked to more disability worsening than score 0 (HR 1.72 on all DMTs; 2.00 on interferon-beta); score 1 was not. Adding gadolinium-enhancing lesions did not improve the score (Kunchok A et al. <em>Mult Scler</em> 2021;27(5):695&ndash;705).<br>
+      <b>Limits:</b> group-level risk, not a prediction for one patient; very few patients on anti-CD20 or other newer DMTs were included.
+    </div></details>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('magnims','MAGNIMS score')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('magnims','MAGNIMS score')">Researcher: CSV</button></div>
+  </section>
+
+  <!-- PANEL: sNfL Z-score band (v38) -->
+  <section class="panel" id="p_snfl">
+    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <h2>Serum neurofilament light chain (sNfL): Z-score band</h2>
+    <p class="lead">Where a measured sNfL value falls compared with people without neurological disease of similar age and body-mass index (BMI), using the published reference table of Benkert 2022. The result is a band (for example between Z 1 and 1.5), not an exact Z-score.</p>
+    <div class="row">
+      <div class="fld"><label for="snfl_val">NfL (pg/mL) <span class="hint">Simoa assay</span></label><input type="number" id="snfl_val" min="0" step="0.1" oninput="calcSNFL()"></div>
+      <div class="fld"><label for="snfl_type">Sample</label><select id="snfl_type" oninput="calcSNFL()"><option value="serum">Serum</option><option value="plasma">EDTA plasma (converted to serum)</option></select></div>
+      <div class="fld"><label for="snfl_age">Age (years) <span class="hint">18&ndash;77</span></label><input type="number" id="snfl_age" min="18" max="77" step="1" oninput="calcSNFL()"></div>
+      <div class="fld"><label for="snfl_bmi">BMI (kg/m&sup2;) <span class="hint">17.5&ndash;32.4</span></label><input type="number" id="snfl_bmi" min="17.5" max="32.4" step="0.1" oninput="calcSNFL()"></div>
+    </div>
+    <div class="result" id="snfl_out"></div>
+    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+      <b>Method:</b> the reference table gives the sNfL concentration at Z-scores &minus;2, &minus;1, 0, 1, 1.5, 2, 2.5 and 3 for ages 20 to 75 (5-year steps) and BMI 20, 25 and 30. MSpectrum uses the nearest age and BMI row and reports the two Z-scores the value falls between. A Z-score of 1 equals the 84th percentile and 1.5 the 93rd.<br>
+      <b>Reference data:</b> 4,532 controls aged 18 to 81 from four European and North American cohorts, modelled for age and BMI (Benkert P et al. <em>Lancet Neurol</em> 2022;21(3):246&ndash;57, Supplementary Table 3). Plasma values are converted with sNfL = &minus;0.33 + 1.11 &times; plasma NfL (same paper, Supplementary Methods).<br>
+      <b>What the paper found:</b> higher Z-scores went with more relapses, new lesions and disability worsening in the following year; a Z-score above 1.5 was linked to about 3 times higher odds of clinical or MRI disease activity (OR 3.15), also in patients with NEDA-3.<br>
+      <b>Limits:</b> approximate band only; Simoa assay only; informs, does not diagnose. The exact Z-score needs the authors&rsquo; online reference calculator.
+    </div></details>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('snfl','sNfL')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('snfl','sNfL')">Researcher: CSV</button></div>
+  </section>
+
+  <!-- PANEL: Hauser Ambulation Index (v38) -->
+  <section class="panel" id="p_hauserai">
+    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <h2>Hauser Ambulation Index (AI)</h2>
+    <p class="lead">A 0&ndash;9 grade of walking ability, based on the time to walk 25 feet (7.6 m) and the support needed. Answer the questions; the grade appears below.</p>
+    <div class="row">
+      <div class="fld"><label for="hai_aid">1. Usual support to walk 25 feet</label><select id="hai_aid" oninput="calcHauserAI()"><option value="">- select -</option><option value="none">No aid</option><option value="one">One-sided support (cane or single crutch)</option><option value="two">Two-sided support (canes, crutches or walker)</option><option value="cannot">Cannot walk 25 feet</option></select></div>
+      <div class="fld"><label for="hai_time">2. Time to walk 25 feet (s) <span class="hint">if the patient walks 25 feet</span></label><input type="number" id="hai_time" min="0" step="0.1" oninput="calcHauserAI()"></div>
+      <div class="fld"><label for="hai_sym">3. If no aid and 10 s or less</label><select id="hai_sym" oninput="calcHauserAI()"><option value="">- select -</option><option value="0">No symptoms; fully active</option><option value="1">Walks normally; fatigue limits demanding activities</option><option value="2">Abnormal gait or imbalance that others notice</option></select></div>
+      <div class="fld"><label for="hai_nw">4. If cannot walk 25 feet</label><select id="hai_nw" oninput="calcHauserAI()"><option value="">- select -</option><option value="7">A few steps with two-sided support</option><option value="8">Wheelchair; transfers without help</option><option value="9">Wheelchair; cannot transfer without help</option></select></div>
+    </div>
+    <div class="result" id="hauserai_out"></div>
+    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+      <b>Grades</b> (MSpectrum wording of the published definitions):<br>0 = No symptoms; fully active.<br>1 = Walks normally, but fatigue gets in the way of athletic or other demanding activities.<br>2 = Abnormal gait or occasional imbalance that family or friends notice; walks 25 feet in 10 seconds or less.<br>3 = Walks without help or aid; 25 feet in 20 seconds or less.<br>4 = Needs one-sided support (cane or single crutch); 25 feet in 20 seconds or less.<br>5 = Needs two-sided support (canes, crutches or walker) and walks 25 feet in 20 seconds or less; or one-sided support but more than 20 seconds.<br>6 = Needs two-sided support and more than 20 seconds for 25 feet; may use a wheelchair at times.<br>7 = Only a few steps with two-sided support; cannot walk 25 feet; may use a wheelchair for most activities.<br>8 = Uses a wheelchair; transfers without help.<br>9 = Uses a wheelchair; cannot transfer without help.<br>
+      Grades 5 to 7 are set by walking ability over 25 feet, not by how much the patient uses a wheelchair. Walking 25 feet without an aid in more than 20 seconds has no grade in the index. Without an aid, MSpectrum separates grades 2 and 3 by the 10-second limit written in grade 2.<br>
+      <b>Reference:</b> Hauser SL, Dawson DM, Lehrich JR et al. Intensive immunosuppression in progressive multiple sclerosis. <em>N Engl J Med</em> 1983;308(4):173&ndash;80 (Appendix 2).
+    </div></details>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('hauserai','Ambulation Index')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('hauserai','Ambulation Index')">Researcher: CSV</button></div>
+  </section>
+
+
   <section class="panel" id="p_batch">
     <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
     <h2>Score &amp; norm converter</h2>
@@ -1369,11 +1438,15 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     <div class="ref-cat">Disease activity &amp; progression</div>
     <div class="ref-item"><span class="ref-name">ARR</span><span class="ref-cite">Annualized relapse rate = relapses &divide; patient-years of follow-up; standard efficacy endpoint across MS disease-modifying therapy trials.</span></div>
     <div class="ref-item"><span class="ref-name">CDP</span><span class="ref-cite">M&uuml;ller J, Cagol A, Lorscheider J et al. Harmonizing definitions for progression independent of relapse activity in multiple sclerosis: a systematic review. <em>JAMA Neurol</em> 2023;80(11):1232&ndash;45 (EDSS increase &ge; 1.5 from 0, &ge; 1.0 from 1.0&ndash;5.0, &ge; 0.5 from 5.5 or more; confirmation &ge; 3 months). Earlier trials used similar cut-offs with slightly different bands.</span></div>
+    <div class="ref-item"><span class="ref-name">Composite CDP</span><span class="ref-cite">Components and thresholds: M&uuml;ller 2023 (above; T25FW and 9-HPT more than 20% worse). Trial definitions: Hauser SL, Giovannoni G, Montalban X et al. Efficacy and safety of a bodyweight-adjusted higher dose of ocrelizumab in relapsing (MUSETTE) and primary progressive (GAVOTTE) multiple sclerosis. <em>Lancet</em> 2026;407(10544):2180&ndash;94; ASCEND, ClinicalTrials.gov NCT01416181.</span></div>
+    <div class="ref-item"><span class="ref-name">MAGNIMS score</span><span class="ref-cite">Sormani MP, Gasperini C, Romeo M et al. Assessing response to interferon-&beta; in a multicenter dataset of patients with MS. <em>Neurology</em> 2016;87(2):134&ndash;40. Kunchok A, Lechner-Scott J, Granella F et al. Prediction of on-treatment disability worsening in RRMS with the MAGNIMS score. <em>Mult Scler</em> 2021;27(5):695&ndash;705.</span></div>
+    <div class="ref-item"><span class="ref-name">sNfL Z-score</span><span class="ref-cite">Benkert P, Meier S, Schaedelin S et al. Serum neurofilament light chain for individual prognostication of disease activity in people with multiple sclerosis: a retrospective modelling and validation study. <em>Lancet Neurol</em> 2022;21(3):246&ndash;57 (reference values from Supplementary Table 3; plasma-to-serum conversion from the Supplementary Methods).</span></div>
     <div class="ref-item"><span class="ref-name">NEDA-3 / NEDA-4</span><span class="ref-cite">NEDA-3 (disease-activity-free): Havrdov&aacute; E, Galetta S, Hutchinson M et al. <em>Lancet Neurol</em> 2009;8(3):254&ndash;60. NEDA-4 (adds brain volume loss &le; 0.4%/yr): Kappos L et al. <em>Mult Scler</em> 2016;22(10):1297&ndash;1305.</span></div>
     <div class="ref-cat">Performance &amp; composites</div>
     <div class="ref-item"><span class="ref-name">PASAT</span><span class="ref-cite">Gronwall DMA. <em>Percept Mot Skills</em> 1977;44:367&ndash;73. (MSFC cognitive component; Task Force reference.)</span></div>
     <div class="ref-item"><span class="ref-name">MSFC / T25FW</span><span class="ref-cite">Fischer JS, Rudick RA, Cutter GR, Reingold SC. <em>Mult Scler</em> 1999;5(4):244&ndash;50. T25FW benchmarks (6 s, 8 s): Goldman MD, Motl RW, Scagnelli J, Pula JH, Sosnoff JJ, Cadavid D. <em>Neurology</em> 2013;81(21):1856&ndash;63. 20% meaningful change: Kragt JJ et al. <em>Mult Scler</em> 2006;12(5):594&ndash;8. MSpectrum is not affiliated with or endorsed by the National MS Society.</span></div>
     <div class="ref-item"><span class="ref-name">9-HPT</span><span class="ref-cite">Mathiowetz V, Weber K, Kashman N, Volland G. <em>Occup Ther J Res</em> 1985;5(1):24&ndash;38.</span></div>
+    <div class="ref-item"><span class="ref-name">Ambulation Index</span><span class="ref-cite">Hauser SL, Dawson DM, Lehrich JR et al. Intensive immunosuppression in progressive multiple sclerosis. <em>N Engl J Med</em> 1983;308(4):173&ndash;80 (Appendix 2). Grade labels in MSpectrum wording.</span></div>
     <div class="ref-item"><span class="ref-name">BICAMS</span><span class="ref-cite">Langdon DW, Amato MP, Boringa J et al. <em>Mult Scler J</em> 2012;18(6):891&ndash;8.</span></div>
     <div class="ref-cat">Severity</div>
     <div class="ref-item"><span class="ref-name">ARMSS</span><span class="ref-cite">Manouchehrinia A, Westerlind H, Kingwell E et al. <em>Mult Scler</em> 2017;23(14):1938&ndash;46. Global ARMSS matrix from the article's Supplementary File (CC BY-NC 4.0; non-commercial use).</span></div>
@@ -1640,6 +1713,7 @@ const TOOLS=[
   {id:"abc", ic:"⚖️", name:"ABC Scale", tag:"Balance Confidence", desc:"Activities-specific Balance Confidence Scale (16 items, 0-100%)."},
   {id:"fesi", ic:"🚶", name:"FES-I", tag:"Fear of Falls", desc:"Falls Efficacy Scale-International: concern of falling (16-64)."},
   {id:"tug", ic:"🪑", name:"TUG", tag:"Timed Up and Go", desc:"Stand, walk 3 m, turn, return and sit (seconds)."},
+  {id:"hauserai", ic:"🦯", name:"Hauser Ambulation Index", tag:"Walking ability", desc:"Ambulation Index, grades 0–9 (Hauser 1983)."},
   {id:"twomwt", ic:"⏱️", name:"2MWT", tag:"2-Minute Walk Test", desc:"Distance walked in 2 minutes (m)."},
   {id:"pes", ic:"🩹", name:"PES", tag:"Pain effects (MSQLI)", desc:"MOS Pain Effects Scale: 6 items, 6-30."},
   {id:"blcs", ic:"🚻", name:"BLCS", tag:"Bladder control (MSQLI)", desc:"Bladder Control Scale: 4 items, 0-22."},
@@ -1656,6 +1730,8 @@ const TOOLS=[
   {id:"arr", ic:"🔁", name:"ARR", tag:"Relapse rate", desc:"Annualized Relapse Rate (relapses per year)."},
   {id:"cdp", ic:"📈", name:"CDP", tag:"EDSS progression", desc:"Confirmed Disability Progression from baseline & follow-up EDSS."},
   {id:"pira", ic:"📉", name:"PIRA / RAW", tag:"Worsening across visits", desc:"Classify confirmed worsening over many visits as PIRA or RAW (Müller 2023)."},
+  {id:"magnims", ic:"🧲", name:"MAGNIMS score", tag:"Treatment response · year 1", desc:"Relapses + new T2 lesions in the first treatment year (0–2)."},
+  {id:"snfl", ic:"🩸", name:"sNfL Z-score band", tag:"Blood biomarker", desc:"Serum neurofilament light chain vs age- and BMI-matched controls."},
   {id:"neda", ic:"🎯", name:"NEDA-3 / NEDA-4", tag:"Disease activity", desc:"No Evidence of Disease Activity status."},
   {id:"batch", ic:"📥", name:"Score &amp; norm converter", tag:"Raw answers → scores, in bulk", desc:"Convert a spreadsheet of raw questionnaire answers into finished scores - totals, subscales and norm-based scores - for every patient at once."}
 ];
@@ -1739,14 +1815,14 @@ function filterTools(q){
 const _TMAP=Object.fromEntries(TOOLS.map(t=>[t.id,t]));
 const GROUPS=[
  {name:"Disability &amp; severity", sub:"Overall disability, and how it compares to others (ARMSS / MSSS).", ids:["edss","pdds"]},
- {name:"Disease activity &amp; progression", sub:"Relapse rate, confirmed disability worsening, PIRA / RAW across visits and NEDA status - computed, no questionnaire.", ids:["arr","cdp","pira","neda"]},
+ {name:"Disease activity &amp; progression", sub:"Relapse rate, confirmed disability worsening (EDSS or composite with T25FW and 9-HPT), PIRA / RAW across visits, NEDA status, the MAGNIMS treatment-response score and the sNfL Z-score band - computed, no questionnaire.", ids:["arr","cdp","pira","neda","magnims","snfl"]},
  {name:"Cognition - BICAMS battery", sub:"Clinician-administered tests: processing speed + verbal &amp; visual memory; impaired at z &le; -1.5. PROMIS Cognitive 4a and PDQ are self-report.", ids:["bicams","sdmt","cvlt","bvmt","pasat","promiscog","pdq"]},
  {name:"Fatigue", sub:"Self-report.", ids:["mfis","fss","fsmc"]},
  {name:"Mood", sub:"Self-report screens and the MSQLI Mental Health Inventory.", ids:["phq9","gad7","mhi"]},
  {name:"Symptom burden", sub:"Self-report of MS symptom severity and impact (SymptoMScreen; PROMIS pain intensity; MSQLI pain, bladder, bowel and sexual satisfaction scales; Sleep Condition Indicator).", ids:["smscreen","promispain","pes","blcs","bwcs","sss","sci"]},
  {name:"Vision", sub:"Low-contrast letter acuity is clinician-administered; IVIS is self-report.", ids:["lcva","ivis"]},
  {name:"Spasticity &amp; tone", sub:"Clinician-rated muscle tone on the Modified Ashworth Scale.", ids:["mas"]},
- {name:"Walking, balance &amp; motor function", sub:"MSWS-12, ABC and FES-I are self-report; T25FW, 9-HPT, 6MWT, 2MWT &amp; TUG are clinician-administered.", ids:["msws","t25fw","nhpt","sixmwt","twomwt","tug","abc","fesi"]},
+ {name:"Walking, balance &amp; motor function", sub:"MSWS-12, ABC and FES-I are self-report; T25FW, 9-HPT, 6MWT, 2MWT, TUG and the Hauser Ambulation Index are clinician-administered.", ids:["msws","t25fw","nhpt","sixmwt","twomwt","tug","hauserai","abc","fesi"]},
  {name:"Quality of life &amp; impact", sub:"Self-report.", ids:["msqol","rand36","promis","msis","mosss"]},
  {name:"Composite - MSFC", sub:"Arm + leg + cognition combined into one z-score (NMSS Task Force reference).", ids:["msfc"]},
  {name:"Conversion &amp; bulk tools", sub:"Convert a whole spreadsheet of raw answers into finished scores at once - totals, subscales and norm-based scores. Works with any dataset (REDCap export, Excel, or manual entry).", ids:["batch"]}
@@ -2385,7 +2461,7 @@ function _convRangeErr(id,vals){ const r=CONV_RNG[id]; if(!r) return null; let a
 const _CVT=[0.1,300], _AGE=[18,100], _EDU=[0,30];
 const CONV_FIELDS={sdmt:[[0,110,1],_AGE,null,_EDU], sdmt_w:[[0,110,1],_AGE,null,_EDU],
   bvmt:[[0,12,1],[0,12,1],[0,12,1],[0,12,1],_AGE,null,_EDU], cvlt:[[0,16,1],[0,16,1],[0,16,1],[0,16,1],[0,16,1],[0,16,1],_AGE,null,_EDU],
-  t25fw:[_CVT,_CVT], nhpt:[_CVT,_CVT,_CVT,_CVT], armss:[[0,9.5,0.5],[0,120]], msss:[[0,9.5,0.5],[0,80]]};
+  t25fw:[_CVT,_CVT], nhpt:[_CVT,_CVT,_CVT,_CVT], armss:[[0,9.5,0.5],[0,120]], msss:[[0,9.5,0.5],[0,80]], snfl:[[0.1,2000],[18,100],[10,70]]};
 function _convFieldErr(id,vals){
   if(id==="msqol"){ for(let i=0;i<vals.length;i++){ const s=String(vals[i]).trim(); if(s===""||/^na$/i.test(s)) continue; const x=Number(s);
       if(isNaN(x)||_msqRec(i+1,x)==null) return "item "+(i+1)+" ("+s+") is outside its answer options"; } return null; }
@@ -2402,7 +2478,8 @@ const CONV_GROUPS=[
  {g:"PROMIS (raw sums)", ids:["promis29","promiscog"]},
  {g:"MSQLI scales (NMSS 1997)", ids:["pes","blcs","bwcs","ivis","sss","pdq","mhi","mosss"]},
  {g:"Quality of life and sleep", ids:["rand36","sci"]},
- {g:"Disease severity (need EDSS)", ids:["armss","msss"]}
+ {g:"Disease severity (need EDSS)", ids:["armss","msss"]},
+ {g:"Blood biomarker", ids:["snfl"]}
 ];
 // MSQLI scales in the converter: same rules as the tool pages (MSQLI User's Manual, 1997).
 function _msqliConv(id,v){ const S=MSQLI_SCALES[id], n=S.items.length; const x=v.slice(0,n).map(_cvNum);
@@ -2452,9 +2529,10 @@ const CONV={
  promis29:{label:"PROMIS-29 - 7 domains", n:28, fmt:"28 answers, each 1-5 as printed on the form (sleep items 17-18 and the social items are already reversed on the form), in item order (items 1-28). Raw sums only.", score:v=>{const resp={}; for(let i=0;i<28;i++)resp[i+1]=_cvNum(v[i]); const o=scorePROMIS(resp,null); const out={}; for(const d of PROMIS_DOMAINS){ const val=o[d[1]]; out[d[0]+" raw"]=(val==null?"":val); } return out;}},
  promiscog:{label:"PROMIS Cognitive 4a", n:4, fmt:"4 answers, each 1-5. Raw sum only.", score:v=>{let s2=0,ok=true; for(let i=0;i<4;i++){const x=_cvNum(v[i]); if(x==null)ok=false; else s2+=x;} if(!ok||s2<4||s2>20)return{Raw:""}; return {Raw:s2};}},
  armss:{label:"ARMSS - severity vs age", n:2, fmt:"EDSS, age - e.g. <code>4.0, 45</code>", score:v=>{const r=computeARMSS(_cvNum(v[0]),_cvNum(v[1])); return {ARMSS:(r==null?"":r)};}},
+ snfl:{label:"sNfL Z-score band (serum, Simoa)", n:3, fmt:"serum NfL (pg/mL), age (years), BMI (kg/m&sup2;) - e.g. <code>9.1, 40, 25</code>. Band from the nearest age / BMI row of Benkert 2022 Supplementary Table 3.", score:v=>{const r=snflBand(_cvNum(v[0]),_cvNum(v[1]),_cvNum(v[2])); if(!r) return {_err:"all 3 values are needed"}; if(r.err) return {_err:r.err.replace(/&sup2;/g,"2")}; return {"Z band":r.txt.replace(/&minus;/g,"-"), "Percentile band":r.pct, "Table row":"age "+r.row[0]+", BMI "+r.row[1]};}},
  msss:{label:"MSSS - severity vs duration", n:2, fmt:"EDSS, disease duration in years - e.g. <code>4.0, 10</code>", score:v=>{const e=_cvNum(v[0]),d=_cvNum(v[1]); const u=computeMSSSupd(e,d),o=computeMSSSorig(e,d); return {"MSSS (updated)":(u==null?"":u), "MSSS (original)":(o==null?"":o)};}}
 };
-const CONV_EG={"pmsss": "3, 12", "rand36": "2,3,1,2,2,3,3,2,3,3,3,3,2,2,2,2,2,2,2,2,3,2,3,4,5,3,3,4,4,3,4,4,4,2,4,2", "sci": "3,2,2,3,3,2,2,1", "pes": "2,3,2,1,2,3", "blcs": "1,2,1,4", "bwcs": "2,0,1,1,3", "ivis": "1,1,0,2,1", "sss": "1,2,3,2,3", "pdq": "2,1,2,3,1,2,0,2,3,1,1,2,3,1,0,2,1,1,0,2", "mhi": "3,4,2,5,2,4,3,3,5,3,4,4,3,5,3,5,6,4", "mosss": "4,5,4,3,5,4,4,5,5,3,3,4,3,5,4,4,4,5", "phq9": "2,1,3,2,0,1,2,1,0", "gad7": "1,2,1,0,2,1,1", "mfis": "2,3,1,2,0,2,3,1,2,3,1,2,0,2,1,3,2,1,2,2,3", "fss": "5,6,4,5,6,7,5,6,4", "msws": "3,2,4,3,2,3,4,2,3,3,2,3", "msis": "3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3", "msqol": "3,2,1,1,2,2,3,2,1,2,3,2,1,1,2,2,1,1,2,3,2,3,3,2,2,3,3,2,3,3,2,3,2,3,3,2,3,3,2,3,3,2,3,2,3,3,2,3,2,2,3,3,7,4", "smscreen": "3,4,2,3,5,1,2,4,3,2,3,4", "fsmc": "3,4,2,3,4,2,3,4,2,3,4,2,3,4,2,3,4,2,3,4", "pdds": "3", "abc": "85,90,80,95,70,88,92,75,80,85,90,78,82,88,90,84", "fesi": "1,2,1,3,2,1,2,1,2,3,1,2,2,1,2,1", "sdmt": "45, 52, F, 16", "sdmt_w": "45, 52, F, 16", "bvmt": "10,11,12, 10, 40, F, 16", "cvlt": "8,10,11,12,13, 12, 40, F, 16", "pasat": "48", "t25fw": "6.2, 6.8", "nhpt": "18.5, 19.0, 20.1, 21.3", "promis29": "3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3", "promiscog": "4,3,4,3", "armss": "4.0, 45", "msss": "4.0, 10"};
+const CONV_EG={"snfl": "9.1, 40, 25", "pmsss": "3, 12", "rand36": "2,3,1,2,2,3,3,2,3,3,3,3,2,2,2,2,2,2,2,2,3,2,3,4,5,3,3,4,4,3,4,4,4,2,4,2", "sci": "3,2,2,3,3,2,2,1", "pes": "2,3,2,1,2,3", "blcs": "1,2,1,4", "bwcs": "2,0,1,1,3", "ivis": "1,1,0,2,1", "sss": "1,2,3,2,3", "pdq": "2,1,2,3,1,2,0,2,3,1,1,2,3,1,0,2,1,1,0,2", "mhi": "3,4,2,5,2,4,3,3,5,3,4,4,3,5,3,5,6,4", "mosss": "4,5,4,3,5,4,4,5,5,3,3,4,3,5,4,4,4,5", "phq9": "2,1,3,2,0,1,2,1,0", "gad7": "1,2,1,0,2,1,1", "mfis": "2,3,1,2,0,2,3,1,2,3,1,2,0,2,1,3,2,1,2,2,3", "fss": "5,6,4,5,6,7,5,6,4", "msws": "3,2,4,3,2,3,4,2,3,3,2,3", "msis": "3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3", "msqol": "3,2,1,1,2,2,3,2,1,2,3,2,1,1,2,2,1,1,2,3,2,3,3,2,2,3,3,2,3,3,2,3,2,3,3,2,3,3,2,3,3,2,3,2,3,3,2,3,2,2,3,3,7,4", "smscreen": "3,4,2,3,5,1,2,4,3,2,3,4", "fsmc": "3,4,2,3,4,2,3,4,2,3,4,2,3,4,2,3,4,2,3,4", "pdds": "3", "abc": "85,90,80,95,70,88,92,75,80,85,90,78,82,88,90,84", "fesi": "1,2,1,3,2,1,2,1,2,3,1,2,2,1,2,1", "sdmt": "45, 52, F, 16", "sdmt_w": "45, 52, F, 16", "bvmt": "10,11,12, 10, 40, F, 16", "cvlt": "8,10,11,12,13, 12, 40, F, 16", "pasat": "48", "t25fw": "6.2, 6.8", "nhpt": "18.5, 19.0, 20.1, 21.3", "promis29": "3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3", "promiscog": "4,3,4,3", "armss": "4.0, 45", "msss": "4.0, 10"};
 function _convOpts(){ let h=""; for(const grp of CONV_GROUPS){ h+='<optgroup label="'+grp.g+'">'; for(const id of grp.ids){ h+='<option value="'+id+'">'+CONV[id].label+'</option>'; } h+='</optgroup>'; } return h; }
 var _convInited=false;
 function convInit(){ if(_convInited)return; const sel=el("conv_tool"); if(!sel)return; sel.innerHTML='<option value="">- choose a questionnaire / test -</option>'+_convOpts(); _convInited=true; }
@@ -2521,8 +2599,11 @@ const TOOL_INFO={
   pira:"PIRA / RAW across visits · Harmonized definition (Müller 2023)",
   edss:"ARMSS by age and MSSS by disease duration · Disability compared with peers",
   arr:"Annualized relapse rate · Relapses per year",
-  cdp:"Confirmed disability progression · Harmonized EDSS thresholds (Müller 2023)",
-  neda:"No evidence of disease activity · NEDA-3 / NEDA-4"
+  cdp:"Confirmed disability progression · EDSS, T25FW and 9-HPT (Müller 2023)",
+  neda:"No evidence of disease activity · NEDA-3 / NEDA-4",
+  magnims:"MAGNIMS score · Response in the first year of treatment",
+  snfl:"Serum neurofilament light chain · Z-score band vs controls (Benkert 2022)",
+  hauserai:"Hauser Ambulation Index · Walking ability, grades 0-9"
 };
 function patientSummary(toolId,name){ const r=el(toolId+"_out");
   if(!r||!r.textContent.trim()){alert("Enter values first.");return;}
@@ -3454,14 +3535,108 @@ function calcARR(){ var n=_num(el("arr_n").value), d=_num(el("arr_dur").value), 
   el("arr_out").innerHTML=interp(cls,"Annualized relapse rate: <b>"+arr.toFixed(2)+"</b> relapses/year"+(arr===0?" &ndash; <b>no relapses in this period</b>":"")+" (from "+n+" relapse(s) over "+yrs.toFixed(2)+" year(s)).")+'<div class="note">ARR = relapses \u00f7 years observed. ARR is a group measure, not an individual target; MSpectrum does not grade it. A rising ARR is worth reviewing with the treating clinician.</div>'+shortNote; }
 
 function calcCDP(){ var b=_num(el("cdp_base").value), f=_num(el("cdp_fu").value), conf=el("cdp_conf").value;
-  if(b==null||f==null){el("cdp_out").innerHTML="";return;}
-  var thr=(b===0)?1.5:(b<=5.0?1.0:0.5); var delta=+(f-b).toFixed(1); var met=delta>=thr; var confirmed=(conf==="12"||conf==="24"||conf==="48");
-  var cls, head;
-  if(delta<0){ cls="good"; head="EDSS improved by "+Math.abs(delta).toFixed(1)+" point(s) - no progression."; }
-  else if(!met){ cls="good"; head="Change of +"+delta.toFixed(1)+" does not reach the threshold (&ge; "+thr.toFixed(1)+" for baseline "+b+")."; }
-  else if(confirmed){ cls="bad"; head="<b>Confirmed disability progression</b> at "+conf+" weeks: +"+delta.toFixed(1)+" (threshold &ge; "+thr.toFixed(1)+")."; }
-  else { cls="warn"; head="Meets the progression threshold (+"+delta.toFixed(1)+" &ge; "+thr.toFixed(1)+") at this visit - needs confirmation at a later assessment to count as CDP."; }
-  el("cdp_out").innerHTML=interp(cls,head)+'<div class="note keep">Threshold for baseline EDSS '+b+' = &ge; '+thr.toFixed(1)+' point increase; confirmation = sustained at a repeat visit at least 3 months later (12, 24 or 48 weeks). Neither the increase nor the confirming visit should fall within 30 days before or 90 days after a relapse onset; otherwise the change may be relapse-associated (RAW) rather than progression (Müller 2023).</div>'; }
+  var t25b=_num(el("cdp_t25b")?el("cdp_t25b").value:""), t25f=_num(el("cdp_t25f")?el("cdp_t25f").value:""), hb=_num(el("cdp_hptb")?el("cdp_hptb").value:""), hf=_num(el("cdp_hptf")?el("cdp_hptf").value:"");
+  var timed=[]; if(t25b!=null&&t25b>0&&t25f!=null&&t25f>0) timed.push(["T25FW",t25b,t25f]); if(hb!=null&&hb>0&&hf!=null&&hf>0) timed.push(["9-HPT",hb,hf]);
+  var hasE=(b!=null&&f!=null);
+  if(!hasE&&!timed.length){el("cdp_out").innerHTML="";return;}
+  var confirmed=(conf==="12"||conf==="24"||conf==="48");
+  var thr=hasE?((b===0)?1.5:(b<=5.0?1.0:0.5)):null; var delta=hasE?+(f-b).toFixed(1):null; var met=hasE&&delta>=thr;
+  var srcNote='<div class="note keep">'+(hasE?'Threshold for baseline EDSS '+b+' = &ge; '+thr.toFixed(1)+' point increase; ':'')+(timed.length?'T25FW and 9-HPT: more than 20% slower than baseline; ':'')+'confirmation = sustained at a repeat visit at least 3 months later (12, 24 or 48 weeks). Neither the increase nor the confirming visit should fall within 30 days before or 90 days after a relapse onset; otherwise the change may be relapse-associated (RAW) rather than progression (M&uuml;ller 2023).</div>';
+  if(!timed.length){ var cls, head;
+    if(delta<0){ cls="good"; head="EDSS improved by "+Math.abs(delta).toFixed(1)+" point(s) - no progression."; }
+    else if(!met){ cls="good"; head="Change of +"+delta.toFixed(1)+" does not reach the threshold (&ge; "+thr.toFixed(1)+" for baseline "+b+")."; }
+    else if(confirmed){ cls="bad"; head="<b>Confirmed disability progression</b> at "+conf+" weeks: +"+delta.toFixed(1)+" (threshold &ge; "+thr.toFixed(1)+")."; }
+    else { cls="warn"; head="Meets the progression threshold (+"+delta.toFixed(1)+" &ge; "+thr.toFixed(1)+") at this visit - needs confirmation at a later assessment to count as CDP."; }
+    el("cdp_out").innerHTML=interp(cls,head)+srcNote; return; }
+  // Composite CDP: any one component meets its threshold.
+  var parts=[], hit=[];
+  if(hasE){ parts.push("EDSS "+(delta>=0?"+":"")+delta.toFixed(1)+" (needs &ge; "+thr.toFixed(1)+")"+(met?" &#10003;":"")); if(met) hit.push("EDSS"); }
+  timed.forEach(function(t){ var pc=(t[2]-t[1])/t[1]*100, w=(t[2]-t[1])/t[1]>0.20; parts.push(t[0]+" "+(pc>=0?"+":"")+pc.toFixed(1)+"% (needs more than +20%)"+(w?" &#10003;":"")); if(w) hit.push(t[0]); });
+  var cls2, head2;
+  if(!hit.length){ cls2="good"; head2="No component reaches its progression threshold."; }
+  else if(confirmed){ cls2="bad"; head2="<b>Confirmed composite disability progression</b> at "+conf+" weeks, driven by "+hit.join(" and ")+"."; }
+  else { cls2="warn"; head2="Meets the composite progression threshold on "+hit.join(" and ")+" at this visit - needs confirmation at a later assessment to count as cCDP."; }
+  el("cdp_out").innerHTML=interp(cls2,head2)+'<div class="chips">'+parts.map(function(x){return '<span class="chip">'+x+'</span>';}).join("")+'</div>'+(hasE?'':'<div class="note">No EDSS entered: only the timed tests were assessed.</div>')+srcNote; }
+
+// ===== v38: MAGNIMS score, sNfL Z-score band, Hauser Ambulation Index =====
+// MAGNIMS score: Sormani MP et al. Neurology 2016;87(2):134-40 (interferon-beta, 1,280 patients);
+// validated in MSBase by Kunchok A et al. Mult Scler 2021;27(5):695-705 (2,293 patients, 4 years).
+// 0 = no relapse and < 3 new T2 lesions; 1 = 1 relapse or >= 3 new T2; 2 = 1 relapse and >= 3 new T2, or >= 2 relapses.
+function magnimsScore(rel,t2){ if(rel==null||t2==null||rel<0||t2<0) return null; if(rel>=2) return 2; if(rel===1&&t2>=3) return 2; if(rel===1||t2>=3) return 1; return 0; }
+function calcMAGNIMS(){ var r=el("magnims_rel").value, t=_num(el("magnims_t2").value); var rel=(r===""?null:Number(r));
+  if(rel==null||t==null||t<0||t%1){ el("magnims_out").innerHTML=(t!=null&&(t<0||t%1))?interp("neutral","Enter the number of new T2 lesions as a whole number."):""; return; }
+  var sc=magnimsScore(rel,t);
+  var S={0:"17% treatment failure and 15% EDSS worsening at 3 years", 1:"27% treatment failure and 22% EDSS worsening at 3 years", 2:"48% treatment failure and 29% EDSS worsening at 3 years"};
+  var K={0:"the reference group (worsening in 16% on all DMTs and 18% on interferon-beta)", 1:"worsening in 19%, no higher risk than score 0 (HR 0.95, 95% CI 0.74&ndash;1.20, all DMTs; HR 0.87, 0.63&ndash;1.21, interferon-beta)", 2:"worsening in 33%, a higher risk than score 0 (HR 1.72, 95% CI 1.25&ndash;2.36, all DMTs; HR 2.00, 1.33&ndash;3.00, interferon-beta)"};
+  el("magnims_out").innerHTML='<div class="scoreline"><div class="bigscore">'+sc+'<small> / 2</small></div></div>'+interp("neutral","MAGNIMS score "+sc+" ("+(rel>=2?"2 or more relapses":rel+" relapse"+(rel===1?"":"s"))+", "+t+" new T2 lesion"+(t===1?"":"s")+" in the first year of treatment).")
+    +'<div class="note keep"><b>What was found with this score:</b> on interferon-beta, '+S[sc]+' (Sormani 2016; failure = EDSS worsening or a switch for lack of effect). In MSBase on several DMTs, disability worsening over 4 years: '+K[sc]+' (Kunchok 2021). Group-level risk, not a prediction for this patient.</div>'; }
+
+// sNfL Z-score band: Benkert P et al. Lancet Neurol 2022;21(3):246-57, Supplementary Table 3 (Simoa; GAMLSS model of
+// 4,532 controls aged 18-81). sNfL in pg/mL at Z -2, -1, 0, 1, 1.5, 2, 2.5, 3 for age 20-75 (5-year steps) and BMI 20/25/30.
+// Checked against the Supplementary appendix PDF (two text extractions, all 288 values identical).
+const SNFL_Z=[-2,-1,0,1,1.5,2,2.5,3], SNFL_PCT=["2.3","15.9","50","84.1","93.3","97.7","99.4","99.9"];
+const SNFL_TAB={20:{20:[2.6,3.6,4.8,6.6,8,10.3,14.5,24.1],25:[2.1,2.9,3.9,5.4,6.6,8.5,12,19.9],30:[1.7,2.4,3.1,4.3,5.3,6.8,9.5,15.9]},
+  25:{20:[3,4.2,5.5,7.6,9.3,12,16.9,28],25:[2.6,3.5,4.7,6.5,7.9,10.2,14.3,23.8],30:[2.1,2.9,3.9,5.4,6.6,8.4,11.9,19.8]},
+  30:{20:[3.4,4.6,6.2,8.5,10.4,13.4,18.8,31.3],25:[2.9,4,5.3,7.4,9,11.5,16.3,27],30:[2.5,3.4,4.5,6.3,7.6,9.8,13.8,23]},
+  35:{20:[3.7,5.1,6.7,9.3,11.3,14.6,20.5,34.1],25:[3.2,4.4,5.9,8.1,9.9,12.7,18,29.8],30:[2.8,3.8,5.1,7,8.6,11,15.5,25.8]},
+  40:{20:[4,5.6,7.4,10.2,12.5,16,22.6,37.5],25:[3.6,4.9,6.6,9.1,11.1,14.2,20,33.3],30:[3.2,4.3,5.8,8,9.7,12.5,17.6,29.3]},
+  45:{20:[4.5,6.2,8.2,11.3,13.8,17.8,25.1,41.7],25:[4,5.6,7.4,10.2,12.4,16,22.5,37.4],30:[3.6,5,6.6,9.1,11.1,14.3,20.1,33.4]},
+  50:{20:[5,6.9,9.2,12.7,15.5,19.9,28,46.6],25:[4.6,6.3,8.4,11.5,14.1,18.1,25.5,42.3],30:[4.1,5.7,7.6,10.4,12.7,16.4,23.1,38.3]},
+  55:{20:[5.7,7.8,10.4,14.3,17.5,22.5,31.7,52.6],25:[5.2,7.2,9.6,13.2,16.1,20.7,29.1,48.4],30:[4.8,6.6,8.8,12.1,14.7,19,26.7,44.4]},
+  60:{20:[6.5,8.9,11.8,16.3,19.9,25.6,36,59.9],25:[6,8.3,11,15.1,18.5,23.8,33.5,55.7],30:[5.6,7.7,10.2,14.1,17.2,22.1,31.1,51.7]},
+  65:{20:[7.3,10.1,13.4,18.5,22.6,29.1,40.9,68],25:[6.9,9.5,12.6,17.4,21.2,27.3,38.4,63.8],30:[6.4,8.9,11.8,16.3,19.9,25.5,36,59.8]},
+  70:{20:[8.3,11.4,15.1,20.8,25.4,32.7,46.1,76.6],25:[7.8,10.7,14.3,19.7,24,30.9,43.5,72.3],30:[7.4,10.1,13.5,18.6,22.7,29.2,41.1,68.3]},
+  75:{20:[9.2,12.7,16.9,23.2,28.3,36.4,51.3,85.3],25:[8.7,12,16,22,26.9,34.6,48.8,81],30:[8.3,11.4,15.2,21,25.6,32.9,46.3,77]}};
+// EDTA plasma to serum: sNfL = -0.33 + 1.11 x pNfL (Benkert 2022, Supplementary Methods 4).
+function snflPlasmaToSerum(p){ return -0.33+1.11*p; }
+function snflBand(v,age,bmi){ if(v==null||age==null||bmi==null||v<=0) return null;
+  if(age<18||age>=77.5) return {err:"Age must be 18 to 77 years: the table covers ages 20 to 75 in 5-year steps."};
+  if(bmi<17.5||bmi>=32.5) return {err:"BMI must be 17.5 to 32.4 kg/m&sup2;: the table covers BMI 20, 25 and 30."};
+  var ra=Math.min(75,Math.max(20,Math.round(age/5)*5)), rb=bmi<22.5?20:(bmi<27.5?25:30); var c=SNFL_TAB[ra][rb], k;
+  var eq=-1; for(k=0;k<8;k++){ if(Math.abs(v-c[k])<0.05) eq=k; }
+  var lo=null, hi=null; if(eq<0){ for(k=0;k<8;k++){ if(v>c[k]) lo=k; } hi=(lo==null)?0:(lo<7?lo+1:null); }
+  var txt, pct;
+  if(eq>=0){ txt="about Z "+SNFL_Z[eq]; pct="about percentile "+SNFL_PCT[eq]; }
+  else if(lo==null){ txt="below Z &minus;2"; pct="below percentile 2.3"; }
+  else if(hi==null){ txt="above Z 3"; pct="above percentile 99.9"; }
+  else { txt="between Z "+SNFL_Z[lo]+" and "+SNFL_Z[hi]; pct="between percentiles "+SNFL_PCT[lo]+" and "+SNFL_PCT[hi]; }
+  return {row:[ra,rb], cut:c, txt:txt.replace(/-/g,"&minus;"), pct:pct, lo:(eq>=0?SNFL_Z[eq]:(lo==null?null:SNFL_Z[lo])), hi:(eq>=0?SNFL_Z[eq]:(hi==null?null:SNFL_Z[hi]))}; }
+function calcSNFL(){ var v=_num(el("snfl_val").value), age=_num(el("snfl_age").value), bmi=_num(el("snfl_bmi").value), typ=el("snfl_type").value;
+  if(v==null||age==null||bmi==null){ el("snfl_out").innerHTML=""; return; }
+  if(v<=0){ el("snfl_out").innerHTML=interp("neutral","Enter a concentration above 0 pg/mL."); return; }
+  var sv=(typ==="plasma")?snflPlasmaToSerum(v):v; if(sv<=0){ el("snfl_out").innerHTML=interp("neutral","The converted serum value is not above 0 pg/mL."); return; }
+  var r=snflBand(sv,age,bmi); if(r&&r.err){ el("snfl_out").innerHTML=interp("neutral",r.err); return; }
+  el("snfl_out").innerHTML='<div class="scoreline"><div class="bigscore" style="font-size:28px">'+r.txt+'</div></div>'+interp("neutral","sNfL "+(typ==="plasma"?"(serum equivalent "+sv.toFixed(1)+" pg/mL, converted from plasma "+v+") ":sv+" pg/mL ")+"is "+r.pct+" of controls of similar age and BMI (Z 1 = percentile 84.1). Table row used: age "+r.row[0]+", BMI "+r.row[1]+".")
+    +'<div class="note keep">This is an approximate band from the published table (age in 5-year steps, BMI 20 / 25 / 30). The exact Z-score for the exact age, height and weight comes from the authors&rsquo; online reference calculator (Benkert 2022). In the paper, a Z-score above 1.5 was linked to about 3 times higher odds of clinical or MRI disease activity in the following year (OR 3.15, 95% CI 2.35&ndash;4.23). Simoa assay only; values from other assays are not comparable.</div>'; }
+
+// Hauser Ambulation Index: Hauser SL et al. N Engl J Med 1983;308(4):173-80, Appendix 2. Grade labels are MSpectrum wording.
+// 25 feet = 7.6 m. Grades 5-7 depend on walking ability over 25 feet, not on how much a wheelchair is used (paper footnote).
+const HAI_TEXT=["No symptoms; fully active.",
+ "Walks normally, but fatigue gets in the way of athletic or other demanding activities.",
+ "Abnormal gait or occasional imbalance that family or friends notice; walks 25 feet in 10 seconds or less.",
+ "Walks without help or aid; 25 feet in 20 seconds or less.",
+ "Needs one-sided support (cane or single crutch); 25 feet in 20 seconds or less.",
+ "Needs two-sided support (canes, crutches or walker) and walks 25 feet in 20 seconds or less; or one-sided support but more than 20 seconds.",
+ "Needs two-sided support and more than 20 seconds for 25 feet; may use a wheelchair at times.",
+ "Only a few steps with two-sided support; cannot walk 25 feet; may use a wheelchair for most activities.",
+ "Uses a wheelchair; transfers without help.",
+ "Uses a wheelchair; cannot transfer without help."];
+// Returns {grade} or {need:"..."} or {undef:"..."}.
+function hauserGrade(aid,t,sym,nw){
+  if(aid==="none"){ if(t==null) return {need:"time"}; if(t<=10){ if(sym==="") return {need:"sym"}; return {grade:Number(sym)}; } if(t<=20) return {grade:3}; return {undef:"The index has no grade for walking 25 feet without an aid in more than 20 seconds."}; }
+  if(aid==="one"){ if(t==null) return {need:"time"}; return {grade:t<=20?4:5}; }
+  if(aid==="two"){ if(t==null) return {need:"time"}; return {grade:t<=20?5:6}; }
+  if(aid==="cannot"){ if(nw==="") return {need:"nw"}; return {grade:Number(nw)}; }
+  return null; }
+function calcHauserAI(){ var aid=el("hai_aid").value, t=_num(el("hai_time").value), sym=el("hai_sym").value, nw=el("hai_nw").value;
+  if(!aid){ el("hauserai_out").innerHTML=""; return; }
+  if(t!=null&&t<=0) t=null;
+  var r=hauserGrade(aid,t,sym,nw); var msg={time:"Enter the time to walk 25 feet (7.6 m).", sym:"Walking 25 feet took 10 seconds or less without an aid: choose the description in question 3 (grades 0, 1 or 2).", nw:"Choose the description in question 4 (grades 7, 8 or 9)."};
+  if(!r){ el("hauserai_out").innerHTML=""; return; }
+  if(r.need){ el("hauserai_out").innerHTML=interp("neutral",msg[r.need]); return; }
+  if(r.undef){ el("hauserai_out").innerHTML=interp("neutral",r.undef+" Check the time and the aid."); return; }
+  el("hauserai_out").innerHTML='<div class="scoreline"><div class="bigscore">'+r.grade+'<small> / 9</small></div></div>'+interp("neutral","Ambulation Index grade "+r.grade+": "+HAI_TEXT[r.grade])
+    +(r.grade>=5&&r.grade<=7?'<div class="note keep">Grades 5 to 7 follow walking ability over 25 feet, not how much a wheelchair is used (Hauser 1983).</div>':''); }
 
 // ===== v36: Disability worsening across visits (PIRA / RAW) =====
 // Rules: Muller J, Cagol A, Lorscheider J et al. Harmonizing definitions for progression independent of relapse
