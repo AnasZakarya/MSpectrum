@@ -1293,7 +1293,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
       <b>Progression threshold (increase from baseline EDSS):</b> baseline 0 &rarr; &ge; 1.5; baseline 1.0&ndash;5.0 &rarr; &ge; 1.0; baseline 5.5 or more &rarr; &ge; 0.5 (harmonized definition, M&uuml;ller 2023).<br>
       <b>Confirmed</b> means the higher EDSS is sustained at a repeat assessment no earlier than 3 months later (preferably 6 or 12 months); a single-visit increase is only <em>possible</em> progression. Older trials used 1.0&ndash;5.5 / 6.0 or more, so cut-offs vary slightly between studies. Reference definition, not a diagnosis.<br>
-      <b>Composite CDP (cCDP):</b> progression on <em>any one</em> of EDSS (thresholds above), T25FW or 9-HPT. For the timed tests MSpectrum uses the harmonized threshold of more than 20% slower than baseline (M&uuml;ller 2023), the same rule as the PIRA / RAW tool; the 9-HPT value is the mean of both hands. Trials use the same three components with small differences: MUSETTE / GAVOTTE counted an EDSS increase of at least 1.0 from a baseline of 5.5 or less (0.5 above 5.5) or an increase of at least 20% in T25FW or 9-HPT, confirmed at 12 weeks (Hauser SL et al. <em>Lancet</em> 2026;407:2180&ndash;94); ASCEND assessed the 9-HPT on each hand and confirmed it on the same hand (ClinicalTrials.gov NCT01416181).
+      <b>Composite CDP (cCDP):</b> progression on <em>any one</em> of EDSS (thresholds above), T25FW or 9-HPT. For the timed tests MSpectrum uses the harmonized threshold of more than 20% slower than baseline (M&uuml;ller 2023), the same rule as the PIRA / RAW tool; the 9-HPT value is the mean of both hands. Trial definitions differ in detail: MUSETTE / GAVOTTE counted an EDSS increase of at least 1.0 from a baseline of 5.5 or less (0.5 above 5.5) or an increase of at least 20% in T25FW or 9-HPT, confirmed at 12 weeks (Hauser SL et al. <em>Lancet</em> 2026;407:2180&ndash;94); ASCEND assessed the 9-HPT on each hand and confirmed it on the same hand (ClinicalTrials.gov NCT01416181).
     </div></details>
     <div class="actions no-print"><button class="btn" onclick="patientSummary('cdp','CDP')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('cdp','CDP')">Researcher: CSV</button></div>
   </section>
@@ -1345,16 +1345,16 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
   <section class="panel" id="p_magnims">
     <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
     <h2>MAGNIMS score</h2>
-    <p class="lead">A simple score of response in the first year of a disease-modifying therapy (DMT) in relapsing-remitting MS, from relapses and new T2 lesions on brain MRI. Higher scores were linked to a higher risk of later disability worsening.</p>
+    <p class="lead">A simple score of response to a disease-modifying therapy (DMT) in relapsing-remitting MS, from relapses and new T2 lesions on brain MRI over about 12 months on treatment. Higher scores were linked to a higher risk of later disability worsening.</p>
     <div class="row">
-      <div class="fld"><label for="magnims_rel">Relapses in the first 12 months of treatment</label><select id="magnims_rel" oninput="calcMAGNIMS()"><option value="">- select -</option><option value="0">0</option><option value="1">1</option><option value="2">2 or more</option></select></div>
-      <div class="fld"><label for="magnims_t2">New T2 lesions <span class="hint">brain MRI about 12 months after starting, vs the earlier scan</span></label><input type="number" id="magnims_t2" min="0" step="1" oninput="calcMAGNIMS()"></div>
+      <div class="fld"><label for="magnims_rel">Relapses during the 12 months on treatment</label><select id="magnims_rel" oninput="calcMAGNIMS()"><option value="">- select -</option><option value="0">0</option><option value="1">1</option><option value="2">2 or more</option></select></div>
+      <div class="fld"><label for="magnims_t2">New T2 lesions <span class="hint">between two brain MRIs about 12 months apart on the same DMT</span></label><input type="number" id="magnims_t2" min="0" step="1" oninput="calcMAGNIMS()"></div>
     </div>
     <div class="result" id="magnims_out"></div>
     <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
-      <b>Score:</b> 0 = no relapse and fewer than 3 new T2 lesions; 1 = 1 relapse, or 3 or more new T2 lesions; 2 = 1 relapse and 3 or more new T2 lesions, or 2 or more relapses. Relapses and lesions are counted over the first year on the same DMT.<br>
+      <b>Score:</b> 0 = no relapse and fewer than 3 new T2 lesions; 1 = 1 relapse, or 3 or more new T2 lesions; 2 = 1 relapse and 3 or more new T2 lesions, or 2 or more relapses. Relapses and lesions are counted over about 12 months on the same DMT: the first year of treatment in Sormani 2016; in Kunchok 2021, 12 months (&plusmn;6) between two brain MRIs, with the DMT started at least 3 months before the first MRI, counting new or enlarging T2 lesions.<br>
       <b>Original study:</b> 1,280 patients with relapsing-remitting MS on interferon-beta in 9 MAGNIMS centres. At 3 years, treatment failure (EDSS worsening or a switch for lack of effect) was 17%, 27% and 48% for scores 0, 1 and 2; EDSS worsening alone was 15%, 22% and 29% (Sormani MP et al. <em>Neurology</em> 2016;87(2):134&ndash;40).<br>
-      <b>Validation:</b> 2,293 patients in MSBase, mainly on interferon-beta, natalizumab, fingolimod or glatiramer acetate, followed for 4 years. Score 2 was linked to more disability worsening than score 0 (HR 1.72 on all DMTs; 2.00 on interferon-beta); score 1 was not. Adding gadolinium-enhancing lesions did not improve the score (Kunchok A et al. <em>Mult Scler</em> 2021;27(5):695&ndash;705).<br>
+      <b>Validation:</b> 2,293 patients in MSBase, mainly on interferon-beta, natalizumab, fingolimod or glatiramer acetate (median follow-up 3.0 years after the second MRI). Score 2 was linked to more disability worsening than score 0 (HR 1.72 on all DMTs; 2.00 on interferon-beta); score 1 was not. Adding gadolinium-enhancing lesions did not improve the score (Kunchok A et al. <em>Mult Scler</em> 2021;27(5):695&ndash;705).<br>
       <b>Limits:</b> group-level risk, not a prediction for one patient; very few patients on anti-CD20 or other newer DMTs were included.
     </div></details>
     <div class="actions no-print"><button class="btn" onclick="patientSummary('magnims','MAGNIMS score')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('magnims','MAGNIMS score')">Researcher: CSV</button></div>
@@ -1375,8 +1375,8 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
       <b>Method:</b> the reference table gives the sNfL concentration at Z-scores &minus;2, &minus;1, 0, 1, 1.5, 2, 2.5 and 3 for ages 20 to 75 (5-year steps) and BMI 20, 25 and 30. MSpectrum uses the nearest age and BMI row and reports the two Z-scores the value falls between. A Z-score of 1 equals the 84th percentile and 1.5 the 93rd.<br>
       <b>Reference data:</b> 4,532 controls aged 18 to 81 from four European and North American cohorts, modelled for age and BMI (Benkert P et al. <em>Lancet Neurol</em> 2022;21(3):246&ndash;57, Supplementary Table 3). Plasma values are converted with sNfL = &minus;0.33 + 1.11 &times; plasma NfL (same paper, Supplementary Methods).<br>
-      <b>What the paper found:</b> higher Z-scores went with more relapses, new lesions and disability worsening in the following year; a Z-score above 1.5 was linked to about 3 times higher odds of clinical or MRI disease activity (OR 3.15), also in patients with NEDA-3.<br>
-      <b>Limits:</b> approximate band only; Simoa assay only; informs, does not diagnose. The exact Z-score needs the authors&rsquo; online reference calculator.
+      <b>What the paper found:</b> higher Z-scores went with a gradually higher risk of future relapses, lesion formation and disability worsening; a Z-score above 1.5 was linked to about 3 times higher odds of future clinical or MRI disease activity (OR 3.15), and to higher odds also in patients with no evidence of disease activity (OR 2.66).<br>
+      <b>Limits:</b> approximate band only; the table applies to the Simoa assay used in the paper; informs, does not diagnose. The exact Z-score needs the authors&rsquo; online reference calculator.
     </div></details>
     <div class="actions no-print"><button class="btn" onclick="patientSummary('snfl','sNfL')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('snfl','sNfL')">Researcher: CSV</button></div>
   </section>
@@ -1389,12 +1389,12 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     <div class="row">
       <div class="fld"><label for="hai_aid">1. Usual support to walk 25 feet</label><select id="hai_aid" oninput="calcHauserAI()"><option value="">- select -</option><option value="none">No aid</option><option value="one">One-sided support (cane or single crutch)</option><option value="two">Two-sided support (canes, crutches or walker)</option><option value="cannot">Cannot walk 25 feet</option></select></div>
       <div class="fld"><label for="hai_time">2. Time to walk 25 feet (s) <span class="hint">if the patient walks 25 feet</span></label><input type="number" id="hai_time" min="0" step="0.1" oninput="calcHauserAI()"></div>
-      <div class="fld"><label for="hai_sym">3. If no aid and 10 s or less</label><select id="hai_sym" oninput="calcHauserAI()"><option value="">- select -</option><option value="0">No symptoms; fully active</option><option value="1">Walks normally; fatigue limits demanding activities</option><option value="2">Abnormal gait or imbalance that others notice</option></select></div>
-      <div class="fld"><label for="hai_nw">4. If cannot walk 25 feet</label><select id="hai_nw" oninput="calcHauserAI()"><option value="">- select -</option><option value="7">A few steps with two-sided support</option><option value="8">Wheelchair; transfers without help</option><option value="9">Wheelchair; cannot transfer without help</option></select></div>
+      <div class="fld"><label for="hai_sym">3. If no aid and 10 s or less</label><select id="hai_sym" oninput="calcHauserAI()"><option value="">- select -</option><option value="0">No symptoms; fully active</option><option value="1">Walks normally; fatigue limits demanding activities</option><option value="2">Abnormal gait or occasional imbalance</option></select></div>
+      <div class="fld"><label for="hai_nw">4. If cannot walk 25 feet</label><select id="hai_nw" oninput="calcHauserAI()"><option value="">- select -</option><option value="7">Several steps with two-sided support</option><option value="8">Wheelchair; transfers without help</option><option value="9">Wheelchair; cannot transfer without help</option></select></div>
     </div>
     <div class="result" id="hauserai_out"></div>
     <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
-      <b>Grades</b> (MSpectrum wording of the published definitions):<br>0 = No symptoms; fully active.<br>1 = Walks normally, but fatigue gets in the way of athletic or other demanding activities.<br>2 = Abnormal gait or occasional imbalance that family or friends notice; walks 25 feet in 10 seconds or less.<br>3 = Walks without help or aid; 25 feet in 20 seconds or less.<br>4 = Needs one-sided support (cane or single crutch); 25 feet in 20 seconds or less.<br>5 = Needs two-sided support (canes, crutches or walker) and walks 25 feet in 20 seconds or less; or one-sided support but more than 20 seconds.<br>6 = Needs two-sided support and more than 20 seconds for 25 feet; may use a wheelchair at times.<br>7 = Only a few steps with two-sided support; cannot walk 25 feet; may use a wheelchair for most activities.<br>8 = Uses a wheelchair; transfers without help.<br>9 = Uses a wheelchair; cannot transfer without help.<br>
+      <b>Grades</b> (MSpectrum wording of the published definitions):<br>0 = No symptoms; fully active.<br>1 = Walks normally, but fatigue gets in the way of athletic or other demanding activities.<br>2 = Abnormal gait or occasional imbalance; family or friends notice the gait problem; walks 25 feet in 10 seconds or less.<br>3 = Walks without help or aid; 25 feet in 20 seconds or less.<br>4 = Needs one-sided support (cane or single crutch); 25 feet in 20 seconds or less.<br>5 = Needs two-sided support (canes, crutches or walker) and walks 25 feet in 20 seconds or less; or one-sided support but more than 20 seconds.<br>6 = Needs two-sided support and more than 20 seconds for 25 feet; may use a wheelchair at times.<br>7 = Walking limited to several steps with two-sided support; cannot walk 25 feet; may use a wheelchair for most activities.<br>8 = Uses a wheelchair; transfers without help.<br>9 = Uses a wheelchair; cannot transfer without help.<br>
       Grades 5 to 7 are set by walking ability over 25 feet, not by how much the patient uses a wheelchair. Walking 25 feet without an aid in more than 20 seconds has no grade in the index. Without an aid, MSpectrum separates grades 2 and 3 by the 10-second limit written in grade 2.<br>
       <b>Reference:</b> Hauser SL, Dawson DM, Lehrich JR et al. Intensive immunosuppression in progressive multiple sclerosis. <em>N Engl J Med</em> 1983;308(4):173&ndash;80 (Appendix 2).
     </div></details>
@@ -1730,7 +1730,7 @@ const TOOLS=[
   {id:"arr", ic:"🔁", name:"ARR", tag:"Relapse rate", desc:"Annualized Relapse Rate (relapses per year)."},
   {id:"cdp", ic:"📈", name:"CDP", tag:"EDSS progression", desc:"Confirmed Disability Progression from baseline & follow-up EDSS."},
   {id:"pira", ic:"📉", name:"PIRA / RAW", tag:"Worsening across visits", desc:"Classify confirmed worsening over many visits as PIRA or RAW (Müller 2023)."},
-  {id:"magnims", ic:"🧲", name:"MAGNIMS score", tag:"Treatment response · year 1", desc:"Relapses + new T2 lesions in the first treatment year (0–2)."},
+  {id:"magnims", ic:"🧲", name:"MAGNIMS score", tag:"Treatment response", desc:"Relapses + new T2 lesions over 12 months on a DMT (0–2)."},
   {id:"snfl", ic:"🩸", name:"sNfL Z-score band", tag:"Blood biomarker", desc:"Serum neurofilament light chain vs age- and BMI-matched controls."},
   {id:"neda", ic:"🎯", name:"NEDA-3 / NEDA-4", tag:"Disease activity", desc:"No Evidence of Disease Activity status."},
   {id:"batch", ic:"📥", name:"Score &amp; norm converter", tag:"Raw answers → scores, in bulk", desc:"Convert a spreadsheet of raw questionnaire answers into finished scores - totals, subscales and norm-based scores - for every patient at once."}
@@ -2601,7 +2601,7 @@ const TOOL_INFO={
   arr:"Annualized relapse rate · Relapses per year",
   cdp:"Confirmed disability progression · EDSS, T25FW and 9-HPT (Müller 2023)",
   neda:"No evidence of disease activity · NEDA-3 / NEDA-4",
-  magnims:"MAGNIMS score · Response in the first year of treatment",
+  magnims:"MAGNIMS score · Response to a DMT over 12 months",
   snfl:"Serum neurofilament light chain · Z-score band vs controls (Benkert 2022)",
   hauserai:"Hauser Ambulation Index · Walking ability, grades 0-9"
 };
@@ -3560,16 +3560,16 @@ function calcCDP(){ var b=_num(el("cdp_base").value), f=_num(el("cdp_fu").value)
 
 // ===== v38: MAGNIMS score, sNfL Z-score band, Hauser Ambulation Index =====
 // MAGNIMS score: Sormani MP et al. Neurology 2016;87(2):134-40 (interferon-beta, 1,280 patients);
-// validated in MSBase by Kunchok A et al. Mult Scler 2021;27(5):695-705 (2,293 patients, 4 years).
+// validated in MSBase by Kunchok A et al. Mult Scler 2021;27(5):695-705 (2,293 patients; 12 +/- 6 months between two MRIs on a DMT; median follow-up 3.0 years).
 // 0 = no relapse and < 3 new T2 lesions; 1 = 1 relapse or >= 3 new T2; 2 = 1 relapse and >= 3 new T2, or >= 2 relapses.
 function magnimsScore(rel,t2){ if(rel==null||t2==null||rel<0||t2<0) return null; if(rel>=2) return 2; if(rel===1&&t2>=3) return 2; if(rel===1||t2>=3) return 1; return 0; }
 function calcMAGNIMS(){ var r=el("magnims_rel").value, t=_num(el("magnims_t2").value); var rel=(r===""?null:Number(r));
   if(rel==null||t==null||t<0||t%1){ el("magnims_out").innerHTML=(t!=null&&(t<0||t%1))?interp("neutral","Enter the number of new T2 lesions as a whole number."):""; return; }
   var sc=magnimsScore(rel,t);
   var S={0:"17% treatment failure and 15% EDSS worsening at 3 years", 1:"27% treatment failure and 22% EDSS worsening at 3 years", 2:"48% treatment failure and 29% EDSS worsening at 3 years"};
-  var K={0:"the reference group (worsening in 16% on all DMTs and 18% on interferon-beta)", 1:"worsening in 19%, no higher risk than score 0 (HR 0.95, 95% CI 0.74&ndash;1.20, all DMTs; HR 0.87, 0.63&ndash;1.21, interferon-beta)", 2:"worsening in 33%, a higher risk than score 0 (HR 1.72, 95% CI 1.25&ndash;2.36, all DMTs; HR 2.00, 1.33&ndash;3.00, interferon-beta)"};
-  el("magnims_out").innerHTML='<div class="scoreline"><div class="bigscore">'+sc+'<small> / 2</small></div></div>'+interp("neutral","MAGNIMS score "+sc+" ("+(rel>=2?"2 or more relapses":rel+" relapse"+(rel===1?"":"s"))+", "+t+" new T2 lesion"+(t===1?"":"s")+" in the first year of treatment).")
-    +'<div class="note keep"><b>What was found with this score:</b> on interferon-beta, '+S[sc]+' (Sormani 2016; failure = EDSS worsening or a switch for lack of effect). In MSBase on several DMTs, disability worsening over 4 years: '+K[sc]+' (Kunchok 2021). Group-level risk, not a prediction for this patient.</div>'; }
+  var K={0:"the reference group (worsening in 16% on all DMTs and 18% on interferon-beta)", 1:"worsening in 19% on all DMTs, no higher risk than score 0 (HR 0.95, 95% CI 0.74&ndash;1.20, all DMTs; HR 0.87, 0.63&ndash;1.21, interferon-beta)", 2:"worsening in 33% on all DMTs, a higher risk than score 0 (HR 1.72, 95% CI 1.25&ndash;2.36, all DMTs; HR 2.00, 1.33&ndash;3.00, interferon-beta)"};
+  el("magnims_out").innerHTML='<div class="scoreline"><div class="bigscore">'+sc+'<small> / 2</small></div></div>'+interp("neutral","MAGNIMS score "+sc+" ("+(rel>=2?"2 or more relapses":rel+" relapse"+(rel===1?"":"s"))+", "+t+" new T2 lesion"+(t===1?"":"s")+" over the 12 months on treatment).")
+    +'<div class="note keep"><b>What was found with this score:</b> on interferon-beta, '+S[sc]+' (Sormani 2016; failure = EDSS worsening or a switch for lack of effect). In MSBase on several DMTs, disability worsening during follow-up (median 3.0 years): '+K[sc]+' (Kunchok 2021). Group-level risk, not a prediction for this patient.</div>'; }
 
 // sNfL Z-score band: Benkert P et al. Lancet Neurol 2022;21(3):246-57, Supplementary Table 3 (Simoa; GAMLSS model of
 // 4,532 controls aged 18-81). sNfL in pg/mL at Z -2, -1, 0, 1, 1.5, 2, 2.5, 3 for age 20-75 (5-year steps) and BMI 20/25/30.
@@ -3607,18 +3607,18 @@ function calcSNFL(){ var v=_num(el("snfl_val").value), age=_num(el("snfl_age").v
   var sv=(typ==="plasma")?snflPlasmaToSerum(v):v; if(sv<=0){ el("snfl_out").innerHTML=interp("neutral","The converted serum value is not above 0 pg/mL."); return; }
   var r=snflBand(sv,age,bmi); if(r&&r.err){ el("snfl_out").innerHTML=interp("neutral",r.err); return; }
   el("snfl_out").innerHTML='<div class="scoreline"><div class="bigscore" style="font-size:28px">'+r.txt+'</div></div>'+interp("neutral","sNfL "+(typ==="plasma"?"(serum equivalent "+sv.toFixed(1)+" pg/mL, converted from plasma "+v+") ":sv+" pg/mL ")+"is "+r.pct+" of controls of similar age and BMI (Z 1 = percentile 84.1). Table row used: age "+r.row[0]+", BMI "+r.row[1]+".")
-    +'<div class="note keep">This is an approximate band from the published table (age in 5-year steps, BMI 20 / 25 / 30). The exact Z-score for the exact age, height and weight comes from the authors&rsquo; online reference calculator (Benkert 2022). In the paper, a Z-score above 1.5 was linked to about 3 times higher odds of clinical or MRI disease activity in the following year (OR 3.15, 95% CI 2.35&ndash;4.23). Simoa assay only; values from other assays are not comparable.</div>'; }
+    +'<div class="note keep">This is an approximate band from the published table (age in 5-year steps, BMI 20 / 25 / 30). The exact Z-score for the exact age, height and weight comes from the authors&rsquo; online reference calculator (Benkert 2022). In the paper, a Z-score above 1.5 was linked to about 3 times higher odds of future clinical or MRI disease activity (OR 3.15, 95% CI 2.35&ndash;4.23). The table applies to the Simoa assay used in the paper.</div>'; }
 
 // Hauser Ambulation Index: Hauser SL et al. N Engl J Med 1983;308(4):173-80, Appendix 2. Grade labels are MSpectrum wording.
 // 25 feet = 7.6 m. Grades 5-7 depend on walking ability over 25 feet, not on how much a wheelchair is used (paper footnote).
 const HAI_TEXT=["No symptoms; fully active.",
  "Walks normally, but fatigue gets in the way of athletic or other demanding activities.",
- "Abnormal gait or occasional imbalance that family or friends notice; walks 25 feet in 10 seconds or less.",
+ "Abnormal gait or occasional imbalance; family or friends notice the gait problem; walks 25 feet in 10 seconds or less.",
  "Walks without help or aid; 25 feet in 20 seconds or less.",
  "Needs one-sided support (cane or single crutch); 25 feet in 20 seconds or less.",
  "Needs two-sided support (canes, crutches or walker) and walks 25 feet in 20 seconds or less; or one-sided support but more than 20 seconds.",
  "Needs two-sided support and more than 20 seconds for 25 feet; may use a wheelchair at times.",
- "Only a few steps with two-sided support; cannot walk 25 feet; may use a wheelchair for most activities.",
+ "Walking limited to several steps with two-sided support; cannot walk 25 feet; may use a wheelchair for most activities.",
  "Uses a wheelchair; transfers without help.",
  "Uses a wheelchair; cannot transfer without help."];
 // Returns {grade} or {need:"..."} or {undef:"..."}.

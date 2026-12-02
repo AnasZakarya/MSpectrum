@@ -84,7 +84,7 @@ function ok(name, cond) { cases.push({ name, ok: !!cond }); }
   ok('sNfL: out of range age and BMI give no band', !!F(9, 17, 25).err && !!F(9, 78, 25).err && !!F(9, 40, 17).err && !!F(9, 40, 33).err && !F(9, 77, 25).err);
   ok('sNfL: plasma to serum (-0.33 + 1.11 x pNfL)', Math.abs(G('snflPlasmaToSerum')(10) - 10.77) < 1e-9);
   set({ snfl_val: '9.1', snfl_type: 'serum', snfl_age: '40', snfl_bmi: '25' }); G('calcSNFL')();
-  ok('sNfL panel: band, table row, OR 3.15 and Simoa note', /about Z 1/.test(out('snfl')) && /age 40, BMI 25/.test(out('snfl')) && /OR 3\.15/.test(out('snfl')) && /Simoa assay only/.test(out('snfl')));
+  ok('sNfL panel: band, table row, OR 3.15 and Simoa note', /about Z 1/.test(out('snfl')) && /age 40, BMI 25/.test(out('snfl')) && /OR 3\.15/.test(out("snfl")) && /applies to the Simoa assay/.test(out("snfl")));
   const c = (B.CONV || {}).snfl;
   ok('converter sNfL: band, percentile and row', c && c.score(['10', '40', '25'])['Z band'] === 'between Z 1 and 1.5' && c.score(['10', '40', '25'])['Table row'] === 'age 40, BMI 25');
   ok('converter sNfL: age 80 rejected', c && !!c.score(['10', '80', '25'])._err);
