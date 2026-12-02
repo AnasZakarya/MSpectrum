@@ -1,5 +1,12 @@
 # Changelog
 
+## v38.1 (2026-12-01): accessibility pass
+
+No score, wording or layout changes. Checked with axe-core (WCAG 2 A/AA) on every Score Hub tool, every AutoEDSSguide view and every Criteria Checker step, in light and dark mode: no failures left.
+
+- **Field names for screen readers:** every Score Hub field label is now linked to its box (53 fixed in the page source; the rest at load and when a tool opens), and each questionnaire answer box is named with its question text.
+- **Contrast:** AutoEDSSguide brand mark "EDSS" in the Clinical and Calculator views slightly darker orange in light mode (#c24e00); Sheet Scanner "or" and file-hint text darker grey; dark-mode fixes in the Sheet Scanner (FS table text was black on a dark background; slot hints, the orange-box hint, the record button and a status line); the stopwatch and countdown buttons in the Score Hub no longer show white text on a white button in dark mode.
+
 ## v38 (2026-12-01): three new tools and composite CDP
 
 No EDSS or FS result changes. Every number in the new tools comes from the cited paper.

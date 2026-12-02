@@ -104,6 +104,15 @@ function ok(name, cond) { cases.push({ name, ok: !!cond }); }
   ok('cCDP: text names MUSETTE / GAVOTTE and ASCEND differences', /MUSETTE \/ GAVOTTE counted an EDSS increase of at least 1\.0/.test(html) && /NCT01416181/.test(html));
 }
 
+// ---------- v38.1 accessibility ----------
+{
+  const fx = [...html.matchAll(/<div class="fld"><label>(?:(?!<\/label>).)*<\/label>\s*<(?:input|select)\b[^>]*\bid="[A-Za-z0-9_\-]+"/g)];
+  ok('v38.1: no static .fld label left unlinked to its control', fx.length === 0);
+  ok('v38.1: _a11yLabels exists and runs on load and when a tool opens', typeof G('_a11yLabels') === 'function' && /try\{_a11yLabels\(el\("p_"\+id\)\);\}catch\(e\)\{\}/.test(html) && /DOMContentLoaded",function\(\)\{ try\{_a11yLabels\(document\)/.test(html));
+  ok('v38.1: timer buttons use the page surface colour (dark mode)', /\.ms-timer,\.ms-countdown\{[^}]*background:var\(--paper,#fff\)/.test(html) && !/var\(--card,#fff\)/.test(html));
+  ok('v38.1: index dark-mode scanner fixes and brand contrast', /html\[data-theme="dark"\] #sc-fs-table-body td\{color:var\(--ink\)!important;\}/.test(idx) && /\.clinical-brand em \{ color:#c24e00;/.test(idx));
+}
+
 module.exports = { cases };
 if (require.main === module) {
   const f = cases.filter(c => !c.ok);

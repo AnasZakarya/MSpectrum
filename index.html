@@ -879,7 +879,8 @@ html[data-theme="dark"] .cite-box { background: #1e2636; border-color: var(--rul
   box-shadow: var(--shadow-sm);
 }
 .clinical-brand { font-size: 18px; font-weight: 700; color: var(--ink); text-align: center; }
-.clinical-brand em { color:#e65c00; font-style: normal; }
+.clinical-brand em { color:#c24e00; font-style: normal; }
+html[data-theme="dark"] .clinical-brand em { color:#e65c00; }
 .clinical-progress-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; min-width: 180px; }
 .clinical-progress-bar { width: 160px; height: 6px; background: var(--rule); border-radius: 3px; overflow: hidden; }
 @media (max-width: 600px) { .clinical-progress-wrap { min-width: 0; } .clinical-progress-bar { width: 90px; } }
@@ -2927,7 +2928,7 @@ input[type="checkbox"] {
 .sc-drop-zone:hover, .sc-drop-zone.dragover { background:#d4edda; border-color: var(--green,#2a6e2a); }
 .sc-drop-zone .sc-icon { font-size: 36px; margin-bottom: 8px; }
 .sc-drop-zone .sc-label { font-size: 13px; color: var(--green,#2a6e2a); font-weight: 600; }
-.sc-drop-zone .sc-sub   { font-size: 11px; color:#888888; margin-top: 4px; }
+.sc-drop-zone .sc-sub   { font-size: 11px; color:#5f6573; margin-top: 4px; }
 
 
 /* Processing bar */
@@ -3077,11 +3078,17 @@ input[type="checkbox"] {
 .sc-slot.filled{border-style:solid;border-color:#2e7d32;background:#f4fbf4;}
 .sc-slot-num{font-weight:800;font-size:14px;color:#1b5e20;}
 .sc-slot-desc{font-size:11px;color:#5a6b5a;margin-top:2px;}
+/* v38.1 dark-mode contrast fixes in the Sheet Scanner (axe WCAG 2 AA) */
+html[data-theme="dark"] .sc-slot-desc{color:var(--ink-faint);}
+html[data-theme="dark"] span[style*="color:#b75300"]{color:#e6975a!important;}
+html[data-theme="dark"] .sc-sheet-wrap span[style*="color:#64748b"]{color:var(--ink-faint)!important;}
+html[data-theme="dark"] button[onclick="scExportSheet()"]{color:#0f1420!important;}
+html[data-theme="dark"] #sc-fs-table-body td{color:var(--ink)!important;}
 .sc-slot-thumb{display:none;max-width:100%;max-height:150px;margin:10px auto 6px;border-radius:6px;border:1px solid #cbd5c1;}
 .sc-slot.filled .sc-slot-thumb{display:block;}
 .sc-slot-cta{font-size:12px;color:#2a6e2a;margin-top:10px;font-weight:600;}
 .sc-slot-status{font-size:11px;color:#888888;margin-top:4px;}
-.sc-or{text-align:center;font-size:12px;color:#999999;margin:10px 0 6px;text-transform:uppercase;letter-spacing:1px;}
+.sc-or{text-align:center;font-size:12px;color:#5f6573;margin:10px 0 6px;text-transform:uppercase;letter-spacing:1px;}
 .sc-process-row{margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
 .sc-process-hint{font-size:12px;color:#666666;}
 .sc-align-overlay{display:none;position:fixed;inset:0;z-index:9999;background:rgba(15,23,25,.82);align-items:center;justify-content:center;padding:16px;}
@@ -10252,7 +10259,7 @@ function buildFlatRecord() {
     // v37 addition (appended)
     during_relapse: (g("pt_relapse_exam") === true || g("pt_relapse_exam") === "true") ? 1 : 0,
     // Metadata
-    tool_version: "MSpectrum-v38",
+    tool_version: "MSpectrum-v38.1",
     export_timestamp: new Date().toISOString(),
     engine_version: ENGINE_VERSION,
     edss_source: EDSS_SOURCE,

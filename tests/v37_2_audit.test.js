@@ -240,7 +240,7 @@ ok('Strober 2022 reliable change values', JSON.stringify(A.SDMT_RCI) === JSON.st
   ok('#30 Train cases name Sen 2018 Table 3 rows', /Sen 2018 Table 3, row 8/.test(idx) && !/Sen 2018, example/.test(idx));
   ok('#31 Scanner X flag keeps the grade', /Write the grade with the X/.test(idx) && !/not scored for cerebellar FS/.test(idx));
   ok('#33/#34 README: seven modes; v31 extras under AutoEDSSguide', /seven ways to use it/.test(rd) && rd.indexOf('AutoEDSSguide extras (v31)') < rd.indexOf('## MS Score Hub'));
-  ok('#35/#36 LICENSES: version 37.2 or later; Enright 1998 in the 6MWT row', /version (37\.2|38\.0)/.test(lic) && /6MWT % predicted: Enright PL, Sherrill DL/.test(lic));
+  ok('#35/#36 LICENSES: version 37.2 or later; Enright 1998 in the 6MWT row', /version (37\.2|38\.[0-9])/.test(lic) && /6MWT % predicted: Enright PL, Sherrill DL/.test(lic));
   const H = G('promisHMcsv');
   ok('PROMIS HealthMeasures upload file: header and row', H && H([{ pin: 'A1', resp: [5, 5, 5, 5, 1, 1, 2, 2, 1, 1, 1, 1, 2, 1, 2, 2, 2, 2, 2, 1, 5, 5, 5, 5, 1, 1, 1, null] }]) === 'PIN,Assmnt,pfa11,pfa21,pfa23,pfa53,edanx01,edanx40,edanx41,edanx53,eddep04,eddep06,eddep29,eddep41,hi7,an3,fatexp41,fatexp40,sleep109,sleep116,sleep20,sleep44,srpper11_caps,srpper18_caps,srpper23_caps,srpper46_caps,painin9,painin22,painin31,painin34\r\nA1,1,5,5,5,5,1,1,2,2,1,1,1,1,2,1,2,2,2,2,2,1,5,5,5,5,1,1,1,\r\n');
 }
