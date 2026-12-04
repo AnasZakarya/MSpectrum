@@ -32,8 +32,9 @@ when you change any FS rule.
 - **v37.test.js**: the v37 engine changes (Romberg 3, Sensory FS 5 with trunk, severe monoparesis FS 3 with marked hemiparesis kept at 4), the worked examples from Fouad 2023 and the MOD II workshop that agree with the standardized rules, the "Exam during a relapse" field, the "No entries" notes, the Kurtzke attribution on results and exports, the Wayne State University copyright line, the norm-source labels and the licence wording.
 - **fs_parity_check.py**: `python3 tests/fs_parity_check.py [n]` feeds dense random inputs straight into the Pyramidal, Sensory, Cerebellar, Brainstem and Ambulation functions of both engines (3,000 cases each in `node tests/run.js`).
 
-## v37.2 and v38 checks
+## v37.2, v38 and v39 checks
 
 - **v37_2_audit.test.js**: lookup tables and worked examples checked against the source papers (Parmenter 2010, Strober 2020/2022, Fellows 2020, ARMSS/MSSS, P-MSSS, RAND-36, MSQOL-54) and the v37.2 text-sweep fixes.
 - **v37_2_engine_monotone.test.js**: the EDSS engine never goes down when a single input gets worse.
 - **v38_newtools.test.js**: the v38 tools. Hauser Ambulation Index (every grade and the 10 s / 20 s boundaries, Hauser 1983 Appendix 2); MAGNIMS score (full truth table; Sormani 2016 risks and Kunchok 2021 hazard ratios in the output); sNfL Z-score band (shape, 12 spot cells and the checksum of all 288 values of Benkert 2022 Supplementary Table 3, the paper's worked example, nearest-row rules, range limits, plasma conversion, converter); composite CDP (more than 20% for T25FW and 9-HPT, EDSS-only output unchanged); tool count 46 in the hub and on the home page.
+- **v39_home.test.js**: the v39 home page. The moving hero aura is gone; one fixed colour wash sits behind the landing page (light and dark); the hero fills the first screen; the axon canvas fades at the bottom; three section dividers before Explore, How it works and About, hidden from screen readers and in print; install hint at 12 px, dismissal for 30 days, never shown once installed, Safari how-to text built with text nodes; axon pulses kept, still with reduced motion and paused off screen; version v39.

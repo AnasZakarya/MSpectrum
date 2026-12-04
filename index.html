@@ -216,12 +216,12 @@ html[data-theme="dark"] .toast-item{background:var(--paper);color:var(--ink);bor
   border:1px solid var(--accent-soft);
   border-radius:999px;
   padding:4px 6px 4px 12px;
-  font-size:10.5px;color:var(--ink-soft);
+  font-size:12px;color:var(--ink-soft);
 }
-.install-pill .icons{font-size:11px;line-height:1}
-.install-pill .install-btn{background:var(--accent);color:#fff;padding:3px 10px;border-radius:999px;font-weight:600;border:none;cursor:pointer;font-size:10px;font-family:inherit;transition:background .18s ease}
+.install-pill .icons{font-size:13px;line-height:1}
+.install-pill .install-btn{background:var(--accent);color:#fff;padding:3px 10px;border-radius:999px;font-weight:600;border:none;cursor:pointer;font-size:11.5px;font-family:inherit;transition:background .18s ease}
 .install-pill .install-btn:hover{background:var(--accent-ink)}
-.install-pill .install-x{background:transparent;border:none;color:var(--ink-faint);cursor:pointer;font-size:12px;line-height:1;padding:0 4px;font-family:inherit}
+.install-pill .install-x{background:transparent;border:none;color:var(--ink-faint);cursor:pointer;font-size:14px;line-height:1;padding:0 4px;font-family:inherit}
 .install-pill .install-x:hover{color:var(--ink)}
 html[data-theme="dark"] .install-pill{background:linear-gradient(90deg,rgba(106,166,221,0.08),rgba(230,151,90,0.10));border-color:var(--rule)}
 
@@ -3161,7 +3161,7 @@ html[data-theme="dark"] #sc-fs-table-body td{color:var(--ink)!important;}
 .report-link-banner a:hover{background:#fbe7d4}
 .way-card.hub-card { border-color:#2a9d8f; }
 .way-card.hub-card:hover { border-color:#1f7d72; box-shadow: 0 4px 14px rgba(42,157,143,0.14); }
-.way-card.hub-card .way-cta { color:#2a9d8f; }
+.way-card.hub-card .way-cta { color:#1e756b; }
 .way-card.checker-card { border-color:#7b3fa0; background: linear-gradient(180deg, #ffffff 0%, #faf6fc 100%); }
 .way-card.checker-card:hover { border-color:#5f2f80; box-shadow: 0 4px 14px rgba(123, 63, 160, 0.14); }
 .way-card.checker-card .way-cta { color:#7b3fa0; }
@@ -3649,20 +3649,31 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
 }
 body.scrolled-past-hero .hero-scroll-hint{opacity:0;pointer-events:none}
 
-.hero-wrap::before {
-  content: ""; position: absolute; inset: -10%; z-index: 0; pointer-events: none;
+/* v39: one fixed colour wash behind the whole landing page (no animation), so the colour never stops at the hero edge */
+#landing.active { position: relative; isolation: isolate; }
+#landing.active::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(farthest-side at 12% 22%, rgba(42,120,170,.28), rgba(42,120,170,0) 68%),
-    radial-gradient(farthest-side at 90% 84%, rgba(200,110,40,.24), rgba(200,110,40,0) 68%),
-    radial-gradient(farthest-side at 50% 60%, rgba(123,63,160,.10), rgba(123,63,160,0) 55%);
-  background-repeat: no-repeat;
-  animation: heroAura 24s ease-in-out infinite alternate;
+    radial-gradient(60vmax 50vmax at 8% 12%, rgba(42,120,170,.20), rgba(42,120,170,0) 70%),
+    radial-gradient(55vmax 45vmax at 95% 90%, rgba(200,110,40,.16), rgba(200,110,40,0) 70%),
+    radial-gradient(45vmax 40vmax at 55% 55%, rgba(123,63,160,.07), rgba(123,63,160,0) 70%),
+    radial-gradient(rgba(30,74,110,0.09) 1px, transparent 1px) 0 0/22px 22px,
+    var(--bg);
 }
-.hero-wrap::after {
-  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background: radial-gradient(ellipse 84% 92% at 50% 50%, rgba(250,248,243,0) 64%, var(--bg) 100%);
-}
-@keyframes heroAura { from { transform: translate(0, 0) scale(1); } to { transform: translate(3.5%, 2.5%) scale(1.06); } }
+/* v39: the hero fills the first screen on every size */
+.hero-wrap { min-height: calc(100vh - 76px); min-height: calc(100svh - 76px); display: flex; align-items: center; justify-content: center; }
+.hero-wrap .hero { padding-top: 48px; padding-bottom: 48px; }
+/* v39: axon lines fade out at the bottom instead of stopping at a hard edge */
+#hero-canvas { -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent); mask-image: linear-gradient(to bottom, #000 65%, transparent); }
+/* v39: section divider, two fading lines with the ribbon mark */
+.sec-div { display: flex; align-items: center; justify-content: center; gap: 16px; max-width: 1100px; margin: 12px auto; padding: 0 24px; }
+.sec-div i { display: block; width: 200px; height: 2px; border-radius: 2px; opacity: .85; }
+.sec-div i:first-child { background: linear-gradient(90deg, transparent, var(--accent) 40%, #2a9d8f); }
+.sec-div i:last-child { background: linear-gradient(90deg, #7b3fa0, var(--hl) 60%, transparent); }
+.sec-div img { width: 30px; height: 32px; display: block; }
+@media (max-width: 560px) { .sec-div i { width: 110px; } .sec-div img { width: 24px; height: 26px; } }
+#landing .section-block { padding-top: 48px; padding-bottom: 48px; }
+@media print { #landing.active::before, .sec-div { display: none !important; } }
 
 .tab-progress { height: 3px; background: var(--rule); }
 .tab-progress b { display: block; height: 100%; width: var(--w, 0%); background: linear-gradient(90deg, var(--accent), #2a9d8f); transition: width .5s cubic-bezier(.2,.7,.2,1); }
@@ -3674,9 +3685,21 @@ body.scrolled-past-hero .hero-scroll-hint{opacity:0;pointer-events:none}
 
 html[data-theme="dark"] .edss-readout[data-band] { background: color-mix(in srgb, var(--band) 24%, #1a2130) !important; background-image: none !important; border-color: color-mix(in srgb, var(--band) 55%, #2a3446) !important; }
 html[data-theme="dark"] .edss-scale i { border-color: #1a2130; }
-html[data-theme="dark"] .hero-wrap::before { background:
-    radial-gradient(farthest-side at 12% 22%, rgba(90,160,220,.16), rgba(90,160,220,0) 62%),
-    radial-gradient(farthest-side at 90% 84%, rgba(235,150,80,.15), rgba(235,150,80,0) 62%); }
+html[data-theme="dark"] #landing.active::before { background:
+    radial-gradient(60vmax 50vmax at 8% 12%, rgba(90,160,220,.13), rgba(90,160,220,0) 70%),
+    radial-gradient(55vmax 45vmax at 95% 90%, rgba(235,150,80,.11), rgba(235,150,80,0) 70%),
+    radial-gradient(rgba(106,166,221,0.05) 1px, transparent 1px) 0 0/22px 22px,
+    var(--bg); }
+html[data-theme="dark"] .sec-div i { opacity: 1; }
+html[data-theme="dark"] .sec-div img { filter: brightness(1.35); }
+/* v39: dark-mode buttons readable (axe: white on #6aa6dd was 2.6:1; Learn More was light text on white) */
+html[data-theme="dark"] .btn-cta, html[data-theme="dark"] .btn-cta:hover { color: #0f1420; }
+html[data-theme="dark"] .btn-cta.secondary { background: #1e2636; color: var(--accent-ink); border-color: var(--rule-strong); }
+html[data-theme="dark"] .btn-cta.secondary:hover { background: #2a3446; color: var(--accent-ink); }
+/* v39: home-card badges readable in dark mode (white on light badge colours was below 4.5:1) */
+html[data-theme="dark"] .way-card:not(.checker-card) .badge { color: #0f1420 !important; }
+html[data-theme="dark"] .way-card.hub-card .badge { background: #2a9d8f !important; }
+html[data-theme="dark"] .way-card.hub-card .way-cta { color: #5cc4b6; }
 html[data-theme="dark"] .tab-progress { background: #2a3446; }
 @media print { .app-header::after, .tab-progress, .edss-scale { display: none !important; } }
 
@@ -3782,8 +3805,8 @@ details.card-optional .card-optional-body { margin-top: 12px; }
     </div>
     <div class="install-pill-wrap no-print" id="install-pill-wrap" style="display:none">
       <div class="install-pill">
-        <span class="icons">💻📱</span>
-        <span>Install MSpectrum on your device</span>
+        <span class="icons" id="install-pill-icons">💻📱</span>
+        <span id="install-pill-text">Install MSpectrum on your device</span>
         <button class="install-btn" id="install-pill-btn" type="button">Install</button>
         <button class="install-x" id="install-pill-x" type="button" aria-label="Dismiss">×</button>
       </div>
@@ -3793,6 +3816,7 @@ details.card-optional .card-optional-body { margin-top: 12px; }
   </div>
   </div><!-- /hero-wrap -->
 
+  <div class="sec-div" aria-hidden="true"><i></i><img src="mspectrum-logo.svg" alt="" width="30" height="32"><i></i></div>
   <div class="section-block" id="explore">
     <h2>Explore MSpectrum</h2>
     <div class="section-rule"></div>
@@ -3807,7 +3831,7 @@ details.card-optional .card-optional-body { margin-top: 12px; }
           <span class="way-cta">Open AutoEDSSguide →</span>
         </button>
         <a class="way-card hub-card" href="scores.html" style="text-decoration:none;" aria-label="Open MS Score Hub">
-          <span class="badge" style="background:#2a9d8f;color:white;">46 tools</span>
+          <span class="badge" style="background:#1e756b;color:white;">46 tools</span>
           <h3>📊 MS Score Hub</h3>
           <div class="way-sub">SDMT · BICAMS · PDDS · MFIS · PHQ-9 · GAD-7 · MSWS-12 · MSIS-29 · MSQOL-54 · PROMIS-29 · T25FW · 9-HPT · TUG · 2MWT · SymptoMScreen · MSQLI scales · RAND-36 · SCI · MS severity · and more</div>
           <p>Calculators and questionnaires for cognition, fatigue, mood, symptoms, vision, walking, quality of life and disease activity - each with plain-language interpretation and published norms or cut-offs where they exist.</p>
@@ -3910,6 +3934,7 @@ details.card-optional .card-optional-body { margin-top: 12px; }
     </div><!-- /edss-modes -->
   </div>
 
+  <div class="sec-div" aria-hidden="true"><i></i><img src="mspectrum-logo.svg" alt="" width="30" height="32"><i></i></div>
   <div class="section-block" id="features">
     <h2>How it works</h2>
     <div class="section-rule"></div>
@@ -3962,6 +3987,7 @@ details.card-optional .card-optional-body { margin-top: 12px; }
     </div>
   </div>
 
+  <div class="sec-div" aria-hidden="true"><i></i><img src="mspectrum-logo.svg" alt="" width="30" height="32"><i></i></div>
   <div class="section-block about-block" id="about-mspectrum">
     <h2>About MSpectrum</h2>
     <div class="section-rule"></div>
@@ -8338,15 +8364,31 @@ function backToEdssModes() {
     t++;
   }
 
+  // Pulses run only while the hero is on screen. With "reduce motion" set in the
+  // operating system, the axons are drawn once and stay still.
+  const still = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  let onScreen = true;
   function tick() { draw(); raf = requestAnimationFrame(tick); }
-  function start() { if (!raf) { resize(); tick(); } }
+  function start() {
+    if (still) { resize(); draw(); return; }
+    if (!raf && onScreen) { resize(); tick(); }
+  }
   function stop()  { if (raf)  { cancelAnimationFrame(raf); raf = null; } }
 
   const landing = document.getElementById("landing");
   new MutationObserver(() => landing.classList.contains("active") ? start() : stop())
     .observe(landing, { attributes: true, attributeFilter: ["class"] });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => {
+      onScreen = entries[0].isIntersecting;
+      if (onScreen && landing.classList.contains("active")) start(); else stop();
+    }).observe(canvas.parentElement);
+  }
   if (landing.classList.contains("active")) start();
-  window.addEventListener("resize", () => { if (raf) resize(); });
+  window.addEventListener("resize", () => {
+    if (raf) resize();
+    else if (still && landing.classList.contains("active")) { resize(); draw(); }
+  });
 })();
 // ── END Hero animation ──────────────────────────────────────
 
@@ -10259,7 +10301,7 @@ function buildFlatRecord() {
     // v37 addition (appended)
     during_relapse: (g("pt_relapse_exam") === true || g("pt_relapse_exam") === "true") ? 1 : 0,
     // Metadata
-    tool_version: "MSpectrum-v38.1",
+    tool_version: "MSpectrum-v39",
     export_timestamp: new Date().toISOString(),
     engine_version: ENGINE_VERSION,
     edss_source: EDSS_SOURCE,
@@ -12088,21 +12130,51 @@ window.scExtractAllZones = async function(){
 </script>
 
 <script>
-// #6 Install pill (PWA)
+// #6 Install pill (PWA). Chrome and Edge fire beforeinstallprompt; Safari never does,
+// so Safari (Mac 17+ and iPhone/iPad) gets a one-line how-to instead. A dismissal lasts 30 days.
 (function(){
+  var KEY = 'mspectrum-install-dismissed', DAYS30 = 30*24*60*60*1000;
   var deferredPrompt = null;
+  function dismissedRecently(){
+    var v = null;
+    try { v = localStorage.getItem(KEY); } catch(_) { return false; }
+    var t = Number(v);
+    return !!v && t > 0 && (Date.now() - t) < DAYS30;
+  }
+  function installed(){
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  }
+  function show(){
+    var wrap = document.getElementById('install-pill-wrap');
+    if (wrap && !dismissedRecently() && !installed()) wrap.style.display = 'block';
+  }
+  function safariHint(){
+    var ua = navigator.userAgent || '';
+    var ios = /iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    if (ios) return { icon: '📱', pre: 'Install MSpectrum: tap ', how: 'Share › Add to Home Screen' };
+    var safari = /Safari\//.test(ua) && /Version\/(\d+)/.test(ua) && !/Chrome|Chromium|CriOS|FxiOS|EdgiOS|Edg\/|OPR\/|Android/.test(ua);
+    var ver = parseInt((ua.match(/Version\/(\d+)/) || [])[1] || '0', 10);
+    if (safari && /Macintosh/.test(ua) && ver >= 17) return { icon: '💻', pre: 'Install MSpectrum: in Safari choose ', how: 'File › Add to Dock' };
+    return null;
+  }
   window.addEventListener('beforeinstallprompt', function(e){
     e.preventDefault();
     deferredPrompt = e;
-    var wrap = document.getElementById('install-pill-wrap');
-    var dismissed = false;
-    try { dismissed = !!localStorage.getItem('mspectrum-install-dismissed'); } catch(_) {}
-    if(wrap && !dismissed){ wrap.style.display='block'; }
+    show();
   });
   document.addEventListener('DOMContentLoaded', function(){
     var btn = document.getElementById('install-pill-btn');
     var x = document.getElementById('install-pill-x');
     var wrap = document.getElementById('install-pill-wrap');
+    var hint = safariHint();
+    if (hint && !deferredPrompt) {
+      var txt = document.getElementById('install-pill-text');
+      var ic = document.getElementById('install-pill-icons');
+      if (txt) { txt.textContent = hint.pre; var b = document.createElement('b'); b.textContent = hint.how; txt.appendChild(b); }
+      if (ic) ic.textContent = hint.icon;
+      if (btn) btn.style.display = 'none';
+      show();
+    }
     if(btn){
       btn.addEventListener('click', async function(){
         if(deferredPrompt){
@@ -12117,7 +12189,7 @@ window.scExtractAllZones = async function(){
     if(x){
       x.addEventListener('click', function(){
         if(wrap) wrap.style.display='none';
-        try { localStorage.setItem('mspectrum-install-dismissed', String(Date.now())); } catch(_){}
+        try { localStorage.setItem(KEY, String(Date.now())); } catch(_){}
       });
     }
   });

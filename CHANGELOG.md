@@ -1,5 +1,14 @@
 # Changelog
 
+## v39 (2026-12-03): home page look and install hint
+
+No score or wording changes in any tool.
+
+- **Colour wash:** the home page colour no longer stops at the bottom of the top section. One fixed wash (blue top left, orange bottom right) sits behind the whole page, light and dark, with no animation (the moving hero "aura" is gone).
+- **Top section:** now fills the first screen on every screen size, with the content centred. The axon lines and their moving pulses stay; the lines fade out at the bottom instead of ending at a hard edge. The pulses pause when the top section is scrolled out of view, and stay still for people who set "reduce motion" on their device.
+- **Section dividers:** two short fading lines with the ribbon mark between the top section, "Explore MSpectrum", "How it works" and "About MSpectrum".
+- **Install hint:** Safari never offers the browser install prompt, so Safari now shows a one-line how-to (Mac, Safari 17 or later: File › Add to Dock; iPhone and iPad: Share › Add to Home Screen). Chrome and Edge keep the Install button. Closing the hint now hides it for 30 days instead of for good, and it never shows once MSpectrum is installed. The hint text is slightly larger (12 px).
+
 ## v38.1 (2026-12-01): accessibility pass
 
 No score, wording or layout changes. Checked with axe-core (WCAG 2 A/AA) on every Score Hub tool, every AutoEDSSguide view and every Criteria Checker step, in light and dark mode: no failures left.

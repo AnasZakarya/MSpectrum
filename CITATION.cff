@@ -9,7 +9,7 @@ authors:
     affiliation: "Wayne State University, Department of Neurology"
     email: nour.anas@wayne.edu
 year: 2026
-version: "38.1"
-date-released: "2026-12-01"
+version: "39"
+date-released: "2026-12-03"
 url: "https://github.com/AnasZakarya/MSpectrum"
 # doi: "ADD_AFTER_ZENODO_RELEASE"
