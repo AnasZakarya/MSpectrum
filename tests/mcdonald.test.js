@@ -63,6 +63,12 @@ if (load.ok && typeof calculateDiagnosis === 'function') {
   caut('M3: RIS age 40 + hypertension, brain-only + DIT', { ...ris, age: '40', vasc_hypertension: true, dis_pv: true, dis_jc: true, dit_new_t2: true }, '2024 McDonald criteria met (RIS-onset)', true, /vascular risk factors/);
   caut('M3: RIS age 55, cord lesion + DIT', { ...ris, age: '55', dis_pv: true, dis_sc: true, dit_new_t2: true }, '2024 McDonald criteria met (RIS-onset)', false);
   caut('M3: RIS age 55, not met (DIS only)', { ...ris, age: '55', dis_pv: true, dis_jc: true }, 'Radiologically Isolated Syndrome (RIS)', false);
+  // M4 (2024 Panel 5; NMSS RIS algorithm footnote 4): an earlier relapse is not DIT in RIS.
+  const m4 = is('M4: RIS + earlier relapse only is not DIT', { ...ris, dis_pv: true, dis_jc: true, dit_historical: true }, 'Radiologically Isolated Syndrome (RIS)');
+  results.push({ name: 'M4: RIS + earlier relapse tells the user to re-run as relapsing-onset', ok: /re-run as relapsing-onset/.test(m4.steps) && /not counted as dissemination in time/.test(m4.basis), info: m4.steps.slice(0, 80) });
+  is('M4: RIS + new T2 still met', { ...ris, dis_pv: true, dis_jc: true, dit_new_t2: true }, '2024 McDonald criteria met (RIS-onset)');
+  is('M4: relapsing 1 attack + earlier relapse + 2 regions still met', { ...rel, dis_pv: true, dis_jc: true, dit_historical: true }, '2024 McDonald criteria met');
+  is('M4: progressive 2 regions + earlier relapse still met', { ...prog, dis_pv: true, dis_jc: true, dit_historical: true }, '2024 McDonald criteria met');
   const cord = is('progressive: 2 cord lesions alone = possible MS', { ...prog, dis_sc: true, dis_sc_2plus: true }, 'Possible Multiple Sclerosis');
   results.push({ name: 'progressive: 2 cord lesions alone is reported as DIS met, not as a single region', ok: /DIS met/.test(cord.basis) && !/not yet met/.test(cord.basis) && !/2 spinal cord lesions/.test(cord.complete), info: cord.basis.slice(0, 90) });
 }

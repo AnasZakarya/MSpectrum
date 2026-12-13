@@ -1383,7 +1383,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
                 <label for="dit_simul">Enhancing and non-enhancing lesions together on the same scan (a single enhancing lesion alone does not satisfy DIT)</label>
               </div>
 
-              <div class="x-checkbox-row">
+              <div class="x-checkbox-row" id="dit-historical-row">
                 <input type="checkbox" id="dit_historical">
                 <label for="dit_historical">A documented earlier clinical relapse involving a different CNS site</label>
               </div>
@@ -2001,6 +2001,9 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
       document.getElementById('clinical-shortcut-callout').style.display = 'none';
 
       // Clean up course-dependent subgroups so no stale state leaks into the engine
+      // An earlier relapse is not offered in the RIS pathway (RIS has no attacks by definition).
+      document.getElementById('dit-historical-row').style.display = (course === 'ris') ? 'none' : '';
+      if (course === 'ris') document.getElementById('dit_historical').checked = false;
       document.getElementById('dis_sc_2plus').checked = false;
       document.getElementById('sc-prog-subgroup').style.display = 'none';
     });
@@ -2112,6 +2115,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
       document.getElementById('sc-prog-subgroup').style.display = 'none';
       document.getElementById('optic-nerve-tests-subgroup').style.display = 'none';
       document.getElementById('clinical-shortcut-callout').style.display = 'none';
+      document.getElementById('dit-historical-row').style.display = '';
 
       activeSteps = getActiveSteps();
       updateStepVisibilities();
@@ -2261,7 +2265,11 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
       // (a second attack at a different time is dissemination in time by definition).
       const newT2 = hasMri && document.getElementById('dit_new_t2').checked;
       const gdPlus = hasMri && document.getElementById('dit_gd_plus').checked;
-      const historical = hasMri && document.getElementById('dit_historical').checked;
+      // An earlier clinical relapse is DIT in the relapsing and progressive arms (Figure 3 footnote).
+      // It is never DIT in the RIS arm: RIS is defined by the absence of attacks, and there DIT is
+      // a new T2 or gadolinium-enhancing lesion only.
+      const historicalTicked = hasMri && document.getElementById('dit_historical').checked;
+      const historical = historicalTicked && course !== 'ris';
       const simulEnh = hasMri && document.getElementById('dit_simul').checked;
       const clinicalDit = (course === 'relapsing') && attacks >= 2;
       const isDitMet = newT2 || gdPlus || historical || simulEnh || clinicalDit;
@@ -2320,6 +2328,10 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
         }
         const hasDis = disCount >= 2;
         const hasAdd = isDitMet || csfPositive || cvs;
+        if (historicalTicked) {
+          basis.push("A documented earlier clinical relapse was entered. It is not counted as dissemination in time here: RIS is defined by the absence of clinical attacks.");
+          nextSteps.push("A documented relapse means this is not RIS; re-run as relapsing-onset.");
+        }
 
         if (hasDis && hasAdd) {
           status = "2024 McDonald criteria met (RIS-onset)";
