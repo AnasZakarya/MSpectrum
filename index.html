@@ -3324,6 +3324,15 @@ details.card-optional[open] > summary .card-title::before { content: "\25BE"; }
 details.card-optional .card-optional-sub { font-size: 12px; color: var(--ink-faint); }
 details.card-optional .card-optional-body { margin-top: 12px; }
 @media print { details.card-optional { display: block; } details.card-optional > summary { display: none; } details.card-optional .card-optional-body { display: block; } }
+
+/* ============================================================
+   Design refinement (2026-12): shared tokens and components.
+   Rules below restate the page's components on the shared tokens.
+============================================================ */
+/* Icons: one inline stroke set (16px, 1.5 stroke, currentColor), used only where it helps recognition. */
+.ico { flex: none; vertical-align: -3px; }
+button > .ico:not(:only-child), a > .ico:not(:only-child) { margin-right: 6px; }
+.qc-option-icon:empty, .incon-icon:empty, #install-pill-icons:empty { display: none; }
 </style>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -3333,9 +3342,8 @@ details.card-optional .card-optional-body { margin-top: 12px; }
 <body>
 <!-- Privacy banner (first visit) -->
 <div class="privacy-banner" id="privacy-banner">
-  <span class="privacy-icon">🔒</span>
   <span><b>Your data never leaves your device.</b> Nothing is uploaded.</span>
-  <button id="privacy-dismiss" aria-label="Got it, dismiss">Got it &#10005;</button>
+  <button id="privacy-dismiss" aria-label="Got it, dismiss">Got it</button>
 </div>
 
 <!-- ========================================================== -->
@@ -3357,18 +3365,18 @@ details.card-optional .card-optional-body { margin-top: 12px; }
     <h1><span class="hl" id="hero-edss-hl">MS</span>pectrum</h1>
     <p class="tagline">One place for the numbers that describe MS: the full EDSS, the scores around it, a patient-friendly report, and the 2024 McDonald criteria. Free, in your browser, nothing uploaded.</p>
     <div class="hero-cta">
-      <button class="btn-cta" id="hero-start-btn" aria-label="Get started">Get started ↓</button>
-      <a class="btn-cta secondary" href="#features" aria-label="Learn More">Learn More ↓</a>
+      <button class="btn-cta" id="hero-start-btn" aria-label="Get started">Get started</button>
+      <a class="btn-cta secondary" href="#features" aria-label="Learn More">Learn more</a>
     </div>
     <div class="install-pill-wrap no-print" id="install-pill-wrap" style="display:none">
       <div class="install-pill">
-        <span class="icons" id="install-pill-icons">💻📱</span>
+        <span class="icons" id="install-pill-icons"></span>
         <span id="install-pill-text">Install MSpectrum on your device</span>
         <button class="install-btn" id="install-pill-btn" type="button">Install</button>
         <button class="install-x" id="install-pill-x" type="button" aria-label="Dismiss">×</button>
       </div>
     </div>
-    <div class="privacy-tag">🔒 Private &amp; browser-based - your data never leaves your device. Any identifiers you enter stay on this device only; prefer a non-identifying code where you can.</div>
+    <div class="privacy-tag">Private &amp; browser-based - your data never leaves your device. Any identifiers you enter stay on this device only; prefer a non-identifying code where you can.</div>
     <button type="button" class="hero-scroll-hint no-print" aria-label="Scroll to see tools" onclick="var t=document.getElementById('explore')||document.getElementById('features');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});">⌄</button>
   </div>
   </div><!-- /hero-wrap -->
@@ -3381,43 +3389,43 @@ details.card-optional .card-optional-body { margin-top: 12px; }
       <div class="ways-grid ways-grid-2">
         <button type="button" class="way-card recommended" id="open-edss-hub" aria-label="Open AutoEDSSguide">
           <span class="badge">EDSS</span>
-          <h3>🧠 AutoEDSSguide</h3>
+          <h3>AutoEDSSguide</h3>
           <div class="way-sub">EDSS assessment · 7 modes</div>
           <p>Full EDSS exam scored in real time with Kurtzke&rsquo;s EDSS and the standardized rules published in the literature, a print-ready EDSS record and OCR scanner, plus a fast Clinical mode (sEDSS), an EDSS Calculator for FS grades you already have, a patient Quick Check (SRDSS + PDDS) and a Train mode for raters.</p>
-          <span class="way-cta">Open AutoEDSSguide →</span>
+          <span class="way-cta">Open AutoEDSSguide</span>
         </button>
         <a class="way-card hub-card" href="scores.html" style="text-decoration:none;" aria-label="Open MS Score Hub">
           <span class="badge" style="background:#1e756b;color:white;">46 tools</span>
-          <h3>📊 MS Score Hub</h3>
+          <h3>MS Score Hub</h3>
           <div class="way-sub">SDMT · BICAMS · PDDS · MFIS · PHQ-9 · GAD-7 · MSWS-12 · MSIS-29 · MSQOL-54 · PROMIS-29 · T25FW · 9-HPT · TUG · 2MWT · SymptoMScreen · MSQLI scales · RAND-36 · SCI · MS severity · and more</div>
           <p>Calculators and questionnaires for cognition, fatigue, mood, symptoms, vision, walking, quality of life and disease activity - each with plain-language interpretation and published norms or cut-offs where they exist.</p>
-          <span class="way-cta">Open Score Hub →</span>
+          <span class="way-cta">Open Score Hub</span>
         </a>
         <a class="way-card checker-card" href="mcdonald.html" style="text-decoration:none;" aria-label="Open MS Criteria Checker">
           <span class="badge" style="background:#7b3fa0;color:white;">McDonald 2024</span>
-          <h3>🔎 MS Criteria Checker</h3>
+          <h3>MS Criteria Checker</h3>
           <div class="way-sub">MS diagnosis · relapsing · progressive · RIS</div>
           <p>Applies the 2024 McDonald criteria step by step - DIS across five regions, DIT, CSF (OCB / k-FLC) and susceptibility markers (CVS, PRL) - with older-onset and mimic safeguards, and a printable summary.</p>
-          <span class="way-cta">Open Criteria Checker →</span>
+          <span class="way-cta">Open Criteria Checker</span>
         </a>
         <a class="way-card patient-card" href="scores.html#report" style="text-decoration:none;" aria-label="Open Check my MS">
           <span class="badge badge-patient">For patients</span>
-          <h3>📝 Check my MS</h3>
-          <div class="way-sub">Guided self-report → one report</div>
+          <h3>Check my MS</h3>
+          <div class="way-sub">Guided self-report, one report</div>
           <p>Answer a few short questionnaires (disability, walking, fatigue, mood, quality of life) and get one plain-language summary of how MS affects you - with what to discuss with your care team.</p>
-          <span class="way-cta">Open Check my MS →</span>
+          <span class="way-cta">Open Check my MS</span>
         </a>
       </div>
     </div>
     <div id="edss-modes" style="display:none;">
     <button type="button" class="back-to-explore" id="back-to-explore">← Back to MSpectrum</button>
     <div class="tool-hero">
-      <div class="tool-hero-frame"><h3><span class="tool-hero-icon">🧠</span>AutoEDSSguide</h3></div>
+      <div class="tool-hero-frame"><h3>AutoEDSSguide</h3></div>
       <div class="tool-hero-desc">AutoEDSSguide scores the EDSS in real time from a full standardized neurological exam, with a print-ready sheet, OCR scanner and inconsistency flags. Choose how you want to work below: a guided exam, the classic system layout, a paper-sheet scanner, a fast clinical mode, a calculator for FS grades you already have, or a plain-language self-check for people with MS.</div>
     </div>
     <div class="info-cards" role="note">
-      <div class="info-card"><div class="info-card-head"><span class="info-ico">👥</span><span class="info-title">Who can use each mode</span></div><p><b>Roadmap</b> and <b>System view</b> are for clinicians performing a full standardized EDSS exam. <b>Sheet Scanner</b> processes a completed paper form automatically. <b>Clinical EDSS</b> is the streamlined EDSS (sEDSS, Baldassari 2018), a shorter version for routine follow-up. <b>EDSS Calculator</b> takes Functional System grades you already have, plus walking, and applies the EDSS step rules. <b>Quick Check</b> is for <b>people with MS</b>: four published self-report questions that estimate an EDSS range without a clinical exam. <b>Train mode</b> lets raters practise the FS-to-EDSS step on reference cases.</p></div>
-      <div class="info-card"><div class="info-card-head"><span class="info-ico">⚡</span><span class="info-title">How it works</span></div><p>Choose a mode below. Scores update <b>automatically</b> in real time as you enter exam findings; there is no Calculate button. The Roadmap guides you step by step; System view follows the classic FS layout used on research EDSS forms. You can switch modes any time without losing your data, and "How was this scored?" shows the rule behind the number.</p></div>
+      <div class="info-card"><div class="info-card-head"><span class="info-title">Who can use each mode</span></div><p><b>Roadmap</b> and <b>System view</b> are for clinicians performing a full standardized EDSS exam. <b>Sheet Scanner</b> processes a completed paper form automatically. <b>Clinical EDSS</b> is the streamlined EDSS (sEDSS, Baldassari 2018), a shorter version for routine follow-up. <b>EDSS Calculator</b> takes Functional System grades you already have, plus walking, and applies the EDSS step rules. <b>Quick Check</b> is for <b>people with MS</b>: four published self-report questions that estimate an EDSS range without a clinical exam. <b>Train mode</b> lets raters practise the FS-to-EDSS step on reference cases.</p></div>
+      <div class="info-card"><div class="info-card-head"><span class="info-title">How it works</span></div><p>Choose a mode below. Scores update <b>automatically</b> in real time as you enter exam findings; there is no Calculate button. The Roadmap guides you step by step; System view follows the classic FS layout used on research EDSS forms. You can switch modes any time without losing your data, and "How was this scored?" shows the rule behind the number.</p></div>
     </div>
     <p class="ways-group-label" style="font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-ink);margin:20px 0 12px;border-bottom:2px solid var(--rule);padding-bottom:6px;display:block;">Full EDSS - detailed assessment</p>
     <div class="ways-grid ways-grid-3" style="margin-bottom:28px;">
@@ -3426,20 +3434,20 @@ details.card-optional .card-optional-body { margin-top: 12px; }
         <h3>Roadmap</h3>
         <div class="way-sub">Step-by-step · optimized exam order</div>
         <p>Guided exam flow designed around how you actually examine - history first, then cranial nerves, then body. Includes bedside prompts and structured questions.</p>
-        <span class="way-cta">Start Roadmap →</span>
+        <span class="way-cta">Start Roadmap</span>
       </button>
       <button type="button" class="way-card system-card" data-enter-view="system" aria-label="Start with System view">
         <h3>System view</h3>
         <div class="way-sub">Classic FS layout</div>
         <p>Seven Functional Systems in the standard order used on research and clinical-trial EDSS forms. Best for raters who prefer the traditional form or focused follow-up visits.</p>
-        <span class="way-cta">Start System →</span>
+        <span class="way-cta">Start System</span>
       </button>
       <button type="button" class="way-card scanner-card" data-enter-view="scanner" aria-label="Scan paper sheet">
         <span class="badge" style="background:#4a9a4a;color:white;">OCR</span>
         <h3>Sheet Scanner</h3>
         <div class="way-sub">Upload or photograph a paper form</div>
         <p>Upload a completed EDSS scoring sheet (PDF or photo, page by page) - fields are auto-extracted, scored, and color-coded by confidence.</p>
-        <span class="way-cta">Open Scanner →</span>
+        <span class="way-cta">Open Scanner</span>
       </button>
     </div>
     <p class="ways-group-label" style="font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-ink);margin:20px 0 12px;border-bottom:2px solid var(--rule);padding-bottom:6px;display:block;">Quick &amp; tailored</p>
@@ -3449,28 +3457,28 @@ details.card-optional .card-optional-body { margin-top: 12px; }
         <h3>Clinical EDSS</h3>
         <div class="way-sub">sEDSS · Routine follow-up</div>
         <p>The streamlined EDSS (sEDSS, Baldassari 2018) for clinic visits: fewer maneuvers, each functional system scored as its highest subscore, walking by patient report. Ambulation comes first; if the patient uses a wheelchair, scoring ends in under a minute.</p>
-        <span class="way-cta">Start Clinical →</span>
+        <span class="way-cta">Start Clinical</span>
       </button>
       <button type="button" class="way-card clinical-waycard" id="fscalc-way-btn" aria-label="Open EDSS Calculator">
         <span class="badge" style="background:#1e4fa3;color:white;">For clinicians</span>
         <h3>EDSS Calculator</h3>
         <div class="way-sub">Known FS grades + walking &middot; About 1 minute</div>
         <p>Already graded the seven Functional Systems? Choose walking and each grade from its short description; the EDSS updates as you go, with the rule behind it, what would change the step, a range when a system is not assessed, and flags for results that need a second look.</p>
-        <span class="way-cta">Open Calculator →</span>
+        <span class="way-cta">Open Calculator</span>
       </button>
       <button type="button" class="way-card train-card" data-enter-view="train" aria-label="Start Train mode">
         <span class="badge" style="background:#4a6b8a;color:white;">Learn</span>
         <h3>Train mode</h3>
         <div class="way-sub">20 reference cases · FS to EDSS</div>
         <p>Read the seven FS grades and the Ambulation Score, pick the EDSS, and compare with the engine step and the rule behind it. A self-audit for raters, not a certification.</p>
-        <span class="way-cta">Start Train mode →</span>
+        <span class="way-cta">Start Train mode</span>
       </button>
       <button type="button" class="way-card patient-card" data-enter-view="quickcheck" aria-label="Start Quick Check">
         <span class="badge badge-patient">For patients</span>
         <h3>Quick Check</h3>
         <div class="way-sub">4 questions · SRDSS + PDDS · About 1 minute</div>
         <p>Four published self-report questions for <strong>people with MS</strong>: the 3-question SRDSS gives an estimated EDSS range (3.5 or lower, 4.0 to 6.5, or 7.0 or higher), and the PDDS adds your disease step. An estimate, not a clinical examination.</p>
-        <span class="way-cta">Start Quick Check →</span>
+        <span class="way-cta">Start Quick Check</span>
       </button>
     </div>
     <div class="cta-row">
@@ -3495,47 +3503,38 @@ details.card-optional .card-optional-body { margin-top: 12px; }
     <div class="section-rule"></div>
     <div class="feature-grid">
       <div class="feature-card">
-        <div class="feature-icon">🧩</div>
         <h3>Comprehensive MS measures</h3>
         <p>The EDSS plus the scores that go with it - cognition (SDMT, BVMT-R, CVLT-II), fatigue (MFIS, FSS), mood (PHQ-9, GAD-7), symptoms and sleep (SymptoMScreen, SCI), walking (MSWS-12, T25FW, 6MWT), quality of life (MSQOL-54, RAND-36, PROMIS-29, MSIS-29), disability and severity (PDDS, ARMSS, MSSS) and disease activity (ARR, PIRA / RAW, NEDA) - all in one place.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">⚡</div>
         <h3>Automatic scoring</h3>
         <p>Totals, subscales, composites and the final score compute live as you enter findings - no manual conversion tables, recodes or weighting by hand.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">🗣️</div>
         <h3>Results in plain language</h3>
         <p>Every score is explained in everyday words and, where published norms exist, shows where the person sits versus others - so a patient understands their own result, not just a number.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">👥</div>
         <h3>For clinicians and patients</h3>
         <p>Self-report questionnaires can be completed by the patient: freely available ones show the full question text, and copyrighted ones take the answers from the official form. The full EDSS exam and performance tests are driven by the clinician.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">📤</div>
         <h3>Built for research</h3>
         <p>Export structured data - every item plus the computed score - as REDCap-ready CSV or JSON, so results drop straight into trials and registries.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">📄</div>
         <h3>Guided report &amp; summaries</h3>
         <p>A guided <strong>Check my MS</strong> pathway turns a patient’s answers into one plain-language report - flagging what to discuss with their team - to print or save as PDF, alongside a print-ready EDSS sheet.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">🔎</div>
         <h3>Diagnosis by the 2024 criteria</h3>
         <p>The MS Criteria Checker applies the 2024 McDonald criteria step by step - across relapsing, progressive and RIS onset - covering the five DIS regions, DIT, CSF and susceptibility biomarkers (CVS, PRL), with built-in mimic and older-onset safeguards.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">🔒</div>
         <h3>Private, browser-based &amp; installable</h3>
         <p>Everything runs in your browser - no account, no tracking, nothing uploaded, and no patient identifiers needed. Install it as an app on any device or operating system, and it works with or without internet after first load.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">📊</div>
         <h3>Published rules, norms &amp; checks</h3>
         <p>Every score implements a published rule, standardised into z-scores, T-scores and percentiles where norms exist (Strober, Fellows, Parmenter, ARMSS/MSSS) with each source cited. EDSS mismatches and cross-system conflicts are flagged, and missing items handled transparently.</p>
       </div>
@@ -3546,13 +3545,13 @@ details.card-optional .card-optional-body { margin-top: 12px; }
     <h2>About MSpectrum</h2>
     <div class="section-rule"></div>
     <p>MSpectrum is a free, browser-based, privacy-first hub for the outcome measures used in multiple sclerosis - the full EDSS plus cognition, fatigue, mood, walking, quality-of-life and disease-severity scores, a guided patient report, and a diagnostic checker for the 2024 McDonald criteria. Everything is computed in your browser; nothing is uploaded. Built for research (reproducible, granular scoring for trials and registries) and useful for routine clinical and educational use.</p>
-    <details class="about-toggle"><summary>🧠 AutoEDSSguide: EDSS assessment</summary>
+    <details class="about-toggle"><summary>AutoEDSSguide: EDSS assessment</summary>
       <p>Full EDSS exam, scored with Kurtzke&rsquo;s EDSS and the standardized rules published in the literature, with real-time scoring across the 7 Functional Systems + ambulation, a print-ready EDSS sheet, an OCR sheet scanner, inconsistency flags, and REDCap/CSV export. Includes a fast <strong>Clinical</strong> mode (streamlined sEDSS, for neurologists) and a plain-language <strong>Quick Check</strong> for people with MS. One shared engine, built on these published rules, drives every view.</p>
     </details>
-    <details class="about-toggle"><summary>📊 MS Score Hub: cognition, fatigue, mood, symptoms, walking &amp; quality of life</summary>
+    <details class="about-toggle"><summary>MS Score Hub: cognition, fatigue, mood, symptoms, walking &amp; quality of life</summary>
       <p>46 stateless calculators / questionnaires. Cognition: SDMT, BVMT-R, CVLT-II, PASAT-3, the BICAMS battery, PROMIS Cognitive 4a and the PDQ. Fatigue: MFIS, FSS, FSMC. Mood: PHQ-9, GAD-7, MHI-18. Symptoms and sleep: SymptoMScreen, PROMIS pain intensity, the MSQLI pain, bladder, bowel and sexual satisfaction scales, and the Sleep Condition Indicator. Vision: low-contrast letter acuity and the MSQLI vision scale (IVIS). Walking, balance and motor: MSWS-12, T25FW, 9-HPT, 6MWT, 2MWT, TUG, the Hauser Ambulation Index, ABC, FES-I and the Modified Ashworth Scale. Quality of life: MSQOL-54, RAND-36, PROMIS-29, MSIS-29 and MOS social support. Disability and activity: PDDS with P-MSSS, MS severity (ARMSS by age, MSSS by duration), annualized relapse rate, confirmed disability progression (EDSS alone or composite with T25FW and 9-HPT), PIRA / RAW across visits, NEDA, the MAGNIMS treatment-response score, the serum neurofilament light chain (sNfL) Z-score band and the MSFC composite. Each comes with an interpretation, plus published cut-offs, bands or norms (z-score &amp; percentile) where they exist. Self-report questionnaires can be filled by the patient; performance tests and composites are entered by a clinician. Nothing is stored.</p>
     </details>
-    <details class="about-toggle" id="about-disclaimer"><summary>⚖️ Disclaimer &amp; terms of use</summary>
+    <details class="about-toggle" id="about-disclaimer"><summary>Disclaimer &amp; terms of use</summary>
       <p><b>Not a diagnosis or medical advice.</b> MSpectrum computes outcome-measure scores and applies published diagnostic criteria, and explains what they mean. It supports clinical judgment but does not itself establish a diagnosis, does not recommend, start, stop or change any treatment, and is not a substitute for examination, testing, or the judgment of a qualified clinician. Using it creates no doctor-patient relationship.</p>
       <p><b>Independence and trademarks.</b> MSpectrum is not an official product of, and is not endorsed by, any university, hospital or government agency. Neurostatus and Neurostatus-EDSS are trademarks of Neurostatus-UHB AG; MSpectrum is not affiliated with or endorsed by Neurostatus-UHB AG, the National MS Society, Western Psychological Services, PAR, Pearson or any other instrument owner. MSpectrum&rsquo;s scoring follows Kurtzke&rsquo;s EDSS and standardized rules described in published papers (see References); its forms, labels and wording are its own. All outcome-measure and instrument copyrights and trademarks belong to their owners.</p>
       <p><b>What it is for.</b> It is intended for research, education, and to support - not replace - decisions made by patients and their care teams. Diagnosis, interpretation and treatment remain the responsibility of a qualified clinician who knows the individual.</p>
@@ -3563,7 +3562,7 @@ details.card-optional .card-optional-body { margin-top: 12px; }
       <p><b>Privacy &amp; your responsibility.</b> All computation is local to your browser; nothing is uploaded or transmitted, and there is no account or tracking. Nothing is saved unless you press &ldquo;Save to browser&rdquo; in AutoEDSSguide, which keeps the form only in this browser until you clear it. Prefer a non-identifying code over patient names or identifiers (PHI). Anything you do enter stays on this device only; it is never uploaded, and handling it lawfully remains your responsibility. You are responsible for using the tool in line with the privacy, data-protection and professional rules that apply to you (e.g. HIPAA, GDPR, local regulations).</p>
       <p><b>No warranty.</b> MSpectrum is provided &ldquo;as is&rdquo;, without warranty of any kind, express or implied. To the maximum extent permitted by law, the authors accept no liability for any loss or harm arising from its use. Use is at your own discretion and risk.</p>
     </details>
-    <details class="about-toggle" id="about-sources"><summary>📚 References &amp; scoring sources</summary>
+    <details class="about-toggle" id="about-sources"><summary>References &amp; scoring sources</summary>
     <p style="color:var(--ink-soft);font-size:13.5px;margin:8px 0 8px">Every score implements a published, peer-reviewed scoring rule. Primary sources, grouped by branch:</p>
     <div class="ref-list">
       <div class="ref-cat">EDSS - AutoEDSSguide</div>
@@ -3605,7 +3604,7 @@ details.card-optional .card-optional-body { margin-top: 12px; }
     </div>
     <p style="font-size:12px;color:var(--ink-faint);margin-top:8px">Proprietary instruments (BVMT-R, CVLT-II, SDMT) are scored from entered numeric results only; their stimuli and norm tables are not reproduced here.</p>
     </details>
-    <details class="about-toggle" id="cite"><summary>📌 Cite us</summary>
+    <details class="about-toggle" id="cite"><summary>Cite us</summary>
       <p>If you are a researcher and used MSpectrum for research purposes, please cite it:</p>
       <p id="cite-text" style="background:#f3f7f0;border:1px solid #d7e4cf;border-radius:8px;padding:10px 12px;font-size:13px">Nourelden A. <em>MSpectrum: a free, browser-based toolkit for multiple sclerosis outcome measures and diagnosis (AutoEDSSguide, MS Score Hub and MS Criteria Checker)</em>. 2026. Available from: https://github.com/AnasZakarya/MSpectrum.</p>
       <button type="button" class="btn-cta secondary cite-copy" onclick="(function(b){var t=document.getElementById('cite-text').textContent; var done=function(){ b.textContent='Copied'; setTimeout(function(){ b.textContent='Copy citation'; },1500); }; if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done).catch(done); } else { done(); } })(this)">Copy citation</button>
@@ -3677,7 +3676,7 @@ details.card-optional .card-optional-body { margin-top: 12px; }
           <div class="sc-slot-num">Page 1</div>
           <div class="sc-slot-desc">Visual &middot; Brainstem &middot; Pyramidal</div>
           <img class="sc-slot-thumb" id="sc-slot-thumb-0" alt="">
-          <div class="sc-slot-cta" id="sc-slot-cta-0">&#128247; Tap to add photo / image</div>
+          <div class="sc-slot-cta" id="sc-slot-cta-0">Tap to add photo / image</div>
           <div class="sc-slot-status" id="sc-slot-status-0"></div>
         </div>
         <div class="sc-slot" id="sc-slot-1">
@@ -3685,7 +3684,7 @@ details.card-optional .card-optional-body { margin-top: 12px; }
           <div class="sc-slot-num">Page 2</div>
           <div class="sc-slot-desc">Cerebellar &middot; Sensory &middot; B/B &middot; Cerebral &middot; Ambulation</div>
           <img class="sc-slot-thumb" id="sc-slot-thumb-1" alt="">
-          <div class="sc-slot-cta" id="sc-slot-cta-1">&#128247; Tap to add photo / image</div>
+          <div class="sc-slot-cta" id="sc-slot-cta-1">Tap to add photo / image</div>
           <div class="sc-slot-status" id="sc-slot-status-1"></div>
         </div>
       </div>
@@ -3694,7 +3693,6 @@ details.card-optional .card-optional-body { margin-top: 12px; }
 
       <div class="sc-input-row">
         <div class="sc-drop-zone" id="sc-drop-zone">
-          <div class="sc-icon">&#128196;</div>
           <div class="sc-label">Drop a 2-page PDF (or single image) here</div>
           <div class="sc-sub">EDSS sheet &middot; PDF or image</div>
           <input type="file" id="sc-file-input" accept=".pdf,image/*" style="display:none">
@@ -3720,9 +3718,9 @@ details.card-optional .card-optional-body { margin-top: 12px; }
           <div class="sc-corner" id="sc-corner-3"></div>
         </div>
         <div class="sc-align-actions">
-          <button class="sc-btn sc-btn-secondary" id="sc-align-auto">&#8635; Auto-detect</button>
-          <button class="sc-btn sc-btn-secondary" id="sc-align-rotate">&#8635; Rotate 90&deg;</button>
-          <button class="sc-btn sc-btn-secondary" id="sc-align-full">&#9727; Whole image</button>
+          <button class="sc-btn sc-btn-secondary" id="sc-align-auto">Auto-detect</button>
+          <button class="sc-btn sc-btn-secondary" id="sc-align-rotate">Rotate 90&deg;</button>
+          <button class="sc-btn sc-btn-secondary" id="sc-align-full">Whole image</button>
           <button class="sc-btn sc-btn-primary" id="sc-align-confirm">Use this &rarr;</button>
         </div>
       </div>
@@ -3745,12 +3743,12 @@ details.card-optional .card-optional-body { margin-top: 12px; }
 
             <!-- Uploaded image preview for Page 1 -->
             <div id="sc-img-preview-0" style="display:none;margin-bottom:12px;text-align:center;">
-              <div style="font-size:11px;font-weight:700;color:#666666;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;">📷 Uploaded Page 1 - for visual comparison</div>
+              <div style="font-size:11px;font-weight:700;color:#666666;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;">Uploaded Page 1 - for visual comparison</div>
               <img id="sc-img-0" src="" alt="Page 1" style="max-width:100%;max-height:520px;width:auto;height:auto;border:1px solid #dddddd;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.1);">
             </div>
             <!-- ================= PAGE 1 ================= -->
             <div id="sc-img-preview-1" style="display:none;margin-bottom:12px;text-align:center;">
-              <div style="font-size:11px;font-weight:700;color:#666666;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;">📷 Uploaded Page 2 - for visual comparison</div>
+              <div style="font-size:11px;font-weight:700;color:#666666;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;">Uploaded Page 2 - for visual comparison</div>
               <img id="sc-img-1" src="" alt="Page 2" style="max-width:100%;max-height:520px;width:auto;height:auto;border:1px solid #dddddd;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.1);">
             </div>
             <!-- ================= PAGE 2 ================= -->
@@ -3831,7 +3829,7 @@ details.card-optional .card-optional-body { margin-top: 12px; }
                       <div class="sc-edss-label font-sans-bold">EDSS Step</div>
                       <div class="sc-edss-relative">
                         <input type="text" class="sc-edss-value-input" id="edss-step-val" placeholder="0.0">
-                        <button class="sc-edss-reset-btn" id="edss-reset" title="Recalculate automatically" onclick="resetEDSSOverride()">&#x21bb;</button>
+                        <button class="sc-edss-reset-btn" id="edss-reset" title="Recalculate automatically" onclick="resetEDSSOverride()"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.8-4.1M2.5 2.5v3h3"/></svg></button>
                       </div>
                     </div>
                     <div class="sc-sig-box-container">
@@ -4070,8 +4068,8 @@ details.card-optional .card-optional-body { margin-top: 12px; }
       <!-- Actions -->
       <div class="sc-actions" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
         <button class="sc-btn" id="sc-verify-btn" onclick="verifyAllOCR()" style="background:#2f8f4e;color:#ffffff;border:1px solid #2f8f4e;font-weight:600;padding:8px 16px;border-radius:8px;">&#10003; Verify all fields</button>
-        <button class="sc-btn" onclick="scShowDebug()" style="background:#ffffff;color:#1e4a6e;border:1px solid #1e4a6e;font-weight:600;padding:8px 16px;border-radius:8px;">&#128269; OCR debug</button>
-        <button class="sc-btn" onclick="scReset()" style="background:#ffffff;color:#b4453a;border:1px solid #d9a7a2;font-weight:600;padding:8px 16px;border-radius:8px;">&#8635; Reset / new scan</button>
+        <button class="sc-btn" onclick="scShowDebug()" style="background:#ffffff;color:#1e4a6e;border:1px solid #1e4a6e;font-weight:600;padding:8px 16px;border-radius:8px;">OCR debug</button>
+        <button class="sc-btn" onclick="scReset()" style="background:#ffffff;color:#b4453a;border:1px solid #d9a7a2;font-weight:600;padding:8px 16px;border-radius:8px;">Reset / new scan</button>
       </div>
       <div id="sc-debug" style="display:none;margin-top:14px;border-top:2px dashed #cbd5c1;padding-top:12px;"></div>
     </div><!-- /sc-review -->
@@ -4081,8 +4079,8 @@ details.card-optional .card-optional-body { margin-top: 12px; }
       <div class="sc-sheet-wrap">
         <div style="padding:12px 20px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <span style="font-size:12px;color:#64748b;font-weight:700;">Download:</span>
-          <button onclick="scExportSheet()" class="sc-btn" style="font-size:12px;padding:6px 15px;background:var(--accent,#1e4a6e);color:#ffffff;border-color:var(--accent,#1e4a6e);font-weight:600;">🖼 EDSS record</button>
-          <button onclick="scExportTableImage()" class="sc-btn sc-btn-secondary" style="font-size:12px;padding:6px 15px;">📋 Summary table</button>
+          <button onclick="scExportSheet()" class="sc-btn" style="font-size:12px;padding:6px 15px;background:var(--accent,#1e4a6e);color:#ffffff;border-color:var(--accent,#1e4a6e);font-weight:600;">EDSS record</button>
+          <button onclick="scExportTableImage()" class="sc-btn sc-btn-secondary" style="font-size:12px;padding:6px 15px;">Summary table</button>
         </div>
         <div id="sc-tbl-readcount" style="font-size:12px;color:#475569;padding:0 20px 4px;font-weight:600;"></div>
         <div style="padding:8px 20px 8px">
@@ -5839,7 +5837,7 @@ function toggleAllTips(){
     hdr?.classList.toggle('open',open);
   });
   const btn=document.getElementById('tips-fab');
-  if(btn) btn.textContent=(open?'\u2139 Hide techniques':'\u2139 Techniques');
+  if(btn) btn.textContent=(open?'Hide techniques':'Techniques');
 }
 function refreshTipsFab(){ var f=document.getElementById("tips-fab"); if(!f) return; var a=document.getElementById("app"); f.style.display=(a&&a.classList.contains("active")&&CURRENT_VIEW==="roadmap")?"block":"none"; }
 (function(){
@@ -5848,7 +5846,7 @@ function refreshTipsFab(){ var f=document.getElementById("tips-fab"); if(!f) ret
     if(document.getElementById("tips-fab"))return;
     var b=document.createElement("button");
     b.id="tips-fab"; b.type="button"; b.className="no-print";
-    b.textContent="\u2139 Techniques";
+    b.textContent="Techniques";
     b.title="Show or hide all exam technique tips";
     b.style.cssText="position:fixed;bottom:20px;left:20px;z-index:200;display:none;padding:10px 14px;border:none;border-radius:24px;background:#1e4a6e;color:#ffffff;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);";
     b.onclick=function(){ toggleAllTips(); };
@@ -5860,7 +5858,7 @@ function refreshTipsFab(){ var f=document.getElementById("tips-fab"); if(!f) ret
 function renderClinicalNotes(content, id) {
   return `<div class="clinical-notes">
     <div class="clinical-notes-header" onclick="toggleNotes('${id}')">
-      <span>📋 Important notes</span>
+      <span>Important notes</span>
       <span class="cn-chevron" id="cn-chev-${id}">▶</span>
     </div>
     <div class="clinical-notes-body" id="cn-body-${id}">${content}</div>
@@ -6143,7 +6141,7 @@ function renderBMRC(rows) {
     const btn = document.createElement("button");
     btn.id = "scroll-top-btn";
     btn.className = "no-print";
-    btn.textContent = "\u2191 Top";
+    btn.textContent = "Top";
     btn.setAttribute("aria-label", "Scroll to top");
     btn.style.cssText = "position:fixed;bottom:20px;right:20px;z-index:200;display:none;padding:10px 14px;border:none;border-radius:24px;background:#1e4a6e;color:#ffffff;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);";
     btn.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
@@ -6157,13 +6155,13 @@ function renderBMRC(rows) {
 
 const BIG_CARDS = new Set(["pyramidal_strength", "pyramidal_reflexes"]);
 const GLOBAL_TOOLBAR = `<div class="exam-toolbar no-print" style="margin-bottom:14px;">`
-  + `<button type="button" class="exam-btn normal" onclick="examGlobal('normal')">&#10003; Set entire exam normal</button>`
-  + `<button type="button" class="exam-btn clear" onclick="examGlobal('clear')">&#10005; Clear all fields</button></div>`;
+  + `<button type="button" class="exam-btn normal" onclick="examGlobal('normal')">Set entire exam normal</button>`
+  + `<button type="button" class="exam-btn clear" onclick="examGlobal('clear')">Clear all fields</button></div>`;
 function _examToolbar(label) {
   const t = label ? (label + " ") : "";
   return `<div class="exam-toolbar no-print">`
-    + `<button type="button" class="exam-btn normal" onclick="examScope(this,'normal')">&#10003; ${t}normal</button>`
-    + `<button type="button" class="exam-btn clear" onclick="examScope(this,'clear')">&#10005; Clear</button></div>`;
+    + `<button type="button" class="exam-btn normal" onclick="examScope(this,'normal')">${t}normal</button>`
+    + `<button type="button" class="exam-btn clear" onclick="examScope(this,'clear')">Clear</button></div>`;
 }
 function _examNormalVal(id) {
   if (!id) return "0";
@@ -6388,12 +6386,12 @@ function renderFinalSheet() {
         <div class="label">Final EDSS Examination Record (auto-populated) <span class="fs-engine-stamp" style="display:block;font-size:11px;font-weight:400;color:var(--ink-faint);margin-top:2px">${ENGINE_VERSION} &middot; ${EDSS_SOURCE_HTML}</span></div>
         <div class="actions" style="margin:0;">
           <button class="btn btn-primary" id="btn-print">Print / Export to PDF</button>
-          <button class="btn" id="btn-email-sheet" title="Open default email client with pre-filled message">✉ Email sheet</button>
+          <button class="btn" id="btn-email-sheet" title="Open default email client with pre-filled message">Email sheet</button>
           <button class="btn" id="btn-save">Save to browser</button>
           <button class="btn" id="btn-load">Load from browser</button>
           <button class="btn" id="btn-export-json">Export JSON</button>
           <button class="btn" id="btn-export-redcap" title="Flat CSV with REDCap-compatible variable names">Export CSV / REDCap</button>
-          <button class="btn" onclick="v31CopyEMRNote()" title="Copy a paste-ready EDSS summary for the clinical note">📋 Copy EMR note</button>
+          <button class="btn" onclick="v31CopyEMRNote()" title="Copy a paste-ready EDSS summary for the clinical note">Copy EMR note</button>
           <button class="btn" onclick="v31OpenBatch()" title="Score many patients from a CSV file, on this device">Batch CSV scorer</button>
           <button class="btn" id="btn-export-dict" title="One-time project setup: the data dictionary defines the fields (names, types, labels) to create the REDCap instrument. The data itself goes in via 'Export CSV / REDCap'.">REDCap dictionary (project setup)</button>
           <button class="btn btn-warn" id="btn-reset">Reset all</button>
@@ -6406,7 +6404,7 @@ function renderFinalSheet() {
       <!-- Inconsistency / Bilateral warnings (no-print) -->
       <div id="incon-banner" class="incon-banner no-print">
         <div class="incon-banner-header" onclick="document.getElementById('incon-list-wrap').hidden=!document.getElementById('incon-list-wrap').hidden;this.querySelector('.incon-toggle-icon').textContent=document.getElementById('incon-list-wrap').hidden?'▶':'▼'">
-          <span class="incon-icon">⚠️</span>
+          <span class="incon-icon"></span>
           <span>Inconsistencies detected - review before saving</span>
           <span class="incon-count" id="incon-count">0</span>
           <span class="incon-toggle-icon">▼</span>
@@ -6434,7 +6432,7 @@ function buildView(viewName) {
   // Form panels
   document.getElementById("form-root").innerHTML = view.map(renderSection).join("");
   refreshTipsFab();
-  { var _fab=document.getElementById("tips-fab"); if(_fab && CURRENT_VIEW==="roadmap") _fab.textContent="\u2139 Techniques"; }
+  { var _fab=document.getElementById("tips-fab"); if(_fab && CURRENT_VIEW==="roadmap") _fab.textContent="Techniques"; }
 
   // Activate first tab
   document.querySelector(`.tab-btn[data-tab="${view[0].id}"]`)?.classList.add("active");
@@ -7282,9 +7280,9 @@ function applyChecks(inp, r) {
     banner.classList.add("active");
     if (counter) counter.textContent = String(allIssues.length);
     list.innerHTML = allIssues.map(iss => {
-      const sevLabel = iss.sev === "error" ? "⛔ Error" : iss.sev === "warning" ? "Warning" : "ℹ Info";
+      const sevLabel = iss.sev === "error" ? "Error" : iss.sev === "warning" ? "Warning" : "ℹ Info";
       const jumpBtn = iss.tab
-        ? `<button class="incon-jump-btn" onclick="jumpToTab('${iss.tab}')">Re-check →</button>`
+        ? `<button class="incon-jump-btn" onclick="jumpToTab('${iss.tab}')">Re-check</button>`
         : "";
       return `<li class="incon-item ${iss.sev}">
         <span class="incon-sev ${iss.sev}">${sevLabel}</span>
@@ -8245,9 +8243,9 @@ const QC_QUESTIONS = [
     title: "How far can you currently walk in a flat terrain?",
     help: "Self-reported disability status scale (SRDSS), question 1 of 3.",
     options: [
-      { icon: "🚶", title: "500 m or more", desc: "", value: "ge500" },
-      { icon: "🚶", title: "10 to 500 m", desc: "", value: "10to500" },
-      { icon: "🛑", title: "Less than 10 m", desc: "", value: "lt10" },
+      { icon: "", title: "500 m or more", desc: "", value: "ge500" },
+      { icon: "", title: "10 to 500 m", desc: "", value: "10to500" },
+      { icon: "", title: "Less than 10 m", desc: "", value: "lt10" },
     ]
   },
   {
@@ -8255,8 +8253,8 @@ const QC_QUESTIONS = [
     title: "Are you currently using a walking aid (rollator)?",
     help: "SRDSS question 2 of 3. A cane or a rollator counts as a walking aid.",
     options: [
-      { icon: "🦯", title: "Yes", desc: "For example a cane or a rollator", value: 1 },
-      { icon: "🚶", title: "No", desc: "", value: 0 },
+      { icon: "", title: "Yes", desc: "For example a cane or a rollator", value: 1 },
+      { icon: "", title: "No", desc: "", value: 0 },
     ]
   },
   {
@@ -8264,8 +8262,8 @@ const QC_QUESTIONS = [
     title: "Are you currently using a wheelchair?",
     help: "SRDSS question 3 of 3.",
     options: [
-      { icon: "♿", title: "Yes", desc: "", value: 1 },
-      { icon: "🚶", title: "No", desc: "", value: 0 },
+      { icon: "", title: "Yes", desc: "", value: 1 },
+      { icon: "", title: "No", desc: "", value: 0 },
     ]
   },
   {
@@ -8273,15 +8271,15 @@ const QC_QUESTIONS = [
     title: "Patient Determined Disease Steps (PDDS)",
     help: "Choose the step that best describes you.",
     options: [
-      { icon: "🙂", title: "0 \u00b7 Normal", desc: "I may have some mild symptoms, mostly sensory due to MS but they do not limit my activity. If I do have an attack, I return to normal when the attack has passed.", value: 0 },
-      { icon: "🙂", title: "1 \u00b7 Mild Disability", desc: "I have some noticeable symptoms from my MS but they are minor and have only a small effect on my lifestyle.", value: 1 },
-      { icon: "🙂", title: "2 \u00b7 Moderate Disability", desc: "I don't have any limitations in my walking ability. However, I do have significant problems due to MS that limit daily activities in other ways.", value: 2 },
-      { icon: "🚶", title: "3 \u00b7 Gait Disability", desc: "MS does interfere with my activities, especially my walking. I can work a full day, but athletic or physically demanding activities are more difficult than they used to be. I usually don't need a cane or other assistance to walk, but I might need some assistance during an attack.", value: 3 },
-      { icon: "🦯", title: "4 \u00b7 Early Cane", desc: "I use a cane or a single crutch or some other form of support (such as touching a wall or leaning on someone's arm) for walking all the time or part of the time, especially when walking outside. I think I can walk 25 feet in 20 seconds without a cane or crutch. I always need some assistance (cane or crutch) if I want to walk as far as 3 blocks.", value: 4 },
-      { icon: "🦯", title: "5 \u00b7 Late Cane", desc: "To be able to walk 25 feet, I have to have a cane, crutch or someone to hold onto. I can get around the house or other buildings by holding onto furniture or touching the walls for support. I may use a scooter or wheelchair if I want to go greater distances.", value: 5 },
-      { icon: "🦯", title: "6 \u00b7 Bilateral Support", desc: "To be able to walk as far as 25 feet I must have 2 canes or crutches or a walker. I may use a scooter or wheelchair for longer distances.", value: 6 },
-      { icon: "♿", title: "7 \u00b7 Wheelchair/Scooter", desc: "My main form of mobility is a wheelchair. I may be able to stand and/or take one or two steps, but I can't walk 25 feet, even with crutches or a walker.", value: 7 },
-      { icon: "🛏", title: "8 \u00b7 Bedridden", desc: "Unable to sit in a wheelchair for more than one hour.", value: 8 }
+      { icon: "", title: "0 \u00b7 Normal", desc: "I may have some mild symptoms, mostly sensory due to MS but they do not limit my activity. If I do have an attack, I return to normal when the attack has passed.", value: 0 },
+      { icon: "", title: "1 \u00b7 Mild Disability", desc: "I have some noticeable symptoms from my MS but they are minor and have only a small effect on my lifestyle.", value: 1 },
+      { icon: "", title: "2 \u00b7 Moderate Disability", desc: "I don't have any limitations in my walking ability. However, I do have significant problems due to MS that limit daily activities in other ways.", value: 2 },
+      { icon: "", title: "3 \u00b7 Gait Disability", desc: "MS does interfere with my activities, especially my walking. I can work a full day, but athletic or physically demanding activities are more difficult than they used to be. I usually don't need a cane or other assistance to walk, but I might need some assistance during an attack.", value: 3 },
+      { icon: "", title: "4 \u00b7 Early Cane", desc: "I use a cane or a single crutch or some other form of support (such as touching a wall or leaning on someone's arm) for walking all the time or part of the time, especially when walking outside. I think I can walk 25 feet in 20 seconds without a cane or crutch. I always need some assistance (cane or crutch) if I want to walk as far as 3 blocks.", value: 4 },
+      { icon: "", title: "5 \u00b7 Late Cane", desc: "To be able to walk 25 feet, I have to have a cane, crutch or someone to hold onto. I can get around the house or other buildings by holding onto furniture or touching the walls for support. I may use a scooter or wheelchair if I want to go greater distances.", value: 5 },
+      { icon: "", title: "6 \u00b7 Bilateral Support", desc: "To be able to walk as far as 25 feet I must have 2 canes or crutches or a walker. I may use a scooter or wheelchair for longer distances.", value: 6 },
+      { icon: "", title: "7 \u00b7 Wheelchair/Scooter", desc: "My main form of mobility is a wheelchair. I may be able to stand and/or take one or two steps, but I can't walk 25 feet, even with crutches or a walker.", value: 7 },
+      { icon: "", title: "8 \u00b7 Bedridden", desc: "Unable to sit in a wheelchair for more than one hour.", value: 8 }
     ]
   },
 ];
@@ -8328,7 +8326,7 @@ function qcRender() {
       <div class="qc-nav">
         <button type="button" class="qc-btn" id="qc-back" ${QC_INDEX === 0 ? "disabled" : ""}>← Back</button>
         <button type="button" class="qc-btn qc-btn-primary" id="qc-next" ${QC_ANSWERS[q.id] === undefined ? "disabled" : ""}>
-          ${QC_INDEX === visible.length - 1 ? "See my result →" : "Next →"}
+          ${QC_INDEX === visible.length - 1 ? "See my result" : "Next →"}
         </button>
       </div>
     </div>`;
@@ -8378,14 +8376,14 @@ function qcShowResult() {
       ${r.pdds != null ? `<div class="qc-result-meaning"><strong>Your PDDS step</strong>${escHtml(r.pddsLabel)}. PDDS ranges from 0 (normal) to 8 (bedridden) and correlates closely with the EDSS.</div>` : ""}
       <div class="qc-result-meaning"><strong>How to read the EDSS</strong>It runs from 0 (normal examination) to 10 in half steps; a higher number means more disability. The steps are not equal in size: up to 3.5 they mostly reflect findings on the examination, and from 4.0 upward mainly how far and with what help you walk (Kurtzke 1983). Only an examination by a trained clinician gives the exact step.</div>
       <div class="qc-disclaimer">
-        <div class="qc-disclaimer-title">⚠ Important - please read</div>
+        <div class="qc-disclaimer-title">Important - please read</div>
         This is a <strong>self-reported estimate</strong>, not an examined EDSS. The EDSS range comes from the self-reported disability status scale (SRDSS), which matched the neurologist's EDSS category in 88% of people in its validation study (Kaufmann et al. 2020). Only a neurological examination gives an exact EDSS. Please discuss this result with your neurologist.
       </div>
       <p style="font-size:11px;color:var(--ink-faint);margin:10px 0 0">${EDSS_SOURCE_HTML}. Sources: SRDSS - Kaufmann M et al. <em>Mult Scler Relat Disord</em> 2020;42:102148 (CC BY-NC-ND 4.0; questions used unchanged). PDDS - Hohol MJ et al. <em>Neurology</em> 1995; provided for use by the NARCOMS Registry (www.narcoms.org/pdds).</p>
       <div class="qc-result-actions">
-        <button class="qc-btn qc-btn-primary" id="qc-save-img">💾 Save as image</button>
-        <button class="qc-btn" id="qc-restart">↻ Start over</button>
-        <button class="qc-btn" id="qc-go-clinician">→ Open clinician version</button>
+        <button class="qc-btn qc-btn-primary" id="qc-save-img">Save as image</button>
+        <button class="qc-btn" id="qc-restart">Start over</button>
+        <button class="qc-btn" id="qc-go-clinician">Open clinician version</button>
       </div>
     </div>`;
   document.getElementById("qc-save-img").addEventListener("click", () => qcSaveAsImage(catTxt, meaning + (r.pdds != null ? " PDDS: " + r.pddsLabel + "." : "")));
@@ -8665,7 +8663,7 @@ function clinBuildSteps() {
     // ── AMBULATION: device ────────────────────────────────────────────────────
     {
       id: "amb",
-      system: "🚶 Ambulation",
+      system: "Ambulation",
       q: "What does the patient use to walk?",
       hint: "Patient report is acceptable (sEDSS). Choose the support used on a typical day.",
       options: [
@@ -8679,7 +8677,7 @@ function clinBuildSteps() {
     // ── AMBULATION: distance (sEDSS: patient-reported time, pace and device) ──
     {
       id: "amb_dist",
-      system: "🚶 Ambulation - Distance",
+      system: "Ambulation - Distance",
       q: "How far can the patient reasonably walk without rest?",
       hint: "Ask: \"How many minutes can you reasonably walk without rest, and at what pace? Assume flat ground, nice weather, well rested.\" The distance to the clinic parking lot can be a guide.",
       timeHelper: true,
@@ -8706,7 +8704,7 @@ function clinBuildSteps() {
     // ── BED OR CHAIR: EDSS 8.0-9.5 (Kurtzke 1983) ────────────────────────────
     {
       id: "bed_detail",
-      system: "🛏 Bed or chair",
+      system: "Bed or chair",
       q: "How much function does the patient retain?",
       hint: "EDSS steps 8.0 to 9.5 (Kurtzke 1983).",
       options: [
@@ -8719,7 +8717,7 @@ function clinBuildSteps() {
     // ── WHEELCHAIR: EDSS 7.0 vs 7.5 (Kurtzke 1983) ───────────────────────────
     {
       id: "wc_detail",
-      system: "♿ Wheelchair",
+      system: "Wheelchair",
       q: "What best describes the patient's wheelchair use?",
       hint: "EDSS steps 7.0 and 7.5 (Kurtzke 1983).",
       options: [
@@ -8730,7 +8728,7 @@ function clinBuildSteps() {
     // ── PYRAMIDAL (sEDSS 0-5) ─────────────────────────────────────────────────
     {
       id: "pyr",
-      system: "💪 Pyramidal",
+      system: "Pyramidal",
       q: "Strength, finger movements and hopping",
       hint: "A limb counts as weak only when 2 or more muscles in it are weak. Reflexes and spasticity are not scored. Pyramidal score = highest subscore.",
       subs: [
@@ -8749,7 +8747,7 @@ function clinBuildSteps() {
     // ── CEREBELLAR (sEDSS 0-4) ────────────────────────────────────────────────
     {
       id: "cer",
-      system: "🔄 Cerebellar",
+      system: "Cerebellar",
       q: "Limb ataxia, tandem gait and gait ataxia",
       hint: "Romberg is scored under Sensory. Severe gait ataxia alone gives a Cerebellar score of 4. Cerebellar score = highest subscore.",
       subs: [
@@ -8773,7 +8771,7 @@ function clinBuildSteps() {
     // ── BRAINSTEM (sEDSS 0-3) ─────────────────────────────────────────────────
     {
       id: "bst",
-      system: "🧠 Brainstem",
+      system: "Brainstem",
       q: "Eye movements, nystagmus, face, speech and swallowing",
       hint: "Brainstem score = highest subscore (0-3).",
       subs: [
@@ -8818,7 +8816,7 @@ function clinBuildSteps() {
     // ── SENSORY (sEDSS 0-4) ───────────────────────────────────────────────────
     {
       id: "sen",
-      system: "✋ Sensory",
+      system: "Sensory",
       q: "Superficial sensation, vibration and Romberg",
       hint: "Proprioception is not tested in the sEDSS. Vibration: Rydel-Seiffer 64 Hz graduated tuning fork at the most distal joint. Sensory score = highest subscore.",
       subs: [
@@ -8846,7 +8844,7 @@ function clinBuildSteps() {
     // ── VISUAL (sEDSS 0-4) ────────────────────────────────────────────────────
     {
       id: "vis",
-      system: "👁️ Visual",
+      system: "Visual",
       q: "Visual acuity and visual fields",
       hint: "Corrected acuity with a 20-foot or 14-inch Snellen chart, best-corrected vision or pinhole. Disc pallor is not scored. Visual score = highest subscore; no conversion.",
       subs: [
@@ -8867,7 +8865,7 @@ function clinBuildSteps() {
     // ── BLADDER (sEDSS 0-4) ───────────────────────────────────────────────────
     {
       id: "bb",
-      system: "🚻 Bladder",
+      system: "Bladder",
       q: "Urinary hesitancy/retention and urgency/incontinence",
       hint: "The sEDSS scores bladder function only (bowel symptoms are not scored). Bladder score = highest subscore; no conversion.",
       subs: [
@@ -8890,7 +8888,7 @@ function clinBuildSteps() {
     // ── CEREBRAL (sEDSS 0-4) ──────────────────────────────────────────────────
     {
       id: "cbr",
-      system: "🧩 Cerebral",
+      system: "Cerebral",
       q: "Mentation and fatigue",
       hint: "Mood is not scored in the sEDSS. Cerebral score = highest subscore.",
       subs: [
@@ -9067,7 +9065,7 @@ function clinRender() {
       </div>`).join("");
     optionalHTML = `
       <div class="clinical-optional-section">
-        <div class="clinical-optional-label">📐 ${step.optional.label}</div>
+        <div class="clinical-optional-label">${step.optional.label}</div>
         <div class="clinical-options" style="gap:6px;">${subOpts}</div>
       </div>`;
   }
@@ -9106,7 +9104,7 @@ function clinRender() {
       <div class="clinical-nav">
         <button class="clinical-btn" onclick="clinBack()" ${CLIN_STEP === 0 ? "disabled" : ""}>← Back</button>
         <button class="clinical-btn primary" onclick="clinNext()" ${canNext ? "" : "disabled"}>
-          ${CLIN_STEP >= CLIN_STEPS.length - 1 ? "Calculate EDSS →" : "Next →"}
+          ${CLIN_STEP >= CLIN_STEPS.length - 1 ? "Calculate EDSS" : "Next →"}
         </button>
       </div>`}
     </div>`;
@@ -9149,7 +9147,7 @@ function clinShowResult(stage) {
           <button class="clinical-btn" onclick="clinGoHome()">← Home</button>
         </div>
         <div class="clinical-disclaimer">
-          ⚠️ sEDSS from a streamlined exam. For research or trial use, the full standardized EDSS exam (Roadmap or System view) is recommended. Clinical judgment always takes precedence.
+          sEDSS from a streamlined exam. For research or trial use, the full standardized EDSS exam (Roadmap or System view) is recommended. Clinical judgment always takes precedence.
         </div>
       </div>
     </div>`;
@@ -10434,10 +10432,10 @@ function scShowDebug(){
   info.innerHTML="Boxes show where the engine read each cell (green = confident, orange = review, grey = empty). Under each: the cropped box, the cleaned glyph the model saw, its read and confidence. Registration is automatic (printed-label anchors) - no manual grid alignment.";
   box.appendChild(info);
   const ctrl=document.createElement("div"); ctrl.style.cssText="margin-bottom:8px";
-  const rb=document.createElement("button"); rb.className="sc-btn sc-btn-secondary"; rb.style.cssText="font-size:12px;padding:4px 10px"; rb.textContent="↻ Re-read & refresh";
+  const rb=document.createElement("button"); rb.className="sc-btn sc-btn-secondary"; rb.style.cssText="font-size:12px;padding:4px 10px"; rb.textContent="Re-read & refresh";
   rb.onclick=()=>{ Promise.resolve(scExtractAllZones()).then(()=>scShowDebug()); };
   ctrl.appendChild(rb);
-  const hb=document.createElement("button"); hb.className="sc-btn sc-btn-secondary"; hb.style.cssText="font-size:12px;padding:4px 10px;margin-left:6px"; hb.textContent="✕ Hide debug";
+  const hb=document.createElement("button"); hb.className="sc-btn sc-btn-secondary"; hb.style.cssText="font-size:12px;padding:4px 10px;margin-left:6px"; hb.textContent="Hide debug";
   hb.onclick=()=>{ box.style.display="none"; box.innerHTML=""; };
   ctrl.appendChild(hb); box.appendChild(ctrl);
   dbg.pages.forEach(pg=>{
@@ -10611,13 +10609,13 @@ function scRunOCRInconsistencyCheck(fs, edss) {
   }
   const html = issues.map(function (it) {
     const warn = (it.sev === "error" || it.sev === "warning");
-    const icon = warn ? "\u26A0\uFE0F" : "\u2139\uFE0F";
+    const icon = warn ? "Check:" : "Note:";
     const color = it.sev === "error" ? "#f8d7da" : (warn ? "#fff3cd" : "#d1ecf1");
     const border = it.sev === "error" ? "#dc3545" : (warn ? "#ffc107" : "#17a2b8");
     const title = it.tab ? (it.tab.charAt(0).toUpperCase() + it.tab.slice(1)) : "Consistency";
     const tabField = { visual:"v-acuity-od", brainstem:"b-eom", pyramidal:"p-str-deltoids-r", cerebellar:"c-tremor-ue-r", sensory:"s-sup-ue-r", bowelbladder:"bb-hesitancy", cerebral:"cb-mentation", ambulation:"amb-meters-reported" };
     const fid = tabField[it.tab];
-    const jump = fid ? '<button onclick="scJumpToField(\'' + fid + '\')" style="margin-left:8px;font-size:11px;padding:2px 8px;border:1px solid #aaaaaa;border-radius:4px;background:#ffffff;cursor:pointer;">Go to field \u2197</button>' : '';
+    const jump = fid ? '<button onclick="scJumpToField(\'' + fid + '\')" style="margin-left:8px;font-size:11px;padding:2px 8px;border:1px solid #aaaaaa;border-radius:4px;background:#ffffff;cursor:pointer;">Go to field</button>' : '';
     return '<div style="margin:6px 0;padding:10px 14px;border:1px solid ' + border + ';background:' + color + ';border-radius:4px;"><strong>' + icon + ' ' + title + '</strong>' + jump + '<div style="margin-top:4px;font-size:13px;color:#444444;">' + it.msg + '</div></div>';
   }).join("");
   container.innerHTML += html;
@@ -10628,11 +10626,11 @@ function scRenderFlags(flags) {
   if (!container) return;
   if (!flags || flags.length === 0) { container.innerHTML = ""; return; }
   container.innerHTML = flags.map((f) => {
-    const icon = f.type === "warn" ? "⚠️" : "ℹ️";
+    const icon = f.type === "warn" ? "Check:" : "Note:";
     const color = f.type === "warn" ? "#fff3cd" : "#d1ecf1";
     const border = f.type === "warn" ? "#ffc107" : "#17a2b8";
     const jumpBtn = f.targetId
-      ? `<button onclick="scJumpToField('${escHtml(f.targetId)}')" style="margin-left:8px;font-size:11px;padding:2px 8px;border:1px solid #aaaaaa;border-radius:4px;background:#ffffff;cursor:pointer;">Go to field ↗</button>`
+      ? `<button onclick="scJumpToField('${escHtml(f.targetId)}')" style="margin-left:8px;font-size:11px;padding:2px 8px;border:1px solid #aaaaaa;border-radius:4px;background:#ffffff;cursor:pointer;">Go to field</button>`
       : "";
     return `<div style="margin:6px 0;padding:10px 14px;border:1px solid ${border};background:${color};border-radius:4px;"><strong>${icon} ${escHtml(f.title)}</strong>${jumpBtn}<div style="margin-top:4px;font-size:13px;color:#444444;">${escHtml(f.body)}</div></div>`;
   }).join("");
@@ -10706,7 +10704,7 @@ function scReset() {
     const slot=document.getElementById("sc-slot-"+pg); if(slot) slot.classList.remove("filled");
     const th=document.getElementById("sc-slot-thumb-"+pg); if(th) th.src="";
     const st=document.getElementById("sc-slot-status-"+pg); if(st) st.textContent="";
-    const cta=document.getElementById("sc-slot-cta-"+pg); if(cta) cta.textContent="\uD83D\uDCF7 Tap to add photo / image";
+    const cta=document.getElementById("sc-slot-cta-"+pg); if(cta) cta.textContent="Tap to add photo / image";
     const inp=document.getElementById("sc-file-"+pg); if(inp) inp.value="";
   });
   if (typeof clearForm === "function") clearForm();
@@ -11567,10 +11565,10 @@ window.scExtractAllZones = async function(){
   function safariHint(){
     var ua = navigator.userAgent || '';
     var ios = /iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-    if (ios) return { icon: '📱', pre: 'Install MSpectrum: tap ', how: 'Share › Add to Home Screen' };
+    if (ios) return { icon: '', pre: 'Install MSpectrum: tap ', how: 'Share › Add to Home Screen' };
     var safari = /Safari\//.test(ua) && /Version\/(\d+)/.test(ua) && !/Chrome|Chromium|CriOS|FxiOS|EdgiOS|Edg\/|OPR\/|Android/.test(ua);
     var ver = parseInt((ua.match(/Version\/(\d+)/) || [])[1] || '0', 10);
-    if (safari && /Macintosh/.test(ua) && ver >= 17) return { icon: '💻', pre: 'Install MSpectrum: in Safari choose ', how: 'File › Add to Dock' };
+    if (safari && /Macintosh/.test(ua) && ver >= 17) return { icon: '', pre: 'Install MSpectrum: in Safari choose ', how: 'File › Add to Dock' };
     return null;
   }
   window.addEventListener('beforeinstallprompt', function(e){
