@@ -35,6 +35,6 @@ Note: docs.opencv.org serves no 4.10.0 build (404), so the 4.x build the scanner
 ## Updating / verifying
 
 ```
-npm pack html2canvas@1.4.1 jspdf@4.2.1 html2pdf.js@0.14.0
-# then copy dist/html2canvas.min.js, dist/jspdf.umd.min.js, dist/html2pdf.bundle.min.js here
+npm pack html2canvas@1.4.1 jspdf@4.2.1
+# then copy dist/html2canvas.min.js and dist/jspdf.umd.min.js here
 ```

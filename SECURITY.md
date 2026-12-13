@@ -18,9 +18,8 @@ in, and that data stays on the user's device.
 ## In-page protections (active on every deploy, including GitHub Pages)
 
 - **Content-Security-Policy** meta tag on all three pages: `default-src 'self'`,
-  `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, and an explicit
-  allow-list for the few library origins the OCR needs. `scores.html` and
-  `mcdonald.html` load **no external origins at all**.
+  `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`. No page allows or
+  loads an external origin (the OCR libraries are self-hosted since v37.1).
 
 > `'unsafe-eval'` is kept only in `index.html`, because the OCR libraries need it. Since v37.1 `scores.html` no longer loads `html2pdf.bundle` (it was never called; the Score Hub saves images with html2canvas and PDFs through the browser's print dialog), so its CSP drops `'unsafe-eval'`.
 - **`<meta name="referrer" content="no-referrer">`** so URLs are never leaked.

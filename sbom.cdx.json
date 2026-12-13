@@ -85,7 +85,7 @@
       "properties": [
         {
           "name": "mspectrum:delivery",
-          "value": "vendored: vendor/ocr/pdfjs/ (CDN fallback); isEvalSupported:false"
+          "value": "vendored: vendor/ocr/pdfjs/; isEvalSupported:false"
         }
       ],
       "hashes": [
@@ -114,7 +114,7 @@
       "properties": [
         {
           "name": "mspectrum:delivery",
-          "value": "vendored: vendor/ocr/tesseract/ (CDN fallback)"
+          "value": "vendored: vendor/ocr/tesseract/"
         }
       ],
       "hashes": [
@@ -197,7 +197,7 @@
       "properties": [
         {
           "name": "mspectrum:delivery",
-          "value": "vendored: vendor/ocr/ort/ (CDN fallback)"
+          "value": "vendored: vendor/ocr/ort/"
         }
       ],
       "hashes": [
@@ -230,7 +230,7 @@
       "properties": [
         {
           "name": "mspectrum:delivery",
-          "value": "vendored: vendor/ocr/opencv/opencv.js (docs.opencv.org/4.x build, downloaded 2026-11-06; 4.x CDN fallback)"
+          "value": "vendored: vendor/ocr/opencv/opencv.js (docs.opencv.org/4.x build, downloaded 2026-11-06)"
         }
       ],
       "hashes": [
