@@ -58,12 +58,11 @@ header.top{position:sticky;top:0;z-index:30;background:var(--paper);border-botto
 .hero h1{font-family:var(--serif);font-size:34px;margin:0 0 8px;letter-spacing:-.01em}
 .hero p{margin:0;color:var(--ink-soft)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:18px}
-.card{background:var(--paper);border:1px solid var(--rule);border-radius:var(--radius);padding:16px;cursor:pointer;transition:border-color .15s ease-out}
-.card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(20,40,60,.10);border-color:var(--rule-strong)}
-.card .ic{font-size:22px}
-.card h3{margin:8px 0 4px;font-size:16px;font-family:var(--serif)}
-.card .tag{font-size:11px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.06em}
-.card .desc{font-size:13px;color:var(--ink-soft);margin-top:6px}
+.card{display:block;width:100%;text-align:left;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:var(--radius);padding:14px 16px;cursor:pointer;transition:border-color .15s ease-out}
+.card:hover{border-color:var(--accent)}
+.card .card-name{display:block;margin:0 0 2px;font-size:18px;font-weight:600;line-height:1.25;font-family:var(--serif);color:var(--accent-ink)}
+.card .tag{display:block;font-size:13px;color:var(--ink-faint)}
+.card .desc{display:block;font-size:13px;color:var(--ink-soft);margin-top:6px}
 .panel{display:none;background:var(--paper);border:1px solid var(--rule);border-radius:var(--radius);padding:22px;margin-top:18px}
 .panel.active{display:block}
 .panel h2{font-family:var(--serif);margin:0 0 2px;font-size:24px}
@@ -306,10 +305,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   outline-offset:2px;
   border-radius:4px;
 }
-.way-card:focus-visible,.card:focus-visible,.tool-card:focus-visible{
-  outline:3px solid var(--accent);
-  outline-offset:3px;
-}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 /* Print polish: hide interactive chrome */
 @media print{
@@ -1627,53 +1623,53 @@ function _z(v,m,sd,higher){ if(v==null||m==null||sd==null||sd<=0) return null; l
 if (typeof module !== "undefined") { module.exports = { scoreSDMT, scoreBVMT, scoreCVLT, scoreMFIS, scoreMSQOL, scorePROMIS, PROMIS_DOMAINS, MSQOL_RECODE, MSQOL_SUBS, scoreFSS, scorePHQ, scoreGAD, scoreMSWS, scoreMSIS, scoreT25, scoreNHPT, scoreSymptoMScreen, score6MWT, scoreFSMC, _z }; }
 
 const TOOLS=[
-  {id:"sdmt", ic:"⚡", name:"SDMT", tag:"Cognition · processing speed", desc:"Symbol Digit Modalities Test (raw count)."},
-  {id:"pdds", ic:"🚶", name:"PDDS", tag:"Patient-reported disability", desc:"Patient Determined Disease Steps (0–8)."},
-  {id:"bvmt", ic:"🧩", name:"BVMT-R", tag:"Cognition · visual memory", desc:"Brief Visuospatial Memory Test–Revised."},
-  {id:"cvlt", ic:"🗣️", name:"CVLT-II", tag:"Cognition · verbal memory", desc:"California Verbal Learning Test–II."},
-  {id:"mfis", ic:"🔋", name:"MFIS", tag:"Fatigue impact", desc:"Modified Fatigue Impact Scale (21 items)."},
-  {id:"msqol", ic:"💗", name:"MSQOL-54", tag:"Quality of life", desc:"MS Quality of Life-54: 12 subscales + 2 composites."},
-  {id:"promis", ic:"📊", name:"PROMIS-29", tag:"Symptoms · QoL profile", desc:"7 domains (raw sums) + pain intensity (0-10)."},
-  {id:"fss", ic:"🪫", name:"FSS", tag:"Fatigue severity", desc:"Fatigue Severity Scale (9 items, mean 1–7)."},
-  {id:"phq9", ic:"🌧️", name:"PHQ-9", tag:"Depression screen", desc:"Patient Health Questionnaire-9 (0–27)."},
-  {id:"gad7", ic:"💭", name:"GAD-7", tag:"Anxiety screen", desc:"Generalized Anxiety Disorder-7 (0–21)."},
-  {id:"msws", ic:"🚶‍♂️", name:"MSWS-12", tag:"Walking impact", desc:"MS Walking Scale-12 (0–100, patient-reported)."},
-  {id:"msis", ic:"📋", name:"MSIS-29", tag:"Overall MS impact", desc:"MS Impact Scale-29: physical + psychological (0–100)."},
-  {id:"edss", ic:"📈", name:"MS severity (ARMSS/MSSS)", tag:"Disability vs peers", desc:"ARMSS by age and MSSS by disease duration, from EDSS."},
-  {id:"t25fw", ic:"⏱️", name:"T25FW", tag:"Walking speed", desc:"Timed 25-Foot Walk (clinician-timed)."},
-  {id:"nhpt", ic:"✋", name:"9-HPT", tag:"Hand dexterity", desc:"Nine-Hole Peg Test (clinician-timed)."},
-  {id:"bicams", ic:"🧠", name:"BICAMS", tag:"Cognition battery", desc:"SDMT + CVLT-II + BVMT-R: z-scores & impairment."},
-  {id:"msfc", ic:"🧮", name:"MSFC", tag:"Functional composite", desc:"Arm + leg + cognition into one z-score."},
-  {id:"pasat", ic:"🔢", name:"PASAT-3", tag:"Working memory / speed", desc:"Paced Auditory Serial Addition Test (z vs Task Force)."},
-  {id:"smscreen", ic:"🩹", name:"SymptoMScreen", tag:"Symptom burden", desc:"12-domain MS symptom self-report (0–72)."},
-  {id:"sixmwt", ic:"🏃", name:"6MWT", tag:"Walking endurance", desc:"Six-Minute Walk Test (distance ± % predicted)."},
-  {id:"fsmc", ic:"💤", name:"FSMC", tag:"Fatigue · motor + cognitive", desc:"Fatigue Scale for Motor & Cognitive Functions (scoring aid)."},
-  {id:"promiscog", ic:"🧠", name:"PROMIS Cog Abilities 4a", tag:"Subjective Cognition", desc:"PROMIS-4a: mental sharpness, memory, attention, thinking speed."},
-  {id:"promispain", ic:"⚡", name:"PROMIS Pain Intensity", tag:"Pain Severity", desc:"PROMIS Global07 single-item 0-10 pain intensity scale."},
-  {id:"abc", ic:"⚖️", name:"ABC Scale", tag:"Balance Confidence", desc:"Activities-specific Balance Confidence Scale (16 items, 0-100%)."},
-  {id:"fesi", ic:"🚶", name:"FES-I", tag:"Fear of Falls", desc:"Falls Efficacy Scale-International: concern of falling (16-64)."},
-  {id:"tug", ic:"🪑", name:"TUG", tag:"Timed Up and Go", desc:"Stand, walk 3 m, turn, return and sit (seconds)."},
-  {id:"hauserai", ic:"🦯", name:"Ambulation Index", tag:"Walking ability · Hauser", desc:"Hauser Ambulation Index, grades 0 to 9 (Hauser 1983)."},
-  {id:"twomwt", ic:"⏱️", name:"2MWT", tag:"2-Minute Walk Test", desc:"Distance walked in 2 minutes (m)."},
-  {id:"pes", ic:"🩹", name:"PES", tag:"Pain effects (MSQLI)", desc:"MOS Pain Effects Scale: 6 items, 6-30."},
-  {id:"blcs", ic:"🚻", name:"BLCS", tag:"Bladder control (MSQLI)", desc:"Bladder Control Scale: 4 items, 0-22."},
-  {id:"bwcs", ic:"🚻", name:"BWCS", tag:"Bowel control (MSQLI)", desc:"Bowel Control Scale: 5 items, 0-26."},
-  {id:"ivis", ic:"👁️", name:"IVIS", tag:"Visual impact (MSQLI)", desc:"Impact of Visual Impairment Scale: 5 items, 0-15."},
-  {id:"sss", ic:"💞", name:"SSS", tag:"Sexual satisfaction (MSQLI)", desc:"Sexual Satisfaction Scale: 4 items after a partner question, 4-24."},
-  {id:"pdq", ic:"🧠", name:"PDQ", tag:"Perceived cognition (MSQLI)", desc:"Perceived Deficits Questionnaire: 20 items, 0-80, with 4 subscales and PDQ-5."},
-  {id:"mhi", ic:"🌤️", name:"MHI-18", tag:"Mental health (MSQLI)", desc:"Mental Health Inventory: 18 items, total and 4 subscales, 0-100."},
-  {id:"mosss", ic:"🤝", name:"MOS-SSS", tag:"Social support (MSQLI)", desc:"MOS Modified Social Support Survey (called MSSS in the MSQLI manual): 18 items, 4 subscales, 0-100."},
-  {id:"rand36", ic:"📋", name:"RAND-36", tag:"Health-related quality of life", desc:"RAND 36-Item Health Survey 1.0: 8 scales, each 0-100."},
-  {id:"sci", ic:"🌙", name:"SCI", tag:"Sleep / insomnia screen", desc:"Sleep Condition Indicator: 8 items, 0-32; 16 or less = probable insomnia disorder."},
-  {id:"lcva", ic:"👁️", name:"LCVA Sloan Letters", tag:"Visual Function", desc:"Low-Contrast Visual Acuity (0 to 70 letters correct for Sloan 2.5% and 1.25%)."},
-  {id:"mas", ic:"💪", name:"Modified Ashworth", tag:"Spasticity · muscle tone", desc:"Modified Ashworth Scale: clinician-rated muscle tone (0-4) for key muscle groups."},
-  {id:"arr", ic:"🔁", name:"ARR", tag:"Relapse rate", desc:"Annualized Relapse Rate (relapses per year)."},
-  {id:"cdp", ic:"📈", name:"CDP", tag:"Disability progression", desc:"Confirmed Disability Progression: EDSS alone, or composite with T25FW and 9&#8209;HPT."},
-  {id:"pira", ic:"📉", name:"PIRA / RAW", tag:"Worsening across visits", desc:"Classify confirmed worsening over many visits as PIRA or RAW (Müller 2023)."},
-  {id:"magnims", ic:"🧲", name:"MAGNIMS score", tag:"Treatment response", desc:"Score 0 to 2 from relapses and new T2 lesions over 12 months on a DMT."},
-  {id:"snfl", ic:"🩸", name:"sNfL Z-score band", tag:"Blood biomarker", desc:"Serum neurofilament light chain vs age- and BMI-matched controls."},
-  {id:"neda", ic:"🎯", name:"NEDA-3 / NEDA-4", tag:"Disease activity", desc:"No Evidence of Disease Activity status."},
-  {id:"batch", ic:"📥", name:"Score &amp; norm converter", tag:"Raw answers → scores, in bulk", desc:"Convert a spreadsheet of raw questionnaire answers into finished scores - totals, subscales and norm-based scores - for every patient at once."}
+  {id:"sdmt", name:"SDMT", tag:"Cognition, processing speed", desc:"Symbol Digit Modalities Test (raw count)."},
+  {id:"pdds", name:"PDDS", tag:"Patient-reported disability", desc:"Patient Determined Disease Steps (0–8)."},
+  {id:"bvmt", name:"BVMT-R", tag:"Cognition, visual memory", desc:"Brief Visuospatial Memory Test–Revised."},
+  {id:"cvlt", name:"CVLT-II", tag:"Cognition, verbal memory", desc:"California Verbal Learning Test–II."},
+  {id:"mfis", name:"MFIS", tag:"Fatigue impact", desc:"Modified Fatigue Impact Scale (21 items)."},
+  {id:"msqol", name:"MSQOL-54", tag:"Quality of life", desc:"MS Quality of Life-54: 12 subscales + 2 composites."},
+  {id:"promis", name:"PROMIS-29", tag:"Symptoms, QoL profile", desc:"7 domains (raw sums) + pain intensity (0-10)."},
+  {id:"fss", name:"FSS", tag:"Fatigue severity", desc:"Fatigue Severity Scale (9 items, mean 1–7)."},
+  {id:"phq9", name:"PHQ-9", tag:"Depression screen", desc:"Patient Health Questionnaire-9 (0–27)."},
+  {id:"gad7", name:"GAD-7", tag:"Anxiety screen", desc:"Generalized Anxiety Disorder-7 (0–21)."},
+  {id:"msws", name:"MSWS-12", tag:"Walking impact", desc:"MS Walking Scale-12 (0–100, patient-reported)."},
+  {id:"msis", name:"MSIS-29", tag:"Overall MS impact", desc:"MS Impact Scale-29: physical + psychological (0–100)."},
+  {id:"edss", name:"MS severity (ARMSS/MSSS)", tag:"Disability vs peers", desc:"ARMSS by age and MSSS by disease duration, from EDSS."},
+  {id:"t25fw", name:"T25FW", tag:"Walking speed", desc:"Timed 25-Foot Walk (clinician-timed)."},
+  {id:"nhpt", name:"9-HPT", tag:"Hand dexterity", desc:"Nine-Hole Peg Test (clinician-timed)."},
+  {id:"bicams", name:"BICAMS", tag:"Cognition battery", desc:"SDMT + CVLT-II + BVMT-R: z-scores & impairment."},
+  {id:"msfc", name:"MSFC", tag:"Functional composite", desc:"Arm + leg + cognition into one z-score."},
+  {id:"pasat", name:"PASAT-3", tag:"Working memory / speed", desc:"Paced Auditory Serial Addition Test (z vs Task Force)."},
+  {id:"smscreen", name:"SymptoMScreen", tag:"Symptom burden", desc:"12-domain MS symptom self-report (0–72)."},
+  {id:"sixmwt", name:"6MWT", tag:"Walking endurance", desc:"Six-Minute Walk Test (distance ± % predicted)."},
+  {id:"fsmc", name:"FSMC", tag:"Fatigue, motor + cognitive", desc:"Fatigue Scale for Motor & Cognitive Functions (scoring aid)."},
+  {id:"promiscog", name:"PROMIS Cog Abilities 4a", tag:"Subjective cognition", desc:"PROMIS-4a: mental sharpness, memory, attention, thinking speed."},
+  {id:"promispain", name:"PROMIS Pain Intensity", tag:"Pain severity", desc:"PROMIS Global07 single-item 0-10 pain intensity scale."},
+  {id:"abc", name:"ABC Scale", tag:"Balance confidence", desc:"Activities-specific Balance Confidence Scale (16 items, 0-100%)."},
+  {id:"fesi", name:"FES-I", tag:"Fear of falls", desc:"Falls Efficacy Scale-International: concern of falling (16-64)."},
+  {id:"tug", name:"TUG", tag:"Timed Up and Go", desc:"Stand, walk 3 m, turn, return and sit (seconds)."},
+  {id:"hauserai", name:"Ambulation Index", tag:"Walking ability, Hauser", desc:"Hauser Ambulation Index, grades 0 to 9 (Hauser 1983)."},
+  {id:"twomwt", name:"2MWT", tag:"2-Minute Walk Test", desc:"Distance walked in 2 minutes (m)."},
+  {id:"pes", name:"PES", tag:"Pain effects (MSQLI)", desc:"MOS Pain Effects Scale: 6 items, 6-30."},
+  {id:"blcs", name:"BLCS", tag:"Bladder control (MSQLI)", desc:"Bladder Control Scale: 4 items, 0-22."},
+  {id:"bwcs", name:"BWCS", tag:"Bowel control (MSQLI)", desc:"Bowel Control Scale: 5 items, 0-26."},
+  {id:"ivis", name:"IVIS", tag:"Visual impact (MSQLI)", desc:"Impact of Visual Impairment Scale: 5 items, 0-15."},
+  {id:"sss", name:"SSS", tag:"Sexual satisfaction (MSQLI)", desc:"Sexual Satisfaction Scale: 4 items after a partner question, 4-24."},
+  {id:"pdq", name:"PDQ", tag:"Perceived cognition (MSQLI)", desc:"Perceived Deficits Questionnaire: 20 items, 0-80, with 4 subscales and PDQ-5."},
+  {id:"mhi", name:"MHI-18", tag:"Mental health (MSQLI)", desc:"Mental Health Inventory: 18 items, total and 4 subscales, 0-100."},
+  {id:"mosss", name:"MOS-SSS", tag:"Social support (MSQLI)", desc:"MOS Modified Social Support Survey (called MSSS in the MSQLI manual): 18 items, 4 subscales, 0-100."},
+  {id:"rand36", name:"RAND-36", tag:"Health-related quality of life", desc:"RAND 36-Item Health Survey 1.0: 8 scales, each 0-100."},
+  {id:"sci", name:"SCI", tag:"Sleep / insomnia screen", desc:"Sleep Condition Indicator: 8 items, 0-32; 16 or less = probable insomnia disorder."},
+  {id:"lcva", name:"LCVA Sloan Letters", tag:"Visual function", desc:"Low-Contrast Visual Acuity (0 to 70 letters correct for Sloan 2.5% and 1.25%)."},
+  {id:"mas", name:"Modified Ashworth", tag:"Spasticity, muscle tone", desc:"Modified Ashworth Scale: clinician-rated muscle tone (0-4) for key muscle groups."},
+  {id:"arr", name:"ARR", tag:"Relapse rate", desc:"Annualized Relapse Rate (relapses per year)."},
+  {id:"cdp", name:"CDP", tag:"Disability progression", desc:"Confirmed Disability Progression: EDSS alone, or composite with T25FW and 9&#8209;HPT."},
+  {id:"pira", name:"PIRA / RAW", tag:"Worsening across visits", desc:"Classify confirmed worsening over many visits as PIRA or RAW (Müller 2023)."},
+  {id:"magnims", name:"MAGNIMS score", tag:"Treatment response", desc:"Score 0 to 2 from relapses and new T2 lesions over 12 months on a DMT."},
+  {id:"snfl", name:"sNfL Z-score band", tag:"Blood biomarker", desc:"Serum neurofilament light chain vs age- and BMI-matched controls."},
+  {id:"neda", name:"NEDA-3 / NEDA-4", tag:"Disease activity", desc:"No Evidence of Disease Activity status."},
+  {id:"batch", name:"Score &amp; norm converter", tag:"Raw answers → scores, in bulk", desc:"Convert a spreadsheet of raw questionnaire answers into finished scores - totals, subscales and norm-based scores - for every patient at once."}
 ];
 const MFIS_TEXT={
 1:"I have been less alert.",2:"I have had difficulty paying attention for long periods of time.",
@@ -1725,7 +1721,7 @@ function _fillScale(prefix,a,b,v){ for(var i=a;i<=b;i++) setScale(prefix,i,v,nul
 function _clearScale(prefix,a,b){ for(var i=a;i<=b;i++){ var e=el(prefix+i); if(e){ e.value=""; if(e.parentNode){ e.parentNode.classList.remove("blank"); e.parentNode.querySelectorAll("button").forEach(function(x){x.classList.remove("on");}); } } } }
 function _flagScale(prefix,a,b,on){ for(var i=a;i<=b;i++){ var e=el(prefix+i); if(e&&e.parentNode) e.parentNode.classList.toggle("blank", on && e.value===""); } }
 
-const _card=(t,i)=>'<div class="card" onclick="showTool(\''+t.id+'\')"><div class="ic">'+t.ic+'</div><h3>'+t.name+'</h3><div class="tag">'+t.tag+'</div><div class="desc">'+t.desc+'</div></div>';
+const _card=(t,i)=>'<button type="button" class="card" onclick="showTool(\''+t.id+'\')"><span class="card-name">'+t.name+'</span><span class="tag">'+t.tag+'</span><span class="desc">'+t.desc+'</span></button>';
 const _ghead=(title,sub)=>'<div class="grid-head" style="grid-column:1/-1"><span>'+title+'</span><small>'+sub+'</small></div>';
 
 // Score Hub search: filter tool cards live by name/tag/desc/id
