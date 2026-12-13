@@ -351,10 +351,14 @@
       border-color: var(--bad);
       background: var(--bad-bg);
     }
-    select.blank, input.blank {
-      border-color: var(--warn);
-      background: var(--warn-bg);
+    /* A select is neutral until Next is pressed while it is still empty; then it takes the same
+       error look as the age field, with a message, and returns to neutral once a value is chosen. */
+    select.blank:invalid, input.blank {
+      border-color: var(--bad);
+      background: var(--bad-bg);
     }
+    .select-msg { display: none; }
+    select.blank:invalid + .select-msg { display: block; }
     .range-warn {
       color: var(--bad);
       font-size: var(--fs-12);
@@ -803,32 +807,33 @@
           
           <!-- Step 1: Patient Profile -->
           <div class="wizard-step" id="step-1">
-            <h3 class="step-title">Patient Profile</h3>
+            <h3 class="step-title">Patient profile</h3>
             
             <div class="fld">
-              <label for="age">Patient Age (years)</label>
+              <label for="age">Patient age (years)</label>
               <input type="number" id="age" min="1" max="110" placeholder="e.g. 34">
               <span class="range-warn" id="age-warn" style="display: none;">Please enter a valid age between 1 and 110.</span>
             </div>
 
             <div class="fld">
-              <label for="course">Clinical Presentation / Onset Type</label>
-              <select id="course">
-                <option value="">-- Select Onset Course --</option>
+              <label for="course">Clinical presentation / onset type</label>
+              <select id="course" required>
+                <option value="">Select onset course</option>
                 <option value="relapsing">Relapsing-onset (CIS / typical relapsing course)</option>
                 <option value="progressive">Progressive from onset (PPMS)</option>
                 <option value="ris">RIS or non-specific presentation (incidental findings; or paroxysmal symptoms / seizures)</option>
               </select>
+              <span class="range-warn select-msg">Select the onset course to continue.</span>
             </div>
 
             <!-- Vascular Risk checklist -->
             <div class="fld check-group" id="vasc-risks-container">
-              <div class="subhead" style="margin:0 0 2px;">Vascular Risk Factors <span class="help-icon" data-tooltip="Hypertension, diabetes, smoking, hyperlipidaemia, or known macrovascular disease. These cause white-matter lesions that can mimic MS.">?</span></div>
+              <div class="subhead" style="margin:0 0 2px;">Vascular risk factors <span class="help-icon" data-tooltip="Hypertension, diabetes, smoking, hyperlipidaemia, or known macrovascular disease. These cause white-matter lesions that can mimic MS.">?</span></div>
               <div class="hint" style="margin-bottom:8px;"><b>Why we ask:</b> these cause white-matter lesions that can look like MS. <b>Effect:</b> at age &ge; 50, or with any of these risk factors at any age, the tool advises confirming MS with at least one of: a spinal cord lesion, positive CSF, or select-6 CVS (2024 criteria, Panel 6).</div>
               <div class="check-grid">
                 <label class="check-item"><input type="checkbox" id="vasc_hypertension"> Hypertension</label>
                 <label class="check-item"><input type="checkbox" id="vasc_diabetes"> Diabetes</label>
-                <label class="check-item"><input type="checkbox" id="vasc_smoking"> Active Smoking</label>
+                <label class="check-item"><input type="checkbox" id="vasc_smoking"> Active smoking</label>
                 <label class="check-item"><input type="checkbox" id="vasc_hyperlipidemia"> Hyperlipidemia</label>
                 <label class="check-item"><input type="checkbox" id="vasc_macro"> Known macrovascular disease</label>
               </div>
@@ -836,7 +841,7 @@
 
             <!-- Atypical Mimic Red Flags -->
             <div class="fld check-group flags">
-              <div class="subhead" style="margin:0 0 2px;">Atypical Features / Red Flags <span class="help-icon" data-tooltip="Features that are unusual for MS and point toward other diseases such as NMOSD or MOGAD.">?</span></div>
+              <div class="subhead" style="margin:0 0 2px;">Atypical features / red flags <span class="help-icon" data-tooltip="Features that are unusual for MS and point toward other diseases such as NMOSD or MOGAD.">?</span></div>
               <div class="hint" style="margin-bottom:8px;"><b>Why we ask:</b> these are atypical for MS and suggest a mimic. <b>Effect:</b> if MS is otherwise met, the tool recommends testing AQP4-IgG (NMOSD) and MOG-IgG (MOGAD) before finalizing.</div>
               <div>
                 <label class="check-item"><input type="checkbox" id="flag_letm"> Longitudinally extensive myelitis (&ge; 3 vertebral segments)</label>
@@ -861,12 +866,12 @@
 
           <!-- Step 2: Investigation Availability (Tailoring) -->
           <div class="wizard-step" id="step-2" style="display: none;">
-            <h3 class="step-title">Completed Investigations</h3>
+            <h3 class="step-title">Completed investigations</h3>
             <p class="hint">Select all completed diagnostic tests. The wizard adapts by only displaying questions for your selections:</p>
             
             <div class="x-checkbox-row all">
               <input type="checkbox" id="avail_all">
-              <label for="avail_all"><b>Select All (Check All Investigations)</b></label>
+              <label for="avail_all"><b>Select all (check all investigations)</b></label>
             </div>
 
             <div class="x-checkbox-row">
@@ -892,34 +897,36 @@
 
           <!-- Step 3: Clinical Findings -->
           <div class="wizard-step" id="step-3" style="display: none;">
-            <h3 class="step-title">Clinical Presentation</h3>
+            <h3 class="step-title">Clinical presentation</h3>
             
             <!-- Relapsing inputs -->
             <div id="clin-relapsing-inputs">
               <div class="fld">
-                <label for="attacks">Number of Clinical Attacks (Relapses)</label>
+                <label for="attacks">Number of clinical attacks (relapses)</label>
                 <div class="hint">A relapse means new or worsening CNS symptoms from demyelination lasting at least 24 hours, with no fever or infection to account for them.</div>
-                <select id="attacks">
-                  <option value="">-- Select Attacks Count --</option>
+                <select id="attacks" required>
+                  <option value="">Select attacks count</option>
                   <option value="2">&ge; 2 clinical attacks</option>
                   <option value="1">1 clinical attack (CIS)</option>
                 </select>
+              <span class="range-warn select-msg">Select the number of attacks to continue.</span>
               </div>
               <div class="fld">
                 <label for="clinical_lesions">CNS sites with objective evidence on examination <span class="help-icon" data-tooltip="How many separate CNS sites show objective signs the examiner can confirm (e.g. an abnormal reflex, a visual-field defect, weakness, or a sensory level) - not symptoms the patient only reports.">?</span></label>
                 <div class="hint">How many separate CNS sites are backed by objective signs on the neurological exam (not symptoms alone)? Recorded for context: regions are counted from MRI, OCT or VEP in Step 4.</div>
-                <select id="clinical_lesions">
-                  <option value="">-- Select number of sites --</option>
+                <select id="clinical_lesions" required>
+                  <option value="">Select number of sites</option>
                   <option value="2">&ge; 2 sites (multifocal exam signs)</option>
                   <option value="1">1 site (monofocal exam sign)</option>
                 </select>
+              <span class="range-warn select-msg">Select the number of sites to continue.</span>
               </div>
             </div>
 
             <!-- Progressive inputs -->
             <div id="clin-progressive-inputs" style="display: none;">
               <div class="fld">
-                <label for="prog_months">Objective Disease Progression Duration (months)</label>
+                <label for="prog_months">Objective disease progression duration (months)</label>
                 <input type="number" id="prog_months" min="1" placeholder="e.g. 14">
                 <span class="range-warn" id="prog-months-warn" style="display: none;">PPMS requires at least 12 months of steady progression.</span>
               </div>
@@ -934,7 +941,7 @@
 
             <!-- Pediatric ADEM rules -->
             <div id="pediatric-adem-container" style="display: none; margin-top: 18px;">
-              <div class="subhead">Pediatric ADEM Presentation</div>
+              <div class="subhead">Pediatric ADEM presentation</div>
               <div class="x-checkbox-row">
                 <input type="checkbox" id="adem_check">
                 <label for="adem_check">Demyelinating onset presented as Acute Disseminated Encephalomyelitis.</label>
@@ -955,10 +962,10 @@
 
           <!-- Step 4: MRI & Visual Findings (DIS / DIT) -->
           <div class="wizard-step" id="step-4" style="display: none;">
-            <h3 class="step-title">MRI &amp; Visual Findings</h3>
+            <h3 class="step-title">MRI &amp; visual findings</h3>
             
             <div id="mri-dis-group">
-              <div class="subhead">Dissemination in Space (DIS) locations</div>
+              <div class="subhead">Dissemination in space (DIS) locations</div>
               <p class="hint">Select the zones with typical demyelinating T2 lesions (symptomatic or asymptomatic):</p>
               
               <div class="x-checkbox-row">
@@ -968,7 +975,7 @@
 
               <div class="x-checkbox-row">
                 <input type="checkbox" id="dis_jc">
-                <label for="dis_jc">Juxtacortical or Cortical typical T2 lesion</label>
+                <label for="dis_jc">Juxtacortical or cortical typical T2 lesion</label>
               </div>
 
               <div class="x-checkbox-row">
@@ -978,7 +985,7 @@
 
               <div class="x-checkbox-row">
                 <input type="checkbox" id="dis_sc">
-                <label for="dis_sc">Spinal Cord typical T2 lesion</label>
+                <label for="dis_sc">Spinal cord typical T2 lesion</label>
               </div>
               <div class="subgroup" id="sc-prog-subgroup" style="display: none;">
                 <label class="check-item">
@@ -1004,7 +1011,7 @@
             </div>
 
             <div id="mri-dit-group" style="margin-top: 18px;">
-              <div class="subhead">Dissemination in Time (DIT)</div>
+              <div class="subhead">Dissemination in time (DIT)</div>
               <p class="hint">Select indicators of demyelinating activity separated in time:</p>
               <div class="usenote usenote-green" id="dit-clinical-note" style="display:none; padding:8px 12px; margin-bottom:8px;">&#10003; Dissemination in time is already met clinically (&ge; 2 attacks). The items below are optional.</div>
               
@@ -1032,16 +1039,16 @@
 
           <!-- Step 5: Fluid & Susceptibility Biomarkers -->
           <div class="wizard-step" id="step-5" style="display: none;">
-            <h3 class="step-title">Specific Biomarkers</h3>
+            <h3 class="step-title">Specific biomarkers</h3>
             
             <!-- Fluid section (LP) -->
             <div id="bio-fluid-group" style="display: none; margin-bottom: 18px;">
-              <div class="subhead">Fluid Biomarkers (CSF)</div>
+              <div class="subhead">Fluid biomarkers (CSF)</div>
               <p class="hint">Fluid markers satisfy paraclinical criteria and are interchangeable in the 2024 revisions:</p>
               
               <div class="x-checkbox-row">
                 <input type="checkbox" id="bio_ocb">
-                <label for="bio_ocb">CSF-restricted Oligoclonal Bands (OCBs) positive (&ge; 2 bands)</label>
+                <label for="bio_ocb">CSF-restricted oligoclonal bands (OCBs) positive (&ge; 2 bands)</label>
               </div>
               <div class="x-checkbox-row">
                 <input type="checkbox" id="bio_kflc">
@@ -1097,7 +1104,7 @@
 
       <!-- Dedicated Diagnostic Result Screen (Hidden during wizard input) -->
       <div class="panel" id="result-screen" style="display: none; border: 2px solid var(--rule-strong);">
-        <h3 style="font-family: var(--serif); font-size: var(--fs-22); border-bottom: 2px solid var(--rule); padding-bottom: 8px; margin-bottom: 20px; color: var(--accent-ink); text-align: center;">Diagnostic Result</h3>
+        <h3 style="font-family: var(--serif); font-size: var(--fs-22); border-bottom: 2px solid var(--rule); padding-bottom: 8px; margin-bottom: 20px; color: var(--accent-ink); text-align: center;">Diagnostic result</h3>
         
         <!-- Result Badge -->
         <div class="result-badge neutral" id="result-cat-badge">Awaiting Clinical Input...</div>
@@ -1109,7 +1116,7 @@
         <div class="alert-box" id="result-alert"></div>
         
         <!-- Diagnostic Basis -->
-        <div class="output-title" style="font-size: var(--fs-14);">Diagnostic Basis</div>
+        <div class="output-title" style="font-size: var(--fs-14);">Diagnostic basis</div>
         <ul class="basis-list" id="result-basis">
           <li>Please enter patient age and select clinical onset in Step 1 to begin calculation.</li>
         </ul>
@@ -1117,7 +1124,7 @@
         
         <!-- Recommended Next Steps -->
         <div id="result-next-steps-container" style="background: var(--bg); border: 1px solid var(--rule); border-radius: var(--r-card); padding: 14px; margin-top: 14px; margin-bottom: 24px;">
-          <div class="output-title" style="font-size: var(--fs-13); margin-bottom: 8px;">Recommended Next Steps / Missing Evidence</div>
+          <div class="output-title" style="font-size: var(--fs-13); margin-bottom: 8px;">Recommended next steps / missing evidence</div>
           <ul class="next-steps-list" id="result-next-steps">
             <li>Complete Step 1.</li>
           </ul>
@@ -1137,15 +1144,15 @@
     <!-- References - shown on the result page only -->
     <div class="refs-sec" id="references-sec" style="display:none;">
       <details class="refs">
-        <summary>References &amp; Guidelines</summary>
+        <summary>References &amp; guidelines</summary>
         
-        <div class="ref-cat">Primary Revisions</div>
+        <div class="ref-cat">Primary revisions</div>
         <div class="ref-item">
           <span class="ref-name">Montalban 2025</span>
           <span class="ref-cite">Montalban X, Lebrun-Fr&eacute;nay C, Oh J et al. Diagnosis of multiple sclerosis: 2024 revisions of the McDonald criteria. <em>The Lancet Neurology</em> 2025;24(10):850-865. doi:10.1016/S1474-4422(25)00270-4.</span>
         </div>
 
-        <div class="ref-cat">Companion Papers</div>
+        <div class="ref-cat">Companion papers</div>
         <div class="ref-item">
           <span class="ref-name">Saidha 2025</span>
           <span class="ref-cite">Saidha S, Green AJ, Leocani L, Vidal-Jordana A et al. The use of optical coherence tomography and visual evoked potentials in the 2024 McDonald diagnostic criteria for multiple sclerosis. <em>The Lancet Neurology</em> 2025;24(10):880-892. doi:10.1016/S1474-4422(25)00275-3.</span>
@@ -1159,7 +1166,7 @@
           <span class="ref-cite">Hegen H, Walde J, Berek K et al. Cerebrospinal fluid kappa free light chains for the diagnosis of multiple sclerosis: a systematic review and meta-analysis. <em>Mult Scler</em> 2023;29(2):169-181 (cut-off 6.1). Reiber H et al. <em>Clin Chim Acta</em> 2019;497:153-162 (hyperbolic reference range).</span>
         </div>
 
-        <div class="ref-cat">Differential Diagnosis &amp; Mimics</div>
+        <div class="ref-cat">Differential diagnosis &amp; mimics</div>
         <div class="ref-item">
           <span class="ref-name">Solomon 2023</span>
           <span class="ref-cite">Solomon AJ, Arrambide G, Brownlee WJ et al. Differential diagnosis of suspected multiple sclerosis: an updated consensus approach. <em>The Lancet Neurology</em> 2023;22:750–68.</span>
@@ -1183,11 +1190,11 @@
       </div>
       <div class="modal-body">
         <div class="fld">
-          <label for="cvs_total_lesions">Total T2 Brain White Matter Lesions</label>
+          <label for="cvs_total_lesions">Total T2 brain white matter lesions</label>
           <input type="number" id="cvs_total_lesions" min="1" placeholder="e.g. 8">
         </div>
         <div class="fld">
-          <label for="cvs_pos_lesions">CVS-Positive Lesions (with Central Vein)</label>
+          <label for="cvs_pos_lesions">CVS-positive lesions (with central vein)</label>
           <input type="number" id="cvs_pos_lesions" min="0" placeholder="e.g. 5">
           <div class="hint" style="margin-top: 4px;">Central Vein Sign requires a clear thin vein running centrally through the lesion on SWI/QSM.</div>
         </div>
