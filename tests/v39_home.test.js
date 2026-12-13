@@ -9,7 +9,7 @@ function ok(name, cond) { cases.push({ name, ok: !!cond }); }
 
 ok('moving hero aura removed', !/heroAura/.test(idx) && !/\.hero-wrap::before/.test(idx) && !/\.hero-wrap::after/.test(idx));
 ok('no colour wash, dotted grid or animated canvas behind the landing page', !/#landing\.active::before/.test(idx) && !/hero-canvas/.test(idx) && !/radial-gradient\(rgba\(30,74,110/.test(idx.slice(0, idx.indexOf('</style>', idx.indexOf('design tokens')))));
-ok('hero fills the first screen', /\.hero-wrap \{ min-height: calc\(100vh - 76px\); min-height: calc\(100svh - 76px\);/.test(idx));
+ok('hero is left-aligned and the entry points follow it (no full-screen hero, no scroll hint)', /\.hero \{\s*padding: 56px 24px 8px;\s*text-align: left;/.test(idx) && !/hero-scroll-hint/.test(idx) && !/\.hero-wrap \{ min-height/.test(idx));
 ok('landing sections separated by a hairline, no logo dividers', !/class="sec-div"/.test(idx) && /#landing \.section-block \{ border-top: 1px solid var\(--rule\); \}/.test(idx));
 ok('landing content is not hidden behind a scroll reveal', !/reveal-on-scroll/.test(idx));
 ok('install hint text 12 px', /font-size:12px;color:var\(--ink-soft\);\n\}\n\.install-pill \.icons\{font-size:13px/.test(idx));
