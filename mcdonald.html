@@ -431,7 +431,6 @@
     .info-card { border: 1px solid var(--rule); border-radius: 10px; background: var(--paper-tint); padding: 12px 14px; min-width: 0; }
     .info-card p { margin: 6px 0 0; font-size: 13px; line-height: 1.55; color: var(--ink-soft); }
     .info-card-head { display: flex; align-items: center; gap: 8px; }
-    .info-ico { font-size: 18px; line-height: 1; }
     .info-title { font-weight: 700; font-size: 13.5px; color: var(--accent-ink); }
     @media (max-width: 860px) { .info-cards { grid-template-columns: 1fr; } }
     @media (max-width: 720px) {    }
@@ -443,7 +442,6 @@
       background: var(--hl-soft);
       border-color: var(--hl);
     }
-    .x-checkbox-row:has(input:checked)::after { content: "\2713"; margin-left: auto; align-self: center; color: var(--accent); font-weight: 700; font-size: 14px; }
     .x-checkbox-row input[type="checkbox"] {
       width: 16px;
       height: 16px;
@@ -478,7 +476,6 @@
     }
     .check-item:hover { border-color: var(--rule-strong); background: var(--paper); }
     .check-item:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
-    .check-item:has(input:checked)::after { content: "\2713"; margin-left: auto; color: var(--accent); font-weight: 700; font-size: 14px; }
     .check-item input[type="checkbox"] {
       margin: 0;
       width: 18px;
@@ -501,6 +498,9 @@
       text-transform: uppercase;
       letter-spacing: .05em;
     }
+
+    /* Inline stroke icons (print, copy, edit, reset): 16px, 1.5 stroke, currentColor */
+    .ico { width: 16px; height: 16px; flex-shrink: 0; }
 
     /* Wizard navigation */
     .clinical-nav {
@@ -895,12 +895,12 @@
       </section>
 
 <div class="info-cards" role="note">
-        <div class="info-card"><div class="info-card-head"><span class="info-ico">👥</span><span class="info-title">Who it is for</span></div><p>Clinicians assessing a suspected first demyelinating event, a progressive course, or incidental MRI findings, with the MRI, CSF and clinical findings at hand. It applies the criteria; the diagnosis stays with the treating neurologist.</p></div>
-        <div class="info-card"><div class="info-card-head"><span class="info-ico">⚡</span><span class="info-title">How it works</span></div><ol style="margin:6px 0 0;padding-left:20px;font-size:13px;line-height:1.6;color:var(--ink-soft)"><li>Enter the patient's <b>age</b> and <b>clinical onset</b> (relapsing, progressive, or RIS).</li><li>Tick which <b>investigations</b> were completed; the tool asks only about those.</li><li>Enter each test's findings: lesion locations, dissemination in time, and biomarkers.</li><li>Review the <b>result</b>: the category, the criteria it rests on, and any safety cautions.</li><li>Save or print the summary as a <b>PDF</b> for the record.</li></ol></div>
+        <div class="info-card"><div class="info-card-head"><span class="info-title">Who it is for</span></div><p>Clinicians assessing a suspected first demyelinating event, a progressive course, or incidental MRI findings, with the MRI, CSF and clinical findings at hand. It applies the criteria; the diagnosis stays with the treating neurologist.</p></div>
+        <div class="info-card"><div class="info-card-head"><span class="info-title">How it works</span></div><ol style="margin:6px 0 0;padding-left:20px;font-size:13px;line-height:1.6;color:var(--ink-soft)"><li>Enter the patient's <b>age</b> and <b>clinical onset</b> (relapsing, progressive, or RIS).</li><li>Tick which <b>investigations</b> were completed; the tool asks only about those.</li><li>Enter each test's findings: lesion locations, dissemination in time, and biomarkers.</li><li>Review the <b>result</b>: the category, the criteria it rests on, and any safety cautions.</li><li>Save or print the summary as a <b>PDF</b> for the record.</li></ol></div>
       </div>
 
       <div class="hero-cta" style="margin:14px 0 14px;text-align:center">
-        <button class="btn-cta" id="btn-start">Start assessment &rarr;</button>
+        <button class="btn-cta" id="btn-start" type="button">Start assessment</button>
       </div>
 
       <!-- Features (collapsed) -->
@@ -1247,7 +1247,7 @@
                   <label for="bio_cvs"><span id="cvs-label-adult">Central vein sign (CVS) positive (<b>select-6</b>: &ge; 6 CVS+ lesions, or a majority if &lt; 10 total)</span><span id="cvs-label-ped" style="display:none;">Central vein sign (CVS) positive (<b>under 18</b>: more than half of the T2 lesions show a central vein; select-6 is not validated in children)</span> <span class="help-icon" data-tooltip="Select-6 rule: positive when &ge; 6 white-matter lesions show a central vein; if fewer than 10 lesions total, CVS+ must be the majority. Use the helper below.">?</span></label>
                 </div>
                 <div style="margin-top: 6px; margin-bottom: 12px; padding-left: 12px;">
-                  <button type="button" class="gbtn" id="open-cvs-modal-btn">🧮 CVS Helper Calculator</button>
+                  <button type="button" class="gbtn" id="open-cvs-modal-btn">CVS helper calculator</button>
                 </div>
               </div>
 
@@ -1265,14 +1265,14 @@
         <!-- Wizard Navigation -->
         <div class="clinical-nav">
           <button type="button" class="clinical-btn" id="btn-prev" disabled>← Back</button>
-          <button type="button" class="clinical-btn primary" id="btn-next">Next Step →</button>
+          <button type="button" class="clinical-btn primary" id="btn-next">Next step →</button>
         </div>
 
       </div><!-- /wizard-panel -->
 
       <!-- Dedicated Diagnostic Result Screen (Hidden during wizard input) -->
       <div class="panel" id="result-screen" style="display: none; border: 2px solid var(--rule-strong);">
-        <h3 style="font-family: var(--serif); font-size: 24px; border-bottom: 2px solid var(--rule); padding-bottom: 8px; margin-bottom: 20px; color: var(--accent-ink); text-align: center;">🔍 Diagnostic Result</h3>
+        <h3 style="font-family: var(--serif); font-size: 24px; border-bottom: 2px solid var(--rule); padding-bottom: 8px; margin-bottom: 20px; color: var(--accent-ink); text-align: center;">Diagnostic Result</h3>
         
         <!-- Result Badge -->
         <div class="result-badge neutral" id="result-cat-badge">Awaiting Clinical Input...</div>
@@ -1300,10 +1300,10 @@
         
         <!-- Action buttons -->
         <div class="clinical-nav" style="gap: 10px;">
-          <button class="clinical-btn primary" id="btn-print" style="flex: 1.1;">🖨️ Save as PDF</button>
-          <button class="clinical-btn" id="btn-copy" style="flex: 0.9;">📋 Copy</button>
-          <button class="clinical-btn" id="btn-edit" style="flex: 0.9;">✏️ Edit</button>
-          <button class="clinical-btn" id="btn-reset" style="flex: 0.7;">↻ Reset</button>
+          <button class="clinical-btn primary" id="btn-print" type="button" style="flex: 1.1;"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="1"/><path d="M6 14h12v7H6z"/></svg><span class="btn-lbl">Save as PDF</span></button>
+          <button class="clinical-btn" id="btn-copy" type="button" style="flex: 0.9;"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="1"/><path d="M16 8V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h4"/></svg><span class="btn-lbl">Copy</span></button>
+          <button class="clinical-btn" id="btn-edit" type="button" style="flex: 0.9;"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L20 8l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg><span class="btn-lbl">Edit</span></button>
+          <button class="clinical-btn" id="btn-reset" type="button" style="flex: 0.7;"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></svg><span class="btn-lbl">Reset</span></button>
         </div>
       </div><!-- /result-screen -->
       
@@ -1353,7 +1353,7 @@
   <div class="modal-overlay" id="cvs-modal">
     <div class="modal-box">
       <div class="modal-hdr">
-        <span>🧮 CVS Select 6 Calculator</span>
+        <span id="cvs-modal-title">CVS select-6 calculator</span>
         <button class="modal-close" id="close-cvs-modal">&times;</button>
       </div>
       <div class="modal-body">
@@ -1759,10 +1759,10 @@
       
       const nextBtn = document.getElementById('btn-next');
       if (currentStepIndex === totalSteps - 1) {
-        nextBtn.innerText = 'Calculate Diagnostic Result ✔';
+        nextBtn.innerText = 'Calculate diagnostic result';
         nextBtn.classList.add('primary');
       } else {
-        nextBtn.innerText = 'Next Step →';
+        nextBtn.innerText = 'Next step →';
         nextBtn.classList.add('primary');
       }
 
@@ -1976,7 +1976,8 @@
       }
       if (steps.length) out += '\n\nRecommended next steps:\n' + steps.join('\n');
       const btn = document.getElementById('btn-copy');
-      const done = () => { btn.innerText = '✓ Copied'; setTimeout(() => btn.innerText = '📋 Copy', 1500); };
+      const lbl = btn.querySelector('.btn-lbl') || btn;
+      const done = () => { lbl.textContent = 'Copied'; setTimeout(() => { lbl.textContent = 'Copy'; }, 1500); };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(out).then(done).catch(() => { fallbackCopy(out); done(); });
       } else { fallbackCopy(out); done(); }
@@ -2645,7 +2646,7 @@
     
     <!-- MSpectrum disclaimer: page sentence + page point, then the 3 shared points (same text on every main page) -->
     <div class="tool-disclaimer no-print" data-disc="mcd">
-      <div class="tool-disclaimer-head"><span aria-hidden="true">ℹ️</span><span>Use and limitations</span></div>
+      <div class="tool-disclaimer-head"><span>Use and limitations</span></div>
       <p>The checker applies the 2024 McDonald criteria to the findings you enter. It does not make the diagnosis: always exclude better explanations and mimics (for example MOGAD, NMOSD or vascular disease). The diagnosis stays with the treating neurologist.</p><ul class="disc-list">
       <li><b>Not a medical device.</b> Not reviewed, cleared or approved by the U.S. FDA. Provided &quot;as is&quot;, without warranty; the authors accept no liability for its use.</li>
       <li><b>Privacy.</b> Everything runs on your device; nothing is uploaded or transmitted. Nothing is kept unless you choose to save it in this browser. Avoid entering names or other identifiers.</li>
@@ -2680,7 +2681,7 @@
     if(!c){ c=document.createElement('div'); c.id='__mspec_toasts'; c.className='toast-container'; document.body.appendChild(c); }
     var t = document.createElement('div');
     t.className='toast-item';
-    t.innerHTML='<span class="toast-check">✓</span><span>'+String(msg).replace(/</g,'&lt;')+'</span>';
+    t.innerHTML='<span>'+String(msg).replace(/</g,'&lt;')+'</span>';
     c.appendChild(t);
     requestAnimationFrame(function(){ t.classList.add('show'); });
     setTimeout(function(){ t.classList.remove('show'); setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); }, 400); }, 2400);
