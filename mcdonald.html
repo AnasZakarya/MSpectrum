@@ -2548,7 +2548,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
             if (!hasCvs) missingBiomarkers.push("Susceptibility brain MRI (CVS)");
             if (!hasPrl) missingBiomarkers.push("Susceptibility brain MRI (PRL)");
             
-            nextSteps.push(`To confirm MS in a single region, a TIME marker (positive CSF or DIT) PLUS a specificity marker (select-6 CVS or &ge; 1 PRL) is required. Consider: ${missingBiomarkers.join(' and ')}.`);
+            nextSteps.push(`To confirm MS in a single region, a TIME marker (positive CSF or DIT) PLUS a specificity marker (select-6 CVS or &ge; 1 PRL) is required.${missingBiomarkers.length ? ` Consider: ${missingBiomarkers.join(' and ')}.` : ''}`);
             nextSteps.push("Note: select-6 CVS + PRL without CSF or DIT is NOT sufficient under the 2024 criteria.");
             nextSteps.push(isPediatric ? "An optic nerve MRI lesion would add the optic nerve as a second region, satisfying DIS (under 18, OCT or VEP alone is not counted)." : "Positive VEP/OCT would add the optic nerve as a second region, satisfying DIS.");
             complete = "Either a time marker (positive CSF or DIT) paired with a specificity marker (select-6 CVS or &ge; 1 PRL); or a second topography (for example optic nerve with objective evidence, or spinal cord) plus one of DIT, positive CSF or select-6 CVS.";
