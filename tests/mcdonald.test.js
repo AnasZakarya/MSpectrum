@@ -98,6 +98,12 @@ if (load.ok && typeof calculateDiagnosis === 'function') {
   results.push({ name: 'M9: relapsing, two MRI sources are both named', ok: /DIT\) met \(new T2 lesion on follow-up MRI, simultaneous enhancing and non-enhancing lesions\)/.test(m9c.basis), info: m9c.basis.slice(-110) });
   const m9d = run({ ...ris, dis_pv: true, dis_jc: true, dit_gd_plus: true });
   results.push({ name: 'M9: RIS, DIT on MRI names the enhancing lesion', ok: /verified on MRI \(new gadolinium-enhancing lesion on follow-up MRI\)/.test(m9d.basis), info: m9d.basis.slice(-90) });
+  // M10 (2024 Panel 5, p 857): under 18 the CVS box and basis state the paediatric rule.
+  const m10 = run({ ...ris, age: '10', avail_susc: true, dis_pv: true, dis_jc: true, bio_cvs: true });
+  results.push({ name: 'M10: age 10, CVS basis states the paediatric rule', ok: /Under 18, the central vein sign is counted only when more than half/.test(m10.basis), info: m10.basis.slice(-90) });
+  const m10b = run({ ...ris, age: '30', avail_susc: true, dis_pv: true, dis_jc: true, bio_cvs: true });
+  results.push({ name: 'M10: adult CVS basis has no paediatric note', ok: !/Under 18/.test(m10b.basis) });
+  if (typeof updateStepVisibilities === 'function') { $('age').value = '10'; updateStepVisibilities(); const pedShown = $('cvs-label-ped').style.display !== 'none' && $('cvs-label-adult').style.display === 'none'; $('age').value = '30'; updateStepVisibilities(); const adultShown = $('cvs-label-ped').style.display === 'none' && $('cvs-label-adult').style.display !== 'none'; results.push({ name: 'M10: CVS label switches between select-6 and the under-18 rule', ok: pedShown && adultShown && /id="cvs-label-ped"[^>]*>Central vein sign \(CVS\) positive \(<b>under 18<\/b>: more than half/.test(html) }); }
   const cord = is('progressive: 2 cord lesions alone = possible MS', { ...prog, dis_sc: true, dis_sc_2plus: true }, 'Possible Multiple Sclerosis');
   results.push({ name: 'progressive: 2 cord lesions alone is reported as DIS met, not as a single region', ok: /DIS met/.test(cord.basis) && !/not yet met/.test(cord.basis) && !/2 spinal cord lesions/.test(cord.complete), info: cord.basis.slice(0, 90) });
 }

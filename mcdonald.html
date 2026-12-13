@@ -1431,7 +1431,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
               <div id="cvs-row" style="display: none;">
                 <div class="x-checkbox-row">
                   <input type="checkbox" id="bio_cvs">
-                  <label for="bio_cvs">Central vein sign (CVS) positive (<b>select-6</b>: &ge; 6 CVS+ lesions, or a majority if &lt; 10 total) <span class="help-icon" data-tooltip="Select-6 rule: positive when &ge; 6 white-matter lesions show a central vein; if fewer than 10 lesions total, CVS+ must be the majority. Use the helper below.">?</span></label>
+                  <label for="bio_cvs"><span id="cvs-label-adult">Central vein sign (CVS) positive (<b>select-6</b>: &ge; 6 CVS+ lesions, or a majority if &lt; 10 total)</span><span id="cvs-label-ped" style="display:none;">Central vein sign (CVS) positive (<b>under 18</b>: more than half of the T2 lesions show a central vein; select-6 is not validated in children)</span> <span class="help-icon" data-tooltip="Select-6 rule: positive when &ge; 6 white-matter lesions show a central vein; if fewer than 10 lesions total, CVS+ must be the majority. Use the helper below.">?</span></label>
                 </div>
                 <div style="margin-top: 6px; margin-bottom: 12px; padding-left: 12px;">
                   <button type="button" class="gbtn" id="open-cvs-modal-btn">🧮 CVS Helper Calculator</button>
@@ -1817,6 +1817,9 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
       const ageV = parseFloat(document.getElementById('age').value);
       const isPed = !isNaN(ageV) && ageV < 18;
       document.getElementById('pediatric-adem-container').style.display = isPed ? 'block' : 'none';
+      // Under 18 the CVS box describes the paediatric rule (2024 Panel 5, p 857), not select-6.
+      document.getElementById('cvs-label-adult').style.display = isPed ? 'none' : '';
+      document.getElementById('cvs-label-ped').style.display = isPed ? '' : 'none';
       if (!isPed) {
         document.getElementById('adem_check').checked = false;
         document.getElementById('adem_satisfied').checked = false;
@@ -2079,7 +2082,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
       let isPositive = false;
       if (isPed) {
         isPositive = (pos / total) > 0.5;
-        resBox.innerText = `Pediatric rule (>50%): ${(pos/total*100).toFixed(1)}% positive -> ${isPositive ? 'POSITIVE' : 'NEGATIVE'}`;
+        resBox.innerText = `Pediatric rule (more than 50% of lesions, 2024 Panel 5): ${(pos/total*100).toFixed(1)}% positive -> ${isPositive ? 'POSITIVE' : 'NEGATIVE'}`;
       } else {
         isPositive = (pos >= 6) || (total < 10 && pos > (total - pos));
         resBox.innerText = `Adult Select 6 rule: ${pos} of ${total} positive -> ${isPositive ? 'POSITIVE' : 'NEGATIVE'}`;
@@ -2580,6 +2583,9 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
         }
       }
 
+      if (isPediatric && cvs) {
+        basis.push("Under 18, the central vein sign is counted only when more than half of the T2 lesions show a central vein (2024 criteria, Panel 5); select-6 is not validated in children.");
+      }
       if (onPedNotCounted) {
         basis.push("Optic nerve not counted: under 18, OCT or VEP alone is not recommended as the only evidence of optic nerve involvement (Saidha 2025). An optic nerve MRI lesion is needed.");
       }
