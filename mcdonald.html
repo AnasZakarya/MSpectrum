@@ -151,7 +151,7 @@
     }
     .brand-title {
       font-family: var(--serif);
-      font-size: 20px;
+      font-size: var(--fs-22);
       font-weight: 600;
       color: var(--accent-ink);
       letter-spacing: -0.02em;
@@ -232,7 +232,7 @@
       border: 1px solid var(--info-line);
       border-radius: var(--r-card);
       padding: 11px 14px;
-      font-size: 13px;
+      font-size: var(--fs-13);
       color: var(--info-ink);
       margin: 14px 0 0;
       line-height: 1.6;
@@ -260,7 +260,7 @@
     .more ol.more-body, .more ul.more-body { padding-left: 43px; }
     .more .more-body li { margin-bottom: 4px; }
     /* Landing abbreviations use the site-standard .refs collapsible */
-    .gloss-line { font-size: 12px; color: var(--ink-soft); padding: 3px 0; border-bottom: 1px solid var(--rule); }
+    .gloss-line { font-size: var(--fs-12); color: var(--ink-soft); padding: 3px 0; border-bottom: 1px solid var(--rule); }
     .gloss-line:last-child { border-bottom: none; }
     .gloss-line b { color: var(--accent-ink); }
 
@@ -285,11 +285,9 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 24px;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: var(--fs-13);
+      font-weight: 500;
       color: var(--ink-soft);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
     }
     .progress-bar {
       flex: 1;
@@ -314,26 +312,23 @@
     }
     .fld > label:not(.check-item) {
       display: block;
-      font-size: 14px;
+      font-size: var(--fs-14);
       font-weight: 700;
       color: var(--ink-soft);
       margin-bottom: 6px;
     }
-    .fld .hint {
-      font-size: 11.5px;
-      color: var(--ink-faint);
-      font-weight: 400;
-      margin-top: 2px;
-      margin-bottom: 8px;
-      line-height: 1.4;
-    }
+    /* Numbers: tabular lining figures wherever values are read or compared */
+    input[type=number], #step-indicator, .result-badge, .modal-res, #kflc_out, .basis-list, .next-steps-list, .ref-cite { font-variant-numeric: tabular-nums lining-nums; }
+
+    .step-title { font-family: var(--serif); font-size: var(--fs-22); font-weight: 600; line-height: 1.2; letter-spacing: -.01em; color: var(--accent-ink); margin: 0 0 12px; }
+    .hint { font-size: var(--fs-13); font-weight: 400; line-height: 1.45; color: var(--ink-soft); margin: 2px 0 8px; }
 
     input[type=number], select {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--rule-strong);
       border-radius: var(--r-ctl);
-      font-size: 14.5px;
+      font-size: var(--fs-14);
       background: var(--paper-tint);
       color: var(--ink);
       font-family: var(--sans);
@@ -353,13 +348,13 @@
     }
     .range-warn {
       color: var(--bad);
-      font-size: 11.5px;
+      font-size: var(--fs-12);
       margin-top: 3px;
       font-weight: 600;
     }
 
-    .complete-box { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--rule-strong); background: var(--accent-soft); border-radius: var(--r-card); font-size: 13.5px; line-height: 1.55; color: var(--ink); text-align: left; }
-    .complete-title { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 3px; }
+    .complete-box { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--rule-strong); background: var(--accent-soft); border-radius: var(--r-card); font-size: var(--fs-14); line-height: 1.55; color: var(--ink); text-align: left; }
+    .complete-title { display: block; font-size: var(--fs-13); font-weight: 600; color: var(--accent-ink); margin-bottom: 3px; }
     /* Checkbox rows. The whole row is the label: in .x-checkbox-row the label fills the row and the
        native checkbox sits on top of its left padding; .check-item is a label that wraps its checkbox.
        Rows are at least 44px high (48px on phones). The native checkbox takes the page accent colour. */
@@ -397,16 +392,9 @@
     /* Groups of rows are set off by space and a heading, not by a box around boxes */
     .check-group { margin-top: 28px; }
     .check-group.flags .subhead { color: var(--bad); }
-    .result-interp { font-size: 13.5px; color: var(--ink-soft); background: var(--neutral-bg); border: 1px solid var(--rule); border-radius: var(--r-card); padding: 10px 12px; margin-bottom: 16px; line-height: 1.55; text-align: left; }
+    .result-interp { font-size: var(--fs-14); color: var(--ink-soft); background: var(--neutral-bg); border: 1px solid var(--rule); border-radius: var(--r-card); padding: 10px 12px; margin-bottom: 16px; line-height: 1.55; text-align: left; }
 
-    .subhead {
-      font-weight: 700;
-      color: var(--accent-ink);
-      margin: 18px 0 6px;
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-    }
+    .subhead { font-size: var(--fs-16); font-weight: 600; color: var(--ink); margin: 20px 0 4px; }
 
     /* Inline stroke icons (print, copy, edit, reset): 16px, 1.5 stroke, currentColor */
     .ico { width: 16px; height: 16px; flex-shrink: 0; }
@@ -440,7 +428,7 @@
     /* Final Output Result View */
     .result-badge {
       font-family: var(--serif);
-      font-size: 20px;
+      font-size: var(--fs-22);
       font-weight: 700;
       text-align: center;
       padding: 14px;
@@ -466,17 +454,10 @@
       border-color: var(--bad-line);
     }
 
-    .output-title {
-      font-weight: 700;
-      color: var(--accent-ink);
-      font-size: 12.5px;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      margin-bottom: 6px;
-    }
+    .output-title { font-size: var(--fs-14); font-weight: 600; color: var(--ink); margin-bottom: 6px; }
     .basis-list {
       padding-left: 20px;
-      font-size: 14px;
+      font-size: var(--fs-14);
       color: var(--ink-soft);
       margin-bottom: 20px;
     }
@@ -488,7 +469,7 @@
     .alert-box {
       border-radius: var(--r-card);
       padding: 12px 14px;
-      font-size: 13px;
+      font-size: var(--fs-13);
       margin-bottom: 20px;
       line-height: 1.5;
       border: 1px solid transparent;
@@ -508,7 +489,7 @@
 
     .next-steps-list {
       padding-left: 20px;
-      font-size: 13px;
+      font-size: var(--fs-13);
       color: var(--ink-soft);
     }
     .next-steps-list li {
@@ -545,7 +526,7 @@
       padding: 14px 18px;
       font-family: var(--serif);
       font-weight: 600;
-      font-size: 16px;
+      font-size: var(--fs-16);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -554,7 +535,7 @@
       background: none;
       border: none;
       color: var(--ink);
-      font-size: 22px;
+      font-size: var(--fs-22);
       cursor: pointer;
       line-height: 1;
     }
@@ -566,7 +547,7 @@
       padding: 10px 12px;
       background: var(--neutral-bg);
       border-radius: var(--r-card);
-      font-size: 13px;
+      font-size: var(--fs-13);
       font-weight: 700;
       text-align: center;
       border: 1px dashed var(--rule-strong);
@@ -593,18 +574,19 @@
     /* Tooltip */
     .help-icon {
       display: inline-block;
-      width: 14px;
-      height: 14px;
-      line-height: 14px;
+      width: 18px;
+      height: 18px;
+      line-height: 18px;
       text-align: center;
       background: var(--accent-soft);
       color: var(--accent);
       border-radius: 50%;
-      font-size: 9px;
+      font-size: var(--fs-12);
       font-weight: 700;
       cursor: help;
       margin-left: 4px;
       position: relative;
+      vertical-align: 1px;
     }
     .help-icon:hover::after {
       content: attr(data-tooltip);
@@ -614,7 +596,7 @@
       width: 220px;
       background: var(--ink);
       color: var(--bg);
-      font-size: 11px;
+      font-size: var(--fs-12);
       font-weight: 400;
       line-height: 1.4;
       padding: 6px 10px;
@@ -635,7 +617,7 @@
     .refs summary {
       cursor: pointer;
       font-family: var(--serif);
-      font-size: 20px;
+      font-size: var(--fs-22);
       color: var(--accent-ink);
       font-weight: 600;
       list-style: none;
@@ -651,7 +633,7 @@
       content: " \25BE";
     }
     .refs p {
-      font-size: 13px;
+      font-size: var(--fs-13);
       color: var(--ink);
       margin: 8px 0;
     }
@@ -661,7 +643,7 @@
       gap: 12px;
       padding: 9px 0;
       border-bottom: 1px solid var(--rule);
-      font-size: 13px;
+      font-size: var(--fs-13);
       align-items: baseline;
     }
     .refs .ref-item:last-of-type {
@@ -674,19 +656,12 @@
     .refs .ref-cite {
       color: var(--ink-soft);
     }
-    .refs .ref-cat {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: .06em;
-      color: var(--hl);
-      font-weight: 700;
-      margin: 16px 0 4px;
-    }
+    .refs .ref-cat { font-size: var(--fs-13); font-weight: 600; color: var(--ink-soft); margin: 16px 0 4px; }
 
     footer {
       margin-top: 40px;
       color: var(--ink-faint);
-      font-size: 12px;
+      font-size: var(--fs-12);
       text-align: center;
     }
 
@@ -699,16 +674,15 @@
       .top-inner { gap: 8px; padding: 10px 12px; }
       .brand { gap: 8px; min-width: 0; }
       .brand-logo { width: 34px; height: 36px; }
-      .brand-title { font-size: 17px; }
+      .brand-title { font-size: var(--fs-18); }
       .wrap { padding: 0 12px 32px; }
       .mcdonald-container { margin-top: 16px; }
       .panel { padding: 18px 15px; }
-      .progress-wrap { font-size: 11px; }
-      input[type=number], select { font-size: 16px; }  /* 16px avoids iOS zoom-on-focus */
-      .result-badge { font-size: 17px; padding: 12px; }
+      input[type=number], select { font-size: var(--fs-16); }  /* 16px avoids iOS zoom-on-focus */
+      .result-badge { font-size: var(--fs-18); padding: 12px; }
       .clinical-nav { flex-wrap: wrap; }
       .clinical-nav .clinical-btn { flex: 1 1 40%; }
-      .refs summary { font-size: 17px; }
+      .refs summary { font-size: var(--fs-18); }
       .modal-box { max-width: 100%; }
       .help-icon:hover::after { width: 180px; left: auto; right: 0; }
     }
@@ -837,7 +811,7 @@
           
           <!-- Step 1: Patient Profile -->
           <div class="wizard-step" id="step-1">
-            <h3 style="font-family: var(--serif); font-size: 20px; margin-bottom: 12px; color: var(--accent-ink);">Patient Profile</h3>
+            <h3 class="step-title">Patient Profile</h3>
             
             <div class="fld">
               <label for="age">Patient Age (years)</label>
@@ -895,7 +869,7 @@
 
           <!-- Step 2: Investigation Availability (Tailoring) -->
           <div class="wizard-step" id="step-2" style="display: none;">
-            <h3 style="font-family: var(--serif); font-size: 20px; margin-bottom: 4px; color: var(--accent-ink);">Completed Investigations</h3>
+            <h3 class="step-title">Completed Investigations</h3>
             <p class="hint">Select all completed diagnostic tests. The wizard adapts by only displaying questions for your selections:</p>
             
             <div class="x-checkbox-row all">
@@ -926,7 +900,7 @@
 
           <!-- Step 3: Clinical Findings -->
           <div class="wizard-step" id="step-3" style="display: none;">
-            <h3 style="font-family: var(--serif); font-size: 20px; margin-bottom: 12px; color: var(--accent-ink);">Clinical Presentation</h3>
+            <h3 class="step-title">Clinical Presentation</h3>
             
             <!-- Relapsing inputs -->
             <div id="clin-relapsing-inputs">
@@ -989,7 +963,7 @@
 
           <!-- Step 4: MRI & Visual Findings (DIS / DIT) -->
           <div class="wizard-step" id="step-4" style="display: none;">
-            <h3 style="font-family: var(--serif); font-size: 20px; margin-bottom: 4px; color: var(--accent-ink);">MRI &amp; Visual Findings</h3>
+            <h3 class="step-title">MRI &amp; Visual Findings</h3>
             
             <div id="mri-dis-group">
               <div class="subhead">Dissemination in Space (DIS) locations</div>
@@ -1066,7 +1040,7 @@
 
           <!-- Step 5: Fluid & Susceptibility Biomarkers -->
           <div class="wizard-step" id="step-5" style="display: none;">
-            <h3 style="font-family: var(--serif); font-size: 20px; margin-bottom: 12px; color: var(--accent-ink);">Specific Biomarkers</h3>
+            <h3 class="step-title">Specific Biomarkers</h3>
             
             <!-- Fluid section (LP) -->
             <div id="bio-fluid-group" style="display: none; margin-bottom: 18px;">
@@ -1081,7 +1055,7 @@
                 <input type="checkbox" id="bio_kflc">
                 <label for="bio_kflc">Elevated CSF kappa free light chain (k-FLC) index <span class="help-icon" data-tooltip="Index above your local laboratory cut-off (consensus cut-off 6.1; Hegen H et al. 2023). Interchangeable with OCB in the 2024 criteria.">?</span></label>
               </div>
-              <details class="kflc-calc" style="margin:4px 0 10px 28px;font-size:13px">
+              <details class="kflc-calc" style="margin:4px 0 10px 28px;font-size: var(--fs-13)">
                 <summary style="cursor:pointer">k-FLC index calculator (optional)</summary>
                 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px">
                   <label>CSF k-FLC (mg/L)<input type="number" step="any" min="0" id="kflc_csf" oninput="kflcCalc()"></label>
@@ -1091,7 +1065,7 @@
                   <label>Index cut-off<input type="number" step="any" min="0" id="kflc_cut" value="6.1" oninput="kflcCalc()"></label>
                 </div>
                 <div id="kflc_out" style="margin-top:8px"></div>
-                <p style="font-size:11px;color:var(--ink-faint,#666);margin:6px 0 0">k-FLC index = (CSF k-FLC / serum k-FLC) / (CSF albumin / serum albumin). Default cut-off 6.1 (Hegen H et al. <em>Mult Scler</em> 2023;29:169&ndash;81, meta-analysis); use your laboratory&rsquo;s cut-off if different. Intrathecal fraction from the Reiber hyperbolic reference range: Q<sub>lim</sub>(k-FLC) = 3.27&radic;(Q<sub>Alb</sub><sup>2</sup> + 33) &minus; 8.2 (both &times;10<sup>-3</sup>) (Reiber H et al. <em>Clin Chim Acta</em> 2019;497:153&ndash;62). The calculator only informs; tick the box above yourself.</p>
+                <p style="font-size: var(--fs-12);color:var(--ink-faint,#666);margin:6px 0 0">k-FLC index = (CSF k-FLC / serum k-FLC) / (CSF albumin / serum albumin). Default cut-off 6.1 (Hegen H et al. <em>Mult Scler</em> 2023;29:169&ndash;81, meta-analysis); use your laboratory&rsquo;s cut-off if different. Intrathecal fraction from the Reiber hyperbolic reference range: Q<sub>lim</sub>(k-FLC) = 3.27&radic;(Q<sub>Alb</sub><sup>2</sup> + 33) &minus; 8.2 (both &times;10<sup>-3</sup>) (Reiber H et al. <em>Clin Chim Acta</em> 2019;497:153&ndash;62). The calculator only informs; tick the box above yourself.</p>
               </details>
             </div>
 
@@ -1131,7 +1105,7 @@
 
       <!-- Dedicated Diagnostic Result Screen (Hidden during wizard input) -->
       <div class="panel" id="result-screen" style="display: none; border: 2px solid var(--rule-strong);">
-        <h3 style="font-family: var(--serif); font-size: 24px; border-bottom: 2px solid var(--rule); padding-bottom: 8px; margin-bottom: 20px; color: var(--accent-ink); text-align: center;">Diagnostic Result</h3>
+        <h3 style="font-family: var(--serif); font-size: var(--fs-22); border-bottom: 2px solid var(--rule); padding-bottom: 8px; margin-bottom: 20px; color: var(--accent-ink); text-align: center;">Diagnostic Result</h3>
         
         <!-- Result Badge -->
         <div class="result-badge neutral" id="result-cat-badge">Awaiting Clinical Input...</div>
@@ -1143,7 +1117,7 @@
         <div class="alert-box" id="result-alert"></div>
         
         <!-- Diagnostic Basis -->
-        <div class="output-title" style="font-size: 14px;">Diagnostic Basis</div>
+        <div class="output-title" style="font-size: var(--fs-14);">Diagnostic Basis</div>
         <ul class="basis-list" id="result-basis">
           <li>Please enter patient age and select clinical onset in Step 1 to begin calculation.</li>
         </ul>
@@ -1151,7 +1125,7 @@
         
         <!-- Recommended Next Steps -->
         <div id="result-next-steps-container" style="background: var(--bg); border: 1px solid var(--rule); border-radius: var(--r-card); padding: 14px; margin-top: 14px; margin-bottom: 24px;">
-          <div class="output-title" style="font-size: 13px; margin-bottom: 8px;">Recommended Next Steps / Missing Evidence</div>
+          <div class="output-title" style="font-size: var(--fs-13); margin-bottom: 8px;">Recommended Next Steps / Missing Evidence</div>
           <ul class="next-steps-list" id="result-next-steps">
             <li>Complete Step 1.</li>
           </ul>
