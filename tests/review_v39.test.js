@@ -85,6 +85,14 @@ ok('no export path feeds raw captureState() to the engine', !/calcIn = Object\.a
   ok('oral SDMT norms: 663 adults, stratified (not regression-based)', /663 healthy adults stratified/.test(sc) && !/675 healthy adults stratified/.test(sc) && !/Strober 2020 US regression-based/.test(sc));
 }
 
+// PIRA / CDP: "more than 20%" must not fire at exactly 20% (4.1 s to 4.92 s is 20.0%, but (4.92-4.1)/4.1 > 0.20 in floating point).
+{
+  const sc = read('scores.html');
+  ok('timed-test worsening uses a tolerance at the 20% and 10% boundaries', (sc.match(/>0\.20\+1e-9/g) || []).length >= 3 && />0\.10\+1e-9/.test(sc) && !/\)\/ref>0\.20(?!\+)/.test(sc));
+  ok('exactly 20% slower is not "more than 20%"; 20.3% is', !((4.92 - 4.1) / 4.1 > 0.20 + 1e-9) && ((4.93 - 4.1) / 4.1 > 0.20 + 1e-9) && ((4.92 - 4.1) / 4.1 > 0.20));
+  ok('MSFC walk z has the manual floor of -13.7', /Math\.max\(-13\.7,-\(avg-MSFC_REF\.walkM\)\/MSFC_REF\.walkSD\)/.test(sc));
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));

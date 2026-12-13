@@ -1316,7 +1316,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     <div class="actions"><button class="btn primary" onclick="calcPIRA()">Classify</button></div>
     <div class="result" id="pira_out"></div>
     <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
-      <b>Rules (M&uuml;ller 2023):</b> roving reference, reset when a lower (better) score is confirmed at the next visit, or to the sustained level after a confirmed worsening (including a relapse with residual disability); EDSS increase &ge; 1.5 from 0, &ge; 1.0 from 1.0&ndash;5.0, &ge; 0.5 from 5.5 or more; T25FW or 9-HPT more than 20% slower; SDMT &ge; 4 points or more than 10% lower; confirmation at the first visit at least 3 months (90 days) later; for PIRA, no relapse onset from 30 days before to 90 days after the increase or the confirmation. A confirmed worsening whose increase falls in a relapse window is RAW. Each measure is followed against its own reference. Sustained: still above the threshold at every later visit, with the last visit at least 12 months later (M&uuml;ller 2023).<br>
+      <b>Rules (M&uuml;ller 2023):</b> roving reference, reset when a lower (better) score is confirmed at the next visit, or to the sustained level after a confirmed worsening (including a relapse with residual disability); EDSS increase &ge; 1.5 from 0, &ge; 1.0 from 1.0&ndash;5.0, &ge; 0.5 from 5.5 or more; T25FW or 9-HPT more than 20% slower; SDMT &ge; 4 points or more than 10% lower; confirmation at the first visit at least 3 months (90 days) later; for PIRA, neither the increase nor the confirmation falls within 30 days before to 90 days after a relapse onset. A confirmed worsening whose increase falls in a relapse window is RAW. Each measure is followed against its own reference. Sustained: still above the threshold at every later visit, with the last visit at least 12 months later (M&uuml;ller 2023).<br>
       <b>Reference:</b> M&uuml;ller J, Cagol A, Lorscheider J et al. Harmonizing definitions for progression independent of relapse activity in multiple sclerosis: a systematic review. <em>JAMA Neurol</em> 2023;80(11):1232&ndash;45. RAW: Kappos L et al. <em>JAMA Neurol</em> 2020;77(9):1132&ndash;40.
     </div></details>
     <div class="actions no-print"><button class="btn" onclick="patientSummary('pira','PIRA / RAW')">📄 Save patient summary</button><button class="btn" onclick="piraExportCSV()">📊 Researcher: CSV</button></div>
@@ -1354,8 +1354,8 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
       <b>Score:</b> 0 = no relapse and fewer than 3 new T2 lesions; 1 = 1 relapse, or 3 or more new T2 lesions; 2 = 1 relapse and 3 or more new T2 lesions, or 2 or more relapses. Relapses and lesions are counted over about 12 months on the same DMT: the first year of treatment in Sormani 2016; in Kunchok 2021, 12 months (&plusmn;6) between two brain MRIs, with the DMT started at least 3 months before the first MRI, counting new or enlarging T2 lesions.<br>
       <b>Original study:</b> 1,280 patients with relapsing-remitting MS on interferon-beta in 9 MAGNIMS centres. At 3 years, treatment failure (EDSS worsening or a switch for lack of effect) was 17%, 27% and 48% for scores 0, 1 and 2; EDSS worsening alone was 15%, 22% and 29% (Sormani MP et al. <em>Neurology</em> 2016;87(2):134&ndash;40).<br>
-      <b>Validation:</b> 2,293 patients in MSBase, mainly on interferon-beta, natalizumab, fingolimod or glatiramer acetate (median follow-up 3.0 years after the second MRI). Score 2 was linked to more disability worsening than score 0 (HR 1.72 on all DMTs; 2.00 on interferon-beta); score 1 was not. Adding gadolinium-enhancing lesions did not improve the score (Kunchok A et al. <em>Mult Scler</em> 2021;27(5):695&ndash;705).<br>
-      <b>Limits:</b> group-level risk, not a prediction for one patient; very few patients on anti-CD20 or other newer DMTs were included.
+      <b>Validation:</b> 2,293 patients in MSBase on interferon-beta, natalizumab, fingolimod or glatiramer acetate (median follow-up 3.0 years after the second MRI). Score 2 was linked to more disability worsening than score 0 (HR 1.72 on all DMTs; 2.00 on interferon-beta); score 1 was not. Adding gadolinium-enhancing lesions did not improve the score (Kunchok A et al. <em>Mult Scler</em> 2021;27(5):695&ndash;705).<br>
+      <b>Limits:</b> group-level risk, not a prediction for one patient; patients on anti-CD20 or other newer DMTs were not part of the analysis.
     </div></details>
     <div class="actions no-print"><button class="btn" onclick="patientSummary('magnims','MAGNIMS score')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('magnims','MAGNIMS score')">Researcher: CSV</button></div>
   </section>
@@ -3089,7 +3089,7 @@ if(location.hash==="#report"){ setTimeout(openReport,60); }
 // MSFC = { (mean of 1/9-HPT per hand - 0.0439)/0.0101 - (T25FW - 9.5353)/11.4058 + (PASAT-3 - 45.0311)/12.0771 } / 3.
 // A hand that cannot complete is entered as 777 s (manual p. 39; 1/777 gives z arm = -4.2191 when both hands are 777).
 const MSFC_REF={pegM:0.0439,pegSD:0.0101,walkM:9.5353,walkSD:11.4058,pasatM:45.0311,pasatSD:12.0771};
-function zWalk(avg){ return avg==null?null:-(avg-MSFC_REF.walkM)/MSFC_REF.walkSD; }
+function zWalk(avg){ return avg==null?null:Math.max(-13.7,-(avg-MSFC_REF.walkM)/MSFC_REF.walkSD); }
 function _armRecip(nh){ const r=x=>(x!=null&&x>0)?1/x:null; const v=[r(nh.dA),r(nh.nA)].filter(x=>x!=null); return v.length===2?(v[0]+v[1])/2:null; }   // MSFC arm z needs both hands (two trials each); 777 s is entered when a hand cannot complete
 function zPeg(nh){ const a=_armRecip(nh); return a==null?null:(a-MSFC_REF.pegM)/MSFC_REF.pegSD; }
 function zPasat(p){ return p==null?null:(p-MSFC_REF.pasatM)/MSFC_REF.pasatSD; }
@@ -3569,7 +3569,7 @@ function calcCDP(){ var b=_num(el("cdp_base").value), f=_num(el("cdp_fu").value)
   // Composite CDP: any one component meets its threshold.
   var parts=[], hit=[];
   if(hasE){ parts.push("EDSS "+(delta>=0?"+":"")+delta.toFixed(1)+" (needs &ge; "+thr.toFixed(1)+")"+(met?" &#10003;":"")); if(met) hit.push("EDSS"); }
-  timed.forEach(function(t){ var pc=(t[2]-t[1])/t[1]*100, w=(t[2]-t[1])/t[1]>0.20; parts.push(t[0]+" "+(pc>=0?"+":"")+pc.toFixed(1)+"% (needs more than +20%)"+(w?" &#10003;":"")); if(w) hit.push(t[0]); });
+  timed.forEach(function(t){ var pc=(t[2]-t[1])/t[1]*100, w=(t[2]-t[1])/t[1]>0.20+1e-9; parts.push(t[0]+" "+(pc>=0?"+":"")+pc.toFixed(1)+"% (needs more than +20%)"+(w?" &#10003;":"")); if(w) hit.push(t[0]); });
   var cls2, head2;
   if(!hit.length){ cls2="good"; head2="No component reaches its progression threshold."; }
   else if(confirmed){ cls2="bad"; head2="<b>Confirmed composite disability progression</b> at "+conf+" weeks, driven by "+hit.join(" and ")+"."; }
@@ -3666,9 +3666,9 @@ function calcHauserAI(){ var aid=el("hai_aid").value, t=_num(el("hai_time").valu
 // RAW: a confirmed worsening whose initial increase falls in a relapse window (Kappos L et al. JAMA Neurol 2020).
 const PIRA_MEAS=[
  {k:"edss", n:"EDSS", hi:true, worse:(ref,v)=>v-ref>=((ref===0?1.5:ref<=5.0?1.0:0.5)-1e-9), need:ref=>"&ge; "+(ref===0?"1.5":ref<=5.0?"1.0":"0.5"), chg:(ref,v)=>(v-ref>=0?"+":"")+(v-ref).toFixed(1)},
- {k:"t25", n:"T25FW", hi:true, worse:(ref,v)=>ref>0&&(v-ref)/ref>0.20, need:()=>"&gt; 20% slower", chg:(ref,v)=>(v>=ref?"+":"")+Math.round((v-ref)/ref*100)+"%"},
- {k:"hpt", n:"9-HPT", hi:true, worse:(ref,v)=>ref>0&&(v-ref)/ref>0.20, need:()=>"&gt; 20% slower", chg:(ref,v)=>(v>=ref?"+":"")+Math.round((v-ref)/ref*100)+"%"},
- {k:"sdmt", n:"SDMT", hi:false, worse:(ref,v)=>(ref-v)>=4||(ref>0&&(ref-v)/ref>0.10), need:()=>"&ge; 4 points or &gt; 10% lower", chg:(ref,v)=>(v-ref>=0?"+":"")+(v-ref)}
+ {k:"t25", n:"T25FW", hi:true, worse:(ref,v)=>ref>0&&(v-ref)/ref>0.20+1e-9, need:()=>"&gt; 20% slower", chg:(ref,v)=>(v>=ref?"+":"")+Math.round((v-ref)/ref*100)+"%"},
+ {k:"hpt", n:"9-HPT", hi:true, worse:(ref,v)=>ref>0&&(v-ref)/ref>0.20+1e-9, need:()=>"&gt; 20% slower", chg:(ref,v)=>(v>=ref?"+":"")+Math.round((v-ref)/ref*100)+"%"},
+ {k:"sdmt", n:"SDMT", hi:false, worse:(ref,v)=>(ref-v)>=4||(ref>0&&(ref-v)/ref>0.10+1e-9), need:()=>"&ge; 4 points or &gt; 10% lower", chg:(ref,v)=>(v-ref>=0?"+":"")+(v-ref)}
 ];
 const PIRA_DAY=86400000, PIRA_CONF_DAYS=90; // at least 3 months (90 days; Muller 2023: "no earlier than 3 months")
 let PIRA_ROWS=[{d:"",edss:"",t25:"",hpt:"",sdmt:""},{d:"",edss:"",t25:"",hpt:"",sdmt:""},{d:"",edss:"",t25:"",hpt:"",sdmt:""}], PIRA_REL=[];
@@ -3707,7 +3707,7 @@ function piraClassify(visits, rel, useComposite){
       if(!conf){ events.push({i, j:cj, m:m.n, type:"unconfirmed", r, x, need:m.need(r), chg:m.chg(r,x)}); continue; }
       let type, why;
       if(inWinI){ type="RAW"; const ro=rel.filter(t=>v.t>=t-30*PIRA_DAY&&v.t<=t+90*PIRA_DAY).sort((a,b)=>Math.abs(v.t-a)-Math.abs(v.t-b))[0]; const dd=_pdays(ro,v.t); why="Increase "+(dd>=0?dd+" days after":(-dd)+" days before")+" the relapse of "+new Date(ro).toISOString().slice(0,10); }
-      else { type="PIRA"; why="No relapse onset from 30 days before to 90 days after either visit"; }
+      else { type="PIRA"; why="Neither visit falls within 30 days before to 90 days after a relapse onset"; }
       // Sustained (Muller 2023): still above the threshold vs this reference at every later visit, last visit >= 12 months after the event
       let sust=null;
       if(type==="PIRA"){ const ks=visits.map((w,kk)=>kk).filter(kk=>kk>=i&&visits[kk][m.k]!=null); const lastK=ks[ks.length-1];
