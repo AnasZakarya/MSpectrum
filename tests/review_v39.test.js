@@ -22,6 +22,18 @@ function cut(src, head) { const a = src.indexOf(head); if (a < 0) return ''; let
   ok('applyState leaves ordinary values unchanged', seen[1] === '#form-root input[type=radio][name="v_scotoma_R"][value="1"]', seen[1]);
 }
 
+// PIRA paste: pasted cells went into value="..." unescaped, so pasted markup became live elements.
+{
+  const sc = read('scores.html');
+  const src = cut(sc, 'function piraRender()');
+  const tb = { innerHTML: '' }, rel = { innerHTML: '' };
+  const evil = '"><img src=x onerror="window.__x=1">';
+  new Function('PIRA_ROWS', 'PIRA_REL', 'el', src + '; piraRender();')([{ d: '2024-01-01', edss: evil, t25: '', hpt: '', sdmt: '' }], [evil], id => id === 'pira_rows' ? tb : rel);
+  ok('piraRender escapes pasted cell values', src && !/<img/.test(tb.innerHTML) && tb.innerHTML.includes('value="&quot;&gt;&lt;img src=x'), tb.innerHTML.slice(200, 330));
+  ok('piraRender escapes relapse chips', !/<img/.test(rel.innerHTML));
+  ok('piraRender keeps ordinary values', tb.innerHTML.includes('value="2024-01-01"'));
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));
