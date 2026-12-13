@@ -107,6 +107,21 @@ ok('no export path feeds raw captureState() to the engine', !/calcIn = Object\.a
   ok('Load does not remove the saved exam', !/removeItem/.test(load));
 }
 
+// Clinician summary: the BICAMS and MSFC blocks were copied as last drawn, so after a change in the SDMT
+// (or walk, peg, PASAT) tool the summary showed two different results for the same test.
+{
+  const sc = read('scores.html');
+  const src = cut(sc, 'function buildClinReport()');
+  const calls = [];
+  const mk = t => ({ textContent: t, innerHTML: t, style: {} });
+  const els = { bicams_out: mk('old BICAMS'), msfc_out: mk(''), sdmt_out: mk('SDMT 60'), clin_out: mk(''), clin_actions: mk('') };
+  new Function('TOOLS', 'el', 'calcBICAMS', 'calcMSFC', 'interp', src + '; buildClinReport();')(
+    [{ id: 'sdmt', name: 'SDMT' }, { id: 'bicams', name: 'BICAMS' }, { id: 'msfc', name: 'MSFC' }], id => els[id] || null,
+    () => { calls.push('bicams'); els.bicams_out.innerHTML = 'new BICAMS'; }, () => calls.push('msfc'), (c, t) => t);
+  ok('Clinician summary recalculates BICAMS before it is compiled', calls.includes('bicams') && /new BICAMS/.test(els.clin_out.innerHTML) && !/old BICAMS/.test(els.clin_out.innerHTML), els.clin_out.innerHTML.slice(0, 120));
+  ok('Clinician summary does not add an empty MSFC block', !calls.includes('msfc') && !/MSFC/.test(els.clin_out.innerHTML));
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));

@@ -3175,6 +3175,9 @@ Array.prototype.forEach.call(document.querySelectorAll('section.panel [id$="_out
   new MutationObserver(function(){ if(o.firstElementChild&&o.firstElementChild.getAttribute("data-oor")) return; if(o.innerHTML&&_oorIn(p)) o.innerHTML=_OOR_MSG; }).observe(o,{childList:true}); });
 function openClin(){ showTool("clinreport"); buildClinReport(); }
 function buildClinReport(){
+  // BICAMS and MSFC read the scores entered in other tools and were only recalculated when their own page was opened,
+  // so the summary could show an older SDMT, walk or peg result in those blocks than in the tool's own block.
+  try{ if(el("bicams_out")&&el("bicams_out").textContent.trim()) calcBICAMS(); if(el("msfc_out")&&el("msfc_out").textContent.trim()) calcMSFC(); }catch(e){}
   var tools=TOOLS.filter(function(t){ return t.id!=="batch"; }).map(function(t){ return [t.id, t.name.replace(/&amp;/g,"&")]; });
   var blocks="",n=0;
   for(var i=0;i<tools.length;i++){ var r=el(tools[i][0]+"_out"); if(r && r.textContent.trim()){ n++; blocks+='<div class="clin-block"><div class="clin-name">'+tools[i][1]+'</div><div class="clin-body">'+r.innerHTML+'</div></div>'; } }
