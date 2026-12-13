@@ -2927,7 +2927,11 @@ function buildReport(){
 
   // ── SymptoMScreen (overall symptom burden) ────────────────────────
   { const sm=scoreSymptoMScreen(readSMS());
-    if(sm.answered>0){
+    if(sm.answered>0 && sm.answered<12){
+      // A total from fewer than 12 areas is not the SymptoMScreen total; the areas already rated severe are still listed.
+      rows.push(["Overall symptom burden (SymptoMScreen)", sm.answered+" of 12 answered", "neutral", "Incomplete: the total needs every item."]);
+      if(sm.worst.length) flags.push("Symptom burden (SymptoMScreen): "+sm.worst.length+" symptom area(s) rated &ldquo;severe limitation&rdquo; or worse ("+sm.worst.map(i=>SMS_TEXT[i]).join(", ")+") - worth raising with your MS team.");
+    } else if(sm.answered>0){
       const t=sm.total;
       const d = "Total across 12 symptom areas: "+t+" out of 72 (higher = more burden). There is no published cut-off for the total; the areas you rated as a severe limitation or worse are listed below.";
       rows.push(["Overall symptom burden (SymptoMScreen)", t+"/72", "neutral", d]);
@@ -2938,10 +2942,13 @@ function buildReport(){
   // ── Fatigue + Cognition ───────────────────────────────────────────
   let mfisScore=null;
   const mfisObj=readMFIS(), mfAns=Object.values(mfisObj).filter(v=>v!=null).length;
-  if(mfAns>0) mfisScore=scoreMFIS(mfisObj);
+  // Blank MFIS items count as 0 and blank FSS items drop out of the mean, so a partly answered form is reported as incomplete, not as a score.
+  if(mfAns===21) mfisScore=scoreMFIS(mfisObj);
 
   const fss=scoreFSS(readFSS());
-  if(fss.answered>0){
+  if(fss.answered>0 && fss.answered<9) rows.push(["Fatigue (FSS)", fss.answered+" of 9 answered", "neutral", "Incomplete: the mean needs every item."]);
+  if(mfAns>0 && mfAns<21) rows.push(["Fatigue (MFIS)", mfAns+" of 21 answered", "neutral", "Incomplete: the total needs every item."]);
+  if(fss.answered===9){
     const m=fss.mean;
     const d = m<4 ? "Your fatigue score is below 4, the usual cut-off for clinically significant fatigue." :
                     "Your fatigue score is 4 or more, the usual cut-off for clinically significant fatigue (Krupp 1989). Fatigue is one of the most common symptoms of MS.";
@@ -3094,10 +3101,15 @@ function calcNHPT(){ var _nv=["nhpt_d1","nhpt_d2","nhpt_n1","nhpt_n2"].map(funct
   el("nhpt_out").innerHTML='<div class="scoreline"><div class="bigscore">'+o.mean.toFixed(1)+'<small> s (mean)</small></div></div>'+chips+interp("neutral","Average peg time across hands. Lower = better manual dexterity; a change of about 20% is generally considered meaningful.")+(zp!=null?interp("neutral","Standardised: z = "+zp.toFixed(2)+" vs the NMSS Task Force reference (uses 1/time; lower = slower)."):"")+'<div class="note">Clinician-timed hand function; a component of the MSFC. z uses the Task Force reference (1/time mean 0.0439, SD 0.0101).</div>'+_implausible; }
 
 // ===== BICAMS (reads the three cognitive tools) =====
+// True when the tool that holds this input has a value outside its valid range. That tool then shows no result,
+// so a battery that reads its inputs (BICAMS, MSFC) must not score them either.
+function _srcOor(id){ const e=el(id), p=e&&e.closest?e.closest("section.panel"):null; return !!(p&&typeof _oorIn==="function"&&_oorIn(p)); }
+const _SRC_OOR_TXT="no result: value out of range (correct it in its tool)";
 function calcBICAMS(){
-  const sd=_num(el("sdmt_raw").value);
-  const bv=[_num(el("bv1").value),_num(el("bv2").value),_num(el("bv3").value)];
-  const cv=["cv1","cv2","cv3","cv4","cv5"].map(id=>_num(el(id).value));
+  const oorS=_srcOor("sdmt_raw"), oorB=_srcOor("bv1"), oorC=_srcOor("cv1");
+  const sd=oorS?null:_num(el("sdmt_raw").value);
+  const bv=oorB?[null,null,null]:[_num(el("bv1").value),_num(el("bv2").value),_num(el("bv3").value)];
+  const cv=oorC?[null,null,null,null,null]:["cv1","cv2","cv3","cv4","cv5"].map(id=>_num(el(id).value));
   const bvT=bv.every(x=>x!=null)?bv.reduce((a,b)=>a+b,0):null;
   const cvT=cv.every(x=>x!=null)?cv.reduce((a,b)=>a+b,0):null;
   const age=_num(el("bic_age").value), sx=el("bic_sex").value, edu=_num(el("bic_edu").value);
@@ -3112,10 +3124,11 @@ function calcBICAMS(){
   // Parmenter 2010 MACFIMS (US)
   const cn=cvltNormPar(cvT,age,sexNum,edu); const cvz=cn?cn.z:null;
   const bn=bvmtNormPar(bvT,age,sexNum,edu); const bvz=bn?bn.z:null;
-  const tests=[{n:"SDMT (processing speed, "+(sdVer==="written"?"written, Fellows 2020 norms":"oral, Strober 2020 norms")+")",v:sd,z:sdz},{n:"CVLT-II (verbal memory)",v:cvT,z:cvz},{n:"BVMT-R (visual memory)",v:bvT,z:bvz}];
+  const tests=[{n:"SDMT (processing speed, "+(sdVer==="written"?"written, Fellows 2020 norms":"oral, Strober 2020 norms")+")",v:sd,z:sdz,oor:oorS},{n:"CVLT-II (verbal memory)",v:cvT,z:cvz,oor:oorC},{n:"BVMT-R (visual memory)",v:bvT,z:bvz,oor:oorB}];
   let rows="",imp=0,zc=0,have=0;
   var _bm={sdmt:sd,cvlt:cvT,bvmt:bvT}; for(var k in _bm){ var btn=el("bicbtn_"+k); if(btn) btn.classList.toggle("filled", _bm[k]!=null); }
   for(const t of tests){
+    if(t.oor){ have++; rows+='<div class="rep-row"><div class="rep-dom">'+t.n+'</div><div class="rep-val">-</div><div class="rep-mean">'+_SRC_OOR_TXT+'</div></div>'; continue; }
     if(t.v==null){ rows+='<div class="rep-row"><div class="rep-dom">'+t.n+'</div><div class="rep-val">-</div><div class="rep-mean">not entered (open its tool)</div></div>'; continue; }
     have++; const z=t.z;
     if(z==null){ rows+='<div class="rep-row"><div class="rep-dom">'+t.n+'</div><div class="rep-val">raw '+t.v+'</div><div class="rep-mean">enter age, sex &amp; education above for a z-score</div></div>'; }
@@ -3123,24 +3136,26 @@ function calcBICAMS(){
   }
   if(have===0){ el("bicams_out").innerHTML=interp("neutral","Open the SDMT, CVLT-II and BVMT-R tools and enter the raw scores, plus the demographics above, then it computes here."); return; }
   const summary= zc>0 ? (imp+" of "+zc+" cognitive domain(s) impaired (z &le; -1.5).") : "Raw scores captured. Enter age, sex &amp; education above to get z-scores and impairment flags.";
-  el("bicams_out").innerHTML='<div class="subhead">BICAMS cognitive battery</div>'+_zStripHTML(tests.map(x=>({label:x.n.split(" (")[0],z:x.z})),{title:"z-scores vs matched healthy adults",cut:-1.5,note:"Dashed line: z = -1.5, the impairment cut-off used here; shaded area = impaired range."})+rows+interp(imp>0?"warn":"good",summary)+'<div class="note">Norms (all peer-reviewed, regression-based or age-stratified): SDMT = Strober 2020 US (oral, age × sex × education) or Fellows 2020 US (written, regression on age, sex and education). CVLT-II &amp; BVMT-R = <b>Parmenter 2010 MACFIMS</b> (US, MS-validated regression). These norms come from the published papers, not from the test manuals. Impaired at z &le; &minus;1.5 per domain. Published norms can misclassify impairment when applied to a different population (Marrie RA et al. <em>Front Neurol</em> 2021;11:621010); interpret z-scores with clinical context. They are not a diagnosis. Research use only.</div>'; }
+  const oorNote=(oorS||oorB||oorC)?interp("warn","A test with a value outside its valid range is not scored or counted here. Correct it in its tool."):"";
+  el("bicams_out").innerHTML='<div class="subhead">BICAMS cognitive battery</div>'+_zStripHTML(tests.map(x=>({label:x.n.split(" (")[0],z:x.z})),{title:"z-scores vs matched healthy adults",cut:-1.5,note:"Dashed line: z = -1.5, the impairment cut-off used here; shaded area = impaired range."})+rows+interp(imp>0?"warn":"good",summary)+oorNote+'<div class="note">Norms (all peer-reviewed, regression-based or age-stratified): SDMT = Strober 2020 US (oral, age × sex × education) or Fellows 2020 US (written, regression on age, sex and education). CVLT-II &amp; BVMT-R = <b>Parmenter 2010 MACFIMS</b> (US, MS-validated regression). These norms come from the published papers, not from the test manuals. Impaired at z &le; &minus;1.5 per domain. Published norms can misclassify impairment when applied to a different population (Marrie RA et al. <em>Front Neurol</em> 2021;11:621010); interpret z-scores with clinical context. They are not a diagnosis. Research use only.</div>'; }
 
 // ===== MSFC (arm 1/9HPT + leg T25FW + cognition SDMT) =====
 function calcPASAT(){ const p=_num(el("pasat_raw").value); if(p==null){el("pasat_out").innerHTML="";return;}
   const z=zPasat(p); const cls="neutral"; // reference is an MS cohort, not healthy norms: no published impairment band
   el("pasat_out").innerHTML='<div class="scoreline"><div class="bigscore">'+p+'<small> / 60 correct</small></div></div>'+interp(cls,"Standardised: z = "+z.toFixed(2)+" vs the NMSS Task Force MS reference cohort (not healthy norms; higher = better)."+"")+'<div class="note">PASAT-3 (3-second). z uses the Task Force reference (mean 45.03, SD 12.08); a component of the MSFC.</div>'; }
 function calcMSFC(){
-  const t25=scoreT25(_num(el("t25fw_1").value),_num(el("t25fw_2").value));
-  const nh=scoreNHPT(_num(el("nhpt_d1").value),_num(el("nhpt_d2").value),_num(el("nhpt_n1").value),_num(el("nhpt_n2").value));
-  const pasat=_num(el("pasat_raw")?el("pasat_raw").value:null);
+  const oorW=_srcOor("t25fw_1"), oorN=_srcOor("nhpt_d1"), oorP=_srcOor("pasat_raw");
+  const t25=oorW?null:scoreT25(_num(el("t25fw_1").value),_num(el("t25fw_2").value));
+  const nh=oorN?{mean:null,dA:null,nA:null}:scoreNHPT(_num(el("nhpt_d1").value),_num(el("nhpt_d2").value),_num(el("nhpt_n1").value),_num(el("nhpt_n2").value));
+  const pasat=oorP?null:_num(el("pasat_raw")?el("pasat_raw").value:null);
   const zw=zWalk(t25), zp=zPeg(nh), zc=zPasat(pasat);
-  const parts=[["Arm - 9-HPT",zp,nh.mean!=null?nh.mean.toFixed(1)+" s":null],["Leg - T25FW",zw,t25!=null?t25.toFixed(1)+" s":null],["Cognition - PASAT-3",zc,pasat!=null?String(pasat):null]];
-  let rows=""; for(const p of parts){ rows+='<div class="rep-row"><div class="rep-dom">'+p[0]+'</div><div class="rep-val">'+(p[1]==null?'z -':'z '+p[1].toFixed(2))+'</div><div class="rep-mean">'+(p[2]==null?'enter in its tool':p[2])+'</div></div>'; }
+  const parts=[["Arm - 9-HPT",zp,nh.mean!=null?nh.mean.toFixed(1)+" s":null,oorN],["Leg - T25FW",zw,t25!=null?t25.toFixed(1)+" s":null,oorW],["Cognition - PASAT-3",zc,pasat!=null?String(pasat):null,oorP]];
+  let rows=""; for(const p of parts){ rows+='<div class="rep-row"><div class="rep-dom">'+p[0]+'</div><div class="rep-val">'+(p[1]==null?'z -':'z '+p[1].toFixed(2))+'</div><div class="rep-mean">'+(p[3]?_SRC_OOR_TXT:(p[2]==null?'enter in its tool':p[2]))+'</div></div>'; }
   var _mm={t25fw:t25,nhpt:nh.mean,pasat:pasat}; for(var k in _mm){ var btn=el("msfcbtn_"+k); if(btn) btn.classList.toggle("filled", _mm[k]!=null); }
   let out='<div class="subhead">MSFC components (vs NMSS Task Force)</div>'+_zStripHTML(parts.map(p=>({label:p[0],z:p[1]})),{title:"Component z-scores",note:"0 = mean of the NMSS Task Force MS reference dataset (not healthy norms); higher = better. The MSFC has no impairment cut-off."})+rows;
   if(zw!=null&&zp!=null&&zc!=null){ const m=(zp+zw+zc)/3;
     out='<div class="scoreline"><div class="bigscore">'+m.toFixed(3)+'<small> MSFC z-score</small></div></div>'+out+interp(m>=0?"good":"warn","MSFC = average of the three z-scores vs the Task Force reference. Higher (more positive) = better overall function."); }
-  else out+=interp("neutral","Enter T25FW and 9-HPT (in their tools) and the PASAT-3 score to get the composite.");
+  else out+=interp("neutral",(oorW||oorN||oorP)?"No composite: a component value is outside its valid range. Correct it in its tool.":"Enter T25FW and 9-HPT (in their tools) and the PASAT-3 score to get the composite.");
   out+='<div class="note">Standardised against the NMSS Task Force dataset (Fischer et al., MSFC Administration &amp; Scoring Manual, 2001).</div>';
   el("msfc_out").innerHTML=out; }
 document.addEventListener("input", function(e){ var t=e.target; if(!t||t.tagName!=="INPUT"||t.type!=="number") return;
@@ -3161,6 +3176,9 @@ Array.prototype.forEach.call(document.querySelectorAll('section.panel [id$="_out
   new MutationObserver(function(){ if(o.firstElementChild&&o.firstElementChild.getAttribute("data-oor")) return; if(o.innerHTML&&_oorIn(p)) o.innerHTML=_OOR_MSG; }).observe(o,{childList:true}); });
 function openClin(){ showTool("clinreport"); buildClinReport(); }
 function buildClinReport(){
+  // BICAMS and MSFC read the scores entered in other tools and were only recalculated when their own page was opened,
+  // so the summary could show an older SDMT, walk or peg result in those blocks than in the tool's own block.
+  try{ if(el("bicams_out")&&el("bicams_out").textContent.trim()) calcBICAMS(); if(el("msfc_out")&&el("msfc_out").textContent.trim()) calcMSFC(); }catch(e){}
   var tools=TOOLS.filter(function(t){ return t.id!=="batch"; }).map(function(t){ return [t.id, t.name.replace(/&amp;/g,"&")]; });
   var blocks="",n=0;
   for(var i=0;i<tools.length;i++){ var r=el(tools[i][0]+"_out"); if(r && r.textContent.trim()){ n++; blocks+='<div class="clin-block"><div class="clin-name">'+tools[i][1]+'</div><div class="clin-body">'+r.innerHTML+'</div></div>'; } }

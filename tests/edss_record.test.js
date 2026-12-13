@@ -13,7 +13,7 @@ ok(ids.length > 100, 'sheet inputs found (' + ids.length + ')');
 ok(missing.length === 0, 'every sheet value box is in the transcription list; missing: ' + missing.join(','));
 ok(/const ER_KURTZKE_ORDER = \["P","C","BS","S","BB","V","CB"\]/.test(s), 'page 1 in Kurtzke 1983 order');
 ok(/const ER_PAPER_ORDER = \["V","BS","P","C","S","BB","CB","A"\]/.test(s), 'page 2 in paper-form sequence');
-ok(/container\.innerHTML = buildEdssRecordHTML\(r\)/.test(s), 'Final Sheet uses the MSpectrum record');
+ok(/container\.innerHTML = buildEdssRecordHTML\(r[,)]/.test(s), 'Final Sheet uses the MSpectrum record');
 ok(/function scExportSheet\(\)\{[\s\S]{0,1500}buildEdssRecordHTML\(r(, \{ scanner: true \})?\)/.test(s), 'scanner export uses the same record');
 ok(!/legacyCloneFinalSheet|scExportSheetLegacy|_syncExplainSheetPage|source\.cloneNode\(true\)/.test(s), 'legacy paper-form output removed from the public file (kept locally)');
 ok(/cerebellar_x && fsv\.C/.test(s) && /not due to MS; not scored/.test(s) && /Severity and change/.test(s) && /buildEdssRecordHTML\(r, \{ scanner: true \}\)/.test(s), 'record shows X, P/T note and severity/change line (guided only, not scanner)');

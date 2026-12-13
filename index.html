@@ -4407,6 +4407,12 @@ const RELAPSE_EXAM_NOTE = "Exam done during a relapse: this EDSS reflects the re
 function _safe(v, def = 0) {
     return (v === null || v === undefined || Number.isNaN(v)) ? def : v;
 }
+// Today's calendar date where the user is, as YYYY-MM-DD. An ISO timestamp gives the UTC date, which is
+// already tomorrow in the evening in the Americas; it is kept only for the full export timestamp.
+function todayLocalISO(d) {
+    d = d || new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
 function escHtml(v) {
     return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
@@ -6532,8 +6538,7 @@ function buildView(viewName) {
   // default the examination date to today's date when empty (local time).
   const _examEl = document.getElementById("pt_exam");
   if (_examEl && !_examEl.value) {
-    const _d = new Date();
-    _examEl.value = `${_d.getFullYear()}-${String(_d.getMonth()+1).padStart(2,"0")}-${String(_d.getDate()).padStart(2,"0")}`;
+    _examEl.value = todayLocalISO();
     FORM_STATE.pt_exam = _examEl.value;
   }
 
@@ -6586,6 +6591,8 @@ function readForm() {
   for (const [k, v] of Object.entries(FORM_STATE)) {
     if (v === "" || v === null || v === undefined) continue;
     if (typeof v === "boolean") { out[k] = v; continue; }
+    // Identification text stays text: patient code "0042" was turned into the number 42 on the screen and on the printed record.
+    if (k === "pt_id" || k === "pt_rater" || k === "pt_study" || k === "pt_exam") { out[k] = v; continue; }
     const num = parseInt(v, 10);
     if (!isNaN(num) && /^-?\d+$/.test(String(v))) {
       out[k] = num;
@@ -6691,6 +6698,16 @@ function updateTabProgress() {
 
 function fmtScore(v) { return (v === undefined || v === null || isNaN(v)) ? "-" : String(v); }
 
+// True once any exam field (FS findings or walking) differs from the untouched form. The header, the Final Sheet
+// record, the severity line and the EMR note all use this one test, so none of them shows a score for an exam
+// that has not been started.
+function examStarted(inputs) {
+  const base = (typeof window !== "undefined" && window.__formBaseline) || null;
+  if (!base || !inputs) return true;
+  return Object.keys(inputs).some(k => /^(v_|b_|p_|c_|s_|bb_|m_|amb|a_score)/.test(k)
+    && inputs[k] !== base[k] && inputs[k] !== "" && inputs[k] != null);
+}
+
 function recalc() {
   const inputs = readForm();
   var _calcIn=inputs, _dispIn=inputs;
@@ -6705,8 +6722,7 @@ function recalc() {
   // Header EDSS readout. A blank exam shows a dash, not "0.0": the engine scores an empty form as 0.0,
   // which read as a result before anything was examined.
   if (!window.__formBaseline) window.__formBaseline = Object.assign({}, inputs);
-  const _examStarted = Object.keys(inputs).some(k => /^(v_|b_|p_|c_|s_|bb_|m_|amb|a_score)/.test(k)
-    && inputs[k] !== window.__formBaseline[k] && inputs[k] !== "" && inputs[k] != null);
+  const _examStarted = examStarted(inputs);
   const edssEl = document.getElementById("edss-live");
   if (edssEl) {
     const nv = (r.edss_step != null && _examStarted) ? r.edss_step.toFixed(1) : "-";
@@ -7549,7 +7565,8 @@ function buildEdssRecordHTML(r, opts) {
   const fsv = { V: _erVal("fs-visual-raw"), Vc: _erVal("fs-visual-conv"), BS: _erVal("fs-brainstem"), P: _erVal("fs-pyramidal"), C: _erVal("fs-cerebellar"),
     S: _erVal("fs-sensory"), BB: _erVal("fs-bowel-bladder-raw"), BBc: _erVal("fs-bowel-bladder-conv"), CB: _erVal("fs-cerebral") };
   const as = _erVal("sc-amb-score-display") || (r && r.ambulation_score != null ? String(r.ambulation_score) : "");
-  const step = _erVal("edss-step-val") || (r && r.edss_step != null ? Number(r.edss_step).toFixed(1) : "-");
+  const notStarted = !!(opts && opts.notStarted);   // full exam only: nothing examined yet
+  const step = notStarted ? "-" : (_erVal("edss-step-val") || (r && r.edss_step != null ? Number(r.edss_step).toFixed(1) : "-"));
   const d = [_erVal("doe-d1") + _erVal("doe-d2"), _erVal("doe-m1") + _erVal("doe-m2") + _erVal("doe-m3"), _erVal("doe-y1") + _erVal("doe-y2")];
   const exam = (d[0] && d[1] && d[2]) ? d[0] + "-" + d[1] + "-20" + d[2] : "";
   const meta = [["Patient code", _erVal("patient-id")], ["Exam date", exam], ["Rater", _erVal("rater-name")], ["Site / study", [_erVal("centre-nr"), _erVal("study-name")].filter(Boolean).join(" · ")]];
@@ -7561,8 +7578,8 @@ function buildEdssRecordHTML(r, opts) {
   const fsMax = Math.max.apply(null, fsNum);
   // ---- Page 1
   const amb = rows.filter(function (x) { return x.sec === "A"; });
-  let p1 = top("EDSS record", "Generated " + new Date().toISOString().slice(0, 10) + " · " + E(ENGINE_VERSION)) + metaHTML;
-  const why = r ? ((typeof explainRule === "function" ? explainRule(r) : "") + (typeof edssPlainLanguage === "function" ? '<div style="margin-top:4px;color:#33414f">' + edssPlainLanguage(r) + '</div>' : "")) : "";
+  let p1 = top("EDSS record", "Generated " + todayLocalISO() + " · " + E(ENGINE_VERSION)) + metaHTML;
+  const why = notStarted ? "No exam findings entered yet." : r ? ((typeof explainRule === "function" ? explainRule(r) : "") + (typeof edssPlainLanguage === "function" ? '<div style="margin-top:4px;color:#33414f">' + edssPlainLanguage(r) + '</div>' : "")) : "";
   p1 += '<div class="er-result"><div class="er-step"><span>EDSS</span><b>' + E(step) + '</b></div><div class="er-why"><span class="er-k">How this step was reached</span>' + why + '</div></div>';
   if (_erVal("sc-relapse-exam") === "1") p1 += '<div class="er-why" style="margin:-4px 0 10px"><span class="er-k">During relapse</span>Yes. ' + E(RELAPSE_EXAM_NOTE) + '</div>';
   let sevLine = "";
@@ -7608,7 +7625,7 @@ function syncFinalSheet(inp, r) {
   // The OCR scanner and the guided sheet share the same box IDs. While the scanner review
   // is active it owns those boxes (computed from the scanned sheet), so the guided-form
   // path must not overwrite them here.
-  if (document.getElementById("sc-review")?.classList.contains("active")) return;
+  if (document.getElementById("scanner")?.classList.contains("active") && document.getElementById("sc-review")?.classList.contains("active")) return;
   // Connect patient identifiers + dates from the input form to the printed sheet header.
   syncPatientHeader(inp);
   // Populate the sheet fields with FORM_STATE values
@@ -7789,12 +7806,12 @@ function syncFinalSheet(inp, r) {
   // EDSS step: respect an explicit manual override on the sheet; otherwise the engine wins.
   if (!(typeof scUserOverrides !== "undefined" && scUserOverrides["edss-step-val"])) {
     const _e = document.getElementById("edss-step-val");
-    if (_e && r.edss_step !== undefined && r.edss_step !== null) _e.value = r.edss_step.toFixed(1);
+    if (_e && r.edss_step !== undefined && r.edss_step !== null) _e.value = examStarted(inp) ? r.edss_step.toFixed(1) : "";
   }
 
   // ── Final sheet = MSpectrum EDSS record (summary + transcription list), built from the sheet values ──
   const container = document.getElementById("fs-sheet-container");
-  if (container) { _ensureErCss(); container.innerHTML = buildEdssRecordHTML(r); }
+  if (container) { _ensureErCss(); container.innerHTML = buildEdssRecordHTML(r, { notStarted: !examStarted(inp) }); }
 }
 
 // ============================================================
@@ -7869,6 +7886,13 @@ function showApp(forceView) {
   document.getElementById("landing").classList.remove("active","picking");
   ["scanner","clinical","fscalc","quickcheck","train"].forEach(id => document.getElementById(id)?.classList.remove("active"));
   document.getElementById("app").classList.add("active");
+  // The Sheet Scanner review and the Final Sheet of the full exam use the same sheet boxes. A scan review left open
+  // by pressing Home kept those boxes, so the Final Sheet stayed empty and Email quoted the scanned sheet's EDSS.
+  // Opening the full exam closes the scan review and empties the boxes.
+  let _scanClosed = false;
+  if (document.getElementById("sc-review")?.classList.contains("active")) {
+    try { scReset(); _scanClosed = true; } catch (e) {}
+  }
   // If user picked a specific view from landing, honor it
   if (forceView && (forceView === "roadmap" || forceView === "system")) {
     CURRENT_VIEW = forceView;
@@ -7879,7 +7903,10 @@ function showApp(forceView) {
   if (!document.getElementById("form-root").innerHTML.trim() ||
       (forceView && forceView !== getActiveBuiltView())) {
     buildView(CURRENT_VIEW);
+  } else if (_scanClosed) {
+    recalc();
   }
+  if (_scanClosed) showToast("The scanned sheet was closed. Scan it again to review it.");
   window.scrollTo({ top: 0, behavior: "instant" });
   refreshTipsFab();
 }
@@ -8052,7 +8079,7 @@ function _loadScriptOnce(src) {
 }
 async function emailFinalSheet() {
   const pt = (typeof FORM_STATE !== "undefined" && FORM_STATE.pt_id) ? FORM_STATE.pt_id : "patient";
-  const dt = (typeof FORM_STATE !== "undefined" && FORM_STATE.pt_exam) ? FORM_STATE.pt_exam : new Date().toISOString().slice(0,10);
+  const dt = (typeof FORM_STATE !== "undefined" && FORM_STATE.pt_exam) ? FORM_STATE.pt_exam : todayLocalISO();
   const edss = document.getElementById("edss-step-val")?.value?.trim() || document.getElementById("edss-live")?.textContent?.trim() || "-";
   const fname = ("EDSS_" + pt + "_" + dt + ".pdf").replace(/[^A-Za-z0-9_.-]+/g, "_");
   const subj = "[Confidential] EDSS Assessment: " + pt + ", " + dt;
@@ -8168,12 +8195,16 @@ function showToast(msg) {
   setTimeout(() => t.classList.remove("show"), 2000);
 }
 
-function clearSystemForm() {
-  FORM_STATE = {};
+// Empties every field of the exam form. Used by "Clear all entries" and by Load.
+function _blankFormFields() {
   document.querySelectorAll("#form-root input, #form-root select").forEach(el => {
     if (el.type === "radio" || el.type === "checkbox") el.checked = false;
     else el.value = "";
   });
+}
+function clearSystemForm() {
+  FORM_STATE = {};
+  _blankFormFields();
   recalc();
 }
 
@@ -8197,6 +8228,10 @@ document.addEventListener("click", (ev) => {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) { showToast("Nothing saved yet"); return; }
       FORM_STATE = JSON.parse(raw);
+      // A saved exam holds no entry for a question that was left unanswered, so the form is emptied first.
+      // Otherwise an answer of the exam on screen stayed selected and was scored into the loaded exam.
+      _blankFormFields();
+      if (typeof PT_FLAGS !== "undefined") PT_FLAGS = {};
       applyState();
       recalc();
       var _ts = null; try { _ts = Number(localStorage.getItem(STORAGE_KEY + "_savedAt")); } catch (e) {}
@@ -8212,7 +8247,7 @@ document.addEventListener("click", (ev) => {
     const a = document.createElement("a");
     a.href = url;
     const ptId = FORM_STATE.pt_id || "patient";
-    const date = FORM_STATE.pt_exam || new Date().toISOString().slice(0,10);
+    const date = FORM_STATE.pt_exam || todayLocalISO();
     a.download = `edss_${ptId}_${date}.json`;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     URL.revokeObjectURL(url);
@@ -8704,7 +8739,7 @@ function qcSaveAsImage(edssText, meaningText) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `EDSS_Quick_Check_${dt.toISOString().slice(0,10)}.png`;
+    a.download = `EDSS_Quick_Check_${todayLocalISO()}.png`;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     URL.revokeObjectURL(url);
     showToast("Image saved");
@@ -9697,10 +9732,10 @@ function fscSummaryText() {
     if (k === "cerebral" && r.moodOnly) t += " (mood only, not counted)";
     return t;
   }).join("; ");
-  return `EDSS ${_fscEdssTxt(r)}${r.provisional ? " (provisional, FS pattern only)" : ""}. Walking: ${_fscWalkTxt(r)}. FS: ${fsTxt}. ${r.reason}${r.relapse ? " During relapse: yes." : ""} ${EDSS_SOURCE}. (MSpectrum AutoEDSSguide, EDSS Calculator, ${new Date().toISOString().slice(0, 10)})`;
+  return `EDSS ${_fscEdssTxt(r)}${r.provisional ? " (provisional, FS pattern only)" : ""}. Walking: ${_fscWalkTxt(r)}. FS: ${fsTxt}. ${r.reason}${r.relapse ? " During relapse: yes." : ""} ${EDSS_SOURCE}. (MSpectrum AutoEDSSguide, EDSS Calculator, ${todayLocalISO()})`;
 }
 
-function _fscFileBase() { const r = fsCalcCompute(FSC_STATE); return "edss-calculator-" + _fscEdssTxt(r).replace(/ to /, "-").replace(/\./g, "_") + "-" + new Date().toISOString().slice(0, 10); }
+function _fscFileBase() { const r = fsCalcCompute(FSC_STATE); return "edss-calculator-" + _fscEdssTxt(r).replace(/ to /, "-").replace(/\./g, "_") + "-" + todayLocalISO(); }
 
 function fscSaveImage() {
   const r = fsCalcCompute(FSC_STATE);
@@ -9761,7 +9796,7 @@ function fscCSV() {
   if (r.empty) return;
   const head = ["date", "edss", "edss_upper", "provisional", "ambulation_score"].concat(FSC_KEYS.map(k => k + "_raw")).concat(["visual_converted", "bb_converted", "cerebral_mood_only", "cerebellar_x", "during_relapse", "flags", "edss_source"]);
   const val = v => v == null ? "" : v === "na" ? "NA" : v;
-  const row = [new Date().toISOString().slice(0, 10), r.edss.toFixed(1), r.range ? r.range[1].toFixed(1) : r.edss.toFixed(1), r.provisional ? 1 : 0, r.as == null ? "" : r.as]
+  const row = [todayLocalISO(), r.edss.toFixed(1), r.range ? r.range[1].toFixed(1) : r.edss.toFixed(1), r.provisional ? 1 : 0, r.as == null ? "" : r.as]
     .concat(FSC_KEYS.map(k => val(FSC_STATE[k]))).concat([r.unknown.indexOf("visual") < 0 ? r.fs.visual : "", r.unknown.indexOf("bb") < 0 ? r.fs.bb : "", r.moodOnly ? 1 : 0, r.x ? 1 : 0, r.relapse ? 1 : 0, '"' + r.flags.filter(f => f.level === "warn").map(f => f.text).join(" | ").replace(/"/g, "'") + '"', '"' + EDSS_SOURCE + '"']);
   const name = _fscFileBase() + ".csv";
   downloadBlob(head.join(",") + "\n" + row.join(",") + "\n", name, "text/csv");
@@ -9855,7 +9890,7 @@ function buildFlatRecord() {
   const r = calculateFullEDSS(calcIn);
   const _sev = v31Severity(inp, r.edss_step), _ch = v31Change(inp, r.edss_step);
   const g = k => inp[k] !== undefined && inp[k] !== "" ? inp[k] : "";
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayLocalISO();
 
   return {
     // Identifiers
@@ -10030,6 +10065,10 @@ function _v31Inputs() {
 
 function v31RenderExtras(inp, r) {
   const el = document.getElementById("fs-extras"); if (!el) return;
+  if (!examStarted(inp)) {
+    el.innerHTML = `<div class="fs-x-dim">ARMSS, MSSS and change vs baseline: shown once exam findings are entered.</div>` + (_duringRelapse(inp) ? `<div class="fs-x-relapse"><b>During relapse</b> ${escHtml(RELAPSE_EXAM_NOTE)}</div>` : "");
+    return;
+  }
   const edss = r && r.edss_step != null ? r.edss_step : null;
   const sev = v31Severity(inp, edss), ch = v31Change(inp, edss);
   const parts = [];
@@ -10052,7 +10091,15 @@ function v31RenderExtras(inp, r) {
 function v31BuildEMRNote() {
   const { inp, calcIn, pts } = _v31Inputs();
   const r = calculateFullEDSS(calcIn);
-  const d = inp.pt_exam || new Date().toISOString().slice(0, 10);
+  const d = inp.pt_exam || todayLocalISO();
+  if (!examStarted(calcIn)) {
+    // Nothing examined yet: no score, FS grades, severity or change in the note (same rule as the header).
+    const blank = [`EDSS - (exam ${d}; no exam findings entered)`];
+    if (_duringRelapse(inp)) blank.push(`During relapse: yes. ${RELAPSE_EXAM_NOTE}`);
+    blank.push(`${EDSS_SOURCE}.`);
+    blank.push(`Scored with MSpectrum AutoEDSSguide (${ENGINE_VERSION}); verify before clinical use.`);
+    return blank.join("\n");
+  }
   const x = r.cerebellar_x ? " (X)" : "";
   const mood = r.cerebral_mood_only ? " (mood change recorded; not counted)" : "";
   const amb = [];
@@ -10145,7 +10192,7 @@ function v31ScoreBatch(text) {
     col.forEach((id, j) => {
       let v = rows[i][j]; if (v === undefined) return; v = String(v).trim(); if (v === "") return;
       if (/^(true|yes)$/i.test(v)) v = true; else if (/^(false|no)$/i.test(v)) v = false;
-      else if (/^-?\d+(\.\d+)?$/.test(v) && !/^v_va_/.test(id)) v = Number(v);
+      else if (/^-?\d+(\.\d+)?$/.test(v) && !/^v_va_/.test(id) && !/^pt_(id|rater|study|exam)$/.test(id)) v = Number(v);
       inp[id] = v;
     });
     const ptRaw = inp.excluded_pt_flags ? String(inp.excluded_pt_flags) : "";
@@ -10200,7 +10247,7 @@ function v31OpenBatch() {
 function exportREDCapCSV() {
   const rec = buildFlatRecord();
   const ptId = rec.record_id || "patient";
-  const date = rec.visit_date || new Date().toISOString().slice(0,10);
+  const date = rec.visit_date || todayLocalISO();
   downloadBlob(objToCSV(rec), `autoedss_${ptId}_${date}.csv`, "text/csv");
   showToast("CSV exported");
 }
