@@ -29,7 +29,6 @@
   <link rel="preload" href="fonts/fraunces-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/ibm-plex-sans-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <style id="mspectrum-fonts">/* self-hosted fonts (privacy-first, no third-party requests) */
-  /* a11y: visible keyboard focus */ :focus-visible{outline:3px solid var(--accent,#1e4a6e);outline-offset:2px;border-radius:3px}
 @font-face{font-family:"Fraunces";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/fraunces-standard-normal.woff2") format("woff2")}
   @font-face{font-family:"Fraunces";font-style:italic;font-weight:100 900;font-display:swap;src:url("fonts/fraunces-standard-italic.woff2") format("woff2")}
   @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:100 700;font-display:swap;src:url("fonts/ibm-plex-sans-wght-normal.woff2") format("woff2")}
@@ -65,19 +64,31 @@
       --bad-bg: #fdeaea;
       --neutral: #4a5060;
       --neutral-bg: #f4f6f8;
+      /* Tint borders and the info tint, so both themes read them from tokens */
+      --good-line: #c3e6cb;
+      --warn-line: #ecd9a0;
+      --bad-line: #f0c4c4;
+      --info-bg: #eef4f8;
+      --info-line: #cfe0ec;
+      --info-ink: #274b63;
+      --field-line: #8a8f9a;   /* field boundary, 3:1 on paper */
+      --btn-ink: #ffffff;      /* text on the primary (accent) fill */
       
-      --radius-sm: 8px;
-      --radius: 14px;
-      --radius-lg: 18px;
+      /* Shared MSpectrum design tokens (same names and values on every page) */
+      --r-ctl: 4px;      /* buttons, inputs, selects, small tags */
+      --r-card: 8px;     /* cards, panels, callouts, sheets */
+      --r-pill: 999px;   /* only chips, status tags, the progress pill */
+      --shadow-overlay: 0 8px 24px rgba(15, 27, 42, .14);   /* only for things that float: toast, modal */
+      --fs-12: .75rem; --fs-13: .8125rem; --fs-14: .875rem; --fs-16: 1rem; --fs-18: 1.125rem; --fs-22: 1.375rem; --fs-28: 1.75rem; --fs-40: 2.5rem;
+      --measure: 68ch;
       
       --serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
       --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
       --mono: "IBM Plex Mono", "SF Mono", Menlo, Consolas, monospace;
       
-      --shadow-sm: 0 1px 2px rgba(20, 25, 40, 0.04), 0 1px 1px rgba(20, 25, 40, 0.03);
-      --shadow-md: 0 4px 12px rgba(20, 25, 40, 0.06), 0 2px 4px rgba(20, 25, 40, 0.04);
-      --shadow-lg: 0 12px 32px rgba(20, 25, 40, 0.08), 0 4px 8px rgba(20, 25, 40, 0.04);
     }
+
+    html { accent-color: var(--accent); }
 
     * {
       box-sizing: border-box;
@@ -85,11 +96,11 @@
       padding: 0;
     }
 
+    /* Every control uses the page font (no system-font fallback on buttons or fields) */
+    button, input, select, textarea { font: inherit; }
+
     body {
       background-color: var(--bg);
-      background-image: radial-gradient(circle at 50% -5%, rgba(30,74,110,0.07), transparent 55%), radial-gradient(rgba(30,74,110,0.09) 1px, transparent 1px);
-      background-size: 100% 100%, 22px 22px;
-      background-attachment: fixed;
       color: var(--ink);
       font-family: var(--sans);
       line-height: 1.5;
@@ -116,9 +127,8 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255,255,255,.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 2px solid var(--accent);
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
     }
     .top-inner {
       max-width: 920px;
@@ -141,7 +151,7 @@
     }
     .brand-title {
       font-family: var(--serif);
-      font-size: 20px;
+      font-size: var(--fs-22);
       font-weight: 600;
       color: var(--accent-ink);
       letter-spacing: -0.02em;
@@ -151,38 +161,25 @@
       color: var(--hl);
     }
     .brand-subtitle {
-      font-size: 11px;
+      font-size: var(--fs-12);
       color: var(--ink-soft);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      font-weight: 600;
-      margin-top: 4px;
+      font-weight: 500;
+      margin-top: 3px;
     }
-    .back {
-      margin-left: auto;
-      font-size: 13px;
-      text-decoration: none;
-      border: 1px solid var(--accent);
-      padding: 6px 14px;
-      border-radius: 20px;
-      color:#ffffff;
-      background: var(--accent);
-      font-weight: 600;
-      transition: all 0.15s;
+    .brand-logo { flex-shrink: 0; object-fit: contain; }
+    .top-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+    /* Header icon button (theme toggle) */
+    .icon-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 40px; height: 40px; padding: 0; flex-shrink: 0;
+      border: 1px solid var(--field-line); border-radius: var(--r-ctl);
+      background: var(--paper); color: var(--ink); cursor: pointer;
+      transition: border-color .15s ease-out, color .15s ease-out;
     }
-    .back:hover {
-      background: var(--accent-ink);
-      border-color: var(--accent-ink);
-    }
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 
-    /* Spectrum strip under header — matches home + EDSS */
-    .top{position:relative}
-    .top::after{
-      content:""; position:absolute; left:0; right:0; bottom:-1px; height:3px;
-      pointer-events:none; z-index:2;
-      background:linear-gradient(90deg, var(--accent) 0%, #2a9d8f 38%, #7b3fa0 68%, var(--hl) 100%);
-    }
 
     /* ==== #1 Reduced motion (accessibility) ==== */
     @media (prefers-reduced-motion: reduce){
@@ -196,102 +193,26 @@
 
     /* ==== #3 Toast notifications ==== */
     .toast-container{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:9999;pointer-events:none;display:flex;flex-direction:column;gap:8px;align-items:center}
-    .toast-item{background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:500;box-shadow:0 4px 14px rgba(0,0,0,0.18);display:flex;align-items:center;gap:8px;opacity:0;transform:translateY(20px);transition:opacity .3s ease,transform .3s ease;pointer-events:auto;max-width:90vw}
+    .toast-item{background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:var(--r-card);font-size:var(--fs-13);font-weight:500;box-shadow:var(--shadow-overlay);display:flex;align-items:center;gap:8px;opacity:0;transform:translateY(20px);transition:opacity .3s ease,transform .3s ease;pointer-events:auto;max-width:90vw}
     .toast-item.show{opacity:1;transform:translateY(0)}
-    .toast-item .toast-check{color:#5ec978;font-weight:700}
-    html[data-theme="dark"] .toast-item{background:var(--paper);color:var(--ink);border:1px solid var(--rule)}
-    /* Unified tool-page hero + disclaimer (shared across MSpectrum tools) */
-    .tool-hero{margin:8px 0 14px;text-align:center;animation:rise .4s ease both}
-    .tool-hero-frame{
-      display:inline-block;
-      padding:14px 34px;
-      border:1.5px solid var(--accent);
-      border-radius:14px;
-      background:linear-gradient(135deg,rgba(30,74,110,0.06) 0%,rgba(42,157,143,0.06) 40%,rgba(123,63,160,0.06) 70%,rgba(230,151,90,0.08) 100%);
-      box-shadow:0 2px 10px rgba(30,74,110,0.08);
-    }
-    .tool-hero .tool-hero-frame h1,
-    .tool-hero .tool-hero-frame h2,
-    .tool-hero .tool-hero-frame h3{
-      margin:0;
-      font-family:var(--serif);
-      font-size:28px;
-      color:var(--accent-ink);
-      font-weight:600;
-      letter-spacing:-.01em;
-      line-height:1.15;
-    }
-    .tool-hero-icon{margin-right:8px}
-    .tool-hero-desc{
-      margin:14px 0 0;
-      padding:14px 20px;
-      background:var(--paper-tint,#f4f7fb);
-      border:1px solid var(--rule);
-      border-left:3px solid var(--accent);
-      border-radius:10px;
-      color:var(--ink-soft);
-      font-size:14.5px;
-      text-align:left;
-      line-height:1.55;
-    }
-    html[data-theme="dark"] .tool-hero-frame{background:linear-gradient(135deg,rgba(106,166,221,0.10) 0%,rgba(42,157,143,0.10) 40%,rgba(155,110,190,0.10) 70%,rgba(230,151,90,0.12) 100%);box-shadow:0 2px 10px rgba(0,0,0,0.35)}
-    html[data-theme="dark"] .tool-hero-desc{background:#1e2636;border-color:var(--rule);color:var(--ink-soft)}
-    @media (max-width:600px){
-      .tool-hero-frame{padding:12px 22px}
-      .tool-hero .tool-hero-frame h1,.tool-hero .tool-hero-frame h2,.tool-hero .tool-hero-frame h3{font-size:22px}
-      .tool-hero-desc{font-size:13.5px;padding:12px 16px}
-    }
-    .tool-disclaimer{
-      position:relative;
-      margin:48px auto 8px;
-      max-width:884px;
-      background:#f4f6f9;
-      border:1px solid var(--rule);
-      border-left:4px solid var(--ink-faint);
-      border-radius:10px;
-      padding:14px 18px;
-      color:var(--ink-soft);
-      font-size:13.5px;
-      line-height:1.55;
-    }
-    .tool-disclaimer-head{
-      display:flex;align-items:center;gap:8px;
-      font-weight:600;
-      margin-bottom:6px;
-      font-size:14px;
-      color:var(--ink);
-    }
-    .tool-disclaimer p{margin:0}
-.disc-list{margin:10px 0 0;padding-left:18px;font-size:12.5px;line-height:1.5;color:var(--ink-soft)}.disc-list li{margin:3px 0}.disc-list b{color:var(--ink)}
-.disc-foot{margin-top:10px;padding-top:8px;border-top:1px dashed var(--rule);font-size:11.5px;color:var(--ink-faint);text-align:center;line-height:1.7}.disc-foot a{color:var(--ink-faint);text-decoration:none}.disc-foot a:hover{color:var(--accent);text-decoration:underline}.disc-foot .dot{margin:0 2px;color:var(--rule-strong)}.disc-foot a,.site-foot a,.app-foot-legal a,.nw{white-space:nowrap}
-.tool-disclaimer{margin-top:28px!important}.tool-disclaimer::before{top:-14px!important}
-.tool-disclaimer,.tool-disclaimer .disc-list{text-align:left}
-@media(max-width:700px){.tool-disclaimer{margin-bottom:64px!important}}
-
+    /* Page title and lead paragraph */
+    .tool-hero{margin:28px 0 16px}
+    .tool-hero h1{margin:0;font-family:var(--serif);font-size:var(--fs-28);font-weight:600;letter-spacing:-.01em;line-height:1.15;color:var(--accent-ink);text-wrap:balance}
+    .tool-hero-desc{margin:12px 0 0;max-width:var(--measure);color:var(--ink-soft);font-size:var(--fs-16);line-height:1.55}
+    .tool-disclaimer{margin:28px auto 8px;max-width:884px;background:var(--paper-tint);border:1px solid var(--rule);border-radius:var(--r-card);padding:14px 18px;color:var(--ink-soft);font-size:var(--fs-14);line-height:1.55;text-align:left}
+    .tool-disclaimer-head{font-weight:600;margin-bottom:6px;font-size:var(--fs-14);color:var(--ink)}
+    .tool-disclaimer p{margin:0;max-width:var(--measure)}
     .tool-disclaimer b{color:var(--ink)}
-    .tool-disclaimer::before{
-      content:"";
-      position:absolute;
-      top:-24px;
-      left:18%;
-      right:18%;
-      height:1px;
-      background:linear-gradient(90deg,transparent 0%,var(--rule-strong) 20%,var(--rule-strong) 80%,transparent 100%);
-      pointer-events:none;
-    }
-    /* ==== Enhancement pack: disclaimer footer, focus, print, mobile ==== */
-    html[data-theme="dark"] .tool-disclaimer::before{background:linear-gradient(90deg,transparent 0%,var(--rule-strong) 20%,var(--rule-strong) 80%,transparent 100%)}
+    .disc-list{margin:10px 0 0;padding-left:18px;font-size:var(--fs-13);line-height:1.5;color:var(--ink-soft);max-width:var(--measure)}
+    .disc-list li{margin:3px 0}
+    .disc-foot{margin-top:10px;padding-top:6px;border-top:1px solid var(--rule);font-size:var(--fs-12);color:var(--ink-faint);line-height:1.7}
+    .disc-foot a{display:inline-block;padding:4px 2px;color:var(--ink-faint);text-decoration:underline;text-underline-offset:2px}
+    .disc-foot a:hover{color:var(--accent)}
+    .disc-foot .dot{margin:0 2px}
+    .disc-foot a,.nw{white-space:nowrap}
 
-    /* Accessibility: keyboard focus outline on interactive elements */
-    button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[role="button"]:focus-visible,[tabindex]:focus-visible{
-      outline:2px solid var(--accent);
-      outline-offset:2px;
-      border-radius:4px;
-    }
-    .way-card:focus-visible,.card:focus-visible,.tool-card:focus-visible{
-      outline:3px solid var(--accent);
-      outline-offset:3px;
-    }
+    /* One visible keyboard focus style for every interactive element */
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
     /* Print polish: hide interactive chrome */
     @media print{
@@ -299,106 +220,52 @@
       #fab-dock,#theme-toggle,.back,.back-to-explore,.tool-back,
       .patient-bar,.gnav,.privacy-banner{display:none!important}
       body{background:#ffffff!important;color:#000000!important}
-      .app-header::after,.top::after{display:none!important}
     }
 
-    /* Mobile polish: keep hero+description readable on small screens */
-    @media (max-width:520px){
-      .tool-hero{margin:6px 0 12px}
-      .tool-hero-frame{padding:10px 18px}
-      .tool-hero-frame h1,.tool-hero-frame h2,.tool-hero-frame h3,
-      .tool-hero .tool-hero-frame h1,.tool-hero .tool-hero-frame h2,.tool-hero .tool-hero-frame h3{font-size:20px}
-      .tool-hero-desc{font-size:13px;padding:11px 14px;margin:10px 0 0}
-      .tool-disclaimer{padding:12px 14px;font-size:12.5px;margin:32px auto 8px}
-      .tool-disclaimer::before{left:10%;right:10%;top:-18px}
-      .tool-disclaimer-head{font-size:13px}
-    }
 
-    /* Dark mode polish for new elements */
-    /* Frame frame border a touch brighter for dark mode */
-    html[data-theme="dark"] .tool-hero-frame{border-color:var(--accent-ink)}
-    html[data-theme="dark"] .tool-disclaimer{background:#1a2432;border-color:#2a3548;color:var(--ink-soft)}
-    html[data-theme="dark"] .tool-disclaimer-head,
-    html[data-theme="dark"] .tool-disclaimer b{color:var(--ink)}
 
     /* Landing screen & disclaimer */
-    .hero {
-      padding: 18px 0 10px;
-      animation: rise 0.4s ease both;
-    }
-    .hero h1 {
-      font-family: var(--serif);
-      font-size: 34px;
-      margin: 0 0 8px;
-      letter-spacing: -.01em;
-      color: var(--accent-ink);
-    }
-    .hero p {
-      margin: 0;
-      color: var(--ink-soft);
-      font-size: 15px;
-    }
 
 
     .usenote {
-      background:#eef4f8;
-      border: 1px solid #cfe0ec;
-      border-radius: var(--radius-sm);
+      background: var(--info-bg);
+      border: 1px solid var(--info-line);
+      border-radius: var(--r-card);
       padding: 11px 14px;
-      font-size: 13px;
-      color:#274b63;
+      font-size: var(--fs-13);
+      color: var(--info-ink);
       margin: 14px 0 0;
       line-height: 1.6;
       text-align: left;
       text-justify: inter-word;
     }
     .usenote-green {
-      background:#f3f7f0;
-      border-color:#d7e4cf;
-      color:#34502f;
+      background: var(--good-bg);
+      border-color: var(--good-line);
+      color: var(--good);
     }
 
-    /* Landing info boxes: two colours, both open */
-    /* Landing info cards: two colours, always visible, no disclosure marker */
-    .info-card { margin: 16px 0 0; font-size: 13.5px; border-radius: var(--radius-sm); border: 1px solid; padding: 12px 16px; animation: rise 0.4s ease both; }
-    .info-card .info-title { font-weight: 700; margin-bottom: 8px; }
-    .info-card ul, .info-card ol { margin: 0; padding-left: 18px; }
-    .info-card li { margin-bottom: 5px; line-height: 1.5; }
-    .box-how { background:#f3f7f0; border-color:#d7e4cf; }
-    .box-how .info-title { color:#34502f; }
-    .box-cover { background:#eef7f0; border-color:#cbe3d1; }
-    .box-cover .info-title { color:#2f5d3a; }
+    /* Landing: second paragraph, start button, then closed disclosures in one ruled list */
+    .tool-hero-who { margin: 10px 0 0; max-width: var(--measure); color: var(--ink-soft); font-size: var(--fs-14); line-height: 1.55; }
+    .tool-hero-who b { color: var(--ink); font-weight: 600; }
+    .hero-cta { margin: 20px 0 32px; }
+    .more { border-top: 1px solid var(--rule); max-width: 760px; }
+    .more details { border-bottom: 1px solid var(--rule); }
+    /* One disclosure convention for the whole page: a chevron before the label, turning when open */
+    summary { display: flex; align-items: center; cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: ""; width: 7px; height: 7px; margin: 0 12px 0 3px; flex-shrink: 0; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform .15s ease-out; }
+    details[open] > summary::before { transform: rotate(45deg); }
+    .more summary { min-height: 44px; padding: 8px 0; font-size: var(--fs-14); font-weight: 600; color: var(--ink); }
+    .more summary:hover { color: var(--accent); }
+    .more .more-body { margin: 0; padding: 0 0 16px 25px; max-width: var(--measure); font-size: var(--fs-14); line-height: 1.55; color: var(--ink-soft); }
+    .more ol.more-body, .more ul.more-body { padding-left: 43px; }
+    .more .more-body li { margin-bottom: 4px; }
     /* Landing abbreviations use the site-standard .refs collapsible */
-    .gloss-line { font-size: 12px; color: var(--ink-soft); padding: 3px 0; border-bottom: 1px solid var(--rule); }
+    .gloss-line { font-size: var(--fs-12); color: var(--ink-soft); padding: 3px 0; border-bottom: 1px solid var(--rule); }
     .gloss-line:last-child { border-bottom: none; }
     .gloss-line b { color: var(--accent-ink); }
 
-    .btn-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 24px;
-      font-family: var(--sans);
-      font-size: 15px;
-      font-weight: 600;
-      border-radius: var(--radius);
-      border: 1px solid var(--accent);
-      background: var(--accent);
-      color: white;
-      cursor: pointer;
-      transition: all 0.15s;
-      text-decoration: none;
-      box-shadow: var(--shadow-md);
-      margin-top: 18px;
-    }
-    /* v37.1: dark mode accent is light blue, so the button text is dark (WCAG AA) */
-    html[data-theme="dark"] .btn-cta { color: #0f1420; }
-    .btn-cta:hover {
-      background: var(--accent-ink);
-      border-color: var(--accent-ink);
-      transform: translateY(-1px);
-      box-shadow: var(--shadow-lg);
-    }
 
     /* Centered Wizard Card Layout */
     .mcdonald-container {
@@ -410,17 +277,9 @@
     .panel {
       background: var(--paper);
       border: 1px solid var(--rule);
-      border-radius: var(--radius);
+      border-radius: var(--r-card);
       padding: 28px;
-      box-shadow: var(--shadow-sm);
-      animation: rise 0.35s ease both;
     }
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    /* Each wizard step fades/rises in when shown (matches the hub's view transitions) */
-    .wizard-step { animation: rise 0.28s ease both; }
 
     /* Wizard steps progress */
     .progress-wrap {
@@ -428,17 +287,15 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 24px;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: var(--fs-13);
+      font-weight: 500;
       color: var(--ink-soft);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
     }
     .progress-bar {
       flex: 1;
       height: 6px;
       background: var(--rule);
-      border-radius: 3px;
+      border-radius: var(--r-pill);
       margin-left: 12px;
       overflow: hidden;
       position: relative;
@@ -446,7 +303,7 @@
     .progress-fill {
       height: 100%;
       background: var(--accent);
-      border-radius: 3px;
+      border-radius: var(--r-pill);
       width: 20%;
       transition: width 0.3s ease;
     }
@@ -455,225 +312,166 @@
     .fld {
       margin-bottom: 20px;
     }
-    .fld label {
+    .fld > label:not(.check-item) {
       display: block;
-      font-size: 14px;
+      font-size: var(--fs-14);
       font-weight: 700;
       color: var(--ink-soft);
       margin-bottom: 6px;
     }
-    .fld .hint {
-      font-size: 11.5px;
-      color: var(--ink-faint);
-      font-weight: 400;
-      margin-top: 2px;
-      margin-bottom: 8px;
-      line-height: 1.4;
-    }
+    /* Numbers: tabular lining figures wherever values are read or compared */
+    input[type=number], #step-indicator, .result-badge, .modal-res, #kflc_out, .basis-list, .next-steps-list, .ref-cite { font-variant-numeric: tabular-nums lining-nums; }
+
+    .kflc-calc { margin: 4px 0 12px 30px; font-size: var(--fs-13); }
+    .kflc-calc summary { min-height: 44px; font-weight: 500; color: var(--ink-soft); }
+    .kflc-calc label { display: block; color: var(--ink-soft); }
+    .kflc-calc input { margin-top: 4px; }
+    /* Reading measure for unboxed prose */
+    .hint, .basis-list, .next-steps-list, .result-interp, .refs p { max-width: var(--measure); }
+
+    .step-title, .result-label { scroll-margin-top: 88px; }   /* clear the sticky header when focus moves here */
+    .step-title { font-family: var(--serif); font-size: var(--fs-22); font-weight: 600; line-height: 1.2; letter-spacing: -.01em; color: var(--accent-ink); margin: 0 0 12px; }
+    .hint { font-size: var(--fs-13); font-weight: 400; line-height: 1.45; color: var(--ink-soft); margin: 2px 0 8px; }
 
     input[type=number], select {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--rule-strong);
-      border-radius: var(--radius-sm);
-      font-size: 14.5px;
+      border-radius: var(--r-ctl);
+      font-size: var(--fs-14);
       background: var(--paper-tint);
       color: var(--ink);
       font-family: var(--sans);
-      outline: none;
-      transition: all 0.15s ease;
+      transition: border-color .15s ease-out, background-color .15s ease-out;
     }
     input[type=number]:focus, select:focus {
-      outline: 2px solid #bcd3e6;
       border-color: var(--accent);
-      background:#ffffff;
+      background: var(--paper);
     }
-    input.oor {
-      border-color:#c0392b!important;
-      background:#fdeaea!important;
+    input[type=number].oor, input[type=number].oor:focus {
+      border-color: var(--bad);
+      background: var(--bad-bg);
     }
-    select.blank, input.blank {
-      border-color:#e0a030!important;
-      background:#fff8e8!important;
+    /* A select is neutral until Next is pressed while it is still empty; then it takes the same
+       error look as the age field, with a message, and returns to neutral once a value is chosen. */
+    select.blank:invalid, input.blank {
+      border-color: var(--bad);
+      background: var(--bad-bg);
     }
+    .select-msg { display: none; }
+    select.blank:invalid + .select-msg { display: block; }
     .range-warn {
-      color:#c0392b;
-      font-size: 11.5px;
+      color: var(--bad);
+      font-size: var(--fs-12);
       margin-top: 3px;
       font-weight: 600;
     }
 
-    /* Custom check row matching .x-checkbox-row */
-    .x-checkbox-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 12px 14px;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-      background: var(--paper-tint);
-      border: 1px solid var(--rule);
-      border-radius: var(--radius-sm);
-      margin-top: 10px;
-      cursor: pointer;
-      transition: all 0.12s ease;
+    .complete-box { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--rule-strong); background: var(--accent-soft); border-radius: var(--r-card); font-size: var(--fs-14); line-height: 1.55; color: var(--ink); text-align: left; }
+    .complete-title { display: block; font-size: var(--fs-13); font-weight: 600; color: var(--accent-ink); margin-bottom: 3px; }
+    /* Checkbox rows. The whole row is the label: in .x-checkbox-row the label fills the row and the
+       native checkbox sits on top of its left padding; .check-item is a label that wraps its checkbox.
+       Rows are at least 44px high (48px on phones). The native checkbox takes the page accent colour. */
+    .x-checkbox-row, .check-item {
+      position: relative; display: flex; margin-top: 8px;
+      background: var(--paper); border: 1px solid var(--rule-strong); border-radius: var(--r-ctl);
+      font-size: var(--fs-14); line-height: 20px; font-weight: 500; color: var(--ink);
+      cursor: pointer; -webkit-tap-highlight-color: transparent;
+      transition: border-color .15s ease-out, background-color .15s ease-out;
     }
-    .complete-box { margin-top: 12px; padding: 10px 12px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 13.5px; line-height: 1.55; color: var(--ink); text-align: left; }
-    .complete-title { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 3px; }
-    .info-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 6px 0 0; text-align: left; }
-    .info-card { border: 1px solid var(--rule); border-radius: 10px; background: var(--paper-tint); padding: 12px 14px; min-width: 0; }
-    .info-card p { margin: 6px 0 0; font-size: 13px; line-height: 1.55; color: var(--ink-soft); }
-    .info-card-head { display: flex; align-items: center; gap: 8px; }
-    .info-ico { font-size: 18px; line-height: 1; }
-    .info-title { font-weight: 700; font-size: 13.5px; color: var(--accent-ink); }
-    @media (max-width: 860px) { .info-cards { grid-template-columns: 1fr; } }
-    html[data-theme="dark"] .info-card { background: #1e2636; border-color: var(--rule); }
-    @media (max-width: 720px) {    }
-    .x-checkbox-row:hover {
-      border-color: var(--rule-strong);
-      background: var(--paper);
-    }
-    .x-checkbox-row:has(input:checked) {
-      background: var(--hl-soft);
-      border-color: var(--hl);
-    }
-    .x-checkbox-row:has(input:checked)::after { content: "\2713"; margin-left: auto; align-self: center; color: var(--accent); font-weight: 700; font-size: 14px; }
-    .x-checkbox-row input[type="checkbox"] {
-      width: 16px;
-      height: 16px;
-      margin-top: 2px;
-      cursor: pointer;
-      accent-color: var(--accent);
-    }
-    .x-checkbox-row label {
-      font-size: 13px;
-      color: var(--ink);
-      cursor: pointer;
-      flex: 1;
-      line-height: 1.4;
-      font-weight: 500;
+    .x-checkbox-row label { flex: 1; min-height: 44px; padding: 11px 14px 11px 44px; cursor: pointer; }
+    .x-checkbox-row input[type="checkbox"] { position: absolute; left: 14px; top: 12px; }
+    .check-item { align-items: flex-start; gap: 12px; min-height: 44px; padding: 11px 14px; }
+    .x-checkbox-row input[type="checkbox"], .check-item input[type="checkbox"] { width: 18px; height: 18px; margin: 0; flex-shrink: 0; cursor: pointer; }
+    .check-item input[type="checkbox"] { margin-top: 1px; }
+    .x-checkbox-row:hover, .check-item:hover { border-color: var(--field-line); }
+    .x-checkbox-row:has(input:checked), .check-item:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+    /* Keyboard focus is drawn around the whole row, not only the 18px box */
+    .x-checkbox-row:has(input:focus-visible), .check-item:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .x-checkbox-row input:focus-visible, .check-item input:focus-visible { outline: none; }
+    .x-checkbox-row.all { margin-bottom: 16px; }
+    .check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .check-grid .check-item { margin-top: 0; }
+    /* Follow-up questions that belong to the row above */
+    .subgroup { margin: 0 0 0 30px; }
+    .subgroup-title { margin: 10px 0 0; font-size: var(--fs-13); font-weight: 600; color: var(--ink-soft); }
+    @media (max-width: 600px) {
+      .x-checkbox-row label { min-height: 48px; padding-top: 13px; padding-bottom: 13px; }
+      .x-checkbox-row input[type="checkbox"] { top: 14px; }
+      .check-item { min-height: 48px; padding-top: 13px; padding-bottom: 13px; }
+      .check-grid { grid-template-columns: 1fr; }
+      .subgroup { margin-left: 16px; }
     }
 
-    .check-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      color: var(--ink);
-      cursor: pointer;
-      margin-top: 6px;
-      padding: 10px 12px;
-      background: var(--paper-tint);
-      border: 1px solid var(--rule);
-      border-radius: var(--radius-sm);
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-      transition: all 0.12s ease;
-    }
-    .check-item:hover { border-color: var(--rule-strong); background: var(--paper); }
-    .check-item:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
-    .check-item:has(input:checked)::after { content: "\2713"; margin-left: auto; color: var(--accent); font-weight: 700; font-size: 14px; }
-    .check-item input[type="checkbox"] {
-      margin: 0;
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
+    /* Groups of rows are set off by space and a heading, not by a box around boxes */
+    .check-group { margin-top: 28px; }
+    .check-group.flags .subhead { color: var(--bad); }
+    .result-interp { margin: 0 0 20px; font-size: var(--fs-16); line-height: 1.55; color: var(--ink); }
+    .result-next { margin: 20px 0 24px; padding-top: 16px; border-top: 1px solid var(--rule); }
+    .result-actions { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 10px; }
 
-    .subhead {
-      font-weight: 700;
-      color: var(--accent-ink);
-      margin: 18px 0 6px;
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-    }
+    .subhead { font-size: var(--fs-16); font-weight: 600; color: var(--ink); margin: 20px 0 4px; }
+
+    /* Inline stroke icons (print, copy, edit, reset): 16px, 1.5 stroke, currentColor */
+    .ico { width: 16px; height: 16px; flex-shrink: 0; }
 
     /* Wizard navigation */
-    .clinical-nav {
-      display: flex;
-      gap: 12px;
-      margin-top: 24px;
+    .clinical-nav { display: flex; gap: 12px; margin-top: 24px; }
+    .clinical-nav .clinical-btn { flex: 1; }
+
+    /* One button system (same on every MSpectrum page): 40px high, 44px on touch, 4px radius.
+       Secondary is the base; primary = navy fill; danger = red text and border. */
+    .btn-cta, .clinical-btn, .gbtn, .back {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 40px; padding: 8px 16px;
+      border: 1px solid var(--field-line); border-radius: var(--r-ctl);
+      background: var(--paper); color: var(--ink);
+      font-size: var(--fs-14); font-weight: 600; line-height: 1.2;
+      text-decoration: none; cursor: pointer;
+      transition: background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out;
     }
-    .clinical-btn {
-      flex: 1;
-      padding: 12px;
-      border-radius: 10px;
-      border: 2px solid var(--rule);
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      background: var(--paper);
-      color: var(--ink);
-      transition: all 0.15s;
-      font-family: var(--sans);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-    .clinical-btn:hover:not(:disabled) {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .clinical-btn.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color:#ffffff;
-    }
-    .clinical-btn.primary:hover:not(:disabled) {
-      background: var(--accent-ink);
-      border-color: var(--accent-ink);
-      color:#ffffff;
-    }
-    .clinical-btn:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
+    .clinical-btn:hover:not(:disabled), .gbtn:hover, .back:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-cta, .clinical-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--btn-ink); }
+    .btn-cta:hover, .clinical-btn.primary:hover:not(:disabled) { background: var(--accent-ink); border-color: var(--accent-ink); color: var(--btn-ink); }
+    .clinical-btn.danger { color: var(--bad); border-color: var(--bad); }
+    .clinical-btn.danger:hover:not(:disabled) { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
+    .clinical-btn:disabled { opacity: .5; cursor: not-allowed; }
+    @media (pointer: coarse) {
+      .btn-cta, .clinical-btn, .gbtn, .back { min-height: 44px; }
+      .icon-btn { width: 44px; height: 44px; }
     }
 
     /* Final Output Result View */
+    /* Result screen: the category is the largest thing on the screen; its heading is a small label above it */
+    .result-label { margin: 0 0 6px; font-size: var(--fs-13); font-weight: 500; color: var(--ink-soft); }
     .result-badge {
-      font-family: var(--serif);
-      font-size: 20px;
-      font-weight: 700;
-      text-align: center;
-      padding: 14px;
-      border-radius: var(--radius-sm);
-      margin-bottom: 20px;
-      letter-spacing: -0.01em;
-      border: 1px solid var(--rule);
-      transition: all 0.2s;
+      font-family: var(--serif); font-size: var(--fs-28); font-weight: 600; line-height: 1.2; letter-spacing: -.01em;
+      text-align: left; text-wrap: balance;
+      padding: 16px 18px; margin-bottom: 16px;
+      border: 1px solid var(--rule); border-radius: var(--r-card);
+      background: var(--paper-tint); color: var(--ink);
     }
     .result-badge.confirmed {
       background: var(--good-bg);
       color: var(--good);
-      border-color:#c3e6cb;
+      border-color: var(--good-line);
     }
     .result-badge.possible {
       background: var(--warn-bg);
       color: var(--warn);
-      border-color:#ffeeba;
+      border-color: var(--warn-line);
     }
     .result-badge.unlikely {
       background: var(--bad-bg);
       color: var(--bad);
-      border-color:#f5c6cb;
+      border-color: var(--bad-line);
     }
 
-    .output-title {
-      font-weight: 700;
-      color: var(--accent-ink);
-      font-size: 12.5px;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      margin-bottom: 6px;
-    }
+    .output-title { font-size: var(--fs-14); font-weight: 600; color: var(--ink); margin-bottom: 6px; }
     .basis-list {
       padding-left: 20px;
-      font-size: 14px;
-      color: var(--ink-soft);
+      font-size: var(--fs-14);
+      color: var(--ink);
       margin-bottom: 20px;
     }
     .basis-list li {
@@ -682,32 +480,30 @@
     }
 
     .alert-box {
-      border-radius: var(--radius-sm);
+      border-radius: var(--r-card);
       padding: 12px 14px;
-      font-size: 13px;
+      font-size: var(--fs-14);
       margin-bottom: 20px;
       line-height: 1.5;
-      border-left: 4px solid transparent;
+      border: 1px solid transparent;
       display: none;
     }
     .alert-box.warn {
       background: var(--warn-bg);
       color: var(--warn);
-      border: 1px solid #ffeeba;
-      border-left: 4px solid var(--warn);
+      border-color: var(--warn);
     }
     .alert-box.danger {
       background: var(--bad-bg);
       color: var(--bad);
-      border: 1px solid #f5c6cb;
-      border-left: 4px solid var(--bad);
+      border-color: var(--bad);
       font-weight: 600;
     }
 
     .next-steps-list {
       padding-left: 20px;
-      font-size: 13px;
-      color: var(--ink-soft);
+      font-size: var(--fs-14);
+      color: var(--ink);
     }
     .next-steps-list li {
       margin-bottom: 4px;
@@ -729,33 +525,26 @@
     }
     .modal-box {
       background: var(--paper);
-      border-radius: var(--radius);
+      border-radius: var(--r-card);
       max-width: 440px;
       width: 100%;
-      box-shadow: var(--shadow-lg);
+      box-shadow: var(--shadow-overlay);
       overflow: hidden;
-      animation: rise 0.2s ease;
       border: 1px solid var(--rule);
     }
     .modal-hdr {
-      background: var(--accent);
-      color:#ffffff;
+      background: var(--paper-tint);
+      color: var(--ink);
+      border-bottom: 1px solid var(--rule);
       padding: 14px 18px;
       font-family: var(--serif);
       font-weight: 600;
-      font-size: 16px;
+      font-size: var(--fs-16);
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    .modal-close {
-      background: none;
-      border: none;
-      color:#ffffff;
-      font-size: 22px;
-      cursor: pointer;
-      line-height: 1;
-    }
+    .modal-close { width: 40px; height: 40px; margin: -8px -10px -8px 0; background: none; border: none; border-radius: var(--r-ctl); color: var(--ink); font-size: var(--fs-22); line-height: 1; cursor: pointer; }
     .modal-body {
       padding: 18px;
     }
@@ -763,8 +552,8 @@
       margin-top: 14px;
       padding: 10px 12px;
       background: var(--neutral-bg);
-      border-radius: var(--radius-sm);
-      font-size: 13px;
+      border-radius: var(--r-card);
+      font-size: var(--fs-13);
       font-weight: 700;
       text-align: center;
       border: 1px dashed var(--rule-strong);
@@ -772,12 +561,12 @@
     .modal-res.confirmed {
       background: var(--good-bg);
       color: var(--good);
-      border-color:#c3e6cb;
+      border-color: var(--good-line);
     }
     .modal-res.unlikely {
       background: var(--bad-bg);
       color: var(--bad);
-      border-color:#f5c6cb;
+      border-color: var(--bad-line);
     }
     .modal-footer {
       padding: 12px 18px;
@@ -787,55 +576,40 @@
       justify-content: flex-end;
       gap: 10px;
     }
-    .gbtn {
-      padding: 4px 10px;
-      font-size: 11.5px;
-      font-weight: 600;
-      border: 1px solid var(--rule-strong);
-      border-radius: 6px;
-      background:#ffffff;
-      color: var(--accent-ink);
-      cursor: pointer;
-      font-family: var(--sans);
-      transition: all 0.1s;
-    }
-    .gbtn:hover {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-    }
 
     /* Tooltip */
     .help-icon {
       display: inline-block;
-      width: 14px;
-      height: 14px;
-      line-height: 14px;
+      width: 18px;
+      height: 18px;
+      line-height: 18px;
       text-align: center;
       background: var(--accent-soft);
       color: var(--accent);
       border-radius: 50%;
-      font-size: 9px;
+      font-size: var(--fs-12);
       font-weight: 700;
       cursor: help;
       margin-left: 4px;
       position: relative;
+      vertical-align: 1px;
     }
-    .help-icon:hover::after {
+    .help-icon:hover::after, .help-icon:focus-visible::after {
       content: attr(data-tooltip);
       position: absolute;
       left: 18px;
       top: -10px;
       width: 220px;
       background: var(--ink);
-      color:#ffffff;
-      font-size: 11px;
+      color: var(--bg);
+      font-size: var(--fs-12);
       font-weight: 400;
       line-height: 1.4;
       padding: 6px 10px;
-      border-radius: 6px;
+      border-radius: var(--r-ctl);
       z-index: 100;
       text-align: left;
-      box-shadow: var(--shadow-lg);
+      box-shadow: var(--shadow-overlay);
     }
 
     /* References Styling matching scores.html */
@@ -843,29 +617,12 @@
       margin-top: 34px;
       background: var(--paper);
       border: 1px solid var(--rule);
-      border-radius: var(--radius);
+      border-radius: var(--r-card);
       padding: 18px 22px;
     }
-    .refs summary {
-      cursor: pointer;
-      font-family: var(--serif);
-      font-size: 20px;
-      color: var(--accent-ink);
-      font-weight: 600;
-      list-style: none;
-    }
-    .refs summary::-webkit-details-marker {
-      display: none;
-    }
-    .refs summary::after {
-      content: " \25B8";
-      color: var(--hl);
-    }
-    .refs[open] summary::after {
-      content: " \25BE";
-    }
+    .refs summary { min-height: 44px; font-family: var(--serif); font-size: var(--fs-22); font-weight: 600; color: var(--accent-ink); }
     .refs p {
-      font-size: 13px;
+      font-size: var(--fs-13);
       color: var(--ink);
       margin: 8px 0;
     }
@@ -875,7 +632,7 @@
       gap: 12px;
       padding: 9px 0;
       border-bottom: 1px solid var(--rule);
-      font-size: 13px;
+      font-size: var(--fs-13);
       align-items: baseline;
     }
     .refs .ref-item:last-of-type {
@@ -888,19 +645,12 @@
     .refs .ref-cite {
       color: var(--ink-soft);
     }
-    .refs .ref-cat {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: .06em;
-      color: var(--hl);
-      font-weight: 700;
-      margin: 16px 0 4px;
-    }
+    .refs .ref-cat { font-size: var(--fs-13); font-weight: 600; color: var(--ink-soft); margin: 16px 0 4px; }
 
     footer {
       margin-top: 40px;
       color: var(--ink-faint);
-      font-size: 12px;
+      font-size: var(--fs-12);
       text-align: center;
     }
 
@@ -910,31 +660,28 @@
     }
     /* ---- Mobile / small screens ---- */
     @media (max-width: 600px) {
-      .top-inner { flex-wrap: wrap; gap: 8px; padding: 10px 14px; }
-      .brand-title { font-size: 17px; }
-      .brand-subtitle { font-size: 10px; }
-      .back { font-size: 12px; padding: 5px 11px; }
+      .top-inner { gap: 8px; padding: 10px 12px; }
+      .brand { gap: 8px; min-width: 0; }
+      .brand-logo { width: 34px; height: 36px; }
+      .brand-title { font-size: var(--fs-18); }
       .wrap { padding: 0 12px 32px; }
-      .hero { padding: 22px 0 6px; }
-      .hero h1 { font-size: 25px; }
-      .hero p { font-size: 13.5px; }
       .mcdonald-container { margin-top: 16px; }
       .panel { padding: 18px 15px; }
-      .progress-wrap { font-size: 11px; }
-      input[type=number], select { font-size: 16px; }  /* 16px avoids iOS zoom-on-focus */
-      .x-checkbox-row { padding: 11px 12px; }
-      .x-checkbox-row label, .check-item { font-size: 13px; }
-      .result-badge { font-size: 17px; padding: 12px; }
+      input[type=number], select { font-size: var(--fs-16); }  /* 16px avoids iOS zoom-on-focus */
+      .result-badge { font-size: var(--fs-22); padding: 14px; }
       .clinical-nav { flex-wrap: wrap; }
-      .clinical-btn { flex: 1 1 40%; font-size: 13px; padding: 11px; }
-      .refs summary { font-size: 17px; }
+      .result-actions { grid-template-columns: 1fr 1fr; }
+      .clinical-nav .clinical-btn { flex: 1 1 40%; }
+      .refs summary { font-size: var(--fs-18); }
       .modal-box { max-width: 100%; }
-      .help-icon:hover::after { width: 180px; left: auto; right: 0; }
+      .help-icon:hover::after, .help-icon:focus-visible::after { width: 180px; left: auto; right: 0; }
     }
+
+    @media (max-width: 420px) { .bk-pre { display: none; } .back { text-transform: capitalize; } }
 
     @media print {
       body { background:#ffffff; color:#000000; font-size: 11pt; }
-      header.top, .wrap, .modal-overlay, footer { display: none !important; }
+      header.top, .wrap, .modal-overlay, .toast-container, footer { display: none !important; }
       #print-summary { display: block !important; }
       .print-hdr { border-bottom: 2px solid #000000; padding-bottom: 6px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: flex-end; }
       .print-hdr h2 { font-family: var(--serif); font-size: 22pt; }
@@ -946,45 +693,10 @@
       .print-grid-item h5 { font-size: 10pt; font-weight: 700; margin-bottom: 3px; }
       .print-grid-item p { font-size: 9.5pt; margin: 0; }
     }
-      /* Logo animation: neural signal flow along the S + synapse pulse (honours reduced-motion) */
-    @keyframes msFlow { to { stroke-dashoffset: -60; } }
-    @keyframes msPulse { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
-    @media (prefers-reduced-motion: no-preference) {
-      svg path[stroke^="url(#mslg"] { animation: msFlow 4s linear infinite; }
-      svg circle[fill="#ff7a1a"] { animation: msPulse 2.6s ease-in-out infinite; }
-    }
-    /* Logo animation (matches hub): flow + draw + pop + synapse pulse */
-    @keyframes msFlow { to { stroke-dashoffset: -60; } }
-    @keyframes msPulse { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
-    @keyframes msDraw { 0% { stroke-dashoffset: 100; } 40% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; } }
-    @keyframes msPop { 0%,68%,100% { transform: scale(1); } 76% { transform: scale(1.25); } 84% { transform: scale(.92); } 91% { transform: scale(1.05); } }
-    @media (prefers-reduced-motion: no-preference) {
-      svg path[stroke^="url(#mslg"] { animation: msFlow 4s linear infinite; }
-      svg path[stroke="#cfd8dc"] { stroke-dasharray: 100; animation: msDraw 7s ease-in-out infinite; }
-      .logo { transform-origin: center; animation: msPop 4.5s ease-in-out infinite; }
-      svg circle[fill="#ff7a1a"] { animation: msPulse 2.6s ease-in-out infinite; }
-    }
-    @keyframes ribShim { 0%,100% { transform: scale(1); } 6% { transform: scale(1.5); } 14% { transform: scale(1); } }
-    @media (prefers-reduced-motion: no-preference) {  }
-/* ---- interaction polish (buttons + cards) ---- */
-.btn,.gbtn,.tool-back{transition:transform .16s ease, box-shadow .16s ease, background-color .16s ease, border-color .16s ease}
-.btn:hover,.gbtn:hover,.tool-back:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm)}
-.btn:active,.gbtn:active,.tool-back:active{transform:translateY(0)}
-.reveal-on-scroll{opacity:0;transform:translateY(22px) scale(.99);transition:opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform}
-.reveal-on-scroll.in{opacity:1;transform:none}
-/* ---- Floating action dock: buttons flow + reflow automatically, never overlap ---- */
-#fab-dock{ position:fixed; right:16px; bottom:16px; z-index:9999; display:flex; flex-direction:row; align-items:center; gap:10px; }
-#fab-dock > *{ position:static !important; top:auto !important; right:auto !important; bottom:auto !important; left:auto !important; margin:0 !important; }
-#fab-dock #theme-toggle{ border-radius:24px !important; padding:10px 14px !important; gap:6px !important; font-size:13px !important; font-weight:700 !important; line-height:1 !important; border:none !important; box-shadow:0 2px 8px rgba(0,0,0,.25) !important; }
-#theme-toggle[data-mode="light"]{ background:#1e4a6e !important; color:#fff !important; }
-#theme-toggle[data-mode="dark"]{ background:var(--hl) !important; color:#1a1f2e !important; }
-#fab-dock #theme-toggle #theme-toggle-lbl{ display:inline !important; }
-body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
 </style>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
-  <script>(function(){function dk(){try{var t=document.getElementById("theme-toggle");if(!t)return false;var d=document.getElementById("fab-dock");if(!d){d=document.createElement("div");d.id="fab-dock";d.className="no-print";document.body.appendChild(d);}var tp=document.getElementById("scroll-top-btn");if(tp&&tp.parentNode!==d)d.appendChild(tp);if(t.parentNode!==d)d.appendChild(t);return true;}catch(e){return true;}}function init(){if(!dk()){var n=0,iv=setInterval(function(){if(dk()||++n>25)clearInterval(iv);},150);}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();})();</script>
 </head>
 <body>
 
@@ -993,15 +705,16 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
     <div class="top-inner">
       <a class="brand" href="index.html">
         <!-- Beautiful Neuron SVG Logo -->
-        <img src="mspectrum-logo.svg" alt="MSpectrum logo" width="44" height="46" style="flex-shrink:0;object-fit:contain">
-        <div class="brand-mark-group">
+        <img class="brand-logo" src="mspectrum-logo.svg" alt="MSpectrum logo" width="40" height="42">
+        <span class="brand-mark-group">
           <span class="brand-title">MS<em>pectrum</em></span>
           <span class="brand-subtitle">MS Criteria Checker</span>
-        </div>
+        </span>
       </a>
-      <div style="margin-left:auto; display:flex; align-items:center;">
-        <a class="back" href="index.html">← MSpectrum home</a>
-        <button class="back" id="btn-start-top" style="display:none;cursor:pointer; font-family:var(--sans);">Start assessment →</button>
+      <div class="top-actions">
+        <a class="back" href="index.html"><span aria-hidden="true">←</span><span><span class="bk-pre">MSpectrum </span>home</span></a>
+        <button class="back" id="btn-start-top" type="button" style="display:none">Start assessment</button>
+        <button class="icon-btn no-print" id="theme-toggle" type="button" aria-label="Switch to dark theme" onclick="toggleTheme()"></button>
       </div>
     </div>
   </header>
@@ -1011,53 +724,39 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
     
     <!-- Hero / Landing View -->
     <div id="landing-view">
-      <section class="hero">
-        <div class="tool-hero">
-          <div class="tool-hero-frame"><h1><span class="tool-hero-icon">🔎</span>MS Criteria Checker</h1></div>
-          <div class="tool-hero-desc">Enter the onset course, MRI regions, CSF and susceptibility findings, and the checker tells you which 2024 McDonald category they fulfil and what is still missing, with built-in mimic and older-onset checks.</div>
-        </div>
+      <section class="tool-hero">
+          <h1>MS Criteria Checker</h1>
+          <p class="tool-hero-desc">Enter the onset course, MRI regions, CSF and susceptibility findings, and the checker tells you which 2024 McDonald category they fulfil and what is still missing, with built-in mimic and older-onset checks.</p>
+          <p class="tool-hero-who"><b>Who it is for.</b> Clinicians assessing a suspected first demyelinating event, a progressive course, or incidental MRI findings, with the MRI, CSF and clinical findings at hand. It applies the criteria; the diagnosis stays with the treating neurologist.</p>
       </section>
 
-<div class="info-cards" role="note">
-        <div class="info-card"><div class="info-card-head"><span class="info-ico">👥</span><span class="info-title">Who it is for</span></div><p>Clinicians assessing a suspected first demyelinating event, a progressive course, or incidental MRI findings, with the MRI, CSF and clinical findings at hand. It applies the criteria; the diagnosis stays with the treating neurologist.</p></div>
-        <div class="info-card"><div class="info-card-head"><span class="info-ico">⚡</span><span class="info-title">How it works</span></div><ol style="margin:6px 0 0;padding-left:20px;font-size:13px;line-height:1.6;color:var(--ink-soft)"><li>Enter the patient's <b>age</b> and <b>clinical onset</b> (relapsing, progressive, or RIS).</li><li>Tick which <b>investigations</b> were completed; the tool asks only about those.</li><li>Enter each test's findings: lesion locations, dissemination in time, and biomarkers.</li><li>Review the <b>result</b>: the category, the criteria it rests on, and any safety cautions.</li><li>Save or print the summary as a <b>PDF</b> for the record.</li></ol></div>
+      <div class="hero-cta">
+        <button class="btn-cta" id="btn-start" type="button">Start assessment</button>
       </div>
 
-      <div class="hero-cta" style="margin:14px 0 14px;text-align:center">
-        <button class="btn-cta" id="btn-start">Start assessment &rarr;</button>
-      </div>
-
-      <!-- Features (collapsed) -->
-      <div class="refs-sec" style="margin-top:16px; padding:14px 18px; background:#eef4f8; border-color:#cfe0ec;">
-        <details class="refs">
-          <summary style="font-size:14px; font-family:var(--sans); font-weight:700; color:var(--accent-ink);">Features</summary>
-          <div style="margin-top:8px; font-size:13px; color:var(--ink-soft); line-height:1.55;">
-            <ul style="margin:0; padding-left:18px;">
+      <!-- Background reading: closed by default -->
+      <div class="more">
+        <details>
+          <summary>How it works</summary>
+          <ol class="more-body"><li>Enter the patient's <b>age</b> and <b>clinical onset</b> (relapsing, progressive, or RIS).</li><li>Tick which <b>investigations</b> were completed; the tool asks only about those.</li><li>Enter each test's findings: lesion locations, dissemination in time, and biomarkers.</li><li>Review the <b>result</b>: the category, the criteria it rests on, and any safety cautions.</li><li>Save or print the summary as a <b>PDF</b> for the record.</li></ol>
+        </details>
+        <details>
+          <summary>Features</summary>
+          <ul class="more-body">
               <li>Built on the latest 2024 McDonald criteria.</li>
               <li>Checks every diagnostic route, so no scenario is missed.</li>
               <li>Asks only the questions that fit the tests you have.</li>
               <li>Gives a clear result: the diagnosis, the reasons behind it, cautions, and next steps.</li>
               <li>Works fully in your browser and exports to PDF.</li>
             </ul>
-          </div>
         </details>
-      </div>
-
-      <!-- About / methodology -->
-      <div class="refs-sec" style="margin-top:16px; padding:14px 18px; background:#eef4f8; border-color:#cfe0ec;">
-        <details class="refs">
-          <summary style="font-size:14px; font-family:var(--sans); font-weight:700; color:var(--accent-ink);">About &amp; methodology</summary>
-          <div style="margin-top:8px; font-size:13px; color:var(--ink-soft); line-height:1.55;">
-            This calculator implements the diagnostic logic published in Montalban X, Lebrun-Fr&eacute;nay C, Oh J et al. <em>Diagnosis of multiple sclerosis: 2024 revisions of the McDonald criteria.</em> Lancet Neurol 2025;24:850&ndash;865, together with its companion consensus papers on MRI, the visual system, and fluid biomarkers. Thresholds and pathways are taken from those sources; the full reference list appears on the results page. It is an independent educational aid, not affiliated with any commercial application.
-          </div>
+        <details>
+          <summary>About &amp; methodology</summary>
+          <div class="more-body">This calculator implements the diagnostic logic published in Montalban X, Lebrun-Fr&eacute;nay C, Oh J et al. <em>Diagnosis of multiple sclerosis: 2024 revisions of the McDonald criteria.</em> Lancet Neurol 2025;24:850&ndash;865, together with its companion consensus papers on MRI, the visual system, and fluid biomarkers. Thresholds and pathways are taken from those sources; the full reference list appears on the results page. It is an independent educational aid, not affiliated with any commercial application.</div>
         </details>
-      </div>
-
-      <!-- Abbreviations - site-standard collapsible, one per line -->
-      <div class="refs-sec" style="margin-top:16px; padding:14px 18px; background:#eef4f8; border-color:#cfe0ec;">
-        <details class="refs">
-          <summary style="font-size:14px; font-family:var(--sans); font-weight:700; color:var(--accent-ink);">Abbreviations</summary>
-          <div style="margin-top:8px;">
+        <details>
+          <summary>Abbreviations</summary>
+          <div class="more-body">
           <div class="gloss-line"><b>DIS</b>: dissemination in space (lesions in &ge; 2 of 5 CNS regions)</div>
           <div class="gloss-line"><b>DIT</b>: dissemination in time (activity separated in time)</div>
           <div class="gloss-line"><b>CIS</b>: clinically isolated syndrome</div>
@@ -1091,7 +790,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
         
         <!-- Progress Indicator -->
         <div class="progress-wrap">
-          <span id="step-indicator">Step 1 of 5: Profile</span>
+          <span id="step-indicator">Step 1: Patient profile</span>
           <div class="progress-bar">
             <div class="progress-fill" id="step-progress-fill" style="width: 20%;"></div>
           </div>
@@ -1102,42 +801,43 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
           
           <!-- Step 1: Patient Profile -->
           <div class="wizard-step" id="step-1">
-            <h3 style="font-family: var(--serif); font-size: 20px; margin-bottom: 12px; color: var(--accent-ink);">Patient Profile</h3>
+            <h3 class="step-title">Patient profile</h3>
             
             <div class="fld">
-              <label for="age">Patient Age (years)</label>
+              <label for="age">Patient age (years)</label>
               <input type="number" id="age" min="1" max="110" placeholder="e.g. 34">
               <span class="range-warn" id="age-warn" style="display: none;">Please enter a valid age between 1 and 110.</span>
             </div>
 
             <div class="fld">
-              <label for="course">Clinical Presentation / Onset Type</label>
-              <select id="course">
-                <option value="">-- Select Onset Course --</option>
+              <label for="course">Clinical presentation / onset type</label>
+              <select id="course" required>
+                <option value="">Select onset course</option>
                 <option value="relapsing">Relapsing-onset (CIS / typical relapsing course)</option>
                 <option value="progressive">Progressive from onset (PPMS)</option>
                 <option value="ris">RIS or non-specific presentation (incidental findings; or paroxysmal symptoms / seizures)</option>
               </select>
+              <span class="range-warn select-msg">Select the onset course to continue.</span>
             </div>
 
             <!-- Vascular Risk checklist -->
-            <div class="fld" id="vasc-risks-container" style="background:var(--paper-tint); border:1px solid var(--rule); border-radius:var(--radius-sm); padding:10px 12px; margin-top:14px;">
-              <div class="subhead" style="margin:0 0 2px;">Vascular Risk Factors <span class="help-icon" data-tooltip="Hypertension, diabetes, smoking, hyperlipidaemia, or known macrovascular disease. These cause white-matter lesions that can mimic MS.">?</span></div>
+            <div class="fld check-group" id="vasc-risks-container">
+              <div class="subhead" style="margin:0 0 2px;">Vascular risk factors <span class="help-icon" data-tooltip="Hypertension, diabetes, smoking, hyperlipidaemia, or known macrovascular disease. These cause white-matter lesions that can mimic MS.">?</span></div>
               <div class="hint" style="margin-bottom:8px;"><b>Why we ask:</b> these cause white-matter lesions that can look like MS. <b>Effect:</b> at age &ge; 50, or with any of these risk factors at any age, the tool advises confirming MS with at least one of: a spinal cord lesion, positive CSF, or select-6 CVS (2024 criteria, Panel 6).</div>
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 2px;">
+              <div class="check-grid">
                 <label class="check-item"><input type="checkbox" id="vasc_hypertension"> Hypertension</label>
                 <label class="check-item"><input type="checkbox" id="vasc_diabetes"> Diabetes</label>
-                <label class="check-item"><input type="checkbox" id="vasc_smoking"> Active Smoking</label>
+                <label class="check-item"><input type="checkbox" id="vasc_smoking"> Active smoking</label>
                 <label class="check-item"><input type="checkbox" id="vasc_hyperlipidemia"> Hyperlipidemia</label>
                 <label class="check-item"><input type="checkbox" id="vasc_macro"> Known macrovascular disease</label>
               </div>
             </div>
 
             <!-- Atypical Mimic Red Flags -->
-            <div class="fld" style="background:#fdf3f3; border:1px solid #f0d5d5; border-radius:var(--radius-sm); padding:10px 12px; margin-top:12px;">
-              <div class="subhead" style="margin:0 0 2px; color:var(--bad);">Atypical Features / Red Flags <span class="help-icon" data-tooltip="Features that are unusual for MS and point toward other diseases such as NMOSD or MOGAD.">?</span></div>
+            <div class="fld check-group flags">
+              <div class="subhead" style="margin:0 0 2px;">Atypical features / red flags <span class="help-icon" data-tooltip="Features that are unusual for MS and point toward other diseases such as NMOSD or MOGAD.">?</span></div>
               <div class="hint" style="margin-bottom:8px;"><b>Why we ask:</b> these are atypical for MS and suggest a mimic. <b>Effect:</b> if MS is otherwise met, the tool recommends testing AQP4-IgG (NMOSD) and MOG-IgG (MOGAD) before finalizing.</div>
-              <div style="display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 2px;">
+              <div>
                 <label class="check-item"><input type="checkbox" id="flag_letm"> Longitudinally extensive myelitis (&ge; 3 vertebral segments)</label>
                 <label class="check-item"><input type="checkbox" id="flag_bilateral_on"> Bilateral, simultaneous, or severe optic neuritis</label>
                 <label class="check-item"><input type="checkbox" id="flag_disc_edema"> Optic disc swelling or papillitis</label>
@@ -1147,8 +847,8 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
               </div>
             </div>
 
-            <div class="fld" style="margin-top:12px;">
-              <label class="check-item" style="align-items:flex-start;">
+            <div class="fld check-group">
+              <label class="check-item">
                 <input type="checkbox" id="no_better_expl">
                 <span>Other diagnoses have been considered and there is <b>no better explanation</b> for the presentation (MS is a diagnosis of exclusion).</span>
               </label>
@@ -1160,12 +860,12 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
 
           <!-- Step 2: Investigation Availability (Tailoring) -->
           <div class="wizard-step" id="step-2" style="display: none;">
-            <h3 style="font-family: var(--serif); font-size: 20px; margin-bottom: 4px; color: var(--accent-ink);">Completed Investigations</h3>
+            <h3 class="step-title">Completed investigations</h3>
             <p class="hint">Select all completed diagnostic tests. The wizard adapts by only displaying questions for your selections:</p>
             
-            <div class="x-checkbox-row" style="background: var(--accent-soft); border-color: var(--accent); margin-bottom: 12px;">
+            <div class="x-checkbox-row all">
               <input type="checkbox" id="avail_all">
-              <label for="avail_all"><b>Select All (Check All Investigations)</b></label>
+              <label for="avail_all"><b>Select all (check all investigations)</b></label>
             </div>
 
             <div class="x-checkbox-row">
@@ -1191,34 +891,36 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
 
           <!-- Step 3: Clinical Findings -->
           <div class="wizard-step" id="step-3" style="display: none;">
-            <h3 style="font-family: var(--serif); font-size: 20px; margin-bottom: 12px; color: var(--accent-ink);">Clinical Presentation</h3>
+            <h3 class="step-title">Clinical presentation</h3>
             
             <!-- Relapsing inputs -->
             <div id="clin-relapsing-inputs">
               <div class="fld">
-                <label for="attacks">Number of Clinical Attacks (Relapses)</label>
+                <label for="attacks">Number of clinical attacks (relapses)</label>
                 <div class="hint">A relapse means new or worsening CNS symptoms from demyelination lasting at least 24 hours, with no fever or infection to account for them.</div>
-                <select id="attacks">
-                  <option value="">-- Select Attacks Count --</option>
+                <select id="attacks" required>
+                  <option value="">Select attacks count</option>
                   <option value="2">&ge; 2 clinical attacks</option>
                   <option value="1">1 clinical attack (CIS)</option>
                 </select>
+              <span class="range-warn select-msg">Select the number of attacks to continue.</span>
               </div>
               <div class="fld">
                 <label for="clinical_lesions">CNS sites with objective evidence on examination <span class="help-icon" data-tooltip="How many separate CNS sites show objective signs the examiner can confirm (e.g. an abnormal reflex, a visual-field defect, weakness, or a sensory level) - not symptoms the patient only reports.">?</span></label>
                 <div class="hint">How many separate CNS sites are backed by objective signs on the neurological exam (not symptoms alone)? Recorded for context: regions are counted from MRI, OCT or VEP in Step 4.</div>
-                <select id="clinical_lesions">
-                  <option value="">-- Select number of sites --</option>
+                <select id="clinical_lesions" required>
+                  <option value="">Select number of sites</option>
                   <option value="2">&ge; 2 sites (multifocal exam signs)</option>
                   <option value="1">1 site (monofocal exam sign)</option>
                 </select>
+              <span class="range-warn select-msg">Select the number of sites to continue.</span>
               </div>
             </div>
 
             <!-- Progressive inputs -->
             <div id="clin-progressive-inputs" style="display: none;">
               <div class="fld">
-                <label for="prog_months">Objective Disease Progression Duration (months)</label>
+                <label for="prog_months">Objective disease progression duration (months)</label>
                 <input type="number" id="prog_months" min="1" placeholder="e.g. 14">
                 <span class="range-warn" id="prog-months-warn" style="display: none;">PPMS requires at least 12 months of steady progression.</span>
               </div>
@@ -1233,12 +935,12 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
 
             <!-- Pediatric ADEM rules -->
             <div id="pediatric-adem-container" style="display: none; margin-top: 18px;">
-              <div class="subhead">Pediatric ADEM Presentation</div>
+              <div class="subhead">Pediatric ADEM presentation</div>
               <div class="x-checkbox-row">
                 <input type="checkbox" id="adem_check">
                 <label for="adem_check">Demyelinating onset presented as Acute Disseminated Encephalomyelitis.</label>
               </div>
-              <div class="usenote" id="adem-confirm-box" style="display: none; margin-top: 8px;">
+              <div class="subgroup" id="adem-confirm-box" style="display: none;">
                 <label class="check-item">
                   <input type="checkbox" id="adem_satisfied">
                   <span>Patient had a second typical MS attack OR a new typical T2 lesion on MRI &gt; 90 days after ADEM onset.</span>
@@ -1247,17 +949,17 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
             </div>
 
             <!-- Two-attack note: attacks give DIT only; regions still come from MRI / OCT / VEP -->
-            <div id="clinical-shortcut-callout" style="display: none; background: var(--good-bg); border: 1px solid #c3e6cb; border-radius: var(--radius-sm); padding: 12px 14px; margin-top: 14px; font-size: 13px; color: var(--good); line-height: 1.5;">
+            <div class="usenote usenote-green" id="clinical-shortcut-callout" style="display: none;">
               Two or more attacks satisfy dissemination in time. Continue to enter MRI findings; the 2024 criteria need lesions in the typical regions.
             </div>
           </div>
 
           <!-- Step 4: MRI & Visual Findings (DIS / DIT) -->
           <div class="wizard-step" id="step-4" style="display: none;">
-            <h3 style="font-family: var(--serif); font-size: 20px; margin-bottom: 4px; color: var(--accent-ink);">MRI &amp; Visual Findings</h3>
+            <h3 class="step-title">MRI &amp; visual findings</h3>
             
             <div id="mri-dis-group">
-              <div class="subhead">Dissemination in Space (DIS) locations</div>
+              <div class="subhead">Dissemination in space (DIS) locations</div>
               <p class="hint">Select the zones with typical demyelinating T2 lesions (symptomatic or asymptomatic):</p>
               
               <div class="x-checkbox-row">
@@ -1267,7 +969,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
 
               <div class="x-checkbox-row">
                 <input type="checkbox" id="dis_jc">
-                <label for="dis_jc">Juxtacortical or Cortical typical T2 lesion</label>
+                <label for="dis_jc">Juxtacortical or cortical typical T2 lesion</label>
               </div>
 
               <div class="x-checkbox-row">
@@ -1277,9 +979,9 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
 
               <div class="x-checkbox-row">
                 <input type="checkbox" id="dis_sc">
-                <label for="dis_sc">Spinal Cord typical T2 lesion</label>
+                <label for="dis_sc">Spinal cord typical T2 lesion</label>
               </div>
-              <div class="usenote" id="sc-prog-subgroup" style="display: none; margin-top: 6px; padding: 8px 12px;">
+              <div class="subgroup" id="sc-prog-subgroup" style="display: none;">
                 <label class="check-item">
                   <input type="checkbox" id="dis_sc_2plus"> <span>Patient has <b>&ge; 2 typical spinal cord lesions</b>.</span>
                 </label>
@@ -1291,11 +993,11 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
                   <input type="checkbox" id="dis_on">
                   <label for="dis_on">Optic nerve involvement <span class="help-icon" data-tooltip="Counts as a region only with objective evidence: a positive orbital MRI, OCT, or VEP.">?</span></label>
                 </div>
-                <div class="usenote" id="optic-nerve-tests-subgroup" style="display: none; margin-top: 6px; padding: 8px 12px;">
-                  <p style="font-size: 11.5px; font-weight: 700; margin-bottom: 6px;">Select positive supporting visual tests:</p>
-                  <label class="check-item" style="display:block; margin-bottom: 4px;"><input type="checkbox" id="on_mri"> Orbital MRI: typical intrinsic optic nerve lesion</label>
-                  <label class="check-item" style="display:block; margin-bottom: 4px;"><input type="checkbox" id="on_oct"> OCT: GCIPL diff &ge; 4 &mu;m OR pRNFL diff &ge; 6 &mu;m</label>
-                  <label class="check-item" style="display:block;"><input type="checkbox" id="on_vep"> VEP: delayed latency or interocular delay &ge; 2.5 SD</label>
+                <div class="subgroup" id="optic-nerve-tests-subgroup" style="display: none;">
+                  <p class="subgroup-title">Select positive supporting visual tests:</p>
+                  <label class="check-item"><input type="checkbox" id="on_mri"> Orbital MRI: typical intrinsic optic nerve lesion</label>
+                  <label class="check-item"><input type="checkbox" id="on_oct"> OCT: GCIPL diff &ge; 4 &mu;m OR pRNFL diff &ge; 6 &mu;m</label>
+                  <label class="check-item"><input type="checkbox" id="on_vep"> VEP: delayed latency or interocular delay &ge; 2.5 SD</label>
                   <div class="range-warn" id="on-evidence-warn" style="display:none; margin-top:4px;">Tick at least one positive test; otherwise the optic nerve is not counted as a region.</div>
                   <div class="range-warn" id="on-ped-warn" style="display:none; margin-top:4px;">Under 18, OCT or VEP alone is not counted: an optic nerve MRI lesion is needed for the optic nerve to count as a region.</div>
                 </div>
@@ -1303,7 +1005,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
             </div>
 
             <div id="mri-dit-group" style="margin-top: 18px;">
-              <div class="subhead">Dissemination in Time (DIT)</div>
+              <div class="subhead">Dissemination in time (DIT)</div>
               <p class="hint">Select indicators of demyelinating activity separated in time:</p>
               <div class="usenote usenote-green" id="dit-clinical-note" style="display:none; padding:8px 12px; margin-bottom:8px;">&#10003; Dissemination in time is already met clinically (&ge; 2 attacks). The items below are optional.</div>
               
@@ -1331,23 +1033,23 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
 
           <!-- Step 5: Fluid & Susceptibility Biomarkers -->
           <div class="wizard-step" id="step-5" style="display: none;">
-            <h3 style="font-family: var(--serif); font-size: 20px; margin-bottom: 12px; color: var(--accent-ink);">Specific Biomarkers</h3>
+            <h3 class="step-title">Specific biomarkers</h3>
             
             <!-- Fluid section (LP) -->
             <div id="bio-fluid-group" style="display: none; margin-bottom: 18px;">
-              <div class="subhead">Fluid Biomarkers (CSF)</div>
+              <div class="subhead">Fluid biomarkers (CSF)</div>
               <p class="hint">Fluid markers satisfy paraclinical criteria and are interchangeable in the 2024 revisions:</p>
               
               <div class="x-checkbox-row">
                 <input type="checkbox" id="bio_ocb">
-                <label for="bio_ocb">CSF-restricted Oligoclonal Bands (OCBs) positive (&ge; 2 bands)</label>
+                <label for="bio_ocb">CSF-restricted oligoclonal bands (OCBs) positive (&ge; 2 bands)</label>
               </div>
               <div class="x-checkbox-row">
                 <input type="checkbox" id="bio_kflc">
                 <label for="bio_kflc">Elevated CSF kappa free light chain (k-FLC) index <span class="help-icon" data-tooltip="Index above your local laboratory cut-off (consensus cut-off 6.1; Hegen H et al. 2023). Interchangeable with OCB in the 2024 criteria.">?</span></label>
               </div>
-              <details class="kflc-calc" style="margin:4px 0 10px 28px;font-size:13px">
-                <summary style="cursor:pointer">k-FLC index calculator (optional)</summary>
+              <details class="kflc-calc">
+                <summary>k-FLC index calculator (optional)</summary>
                 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px">
                   <label>CSF k-FLC (mg/L)<input type="number" step="any" min="0" id="kflc_csf" oninput="kflcCalc()"></label>
                   <label>Serum k-FLC (mg/L)<input type="number" step="any" min="0" id="kflc_ser" oninput="kflcCalc()"></label>
@@ -1356,7 +1058,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
                   <label>Index cut-off<input type="number" step="any" min="0" id="kflc_cut" value="6.1" oninput="kflcCalc()"></label>
                 </div>
                 <div id="kflc_out" style="margin-top:8px"></div>
-                <p style="font-size:11px;color:var(--ink-faint,#666);margin:6px 0 0">k-FLC index = (CSF k-FLC / serum k-FLC) / (CSF albumin / serum albumin). Default cut-off 6.1 (Hegen H et al. <em>Mult Scler</em> 2023;29:169&ndash;81, meta-analysis); use your laboratory&rsquo;s cut-off if different. Intrathecal fraction from the Reiber hyperbolic reference range: Q<sub>lim</sub>(k-FLC) = 3.27&radic;(Q<sub>Alb</sub><sup>2</sup> + 33) &minus; 8.2 (both &times;10<sup>-3</sup>) (Reiber H et al. <em>Clin Chim Acta</em> 2019;497:153&ndash;62). The calculator only informs; tick the box above yourself.</p>
+                <p style="font-size: var(--fs-12);color:var(--ink-faint,#666);margin:6px 0 0">k-FLC index = (CSF k-FLC / serum k-FLC) / (CSF albumin / serum albumin). Default cut-off 6.1 (Hegen H et al. <em>Mult Scler</em> 2023;29:169&ndash;81, meta-analysis); use your laboratory&rsquo;s cut-off if different. Intrathecal fraction from the Reiber hyperbolic reference range: Q<sub>lim</sub>(k-FLC) = 3.27&radic;(Q<sub>Alb</sub><sup>2</sup> + 33) &minus; 8.2 (both &times;10<sup>-3</sup>) (Reiber H et al. <em>Clin Chim Acta</em> 2019;497:153&ndash;62). The calculator only informs; tick the box above yourself.</p>
               </details>
             </div>
 
@@ -1371,7 +1073,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
                   <label for="bio_cvs"><span id="cvs-label-adult">Central vein sign (CVS) positive (<b>select-6</b>: &ge; 6 CVS+ lesions, or a majority if &lt; 10 total)</span><span id="cvs-label-ped" style="display:none;">Central vein sign (CVS) positive (<b>under 18</b>: more than half of the T2 lesions show a central vein; select-6 is not validated in children)</span> <span class="help-icon" data-tooltip="Select-6 rule: positive when &ge; 6 white-matter lesions show a central vein; if fewer than 10 lesions total, CVS+ must be the majority. Use the helper below.">?</span></label>
                 </div>
                 <div style="margin-top: 6px; margin-bottom: 12px; padding-left: 12px;">
-                  <button type="button" class="gbtn" id="open-cvs-modal-btn">🧮 CVS Helper Calculator</button>
+                  <button type="button" class="gbtn" id="open-cvs-modal-btn">CVS helper calculator</button>
                 </div>
               </div>
 
@@ -1389,45 +1091,45 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
         <!-- Wizard Navigation -->
         <div class="clinical-nav">
           <button type="button" class="clinical-btn" id="btn-prev" disabled>← Back</button>
-          <button type="button" class="clinical-btn primary" id="btn-next">Next Step →</button>
+          <button type="button" class="clinical-btn primary" id="btn-next">Next step →</button>
         </div>
 
       </div><!-- /wizard-panel -->
 
       <!-- Dedicated Diagnostic Result Screen (Hidden during wizard input) -->
-      <div class="panel" id="result-screen" style="display: none; border: 2px solid var(--rule-strong);">
-        <h3 style="font-family: var(--serif); font-size: 24px; border-bottom: 2px solid var(--rule); padding-bottom: 8px; margin-bottom: 20px; color: var(--accent-ink); text-align: center;">🔍 Diagnostic Result</h3>
+      <div class="panel" id="result-screen" style="display: none;">
+        <h3 class="result-label" id="result-heading">Diagnostic result</h3>
         
         <!-- Result Badge -->
         <div class="result-badge neutral" id="result-cat-badge">Awaiting Clinical Input...</div>
 
         <!-- Plain-language interpretation -->
-        <div id="result-interpretation" style="display:none; font-size:13.5px; color:var(--ink-soft); background:var(--neutral-bg); border:1px solid var(--rule); border-radius:var(--radius-sm); padding:10px 12px; margin-bottom:16px; line-height:1.55; text-align:left;"></div>
+        <div class="result-interp" id="result-interpretation" style="display:none;"></div>
 
         <!-- Warning Banner -->
         <div class="alert-box" id="result-alert"></div>
         
         <!-- Diagnostic Basis -->
-        <div class="output-title" style="font-size: 14px;">Diagnostic Basis</div>
+        <div class="output-title">Diagnostic basis</div>
         <ul class="basis-list" id="result-basis">
           <li>Please enter patient age and select clinical onset in Step 1 to begin calculation.</li>
         </ul>
         <div id="result-complete" class="complete-box" style="display:none;"><span class="complete-title">What would complete the criteria</span><span id="result-complete-text"></span></div>
         
         <!-- Recommended Next Steps -->
-        <div id="result-next-steps-container" style="background: var(--bg); border: 1px solid var(--rule); border-radius: var(--radius-sm); padding: 14px; margin-top: 14px; margin-bottom: 24px;">
-          <div class="output-title" style="font-size: 13px; margin-bottom: 8px;">Recommended Next Steps / Missing Evidence</div>
+        <div class="result-next" id="result-next-steps-container">
+          <div class="output-title">Recommended next steps / missing evidence</div>
           <ul class="next-steps-list" id="result-next-steps">
             <li>Complete Step 1.</li>
           </ul>
         </div>
         
         <!-- Action buttons -->
-        <div class="clinical-nav" style="gap: 10px;">
-          <button class="clinical-btn primary" id="btn-print" style="flex: 1.1;">🖨️ Save as PDF</button>
-          <button class="clinical-btn" id="btn-copy" style="flex: 0.9; background:#ffffff;">📋 Copy</button>
-          <button class="clinical-btn" id="btn-edit" style="flex: 0.9; background:#ffffff;">✏️ Edit</button>
-          <button class="clinical-btn" id="btn-reset" style="flex: 0.7; background:#fafafa;">↻ Reset</button>
+        <div class="clinical-nav result-actions">
+          <button class="clinical-btn primary" id="btn-print" type="button"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="1"/><path d="M6 14h12v7H6z"/></svg><span class="btn-lbl">Save as PDF</span></button>
+          <button class="clinical-btn" id="btn-copy" type="button"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="1"/><path d="M16 8V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h4"/></svg><span class="btn-lbl">Copy</span></button>
+          <button class="clinical-btn" id="btn-edit" type="button"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L20 8l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg><span class="btn-lbl">Edit</span></button>
+          <button class="clinical-btn danger" id="btn-reset" type="button"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></svg><span class="btn-lbl">Reset</span></button>
         </div>
       </div><!-- /result-screen -->
       
@@ -1436,15 +1138,15 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
     <!-- References - shown on the result page only -->
     <div class="refs-sec" id="references-sec" style="display:none;">
       <details class="refs">
-        <summary>References &amp; Guidelines</summary>
+        <summary>References &amp; guidelines</summary>
         
-        <div class="ref-cat">Primary Revisions</div>
+        <div class="ref-cat">Primary revisions</div>
         <div class="ref-item">
           <span class="ref-name">Montalban 2025</span>
           <span class="ref-cite">Montalban X, Lebrun-Fr&eacute;nay C, Oh J et al. Diagnosis of multiple sclerosis: 2024 revisions of the McDonald criteria. <em>The Lancet Neurology</em> 2025;24(10):850-865. doi:10.1016/S1474-4422(25)00270-4.</span>
         </div>
 
-        <div class="ref-cat">Companion Papers</div>
+        <div class="ref-cat">Companion papers</div>
         <div class="ref-item">
           <span class="ref-name">Saidha 2025</span>
           <span class="ref-cite">Saidha S, Green AJ, Leocani L, Vidal-Jordana A et al. The use of optical coherence tomography and visual evoked potentials in the 2024 McDonald diagnostic criteria for multiple sclerosis. <em>The Lancet Neurology</em> 2025;24(10):880-892. doi:10.1016/S1474-4422(25)00275-3.</span>
@@ -1458,7 +1160,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
           <span class="ref-cite">Hegen H, Walde J, Berek K et al. Cerebrospinal fluid kappa free light chains for the diagnosis of multiple sclerosis: a systematic review and meta-analysis. <em>Mult Scler</em> 2023;29(2):169-181 (cut-off 6.1). Reiber H et al. <em>Clin Chim Acta</em> 2019;497:153-162 (hyperbolic reference range).</span>
         </div>
 
-        <div class="ref-cat">Differential Diagnosis &amp; Mimics</div>
+        <div class="ref-cat">Differential diagnosis &amp; mimics</div>
         <div class="ref-item">
           <span class="ref-name">Solomon 2023</span>
           <span class="ref-cite">Solomon AJ, Arrambide G, Brownlee WJ et al. Differential diagnosis of suspected multiple sclerosis: an updated consensus approach. <em>The Lancet Neurology</em> 2023;22:750–68.</span>
@@ -1475,18 +1177,18 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
 
   <!-- CVS Calculator Modal -->
   <div class="modal-overlay" id="cvs-modal">
-    <div class="modal-box">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="cvs-modal-title">
       <div class="modal-hdr">
-        <span>🧮 CVS Select 6 Calculator</span>
-        <button class="modal-close" id="close-cvs-modal">&times;</button>
+        <span id="cvs-modal-title">CVS select-6 calculator</span>
+        <button class="modal-close" id="close-cvs-modal" type="button" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
         <div class="fld">
-          <label for="cvs_total_lesions">Total T2 Brain White Matter Lesions</label>
+          <label for="cvs_total_lesions">Total T2 brain white matter lesions</label>
           <input type="number" id="cvs_total_lesions" min="1" placeholder="e.g. 8">
         </div>
         <div class="fld">
-          <label for="cvs_pos_lesions">CVS-Positive Lesions (with Central Vein)</label>
+          <label for="cvs_pos_lesions">CVS-positive lesions (with central vein)</label>
           <input type="number" id="cvs_pos_lesions" min="0" placeholder="e.g. 5">
           <div class="hint" style="margin-top: 4px;">Central Vein Sign requires a clear thin vein running centrally through the lesion on SWI/QSM.</div>
         </div>
@@ -1876,17 +1578,20 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
       else if (stepNumber === 4) stepName = "MRI & visual findings";
       else if (stepNumber === 5) stepName = "Specific biomarkers";
 
-      document.getElementById('step-indicator').innerText = `Step ${currentStepIndex + 1} of ${totalSteps}: ${stepName}`;
-      document.getElementById('step-progress-fill').style.width = `${((currentStepIndex + 1) / totalSteps) * 100}%`;
+      // Steps 3 to 5 exist only for some answers given in steps 1 and 2, so the counter shows a total
+      // from step 2 onward, where it follows the ticked investigations. Step 1 shows no total.
+      const firstStep = (currentStepIndex === 0);
+      document.getElementById('step-indicator').innerText = firstStep ? `Step 1: ${stepName}` : `Step ${currentStepIndex + 1} of ${totalSteps}: ${stepName}`;
+      document.getElementById('step-progress-fill').style.width = `${(firstStep ? 1 / 5 : (currentStepIndex + 1) / totalSteps) * 100}%`;
 
       document.getElementById('btn-prev').disabled = (currentStepIndex === 0);
       
       const nextBtn = document.getElementById('btn-next');
       if (currentStepIndex === totalSteps - 1) {
-        nextBtn.innerText = 'Calculate Diagnostic Result ✔';
+        nextBtn.innerText = 'Calculate diagnostic result';
         nextBtn.classList.add('primary');
       } else {
-        nextBtn.innerText = 'Next Step →';
+        nextBtn.innerText = 'Next step →';
         nextBtn.classList.add('primary');
       }
 
@@ -1895,6 +1600,13 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
       updateDitNote();
       updateOnWarn();
     }
+
+    // Step 2 decides how many steps follow: keep the counter and the Next / Calculate label in step with the ticks.
+    ['avail_all', 'avail_mri', 'avail_csf', 'avail_visual', 'avail_susc'].forEach(id => {
+      document.getElementById(id).addEventListener('change', () => {
+        if (activeSteps[currentStepIndex] === 2) showStep(2);
+      });
+    });
 
     // Contextual guidance helpers
     function updateVascularNote() {
@@ -2100,7 +1812,8 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
       }
       if (steps.length) out += '\n\nRecommended next steps:\n' + steps.join('\n');
       const btn = document.getElementById('btn-copy');
-      const done = () => { btn.innerText = '✓ Copied'; setTimeout(() => btn.innerText = '📋 Copy', 1500); };
+      const lbl = btn.querySelector('.btn-lbl') || btn;
+      const done = () => { lbl.textContent = 'Copied'; setTimeout(() => { lbl.textContent = 'Copy'; }, 1500); };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(out).then(done).catch(() => { fallbackCopy(out); done(); });
       } else { fallbackCopy(out); done(); }
@@ -2769,7 +2482,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
     
     <!-- MSpectrum disclaimer: page sentence + page point, then the 3 shared points (same text on every main page) -->
     <div class="tool-disclaimer no-print" data-disc="mcd">
-      <div class="tool-disclaimer-head"><span aria-hidden="true">ℹ️</span><span>Use and limitations</span></div>
+      <div class="tool-disclaimer-head"><span>Use and limitations</span></div>
       <p>The checker applies the 2024 McDonald criteria to the findings you enter. It does not make the diagnosis: always exclude better explanations and mimics (for example MOGAD, NMOSD or vascular disease). The diagnosis stays with the treating neurologist.</p><ul class="disc-list">
       <li><b>Not a medical device.</b> Not reviewed, cleared or approved by the U.S. FDA. Provided &quot;as is&quot;, without warranty; the authors accept no liability for its use.</li>
       <li><b>Privacy.</b> Everything runs on your device; nothing is uploaded or transmitted. Nothing is kept unless you choose to save it in this browser. Avoid entering names or other identifiers.</li>
@@ -2781,245 +2494,18 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
 <script>
 /* Unified dark-mode toggle (shared across MSpectrum pages via localStorage). Opt-in; default light. */
 (function(){
-  var css=`html[data-theme="dark"]{--bg:#0f1420;--paper:#1a2130;--paper-tint:#1e2636;--ink:#f1f3f8;--ink-soft:#c2cad8;--ink-faint:#8b94a6;--rule:#2a3446;--rule-strong:#3a4658;--accent:#6aa6dd;--accent-soft:#1e2c3e;--accent-ink:#bcd6f0;--hl:#e6975a;--hl-soft:#3a2a1c;--shadow-sm:0 1px 2px rgba(0,0,0,.35);--shadow-md:0 4px 12px rgba(0,0,0,.45);--shadow-lg:0 12px 32px rgba(0,0,0,.55);}
-html[data-theme="dark"] body{background:var(--bg);}
-html[data-theme="dark"] .top,html[data-theme="dark"] .app-header,html[data-theme="dark"] header:not(.sc-page-header){background:rgba(20,27,40,.96)!important;border-color:var(--rule)!important;}
-html[data-theme="dark"] .usenote,html[data-theme="dark"] .usenote-green,html[data-theme="dark"] .callout{background:#1e2636!important;border-color:var(--rule)!important;color:var(--ink-soft)!important;}
-html[data-theme="dark"] footer,html[data-theme="dark"] .app-footer{background:#131a27!important;border-top-color:var(--rule)!important;color:var(--ink-soft)!important;}
-html[data-theme="dark"] details,html[data-theme="dark"] summary,html[data-theme="dark"] .about-toggle,html[data-theme="dark"] .accordion{background:#1e2636!important;border-color:var(--rule)!important;color:var(--ink)!important;}
-html[data-theme="dark"] .card,html[data-theme="dark"] .tool-card,html[data-theme="dark"] .panel{background:var(--paper)!important;border-color:var(--rule)!important;}
-html[data-theme="dark"] input:not([type=checkbox]):not([type=radio]),html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#141b28!important;color:var(--ink)!important;border-color:var(--rule-strong)!important;}
-html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:var(--ink-faint)!important;}
-html[data-theme="dark"] .box-how,html[data-theme="dark"] .box-cover,html[data-theme="dark"] .refs-sec,html[data-theme="dark"] .refs,html[data-theme="dark"] .info-title{background:#1e2636!important;border-color:var(--rule)!important;color:var(--ink)!important;}
-#theme-toggle{transition:transform .12s ease, box-shadow .12s ease;}
-#theme-toggle:hover{transform:translateY(-1px);}
-@media print{#theme-toggle{display:none !important;}}
-    /* ---- LIGHT SURFACES (inline/hardcoded) -> dark, matched by value. Single place. ---- */
-html[data-theme="dark"] [style*="background:#ffffff"],
-html[data-theme="dark"] [style*="background-color:#ffffff"],
-html[data-theme="dark"] [style*="background:#fcfcfc"],
-html[data-theme="dark"] [style*="background-color:#fcfcfc"],
-html[data-theme="dark"] [style*="background:#fbfcfd"],
-html[data-theme="dark"] [style*="background-color:#fbfcfd"],
-html[data-theme="dark"] [style*="background:#fafdfa"],
-html[data-theme="dark"] [style*="background-color:#fafdfa"],
-html[data-theme="dark"] [style*="background:#f6f6f6"],
-html[data-theme="dark"] [style*="background-color:#f6f6f6"],
-html[data-theme="dark"] [style*="background:#f4f6f8"],
-html[data-theme="dark"] [style*="background-color:#f4f6f8"] { background:#1a2130 !important; color:#f1f3f8 !important; border-color:#2a3446 !important; }
-html[data-theme="dark"] [style*="background:#f8fafc"],
-html[data-theme="dark"] [style*="background-color:#f8fafc"],
-html[data-theme="dark"] [style*="background:#f1f5f9"],
-html[data-theme="dark"] [style*="background-color:#f1f5f9"],
-html[data-theme="dark"] [style*="background:#eef2f6"],
-html[data-theme="dark"] [style*="background-color:#eef2f6"],
-html[data-theme="dark"] [style*="background:#f7f9fc"],
-html[data-theme="dark"] [style*="background-color:#f7f9fc"],
-html[data-theme="dark"] [style*="background:#eef1f4"],
-html[data-theme="dark"] [style*="background-color:#eef1f4"],
-html[data-theme="dark"] [style*="background:#f4f4f4"],
-html[data-theme="dark"] [style*="background-color:#f4f4f4"],
-html[data-theme="dark"] [style*="background:#e4e4e4"],
-html[data-theme="dark"] [style*="background-color:#e4e4e4"],
-html[data-theme="dark"] [style*="background:#e0e0e0"],
-html[data-theme="dark"] [style*="background-color:#e0e0e0"] { background:#141b28 !important; color:#e8ebf2 !important; border-color:#2a3446 !important; }
-html[data-theme="dark"] [style*="background:#eef4f8"],
-html[data-theme="dark"] [style*="background-color:#eef4f8"],
-html[data-theme="dark"] [style*="background:#f3f7fb"],
-html[data-theme="dark"] [style*="background-color:#f3f7fb"],
-html[data-theme="dark"] [style*="background:#edf6fb"],
-html[data-theme="dark"] [style*="background-color:#edf6fb"],
-html[data-theme="dark"] [style*="background:#eef5fb"],
-html[data-theme="dark"] [style*="background-color:#eef5fb"],
-html[data-theme="dark"] [style*="background:#e8eef4"],
-html[data-theme="dark"] [style*="background-color:#e8eef4"],
-html[data-theme="dark"] [style*="background:#e3eef5"],
-html[data-theme="dark"] [style*="background-color:#e3eef5"],
-html[data-theme="dark"] [style*="background:#f0f9ff"],
-html[data-theme="dark"] [style*="background-color:#f0f9ff"],
-html[data-theme="dark"] [style*="background:#e4f0fb"],
-html[data-theme="dark"] [style*="background-color:#e4f0fb"],
-html[data-theme="dark"] [style*="background:#e0f0ff"],
-html[data-theme="dark"] [style*="background-color:#e0f0ff"],
-html[data-theme="dark"] [style*="background:#e0ecff"],
-html[data-theme="dark"] [style*="background-color:#e0ecff"],
-html[data-theme="dark"] [style*="background:#dbeafe"],
-html[data-theme="dark"] [style*="background-color:#dbeafe"],
-html[data-theme="dark"] [style*="background:#d6e9fb"],
-html[data-theme="dark"] [style*="background-color:#d6e9fb"],
-html[data-theme="dark"] [style*="background:#f0f4ff"],
-html[data-theme="dark"] [style*="background-color:#f0f4ff"],
-html[data-theme="dark"] [style*="background:#dbe6f0"],
-html[data-theme="dark"] [style*="background-color:#dbe6f0"],
-html[data-theme="dark"] [style*="background:#e8f0fb"],
-html[data-theme="dark"] [style*="background-color:#e8f0fb"],
-html[data-theme="dark"] [style*="background:#e8f0f8"],
-html[data-theme="dark"] [style*="background-color:#e8f0f8"],
-html[data-theme="dark"] [style*="background:#cfe0ec"],
-html[data-theme="dark"] [style*="background-color:#cfe0ec"],
-html[data-theme="dark"] [style*="background:#f4f7fb"],
-html[data-theme="dark"] [style*="background-color:#f4f7fb"],
-html[data-theme="dark"] [style*="background:#e8edf8"],
-html[data-theme="dark"] [style*="background-color:#e8edf8"],
-html[data-theme="dark"] [style*="background:#f0f7ff"],
-html[data-theme="dark"] [style*="background-color:#f0f7ff"] { background:#16283a !important; color:#bcd6f0 !important; border-color:#2c4a63 !important; }
-html[data-theme="dark"] [style*="background:#fff6e6"],
-html[data-theme="dark"] [style*="background-color:#fff6e6"],
-html[data-theme="dark"] [style*="background:#fff8ec"],
-html[data-theme="dark"] [style*="background-color:#fff8ec"],
-html[data-theme="dark"] [style*="background:#fff8e8"],
-html[data-theme="dark"] [style*="background-color:#fff8e8"],
-html[data-theme="dark"] [style*="background:#fff6df"],
-html[data-theme="dark"] [style*="background-color:#fff6df"],
-html[data-theme="dark"] [style*="background:#fbf7ec"],
-html[data-theme="dark"] [style*="background-color:#fbf7ec"],
-html[data-theme="dark"] [style*="background:#fbf3ea"],
-html[data-theme="dark"] [style*="background-color:#fbf3ea"],
-html[data-theme="dark"] [style*="background:#fff3cd"],
-html[data-theme="dark"] [style*="background-color:#fff3cd"],
-html[data-theme="dark"] [style*="background:#fffbf0"],
-html[data-theme="dark"] [style*="background-color:#fffbf0"],
-html[data-theme="dark"] [style*="background:#fffde7"],
-html[data-theme="dark"] [style*="background-color:#fffde7"],
-html[data-theme="dark"] [style*="background:#fffbeb"],
-html[data-theme="dark"] [style*="background-color:#fffbeb"],
-html[data-theme="dark"] [style*="background:#fef5e8"],
-html[data-theme="dark"] [style*="background-color:#fef5e8"],
-html[data-theme="dark"] [style*="background:#fef3e2"],
-html[data-theme="dark"] [style*="background-color:#fef3e2"],
-html[data-theme="dark"] [style*="background:#fff8ed"],
-html[data-theme="dark"] [style*="background-color:#fff8ed"],
-html[data-theme="dark"] [style*="background:#f0e8cc"],
-html[data-theme="dark"] [style*="background-color:#f0e8cc"],
-html[data-theme="dark"] [style*="background:#f0e2c0"],
-html[data-theme="dark"] [style*="background-color:#f0e2c0"],
-html[data-theme="dark"] [style*="background:#f4ede0"],
-html[data-theme="dark"] [style*="background-color:#f4ede0"],
-html[data-theme="dark"] [style*="background:#faf8f3"],
-html[data-theme="dark"] [style*="background-color:#faf8f3"],
-html[data-theme="dark"] [style*="background:#fdf9f3"],
-html[data-theme="dark"] [style*="background-color:#fdf9f3"],
-html[data-theme="dark"] [style*="background:#fdf2e9"],
-html[data-theme="dark"] [style*="background-color:#fdf2e9"],
-html[data-theme="dark"] [style*="background:#fbe7d4"],
-html[data-theme="dark"] [style*="background-color:#fbe7d4"],
-html[data-theme="dark"] [style*="background:#f5e8da"],
-html[data-theme="dark"] [style*="background-color:#f5e8da"] { background:#322611 !important; color:#f0c987 !important; border-color:#5c4000 !important; }
-html[data-theme="dark"] [style*="background:#edf7ed"],
-html[data-theme="dark"] [style*="background-color:#edf7ed"],
-html[data-theme="dark"] [style*="background:#e8f5e9"],
-html[data-theme="dark"] [style*="background-color:#e8f5e9"],
-html[data-theme="dark"] [style*="background:#f3f7f0"],
-html[data-theme="dark"] [style*="background-color:#f3f7f0"],
-html[data-theme="dark"] [style*="background:#f4fbf4"],
-html[data-theme="dark"] [style*="background-color:#f4fbf4"],
-html[data-theme="dark"] [style*="background:#f2f9f2"],
-html[data-theme="dark"] [style*="background-color:#f2f9f2"],
-html[data-theme="dark"] [style*="background:#f0f4f0"],
-html[data-theme="dark"] [style*="background-color:#f0f4f0"],
-html[data-theme="dark"] [style*="background:#eefaf0"],
-html[data-theme="dark"] [style*="background-color:#eefaf0"],
-html[data-theme="dark"] [style*="background:#eef8ee"],
-html[data-theme="dark"] [style*="background-color:#eef8ee"],
-html[data-theme="dark"] [style*="background:#e7f3ec"],
-html[data-theme="dark"] [style*="background-color:#e7f3ec"],
-html[data-theme="dark"] [style*="background:#e4f3e8"],
-html[data-theme="dark"] [style*="background-color:#e4f3e8"],
-html[data-theme="dark"] [style*="background:#f1f8f2"],
-html[data-theme="dark"] [style*="background-color:#f1f8f2"],
-html[data-theme="dark"] [style*="background:#f0f5f0"],
-html[data-theme="dark"] [style*="background-color:#f0f5f0"],
-html[data-theme="dark"] [style*="background:#d4edda"],
-html[data-theme="dark"] [style*="background-color:#d4edda"],
-html[data-theme="dark"] [style*="background:#e6f4ea"],
-html[data-theme="dark"] [style*="background-color:#e6f4ea"],
-html[data-theme="dark"] [style*="background:#d7e4cf"],
-html[data-theme="dark"] [style*="background-color:#d7e4cf"] { background:#14271a !important; color:#a5d6a7 !important; border-color:#1e5631 !important; }
-html[data-theme="dark"] [style*="background:#fdeaea"],
-html[data-theme="dark"] [style*="background-color:#fdeaea"],
-html[data-theme="dark"] [style*="background:#fdf3f3"],
-html[data-theme="dark"] [style*="background-color:#fdf3f3"],
-html[data-theme="dark"] [style*="background:#fce4e4"],
-html[data-theme="dark"] [style*="background-color:#fce4e4"],
-html[data-theme="dark"] [style*="background:#fde8e8"],
-html[data-theme="dark"] [style*="background-color:#fde8e8"],
-html[data-theme="dark"] [style*="background:#f8d7da"],
-html[data-theme="dark"] [style*="background-color:#f8d7da"],
-html[data-theme="dark"] [style*="background:#f0c2c2"],
-html[data-theme="dark"] [style*="background-color:#f0c2c2"],
-html[data-theme="dark"] [style*="background:#fdf3f0"],
-html[data-theme="dark"] [style*="background-color:#fdf3f0"] { background:#2e1616 !important; color:#f0a3a3 !important; border-color:#5a2828 !important; }
-html[data-theme="dark"] [style*="background:#f0eaf8"],
-html[data-theme="dark"] [style*="background-color:#f0eaf8"],
-html[data-theme="dark"] [style*="background:#e2d9ef"],
-html[data-theme="dark"] [style*="background-color:#e2d9ef"],
-html[data-theme="dark"] [style*="background:#faf8ff"],
-html[data-theme="dark"] [style*="background-color:#faf8ff"],
-html[data-theme="dark"] [style*="background:#fdf6ff"],
-html[data-theme="dark"] [style*="background-color:#fdf6ff"],
-html[data-theme="dark"] [style*="background:#faf6fc"],
-html[data-theme="dark"] [style*="background-color:#faf6fc"] { background:#241a34 !important; color:#d6bff2 !important; border-color:#5a2f80 !important; }
-/* class-based light surfaces */
-html[data-theme="dark"] .usenote{background:#16283a!important;color:#bcd6f0!important;border-color:#2c4a63!important;}
-html[data-theme="dark"] .usenote-green{background:#14271a!important;color:#a5d6a7!important;border-color:#1e5631!important;}
-html[data-theme="dark"] .box-how{background:#14271a!important;border-color:#1e5631!important;}
-html[data-theme="dark"] .box-cover{background:#1a2130!important;border-color:#2a3446!important;}
-html[data-theme="dark"] input[type=number]:focus, html[data-theme="dark"] select:focus{background:#1a2130!important;}
-html[data-theme="dark"] input.oor{background:#2e1616!important;}
-html[data-theme="dark"] select.blank, html[data-theme="dark"] input.blank{background:#322611!important;border-color:#5c4000!important;}
-html[data-theme="dark"] .gbtn{background:#1a2130!important;}
-
-    /* ---- supplemental light-surface catches ---- */
-html[data-theme="dark"] [style*="background:#fff8e6"],
-html[data-theme="dark"] [style*="background-color:#fff8e6"] { background:#322611 !important; color:#f0c987 !important; border-color:#5c4000 !important; }
-html[data-theme="dark"] [style*="background:#fff0e6"],
-html[data-theme="dark"] [style*="background-color:#fff0e6"] { background:#322611 !important; color:#f0c987 !important; border-color:#5c4000 !important; }
-html[data-theme="dark"] [style*="background:#f8f8f8"],
-html[data-theme="dark"] [style*="background-color:#f8f8f8"] { background:#1a2130 !important; color:#f1f3f8 !important; border-color:#2a3446 !important; }
-html[data-theme="dark"] [style*="background:#cbd3dc"],
-html[data-theme="dark"] [style*="background-color:#cbd3dc"] { background:#141b28 !important; color:#e8ebf2 !important; border-color:#2a3446 !important; }
-html[data-theme="dark"] [style*="background:#e2e8f0"],
-html[data-theme="dark"] [style*="background-color:#e2e8f0"] { background:#141b28 !important; color:#e8ebf2 !important; border-color:#2a3446 !important; }
-html[data-theme="dark"] [style*="background:#eef2ee"],
-html[data-theme="dark"] [style*="background-color:#eef2ee"] { background:#14271a !important; color:#a5d6a7 !important; border-color:#1e5631 !important; }
-html[data-theme="dark"] [style*="background:#eef7f0"],
-html[data-theme="dark"] [style*="background-color:#eef7f0"] { background:#14271a !important; color:#a5d6a7 !important; border-color:#1e5631 !important; }
-html[data-theme="dark"] [style*="background:#fafafa"],
-html[data-theme="dark"] [style*="background-color:#fafafa"] { background:#1a2130 !important; color:#f1f3f8 !important; border-color:#2a3446 !important; }
-
-/* lift dark text on dark */
-html[data-theme="dark"] .box-how .info-title{color:#a5d6a7 !important;}
-html[data-theme="dark"] .box-cover .info-title{color:#a5d6a7 !important;}
+  var css=`html[data-theme="dark"]{color-scheme:dark;--bg:#0f1420;--paper:#1a2130;--paper-tint:#1e2636;--ink:#f1f3f8;--ink-soft:#c2cad8;--ink-faint:#9aa3b5;--rule:#2a3446;--rule-strong:#3a4658;--accent:#6aa6dd;--accent-soft:#1e2c3e;--accent-ink:#bcd6f0;--hl:#e6975a;--hl-soft:#3a2a1c;--good:#8fd0a0;--good-bg:#14271a;--good-line:#1e5631;--warn:#f0c987;--warn-bg:#322611;--warn-line:#5c4000;--bad:#f0a3a3;--bad-bg:#2e1616;--bad-line:#5a2828;--neutral:#c2cad8;--neutral-bg:#141b28;--info-bg:#16283a;--info-line:#2c4a63;--info-ink:#bcd6f0;--field-line:#6f7a8e;--btn-ink:#0f1420;--shadow-overlay:0 8px 24px rgba(0,0,0,.5);}
+@media print{html[data-theme="dark"]{color-scheme:light;}}
 `;
   var st=document.createElement("style"); st.textContent=css; document.head.appendChild(st);
   var KEY="mspectrum-theme";
-  var MOON='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
-  var SUN='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
-  function render(){ var b=document.getElementById("theme-toggle"); if(!b) return; var dk=document.documentElement.getAttribute("data-theme")==="dark"; b.setAttribute("data-mode",dk?"dark":"light"); b.innerHTML=(dk?SUN:MOON)+'<span id="theme-toggle-lbl">'+(dk?"Light":"Dark")+'</span>'; }
+  var MOON='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  var SUN='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  function render(){ var b=document.getElementById("theme-toggle"); if(!b) return; var dk=document.documentElement.getAttribute("data-theme")==="dark"; var name=dk?"Switch to light theme":"Switch to dark theme"; b.setAttribute("data-mode",dk?"dark":"light"); b.setAttribute("aria-label",name); b.setAttribute("title",name); b.innerHTML=(dk?SUN:MOON)+'<span id="theme-toggle-lbl" class="sr-only">'+name+'</span>'; }
   function apply(t){ document.documentElement.setAttribute("data-theme",t); render(); }
   var saved="light"; try{ var s=localStorage.getItem(KEY); if(s==="dark"||s==="light") saved=s; }catch(e){}
   apply(saved);
   window.toggleTheme=function(){ var cur=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark"; apply(cur); try{localStorage.setItem(KEY,cur);}catch(e){} };
-  function mk(){ if(document.getElementById("theme-toggle"))return; var b=document.createElement("button"); b.id="theme-toggle"; b.type="button"; b.className="no-print"; b.setAttribute("aria-label","Toggle dark mode"); b.setAttribute("onclick","toggleTheme()"); b.style.cssText="position:fixed;top:16px;right:16px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:20px;border:1px solid var(--rule-strong);background:var(--paper);color:var(--ink);font-size:12px;font-weight:600;box-shadow:var(--shadow-md,0 4px 12px rgba(0,0,0,.2));cursor:pointer;"; b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span id="theme-toggle-lbl">'+(saved==="dark"?"Light":"Dark")+'</span>'; document.body.appendChild(b); render(); }
-  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",mk); else mk();
-})();
-</script>
-<script>
-/* Entrance reveal (matches landing). Load-triggered; re-fires when hidden panels show. */
-(function(){
-  var SEL=".box-cover, .box-how, .wrap > .hero, .wrap > h1";
-  function run(){
-    var els=[].slice.call(document.querySelectorAll(SEL));
-    if(!els.length) return false;
-    if(!("IntersectionObserver" in window)){ els.forEach(function(e){e.classList.add("in");}); return true; }
-    els.forEach(function(e,i){ if(e.classList.contains("reveal-on-scroll"))return; e.classList.add("reveal-on-scroll"); e.style.transitionDelay=Math.min((i%4)*60,240)+"ms"; });
-    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target);}});},{threshold:.1,rootMargin:"0px 0px -5% 0px"});
-    els.forEach(function(e){io.observe(e);});
-    setTimeout(function(){els.forEach(function(e){if(!e.classList.contains("in")&&e.offsetParent!==null){var r=e.getBoundingClientRect();if(r.top<((window.innerHeight||0)+60)&&r.bottom>-60){e.classList.add("in");io.unobserve(e);}}});},1500);
-    return true;
-  }
-  function init(){ if(!run()) setTimeout(run,300); }
-  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
 })();
 </script>
 
@@ -3031,7 +2517,7 @@ html[data-theme="dark"] .box-cover .info-title{color:#a5d6a7 !important;}
     if(!c){ c=document.createElement('div'); c.id='__mspec_toasts'; c.className='toast-container'; document.body.appendChild(c); }
     var t = document.createElement('div');
     t.className='toast-item';
-    t.innerHTML='<span class="toast-check">✓</span><span>'+String(msg).replace(/</g,'&lt;')+'</span>';
+    t.innerHTML='<span>'+String(msg).replace(/</g,'&lt;')+'</span>';
     c.appendChild(t);
     requestAnimationFrame(function(){ t.classList.add('show'); });
     setTimeout(function(){ t.classList.remove('show'); setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); }, 400); }, 2400);
@@ -3063,6 +2549,45 @@ function kflcCalc(){ const g=id=>{const v=parseFloat(document.getElementById(id)
   const qlim=3.27*Math.sqrt(qa3*qa3+33)-8.2, IF=qk3>qlim?(1-qlim/qk3)*100:0;
   const pos=idx>=cut;
   out.innerHTML='<b>k-FLC index '+idx.toFixed(2)+'</b> ('+(pos?'at or above':'below')+' the cut-off of '+cut+'). Q<sub>k-FLC</sub> = '+qk3.toFixed(2)+' &times;10<sup>-3</sup>; Q<sub>Alb</sub> = '+qa3.toFixed(2)+' &times;10<sup>-3</sup>; Reiber Q<sub>lim</sub> = '+qlim.toFixed(2)+' &times;10<sup>-3</sup>; intrathecal fraction '+IF.toFixed(0)+'%.'; }
+</script>
+<script>
+/* Keyboard and screen-reader flow. Additive only: it never changes answers, validation or the result.
+   - After Start, Next, Back, Edit and Reset, focus moves to the heading of the view now shown
+     (or to the first field with an error when Next was refused).
+   - The CVS helper behaves as a dialog: focus goes in, Tab stays inside, Escape closes, focus returns.
+   - Help marks can be reached with Tab and show their text on focus. */
+(function(){
+  function $(id){ return document.getElementById(id); }
+  function shown(el){ return !!el && el.offsetParent !== null; }
+  function go(el){ if(!el) return; if(!el.hasAttribute('tabindex')) el.setAttribute('tabindex','-1'); el.focus(); }
+  function currentStep(){ var s=document.querySelectorAll('.wizard-step'); for(var i=0;i<s.length;i++){ if(shown(s[i])) return s[i]; } return null; }
+  function afterMove(before){
+    if(shown($('result-screen'))){ go($('result-heading')); return; }
+    var step=currentStep(); if(!step) return;
+    if(before && before===step){ var bad=step.querySelector('input.oor, select.blank:invalid'); if(bad && shown(bad)){ bad.focus(); return; } }
+    go(step.querySelector('.step-title'));
+  }
+  ['btn-start','btn-next','btn-prev','btn-edit','btn-reset'].forEach(function(id){
+    var b=$(id); if(!b) return; var before=null;
+    b.addEventListener('click',function(){ before=currentStep(); },true);
+    b.addEventListener('click',function(){ afterMove(id==='btn-next'?before:null); });
+  });
+  var modal=$('cvs-modal'), opener=$('open-cvs-modal-btn');
+  if(modal && opener){
+    opener.addEventListener('click',function(){ var f=$('cvs_total_lesions'); if(f && modal.classList.contains('active')) f.focus(); });
+    ['close-cvs-modal','btn-cancel-cvs','btn-apply-cvs'].forEach(function(id){ var b=$(id); if(b) b.addEventListener('click',function(){ if(!modal.classList.contains('active') && shown(opener)) opener.focus(); }); });
+    modal.addEventListener('keydown',function(e){
+      if(e.key==='Escape'){ var c=$('btn-cancel-cvs'); if(c) c.click(); return; }
+      if(e.key!=='Tab') return;
+      var f=[].slice.call(modal.querySelectorAll('button:not([disabled]), input')).filter(shown); if(!f.length) return;
+      if(e.shiftKey && document.activeElement===f[0]){ e.preventDefault(); f[f.length-1].focus(); }
+      else if(!e.shiftKey && document.activeElement===f[f.length-1]){ e.preventDefault(); f[0].focus(); }
+    });
+  }
+  [].forEach.call(document.querySelectorAll('.help-icon[data-tooltip]'),function(h){
+    h.setAttribute('tabindex','0'); h.setAttribute('role','note'); h.setAttribute('aria-label','Help: '+h.getAttribute('data-tooltip'));
+  });
+})();
 </script>
 </body>
 </html>
