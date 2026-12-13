@@ -8537,12 +8537,16 @@ function showToast(msg) {
   setTimeout(() => t.classList.remove("show"), 2000);
 }
 
-function clearSystemForm() {
-  FORM_STATE = {};
+// Empties every field of the exam form. Used by "Clear all entries" and by Load.
+function _blankFormFields() {
   document.querySelectorAll("#form-root input, #form-root select").forEach(el => {
     if (el.type === "radio" || el.type === "checkbox") el.checked = false;
     else el.value = "";
   });
+}
+function clearSystemForm() {
+  FORM_STATE = {};
+  _blankFormFields();
   recalc();
 }
 
@@ -8566,6 +8570,10 @@ document.addEventListener("click", (ev) => {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) { showToast("Nothing saved yet"); return; }
       FORM_STATE = JSON.parse(raw);
+      // A saved exam holds no entry for a question that was left unanswered, so the form is emptied first.
+      // Otherwise an answer of the exam on screen stayed selected and was scored into the loaded exam.
+      _blankFormFields();
+      if (typeof PT_FLAGS !== "undefined") PT_FLAGS = {};
       applyState();
       recalc();
       var _ts = null; try { _ts = Number(localStorage.getItem(STORAGE_KEY + "_savedAt")); } catch (e) {}

@@ -93,6 +93,20 @@ ok('no export path feeds raw captureState() to the engine', !/calcIn = Object\.a
   ok('MSFC walk z has the manual floor of -13.7', /Math\.max\(-13\.7,-\(avg-MSFC_REF\.walkM\)\/MSFC_REF\.walkSD\)/.test(sc));
 }
 
+// Load: a saved exam has no entry for an unanswered radio question, so the answers of the exam on
+// screen stayed selected and were scored into the loaded exam (patient B's finding in patient A's record).
+{
+  const blank = cut(idx, 'function _blankFormFields()');
+  const els = [{ type: 'radio', checked: true, value: '5' }, { type: 'checkbox', checked: true }, { type: 'text', value: 'B' }, { type: 'select-one', value: '3' }];
+  new Function('document', blank + '; _blankFormFields();')({ querySelectorAll: () => els });
+  ok('_blankFormFields unchecks radios and checkboxes and empties the other fields', blank && els[0].checked === false && els[1].checked === false && els[2].value === '' && els[3].value === '');
+  const a = idx.indexOf('t.id === "btn-load"'), b = idx.indexOf('showToast("Loaded"', a);
+  const load = idx.slice(a, b);
+  const iParse = load.indexOf('FORM_STATE = JSON.parse(raw)'), iBlank = load.indexOf('_blankFormFields()'), iApply = load.indexOf('applyState()');
+  ok('Load empties the form after reading the saved exam and before applying it', a > 0 && iParse > 0 && iParse < iBlank && iBlank < iApply, [iParse, iBlank, iApply].join(','));
+  ok('Load does not remove the saved exam', !/removeItem/.test(load));
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));
