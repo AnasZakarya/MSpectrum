@@ -4776,6 +4776,12 @@ const RELAPSE_EXAM_NOTE = "Exam done during a relapse: this EDSS reflects the re
 function _safe(v, def = 0) {
     return (v === null || v === undefined || Number.isNaN(v)) ? def : v;
 }
+// Today's calendar date where the user is, as YYYY-MM-DD. An ISO timestamp gives the UTC date, which is
+// already tomorrow in the evening in the Americas; it is kept only for the full export timestamp.
+function todayLocalISO(d) {
+    d = d || new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
 function escHtml(v) {
     return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
@@ -6901,8 +6907,7 @@ function buildView(viewName) {
   // default the examination date to today's date when empty (local time).
   const _examEl = document.getElementById("pt_exam");
   if (_examEl && !_examEl.value) {
-    const _d = new Date();
-    _examEl.value = `${_d.getFullYear()}-${String(_d.getMonth()+1).padStart(2,"0")}-${String(_d.getDate()).padStart(2,"0")}`;
+    _examEl.value = todayLocalISO();
     FORM_STATE.pt_exam = _examEl.value;
   }
 
@@ -7932,7 +7937,7 @@ function buildEdssRecordHTML(r, opts) {
   const fsMax = Math.max.apply(null, fsNum);
   // ---- Page 1
   const amb = rows.filter(function (x) { return x.sec === "A"; });
-  let p1 = top("EDSS record", "Generated " + new Date().toISOString().slice(0, 10) + " · " + E(ENGINE_VERSION)) + metaHTML;
+  let p1 = top("EDSS record", "Generated " + todayLocalISO() + " · " + E(ENGINE_VERSION)) + metaHTML;
   const why = r ? ((typeof explainRule === "function" ? explainRule(r) : "") + (typeof edssPlainLanguage === "function" ? '<div style="margin-top:4px;color:#33414f">' + edssPlainLanguage(r) + '</div>' : "")) : "";
   p1 += '<div class="er-result"><div class="er-step"><span>EDSS</span><b>' + E(step) + '</b></div><div class="er-why"><span class="er-k">How this step was reached</span>' + why + '</div></div>';
   if (_erVal("sc-relapse-exam") === "1") p1 += '<div class="er-why" style="margin:-4px 0 10px"><span class="er-k">During relapse</span>Yes. ' + E(RELAPSE_EXAM_NOTE) + '</div>';
@@ -8433,7 +8438,7 @@ function _loadScriptOnce(src) {
 }
 async function emailFinalSheet() {
   const pt = (typeof FORM_STATE !== "undefined" && FORM_STATE.pt_id) ? FORM_STATE.pt_id : "patient";
-  const dt = (typeof FORM_STATE !== "undefined" && FORM_STATE.pt_exam) ? FORM_STATE.pt_exam : new Date().toISOString().slice(0,10);
+  const dt = (typeof FORM_STATE !== "undefined" && FORM_STATE.pt_exam) ? FORM_STATE.pt_exam : todayLocalISO();
   const edss = document.getElementById("edss-step-val")?.value?.trim() || document.getElementById("edss-live")?.textContent?.trim() || "-";
   const fname = ("EDSS_" + pt + "_" + dt + ".pdf").replace(/[^A-Za-z0-9_.-]+/g, "_");
   const subj = "[Confidential] EDSS Assessment: " + pt + ", " + dt;
@@ -8601,7 +8606,7 @@ document.addEventListener("click", (ev) => {
     const a = document.createElement("a");
     a.href = url;
     const ptId = FORM_STATE.pt_id || "patient";
-    const date = FORM_STATE.pt_exam || new Date().toISOString().slice(0,10);
+    const date = FORM_STATE.pt_exam || todayLocalISO();
     a.download = `edss_${ptId}_${date}.json`;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     URL.revokeObjectURL(url);
@@ -9093,7 +9098,7 @@ function qcSaveAsImage(edssText, meaningText) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `EDSS_Quick_Check_${dt.toISOString().slice(0,10)}.png`;
+    a.download = `EDSS_Quick_Check_${todayLocalISO()}.png`;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     URL.revokeObjectURL(url);
     showToast("Image saved");
@@ -10086,10 +10091,10 @@ function fscSummaryText() {
     if (k === "cerebral" && r.moodOnly) t += " (mood only, not counted)";
     return t;
   }).join("; ");
-  return `EDSS ${_fscEdssTxt(r)}${r.provisional ? " (provisional, FS pattern only)" : ""}. Walking: ${_fscWalkTxt(r)}. FS: ${fsTxt}. ${r.reason}${r.relapse ? " During relapse: yes." : ""} ${EDSS_SOURCE}. (MSpectrum AutoEDSSguide, EDSS Calculator, ${new Date().toISOString().slice(0, 10)})`;
+  return `EDSS ${_fscEdssTxt(r)}${r.provisional ? " (provisional, FS pattern only)" : ""}. Walking: ${_fscWalkTxt(r)}. FS: ${fsTxt}. ${r.reason}${r.relapse ? " During relapse: yes." : ""} ${EDSS_SOURCE}. (MSpectrum AutoEDSSguide, EDSS Calculator, ${todayLocalISO()})`;
 }
 
-function _fscFileBase() { const r = fsCalcCompute(FSC_STATE); return "edss-calculator-" + _fscEdssTxt(r).replace(/ to /, "-").replace(/\./g, "_") + "-" + new Date().toISOString().slice(0, 10); }
+function _fscFileBase() { const r = fsCalcCompute(FSC_STATE); return "edss-calculator-" + _fscEdssTxt(r).replace(/ to /, "-").replace(/\./g, "_") + "-" + todayLocalISO(); }
 
 function fscSaveImage() {
   const r = fsCalcCompute(FSC_STATE);
@@ -10150,7 +10155,7 @@ function fscCSV() {
   if (r.empty) return;
   const head = ["date", "edss", "edss_upper", "provisional", "ambulation_score"].concat(FSC_KEYS.map(k => k + "_raw")).concat(["visual_converted", "bb_converted", "cerebral_mood_only", "cerebellar_x", "during_relapse", "flags", "edss_source"]);
   const val = v => v == null ? "" : v === "na" ? "NA" : v;
-  const row = [new Date().toISOString().slice(0, 10), r.edss.toFixed(1), r.range ? r.range[1].toFixed(1) : r.edss.toFixed(1), r.provisional ? 1 : 0, r.as == null ? "" : r.as]
+  const row = [todayLocalISO(), r.edss.toFixed(1), r.range ? r.range[1].toFixed(1) : r.edss.toFixed(1), r.provisional ? 1 : 0, r.as == null ? "" : r.as]
     .concat(FSC_KEYS.map(k => val(FSC_STATE[k]))).concat([r.unknown.indexOf("visual") < 0 ? r.fs.visual : "", r.unknown.indexOf("bb") < 0 ? r.fs.bb : "", r.moodOnly ? 1 : 0, r.x ? 1 : 0, r.relapse ? 1 : 0, '"' + r.flags.filter(f => f.level === "warn").map(f => f.text).join(" | ").replace(/"/g, "'") + '"', '"' + EDSS_SOURCE + '"']);
   const name = _fscFileBase() + ".csv";
   downloadBlob(head.join(",") + "\n" + row.join(",") + "\n", name, "text/csv");
@@ -10244,7 +10249,7 @@ function buildFlatRecord() {
   const r = calculateFullEDSS(calcIn);
   const _sev = v31Severity(inp, r.edss_step), _ch = v31Change(inp, r.edss_step);
   const g = k => inp[k] !== undefined && inp[k] !== "" ? inp[k] : "";
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayLocalISO();
 
   return {
     // Identifiers
@@ -10441,7 +10446,7 @@ function v31RenderExtras(inp, r) {
 function v31BuildEMRNote() {
   const { inp, calcIn, pts } = _v31Inputs();
   const r = calculateFullEDSS(calcIn);
-  const d = inp.pt_exam || new Date().toISOString().slice(0, 10);
+  const d = inp.pt_exam || todayLocalISO();
   const x = r.cerebellar_x ? " (X)" : "";
   const mood = r.cerebral_mood_only ? " (mood change recorded; not counted)" : "";
   const amb = [];
@@ -10589,7 +10594,7 @@ function v31OpenBatch() {
 function exportREDCapCSV() {
   const rec = buildFlatRecord();
   const ptId = rec.record_id || "patient";
-  const date = rec.visit_date || new Date().toISOString().slice(0,10);
+  const date = rec.visit_date || todayLocalISO();
   downloadBlob(objToCSV(rec), `autoedss_${ptId}_${date}.csv`, "text/csv");
   showToast("CSV exported");
 }

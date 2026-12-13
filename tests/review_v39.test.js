@@ -181,6 +181,19 @@ ok('no export path feeds raw captureState() to the engine', !/calcIn = Object\.a
   ok('the batch scorer keeps record_id as typed', /!\/\^v_va_\/\.test\(id\) && !\/\^pt_\(id\|rater\|study\|exam\)\$\/\.test\(id\)\) v = Number\(v\);/.test(idx));
 }
 
+// Dates shown to the user or put in a file name used toISOString(), which is the UTC day: in Detroit after
+// 19:00 the EDSS record said "Generated" tomorrow and files were named with tomorrow's date.
+{
+  const src = cut(idx, 'function todayLocalISO(d)');
+  const f = new Function(src + '; return todayLocalISO;')();
+  ok('todayLocalISO gives the local calendar day as YYYY-MM-DD', src && f(new Date(2026, 11, 13, 23, 30)) === '2026-12-13' && f(new Date(2027, 0, 1, 0, 5)) === '2027-01-01' && f(new Date(2026, 2, 5, 12)) === '2026-03-05');
+  const own = idx.split('\n').filter(l => l.length < 5000).join('\n');
+  const left = (own.match(/toISOString\(\)/g) || []).length;
+  ok('index.html uses toISOString only for the full export timestamp', left === 1 && /export_timestamp: new Date\(\)\.toISOString\(\),/.test(own), left + ' uses');
+  ok('record, file names and the default exam date use the local day', (own.match(/todayLocalISO\(\)/g) || []).length >= 10);
+  ok('mcdonald.html has no UTC calendar date', !/toISOString/.test(read('mcdonald.html')));
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));
