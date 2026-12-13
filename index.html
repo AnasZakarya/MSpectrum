@@ -4740,7 +4740,7 @@ details.card-optional .card-optional-body { margin-top: 12px; }
         <li><span class="es-step">7.0</span><span class="es-desc">Unable to walk beyond ~5 m; restricted to wheelchair; wheels self (AS = 10).</span></li>
         <li><span class="es-step">7.5</span><span class="es-desc">Unable to take more than a few steps; restricted to wheelchair; may need help to transfer (AS = 11).</span></li>
         <li><span class="es-step">8.0</span><span class="es-desc">Essentially restricted to bed or chair; retains many self-care functions; effective use of arms (AS = 12).</span></li>
-        <li><span class="es-step">8.5</span><span class="es-desc">Essentially restricted to bed; some effective arm function; some self-care.</span></li>
+        <li><span class="es-step">8.5</span><span class="es-desc">Essentially restricted to bed much of the day; some effective use of arm(s); retains some self-care functions.</span></li>
         <li><span class="es-step">9.0</span><span class="es-desc">Helpless bed patient; can communicate and eat.</span></li>
         <li><span class="es-step">9.5</span><span class="es-desc">Totally helpless bed patient; unable to effectively communicate, eat, or swallow.</span></li>
         <li><span class="es-step">10</span><span class="es-desc">Death due to MS.</span></li>
@@ -5773,7 +5773,7 @@ const CARDS = {
         options: [
           $(0, "0 - None"),
           $(1, "1 - Mild"),
-          $(2, "2 - Moderate: <1×/week, must wear pads"),
+          $(2, "2 - Moderate: incontinence no more than once a week, must wear pads"),
           $(3, "3 - Severe: several times/week to >1×/day"),
           $(4, "4 - Loss of bladder control"),
         ]},
@@ -7271,7 +7271,7 @@ const FS_SCORE_REF = {
   bb: [
     [0,"Normal"],
     [1,"Mild urinary hesitancy/urgency or constipation"],
-    [2,"Moderate hesitancy/urgency or rare incontinence (<1×/week); or moderate bowel problem (pads or lifestyle change)"],
+    [2,"Moderate hesitancy/urgency or rare incontinence (no more than once a week); or moderate bowel problem (pads or lifestyle change)"],
     [3,"Frequent urinary incontinence, or intermittent self-catheterisation, or enemas/manual help for bowels"],
     [4,"Almost constant catheterisation needed"],
     [5,"Loss of bladder or bowel function"],
@@ -7311,7 +7311,7 @@ const FS_INTERP = {
   pyramidal: ["Normal","Signs only - no disability","Minimal: motor fatigability or BMRC 4 in 1–2 groups","Mild-moderate paraparesis/hemiparesis or severe monoparesis (BMRC ≤2 in 1 group)","Marked paraparesis/hemiparesis (BMRC 2 in 2 limbs) or monoplegia or moderate tetraparesis","Paraplegia (BMRC 0–1 all LL groups), marked tetraparesis, or hemiplegia","Tetraplegia (BMRC 0–1 all UL and LL groups)"],
   cerebellar: ["Normal","Abnormal signs, no disability","Mild ataxia, clear Romberg instability, or unable to tandem walk","Moderate truncal or limb ataxia, or Romberg unstable with eyes open","Severe ataxia in 3–4 limbs","Unable to perform coordinated movements due to ataxia"],
   sensory: ["Normal","Mild vibration in 1–2 limbs only","Mild touch/pain/position or moderate vibration in 1–2 limbs; or mild vibration in >2 limbs","Moderate touch/pain/position or marked vibration in 1–2 limbs; or mild touch/pain and/or moderate loss in all proprioceptive tests in >2 limbs","Marked decrease in touch/pain or loss of proprioception in 1–2 limbs; or moderate touch/pain and/or marked proprioceptive loss in >2 limbs","Loss of sensation in 1–2 limbs; or moderate touch/pain and/or loss of proprioception for most of the body below the head","Sensation lost below the head"],
-  bb: ["Normal","Mild urinary hesitancy/urgency or constipation","Moderate hesitancy/urgency or rare incontinence (<1×/week); or moderate bowel problem (pads or lifestyle change)","Frequent urinary incontinence, or intermittent self-catheterisation, or enemas/manual help for bowels","Almost constant catheterisation needed","Loss of bladder or bowel function","Loss of both bladder and bowel function"],
+  bb: ["Normal","Mild urinary hesitancy/urgency or constipation","Moderate hesitancy/urgency or rare incontinence (no more than once a week); or moderate bowel problem (pads or lifestyle change)","Frequent urinary incontinence, or intermittent self-catheterisation, or enemas/manual help for bowels","Almost constant catheterisation needed","Loss of bladder or bowel function","Loss of both bladder and bowel function"],
   cerebral: ["Normal","Mild fatigue, or a mentation change seen only on testing (depression or euphoria is recorded but not counted)","Mild mentation decrease; or moderate-severe fatigue","Moderate mentation decrease","Marked mentation decrease (disoriented in 1–2 spheres)","Dementia"],
   ambulation: ["Unrestricted","Fully ambulatory, 500 m or more, but walking is not fully normal","300–499 m unaided → EDSS ≥4.5","200–299 m unaided → EDSS 5.0","100–199 m unaided → EDSS 5.5","<100 m unaided → EDSS 6.0","Unilateral assistance 50 m or more → EDSS 6.0","Bilateral assistance 120 m or more → EDSS 6.0","Unilateral assistance <50 m → EDSS 6.5","Bilateral assistance about 5–119 m → EDSS 6.5","Wheelchair independent → EDSS 7.0","Wheelchair with help → EDSS 7.5","Bed/chair-bound, uses arms → EDSS 8.0","In bed much of the day, some arm use → EDSS 8.5","Helpless in bed, can communicate and eat → EDSS 9.0","Cannot communicate effectively or eat/swallow → EDSS 9.5"],
 };
@@ -8655,7 +8655,7 @@ const EDSS_FS_PHRASE = {
   1.5: "no disability, minimal signs in more than one functional system", 2: "minimal disability in one functional system",
   2.5: "minimal disability in two functional systems",
   3: "moderate disability in one functional system, or mild disability in three or four, while fully ambulatory",
-  3.5: "fully ambulatory, with moderate disability in one or two functional systems and milder disability in others",
+  3.5: "fully ambulatory, with moderate disability in one functional system and mild disability in one or two others, or moderate disability in two, or mild disability in five",
   4: "fully ambulatory without aid despite relatively severe disability",
 };
 const EDSS_WALK_PHRASE = {
@@ -9141,17 +9141,17 @@ const TRAIN_CASES = [
   { title: "Five systems at grade 2", fs: { visual: 2, brainstem: 2, pyramidal: 2, cerebellar: 2, sensory: 2, bb: 0, cerebral: 0 }, as: 0, note: "Five FS at grade 2, nothing higher, no walking restriction." },
   { title: "One system at grade 3, walking unrestricted", fs: { visual: 0, brainstem: 0, pyramidal: 3, cerebellar: 1, sensory: 1, bb: 0, cerebral: 0 }, as: 0, note: "Mild paraparesis; walks 500 m or more without restriction." },
   { title: "One system at grade 4", fs: { visual: 0, brainstem: 0, pyramidal: 4, cerebellar: 1, sensory: 1, bb: 1, cerebral: 0 }, as: 0, note: "Marked paraparesis, other systems 0 or 1; still walks without aid or rest for 500 m or more." },
-  { title: "Restricted but 500 m or more", fs: { visual: 0, brainstem: 1, pyramidal: 1, cerebellar: 0, sensory: 1, bb: 0, cerebral: 1 }, as: 1, note: "Fully ambulatory, no aid, but the patient reports restriction of walking over long distances." },
+  { title: "Restricted but 500 m or more", fs: { visual: 0, brainstem: 1, pyramidal: 2, cerebellar: 0, sensory: 1, bb: 0, cerebral: 1 }, as: 1, note: "Mild leg weakness (Pyramidal 2). Fully ambulatory, no aid, but the patient reports restriction of walking over long distances." },
   { title: "Walks 300 to 499 m", fs: { visual: 0, brainstem: 0, pyramidal: 3, cerebellar: 2, sensory: 2, bb: 1, cerebral: 0 }, as: 2, note: "Without aid or rest for about 400 m." },
   { title: "Walks 200 to 299 m", fs: { visual: 0, brainstem: 1, pyramidal: 3, cerebellar: 2, sensory: 1, bb: 1, cerebral: 0 }, as: 3, note: "Without aid or rest for about 250 m." },
   { title: "Unilateral aid, 50 m or more", fs: { visual: 0, brainstem: 1, pyramidal: 3, cerebellar: 3, sensory: 2, bb: 2, cerebral: 0 }, as: 6, note: "Needs one cane to walk about 100 m." },
-  { title: "Wheelchair, transfers alone", fs: { visual: 1, brainstem: 2, pyramidal: 4, cerebellar: 3, sensory: 3, bb: 3, cerebral: 1 }, as: 10, note: "Walks no more than a few steps; wheels the chair and transfers without help." },
+  { title: "Wheelchair, transfers alone", fs: { visual: 1, brainstem: 2, pyramidal: 4, cerebellar: 3, sensory: 3, bb: 3, cerebral: 1 }, as: 10, note: "Cannot walk more than about 5 m even with aid; wheels the chair and transfers without help." },
   { title: "Brainstem grade 3 alone (Sen 2018 Table 3, row 1)", fs: { visual: 0, brainstem: 3, pyramidal: 0, cerebellar: 0, sensory: 0, bb: 0, cerebral: 0 }, as: 0, src: "Sen 2018", note: "Marked cranial-nerve findings, every other system normal, walking unrestricted." },
   { title: "Brainstem 3 with minimal signs elsewhere (Sen 2018 Table 3, row 3)", fs: { visual: 1, brainstem: 3, pyramidal: 1, cerebellar: 1, sensory: 0, bb: 0, cerebral: 1 }, as: 0, src: "Sen 2018", note: "Grade 1 signs in visual, pyramidal, cerebellar and cerebral systems next to the brainstem grade 3." },
   { title: "Pyramidal 4 with cerebellar 2 (Sen 2018 Table 3, row 8)", fs: { visual: 0, brainstem: 1, pyramidal: 4, cerebellar: 2, sensory: 1, bb: 0, cerebral: 0 }, as: 0, src: "Sen 2018", note: "Marked paraparesis plus mild ataxia; still walks 500 m or more without aid or rest." },
   { title: "Two systems at grade 4 (Sen 2018 Table 3, row 10)", fs: { visual: 0, brainstem: 1, pyramidal: 4, cerebellar: 3, sensory: 4, bb: 1, cerebral: 1 }, as: 0, src: "Sen 2018", note: "Pyramidal 4, sensory 4 and cerebellar 3 with unrestricted walking. The FS pattern alone never exceeds 5.0; steps 5.5 and above are set by ambulation." },
   { title: "One system at grade 3 with two at grade 2", fs: { visual: 0, brainstem: 2, pyramidal: 3, cerebellar: 0, sensory: 2, bb: 0, cerebral: 0 }, as: 0, note: "Moderate disability in one system, mild in two; fully ambulatory." },
-  { title: "Grade 5 in one system, walking 100 to 199 m", fs: { visual: 0, brainstem: 0, pyramidal: 5, cerebellar: 2, sensory: 2, bb: 2, cerebral: 0 }, as: 4, note: "Paraplegia-range weakness; walks about 150 m without aid or rest." },
+  { title: "Grade 5 in one system, walking 100 to 199 m", fs: { visual: 0, brainstem: 0, pyramidal: 3, cerebellar: 2, sensory: 5, bb: 2, cerebral: 0 }, as: 4, note: "Sensation essentially lost in both legs, with mild paraparesis; walks about 150 m without aid or rest." },
   { title: "Bilateral aid, about 5 to 119 m", fs: { visual: 0, brainstem: 1, pyramidal: 4, cerebellar: 3, sensory: 3, bb: 3, cerebral: 1 }, as: 9, note: "Two crutches for about 60 m." }
 ];
 const TRAIN_FS_NAMES = [["visual", "Visual"], ["brainstem", "Brainstem"], ["pyramidal", "Pyramidal"], ["cerebellar", "Cerebellar"], ["sensory", "Sensory"], ["bb", "Bowel/Bladder"], ["cerebral", "Cerebral"]];
