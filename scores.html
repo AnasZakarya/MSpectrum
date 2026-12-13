@@ -162,7 +162,6 @@ html[data-theme="dark"] .panel.split > .panel-side{background:#1e2636;border-col
   padding:14px 20px;
   background:var(--paper-tint,#f4f7fb);
   border:1px solid var(--rule);
-  border-left:3px solid var(--accent);
   border-radius:10px;
   color:var(--ink-soft);
   font-size:14.5px;
@@ -180,7 +179,6 @@ html[data-theme="dark"] .tool-hero-desc{background:#1e2636;border-color:var(--ru
   max-width:884px;
   background:#f4f6f9;
   border:1px solid var(--rule);
-  border-left:4px solid var(--ink-faint);
   border-radius:10px;
   padding:14px 18px;
   color:var(--ink-soft);
@@ -440,10 +438,10 @@ footer{max-width:860px;margin:32px auto 0;padding:16px 22px 8px;border-top:1px s
 .grid-head small{font-size:12px;color:var(--ink-faint)}
 .grid-head:first-child{margin-top:0}
 .report-chk{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
-.rep-row{display:grid;grid-template-columns:210px 160px 1fr;gap:12px;padding:10px 12px;border-left:4px solid var(--rule-strong);background:#fbfcfd;border-radius:6px;margin:6px 0;font-size:13.5px;align-items:baseline}
-.rep-row.good{border-left-color:var(--good)} .rep-row.warn{border-left-color:var(--warn)} .rep-row.bad{border-left-color:var(--bad)}
+.rep-row{display:grid;grid-template-columns:210px 160px 1fr;gap:12px;padding:10px 12px;border:1px solid var(--rule);background:#fbfcfd;border-radius:6px;margin:6px 0;font-size:13.5px;align-items:baseline}
+.rep-row.good{border-color:var(--good)} .rep-row.warn{border-color:var(--warn)} .rep-row.bad{border-color:var(--bad)}
 .rep-dom{font-weight:700;color:var(--accent-ink)} .rep-val{font-weight:700} .rep-mean{color:var(--ink-soft)}
-.clin-block{border-left:3px solid var(--rule-strong);padding:8px 12px;margin:8px 0;background:#fbfcfd;border-radius:6px}
+.clin-block{border:1px solid var(--rule);padding:8px 12px;margin:8px 0;background:#fbfcfd;border-radius:6px}
 .clin-name{font-weight:700;color:var(--accent-ink);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
 .clin-body{font-size:13px}
 .rep-flags{margin:8px 0 0;padding-left:20px} .rep-flags li{margin:6px 0;font-size:13.5px}
@@ -891,7 +889,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
   <section class="panel" id="p_fsmc">
     <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
     <h2>FSMC</h2><p class="lead">Fatigue Scale for Motor and Cognitive Functions &ndash; 20 items rated 1 (does not apply at all) to 5 (applies completely); gives a Motor score, a Cognitive score and a total.</p>
-    <div class="usenote" style="background:#fff6df;border:1px solid #ffe2a8;border-left:4px solid #d99a00;color:#7a5300">
+    <div class="usenote" style="background:#fff6df;border:1px solid #ffe2a8;color:#7a5300">
       <b>Scoring aid only.</b> This tool does not reproduce the FSMC questionnaire (a licensed instrument). Use the official FSMC form for the item wording, then enter each item's response (1&ndash;5) below &ndash; it computes the Motor, Cognitive and total scores.
     </div>
     <div class="actions fill-row"><button class="btn" onclick="fillFSMC(1)">All 1</button><button class="btn" onclick="fillFSMC(5)">All 5</button><button class="btn" onclick="clearFSMC()">Clear</button></div>
