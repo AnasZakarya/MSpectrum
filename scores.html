@@ -155,12 +155,6 @@ details.qpaste{margin:8px 0 10px;border:1px dashed var(--rule-strong);border-rad
 }
 .side-toggle{display:none}
 html[data-theme="dark"] .panel.split > .panel-side{background:#1e2636;border-color:var(--rule)}
-/* Info cards: the notices side by side, full text, icon and title */
-.info-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:14px 0 0;text-align:left}
-.info-card{border:1px solid var(--rule);border-radius:var(--r-card);background:var(--paper-tint,#f7f9fb);padding:12px 14px;min-width:0}
-.info-card p{margin:6px 0 0;font-size:var(--fs-13);line-height:1.55;color:var(--ink-soft,#4a5568)}
-.info-card-head{display:flex;align-items:center;gap:8px}
-.info-title{font-weight:700;font-size:var(--fs-14);color:var(--accent-ink,#1e4a6e)}
 
 
 /* Unified tool-page hero + disclaimer (shared across MSpectrum tools) */
@@ -180,7 +174,6 @@ html[data-theme="dark"] .panel.split > .panel-side{background:#1e2636;border-col
   text-align:left;
   line-height:1.55;
 }
-html[data-theme="dark"] .tool-hero-desc{background:#1e2636;border-color:var(--rule);color:var(--ink-soft)}
 @media (max-width:600px){
   .tool-hero .tool-hero-frame h1,.tool-hero .tool-hero-frame h2,.tool-hero .tool-hero-frame h3{font-size:var(--fs-22)}
   .tool-hero-desc{font-size:var(--fs-14);padding:12px 16px}
@@ -335,8 +328,6 @@ html[data-theme="dark"] .tool-disclaimer{background:#1a2432;border-color:#2a3548
 html[data-theme="dark"] .tool-disclaimer-head,
 html[data-theme="dark"] .tool-disclaimer b{color:var(--ink)}
 
-@media(max-width:860px){.info-cards{grid-template-columns:1fr}}
-html[data-theme="dark"] .info-card{background:#1e2636;border-color:var(--rule)}
 .src-divider{display:flex;align-items:center;gap:10px;margin:26px 0 8px;font-size:var(--fs-12);color:var(--ink-faint,#6b7280)}
 .src-divider::before,.src-divider::after{content:"";flex:1;border-top:1px solid var(--rule-strong,#c9d3dd)}
 .panel-main details.howto-read{margin-top:0}
@@ -530,7 +521,7 @@ input[type=number],input[type=date],input[type=search],select{min-height:40px}
 .ptab small,.item small,.fld small,.mas-cell small{font-size:var(--fs-12)}
 .bigscore,.chip,.viz-val,.viz-axis,.sb-marker b,.ptab,.rep-val,.chk-progress,.chk-min,.chk-mark,.scale .sc-n,table,input[type=number],input[type=date]{font-variant-numeric:tabular-nums lining-nums}
 /* Measure: prose blocks stay readable on wide screens */
-.panel .lead,.tool-hero-desc,.note,.howto>div,.howto-read>div,.usenote,.info-card p,.tool-disclaimer>p,.disc-list,.pb-hint,.chk-count,.tool-search-empty{max-width:var(--measure)}
+.panel .lead,.tool-hero-desc,.note,.howto>div,.howto-read>div,.usenote,.tool-disclaimer>p,.disc-list,.pb-hint,.chk-count,.tool-search-empty{max-width:var(--measure)}
 .panel-side .note,.pc-card .note{max-width:none}
 /* Result panel: the score leads, one interpretation line follows, the rest is quieter */
 .bigscore{font-size:var(--fs-40);font-weight:700;letter-spacing:-.01em}
@@ -560,6 +551,11 @@ html[data-theme="dark"] .interp[data-oor]{background:#4a3a1c;border-color:#8a6a2
 @media(min-width:1000px){.side-toggle{display:none}}
 .back{display:inline-block;padding:9px 14px;line-height:20px;white-space:nowrap}
 @media(pointer:coarse){.back{padding:11px 14px}}
+/* Intro: one plain paragraph, details behind a closed disclosure */
+.tool-hero-desc{margin:10px 0 0;padding:0;border:0;border-radius:0;background:none;font-size:var(--fs-16);line-height:1.55;color:var(--ink-soft)}
+.intro-more{margin:10px 0 0}
+.intro-more>div{max-width:var(--measure)}
+.intro-more>div p{margin:0 0 8px}.intro-more>div p:last-child{margin:0}
 </style>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -586,10 +582,7 @@ html[data-theme="dark"] .interp[data-oor]{background:#4a3a1c;border-color:#8a6a2
       <div class="tool-hero-frame"><h1>MS Score Hub</h1></div>
       <div class="tool-hero-desc">Stateless calculators and questionnaires for the measures used alongside the EDSS: cognition, fatigue, mood, walking, quality of life and disease severity. Pick a tool, enter the data, and get the result with its plain-language meaning.</div>
     </div>
-    <div class="info-cards" role="note">
-      <div class="info-card"><div class="info-card-head"><span class="info-title">Who can use each tool</span></div><p>Self-report questionnaires can be filled by the <b>patient</b> directly. For the free instruments (PDDS, MFIS, PHQ-9, GAD-7, FES-I, SymptoMScreen, the MSQLI scales, RAND-36 and the Sleep Condition Indicator) the full question text and answer options are shown. For copyrighted questionnaires (MSQOL-54, PROMIS-29, FSS, MSWS-12, MSIS-29, ABC, FSMC) only short topic labels are shown: enter the answers from your own copy of the official form. Every result is explained in plain language. Performance tests (SDMT, BVMT-R, CVLT-II, T25FW, 9-HPT, PASAT, 6MWT, LCVA) and the composites (BICAMS, MSFC) are <b>administered by a clinician</b>, who enters the raw results here.</p></div>
-      <div class="info-card"><div class="info-card-head"><span class="info-title">How it works</span></div><p>Every result updates <b>automatically</b> as you fill the boxes; there is no Calculate button (except the composites BICAMS and MSFC, which pull from other tools). Once you start a questionnaire, any <b>unanswered items are highlighted in amber</b> so you can see exactly what is missing. Age, sex and education entered once in "This patient" feed every norm-based tool. Nothing is stored or uploaded.</p></div>
-    </div>
+    <details class="howto intro-more"><summary>How it works and who can use each tool</summary><div><p><b>Who can use each tool.</b> Self-report questionnaires can be filled by the <b>patient</b> directly. For the free instruments (PDDS, MFIS, PHQ-9, GAD-7, FES-I, SymptoMScreen, the MSQLI scales, RAND-36 and the Sleep Condition Indicator) the full question text and answer options are shown. For copyrighted questionnaires (MSQOL-54, PROMIS-29, FSS, MSWS-12, MSIS-29, ABC, FSMC) only short topic labels are shown: enter the answers from your own copy of the official form. Every result is explained in plain language. Performance tests (SDMT, BVMT-R, CVLT-II, T25FW, 9-HPT, PASAT, 6MWT, LCVA) and the composites (BICAMS, MSFC) are <b>administered by a clinician</b>, who enters the raw results here.</p><p><b>How it works.</b> Every result updates <b>automatically</b> as you fill the boxes; there is no Calculate button (except the composites BICAMS and MSFC, which pull from other tools). Once you start a questionnaire, any <b>unanswered items are highlighted in amber</b> so you can see exactly what is missing. Age, sex and education entered once in "This patient" feed every norm-based tool. Nothing is stored or uploaded.</p></div></details>
   </section>
     <div class="patient-bar no-print" id="patient-bar">
       <div class="pb-title">This patient</div>
@@ -961,10 +954,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
       <div class="tool-hero-frame"><h2>Check my MS</h2></div>
       <div class="tool-hero-desc">A plain-language read on how MS is affecting you, built from published questionnaires and your own answers. Work through them and you get one summary to understand your situation and discuss it with your care team.</div>
     </div>
-    <div class="info-cards" role="note">
-      <div class="info-card"><div class="info-card-head"><span class="info-title">How it works</span></div><p>Answer the questionnaires in order: press <b>Start</b> and you are guided from one to the next, or open any of them from the list below in any order. Stop and come back any time. At the end you get a single plain-language summary. Everything runs in your browser and <b>nothing is stored</b>.</p></div>
-      <div class="info-card"><div class="info-card-head"><span class="info-title">What this covers</span></div><p>Thirteen short questionnaires you can answer yourself: your EDSS and age (if you know your EDSS from your neurologist), disability (PDDS), falls concern (FES-I), fatigue (MFIS), everyday thinking (PDQ), symptoms (SymptoMScreen), bladder (BLCS), bowel (BWCS), sleep (SCI), mood (PHQ-9, GAD-7), pain (0&ndash;10) and quality of life (RAND-36). Skip any you prefer. It does <b>not</b> include an examined EDSS or the clinician cognitive tests (SDMT, BVMT-R, CVLT-II), so a normal report does not rule out cognitive change.</p></div>
-    </div>
+    <details class="howto intro-more"><summary>How it works and what this covers</summary><div><p><b>How it works.</b> Answer the questionnaires in order: press <b>Start</b> and you are guided from one to the next, or open any of them from the list below in any order. Stop and come back any time. At the end you get a single plain-language summary. Everything runs in your browser and <b>nothing is stored</b>.</p><p><b>What this covers.</b> Thirteen short questionnaires you can answer yourself: your EDSS and age (if you know your EDSS from your neurologist), disability (PDDS), falls concern (FES-I), fatigue (MFIS), everyday thinking (PDQ), symptoms (SymptoMScreen), bladder (BLCS), bowel (BWCS), sleep (SCI), mood (PHQ-9, GAD-7), pain (0&ndash;10) and quality of life (RAND-36). Skip any you prefer. It does <b>not</b> include an examined EDSS or the clinician cognitive tests (SDMT, BVMT-R, CVLT-II), so a normal report does not rule out cognitive change.</p></div></details>
     <div class="report-flow" style="background:#eef5fb;border:1px solid #cfe0ec;border-radius:8px;padding:16px 16px 8px;margin-top:14px">
     <div id="report_checklist"></div>
     <div class="result" id="report_out"></div>
