@@ -2872,7 +2872,7 @@ function renderChecklist(){
   const doneN=GFLOW.filter(f=>_gflowDone(f[0])).length;
   const firstTodo=GFLOW.findIndex(f=>!_gflowDone(f[0]));
   const rows=GFLOW.map((f,i)=>{ const m=GFLOW_META[f[0]]||{}; const ok=_gflowDone(f[0]);
-    return '<button type="button" class="chk-row '+(ok?"chk-done":"chk-todo")+'" onclick="_openChk(\''+f[0]+'\')" aria-label="'+f[1]+'">'
+    return '<button type="button" class="chk-row '+(ok?"chk-done":"chk-todo")+'" onclick="_openChk(\''+f[0]+'\')">'
       +'<span class="chk-mark">'+(ok?"\u2713":(i+1))+'</span>'
       +'<span class="chk-body"><span class="chk-name">'+f[1]+'</span><span class="chk-sub">'+(m.sub||"")+'</span></span>'
       +'<span class="chk-min">'+(m.min||1)+' min</span></button>'; }).join("");
