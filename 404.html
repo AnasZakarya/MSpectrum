@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
 <title>Page not found - MSpectrum</title>
+<!-- The host serves this page at whatever address was not found, so relative links would break
+     below the site root (for example /MSpectrum/old/page). Point them at the site root instead. -->
+<script>(function(){var b=document.createElement("base");b.href=location.pathname.indexOf("/MSpectrum/")===0?"/MSpectrum/":"/";document.head.appendChild(b);})();</script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
