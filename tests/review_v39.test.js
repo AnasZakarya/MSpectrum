@@ -166,6 +166,21 @@ ok('no export path feeds raw captureState() to the engine', !/calcIn = Object\.a
   ok('Check my MS reports a partly answered SymptoMScreen as incomplete', /if\(sm\.answered>0 && sm\.answered<12\)\{[\s\S]{0,260}sm\.answered\+" of 12 answered"/.test(rep));
 }
 
+// readForm turned every all-digit text into a number, so patient code "0042" showed as 42 on the header,
+// the Final Sheet and the printed EDSS record, while the CSV kept "0042".
+{
+  const src = cut(idx, 'function readForm()');
+  const out = new Function('FORM_STATE', 'captureState', src + '; return readForm();')({ pt_id: '0042', pt_rater: '007', pt_study: '0110', pt_exam: '2026-12-13', pt_dob: '1980', amb_distance_measured: '0250', b_dysphag: '3', v_va_od: '20/40', m_fat_excl: true }, () => ({}));
+  ok('readForm keeps the patient code, rater and study as typed', src && out.pt_id === '0042' && out.pt_rater === '007' && out.pt_study === '0110' && out.pt_exam === '2026-12-13', JSON.stringify(out));
+  ok('readForm still turns exam answers and years into numbers', out.b_dysphag === 3 && out.pt_dob === 1980 && out.amb_distance_measured === 250 && out.v_va_od === '20/40' && out.m_fat_excl === true);
+  const eng = idx.slice(idx.indexOf('function calculateFullEDSS(inputs)'), idx.indexOf('// EDSS Calculator: EDSS from Functional System grades'));
+  ok('the scoring engine reads none of the identification text fields', eng.length > 3000 && !/pt_(id|rater|study|exam)\b/.test(eng));
+}
+
+{
+  ok('the batch scorer keeps record_id as typed', /!\/\^v_va_\/\.test\(id\) && !\/\^pt_\(id\|rater\|study\|exam\)\$\/\.test\(id\)\) v = Number\(v\);/.test(idx));
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));

@@ -6955,6 +6955,8 @@ function readForm() {
   for (const [k, v] of Object.entries(FORM_STATE)) {
     if (v === "" || v === null || v === undefined) continue;
     if (typeof v === "boolean") { out[k] = v; continue; }
+    // Identification text stays text: patient code "0042" was turned into the number 42 on the screen and on the printed record.
+    if (k === "pt_id" || k === "pt_rater" || k === "pt_study" || k === "pt_exam") { out[k] = v; continue; }
     const num = parseInt(v, 10);
     if (!isNaN(num) && /^-?\d+$/.test(String(v))) {
       out[k] = num;
@@ -10532,7 +10534,7 @@ function v31ScoreBatch(text) {
     col.forEach((id, j) => {
       let v = rows[i][j]; if (v === undefined) return; v = String(v).trim(); if (v === "") return;
       if (/^(true|yes)$/i.test(v)) v = true; else if (/^(false|no)$/i.test(v)) v = false;
-      else if (/^-?\d+(\.\d+)?$/.test(v) && !/^v_va_/.test(id)) v = Number(v);
+      else if (/^-?\d+(\.\d+)?$/.test(v) && !/^v_va_/.test(id) && !/^pt_(id|rater|study|exam)$/.test(id)) v = Number(v);
       inp[id] = v;
     });
     const ptRaw = inp.excluded_pt_flags ? String(inp.excluded_pt_flags) : "";
