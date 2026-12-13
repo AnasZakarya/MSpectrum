@@ -93,18 +93,11 @@ details.qpaste{margin:8px 0 10px;border:1px dashed var(--rule-strong);border-rad
 .scale button.on{background:var(--accent);color:#ffffff;border-color:var(--accent)}
 .scale.blank button{border-color:#e0a030}
 .howto{margin:2px 0 14px;font-size:var(--fs-13)}
-.howto>summary{cursor:pointer;color:#1e4a6e;font-weight:600;list-style:none;display:inline-flex;align-items:center;gap:6px;background:#eef4f8;border:1px solid #cfe0ec;border-radius:var(--r-ctl);padding:5px 13px}
-.howto>summary::-webkit-details-marker{display:none}
-.howto>summary::after{content:"\25BE";font-size:var(--fs-12);transition:transform .15s}
-.howto[open]>summary::after{transform:rotate(180deg)}
-.howto>summary:hover{background:#e3eef5}
-.howto>div{margin-top:8px;color:var(--ink-soft);background:#f3f7f0;border:1px solid #d7e4cf;border-radius:var(--r-card);padding:8px 11px;line-height:1.5}
-.howto-read{margin:10px 0 6px;font-size:var(--fs-13);border:1px solid #b8daea;border-radius:var(--r-card);background:#edf6fb;overflow:hidden}
-.howto-read>summary{cursor:pointer;color:#1a4060;font-weight:700;list-style:none;padding:8px 13px;display:flex;align-items:center;gap:6px}
-.howto-read>summary::-webkit-details-marker{display:none}
-.howto-read>summary::after{content:"\25BE";font-size:var(--fs-12);margin-left:auto;transition:transform .15s}
-.howto-read[open]>summary{border-bottom:1px solid #b8daea}
-.howto-read[open]>summary::after{transform:rotate(180deg)}
+.howto>summary{color:var(--accent-ink);font-weight:600;display:inline-flex;align-items:center;min-height:40px}
+.howto>div{margin-top:4px;color:var(--ink-soft);background:var(--paper-tint,#f7f9fb);border:1px solid var(--rule);border-radius:var(--r-card);padding:8px 11px;line-height:1.5}
+.howto-read{margin:10px 0 6px;font-size:var(--fs-13);border:1px solid var(--rule);border-radius:var(--r-card);background:var(--paper-tint,#f7f9fb);overflow:hidden}
+.howto-read>summary{color:var(--accent-ink);font-weight:600;padding:8px 13px;display:flex;align-items:center;min-height:40px}
+.howto-read[open]>summary{border-bottom:1px solid var(--rule)}
 .howto-read>div{padding:9px 13px;line-height:1.6;color:var(--ink)}
 .pc-howread{margin-top:14px;padding:10px 12px;background:#edf6fb;border:1px solid #b8daea;border-radius:var(--r-card);font-size:var(--fs-12);line-height:1.6;color:#333333}
 .pc-howread b{color:#1a4060;display:block;margin-bottom:4px}
@@ -335,7 +328,7 @@ html[data-theme="dark"] .tool-disclaimer b{color:var(--ink)}
 /* Score position bars */
 .viz{margin:10px 0 8px}.viz-title{font-size:var(--fs-12);font-weight:600;color:var(--ink-soft);margin:0 0 6px}
 .viz-row{display:grid;grid-template-columns:minmax(90px,30%) 1fr 56px;align-items:center;gap:8px;margin:5px 0;font-size:var(--fs-13)}
-.viz-lab{color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.viz-val{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.viz-lab{color:var(--ink-soft);line-height:1.25;overflow-wrap:anywhere}.viz-val{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .viz-trk{position:relative;height:10px;border-radius:var(--r-pill);background:#e6edf3}
 .viz-fill{position:absolute;left:0;top:0;bottom:0;border-radius:var(--r-pill);background:#7c96b4}
 .viz-dot{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:var(--accent,#1e4a6e);border:2px solid #fff;transform:translate(-50%,-50%);box-shadow:0 0 0 1px rgba(0,0,0,.15)}
@@ -357,7 +350,7 @@ html[data-theme="dark"] .viz-trk{background:#2a3446}html[data-theme="dark"] .viz
 .sb-marker{position:absolute;top:-5px;width:2px;height:20px;background:var(--ink);transform:translateX(-1px)}
 .sb-marker b{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:var(--fs-12);white-space:nowrap;color:var(--ink);background:var(--paper);padding:0 4px;border-radius:var(--r-ctl)}
 .sb-labels{display:flex;margin-top:4px}
-.sb-lbl{font-size:var(--fs-12);color:var(--ink-faint,#6b7280);text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sb-lbl{font-size:var(--fs-12);line-height:1.2;color:var(--ink-faint,#6b7280);text-align:center;padding:0 2px;min-width:0;overflow-wrap:anywhere;hyphens:auto}
 .sb-note{font-size:var(--fs-12);color:var(--ink-faint,#6b7280);margin-top:3px}
 .scorebar{padding-top:16px}
 html[data-theme="dark"] .sb-track{background:#2a3446}html[data-theme="dark"] .sb-marker b{background:#1a2130}
@@ -407,8 +400,6 @@ html[data-theme="dark"] .pira-rel{fill:#3a3020}html[data-theme="dark"] .pira-ev-
 footer{max-width:860px;margin:32px auto 0;padding:16px 22px 8px;border-top:1px solid var(--rule);color:var(--ink-faint);font-size:var(--fs-12);line-height:1.65;text-align:center}
 .refs-sec{margin-top:34px;background:var(--paper);border:1px solid var(--rule);border-radius:var(--radius);padding:18px 22px}
 .refs summary{cursor:pointer;font-family:var(--serif);font-size:var(--fs-22);color:var(--accent-ink);font-weight:600;list-style:none}
-.refs summary::-webkit-details-marker{display:none}
-.refs summary::after{content:" \25B8";color:var(--hl)} .refs[open] summary::after{content:" \25BE"}
 .refs p{font-size:var(--fs-13);color:var(--ink);margin:8px 0}
 .refs .ref-item{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:var(--fs-13);align-items:baseline}
 .refs .ref-item:last-of-type{border-bottom:none}
@@ -556,6 +547,12 @@ html[data-theme="dark"] .interp[data-oor]{background:#4a3a1c;border-color:#8a6a2
 .intro-more{margin:10px 0 0}
 .intro-more>div{max-width:var(--measure)}
 .intro-more>div p{margin:0 0 8px}.intro-more>div p:last-child{margin:0}
+/* One disclosure marker: a chevron before the label, on every summary */
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";flex:none;display:inline-block;width:6px;height:6px;margin:0 10px 2px 3px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s ease-out}
+details[open]>summary::before{transform:rotate(45deg)}
+html[data-theme="dark"] details.howto>div{background:var(--paper-tint)!important;border-color:var(--rule)!important;color:var(--ink-soft)!important}
 </style>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
