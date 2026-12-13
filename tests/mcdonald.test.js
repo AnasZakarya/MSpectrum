@@ -89,6 +89,15 @@ if (load.ok && typeof calculateDiagnosis === 'function') {
   caut('M8: relapsing age 40 + known macrovascular disease, brain-only + DIT', { ...rel, age: '40', vasc_macro: true, dis_pv: true, dis_jc: true, dit_new_t2: true }, '2024 McDonald criteria met', true, /vascular risk factors.*without a spinal cord lesion, positive CSF or select-6 CVS/);
   results.push({ name: 'M8: vascular hint states age OR risk factor', ok: /at age &ge; 50, or with any of these risk factors at any age/.test(html) && !/in patients aged &ge; 50, the tool advises/.test(html) });
   if (typeof updateVascularNote === 'function') { run({ age: '40', vasc_hypertension: true }); updateVascularNote(); const n = $('step1-vascular-note'); results.push({ name: 'M8: Step 1 note is shown under 50 when a vascular risk factor is ticked', ok: n.style.display === 'block' && /Vascular risk factors present/.test(String(n.innerHTML)), info: String(n.style.display) }); run({ age: '40' }); updateVascularNote(); results.push({ name: 'M8: Step 1 note hidden at 40 with no risk factor', ok: $('step1-vascular-note').style.display === 'none' }); }
+  // M9: the DIT basis line names the evidence that was entered, not a fixed list.
+  const m9a = run({ ...prog, dis_pv: true, dis_jc: true, dit_historical: true });
+  results.push({ name: 'M9: progressive, DIT from an earlier attack is named as such', ok: /Dissemination in Time demonstrated \(documented earlier clinical attack\)/.test(m9a.basis) && !/new T2/.test(m9a.basis), info: m9a.basis.slice(-90) });
+  const m9b = run({ ...rel, attacks: '2', dis_pv: true, dis_it: true });
+  results.push({ name: 'M9: relapsing, DIT from 2 attacks is named as such', ok: /DIT\) met \(&ge; 2 clinical attacks\)/.test(m9b.basis) && !/simultaneous|new T2/.test(m9b.basis), info: m9b.basis.slice(-90) });
+  const m9c = run({ ...rel, dis_pv: true, dis_jc: true, dit_new_t2: true, dit_simul: true });
+  results.push({ name: 'M9: relapsing, two MRI sources are both named', ok: /DIT\) met \(new T2 lesion on follow-up MRI, simultaneous enhancing and non-enhancing lesions\)/.test(m9c.basis), info: m9c.basis.slice(-110) });
+  const m9d = run({ ...ris, dis_pv: true, dis_jc: true, dit_gd_plus: true });
+  results.push({ name: 'M9: RIS, DIT on MRI names the enhancing lesion', ok: /verified on MRI \(new gadolinium-enhancing lesion on follow-up MRI\)/.test(m9d.basis), info: m9d.basis.slice(-90) });
   const cord = is('progressive: 2 cord lesions alone = possible MS', { ...prog, dis_sc: true, dis_sc_2plus: true }, 'Possible Multiple Sclerosis');
   results.push({ name: 'progressive: 2 cord lesions alone is reported as DIS met, not as a single region', ok: /DIS met/.test(cord.basis) && !/not yet met/.test(cord.basis) && !/2 spinal cord lesions/.test(cord.complete), info: cord.basis.slice(0, 90) });
 }

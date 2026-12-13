@@ -2286,6 +2286,14 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
       const simulEnh = hasMri && document.getElementById('dit_simul').checked;
       const clinicalDit = (course === 'relapsing') && attacks >= 2;
       const isDitMet = newT2 || gdPlus || historical || simulEnh || clinicalDit;
+      // Name only the DIT evidence that was actually entered (used in the basis lines).
+      const ditText = [
+        newT2 && "new T2 lesion on follow-up MRI",
+        gdPlus && "new gadolinium-enhancing lesion on follow-up MRI",
+        simulEnh && "simultaneous enhancing and non-enhancing lesions",
+        historical && "documented earlier clinical attack",
+        clinicalDit && "&ge; 2 clinical attacks"
+      ].filter(Boolean).join(", ");
 
       // Fluid biomarkers (LP must be available)
       const csfOcb = hasCsf && document.getElementById('bio_ocb').checked;
@@ -2365,7 +2373,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
           status = "2024 McDonald criteria met (RIS-onset)";
           basis.push("Radiologically Isolated Syndrome (RIS - incidental findings only).");
           basis.push(`Dissemination in Space (DIS) met with ${disCount} zones affected (${disLocationsList.join(', ')}).`);
-          if (isDitMet) basis.push("Dissemination in Time (DIT) verified on MRI.");
+          if (isDitMet) basis.push(`Dissemination in Time (DIT) verified on MRI (${ditText}).`);
           if (csfPositive) basis.push(`CSF fluid positivity verified (${csfOcb ? 'OCB' : ''}${csfOcb && csfKflc ? ' / ' : ''}${csfKflc ? 'k-FLC Index' : ''}).`);
           if (cvs) basis.push("Central Vein Sign (CVS) positive.");
         } else if (hasDis) {
@@ -2427,7 +2435,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
           if (hasKnockout) basis.push(`Widespread distribution: typical lesions in ${disCount} of 5 regions (sufficient without further markers).`);
           if (csfPositive) basis.push(`CSF positivity demonstrated (${csfOcb ? 'OCB' : ''}${csfOcb && csfKflc ? ' / ' : ''}${csfKflc ? 'k-FLC Index' : ''}).`);
           if (cvs) basis.push("Central Vein Sign (select 6) positive.");
-          if (isDitMet) basis.push("Dissemination in Time demonstrated (new T2 or Gd+ lesion).");
+          if (isDitMet) basis.push(`Dissemination in Time demonstrated (${ditText}).`);
         }
         else if (disCount === 1 && !disMetProg) {
           // Single-region progressive presentation - dual-biomarker combinations (branch B).
@@ -2494,7 +2502,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
           if (hasDit || hasCsfPos || hasCvsPos || hasManySites) {
             status = "2024 McDonald criteria met";
             basis.push(`Dissemination in Space (DIS) met with ${disCount} locations affected (${disLocationsList.join(', ')}).`);
-            if (hasDit) basis.push("Dissemination in Time (DIT) met (new T2 or new enhancing lesion on follow-up, simultaneous enhancing and non-enhancing lesions, or &ge; 2 clinical attacks).");
+            if (hasDit) basis.push(`Dissemination in Time (DIT) met (${ditText}).`);
             if (hasCsfPos) basis.push(`CSF fluid positivity demonstrated (${csfOcb ? 'OCBs' : ''}${csfOcb && csfKflc ? ' / ' : ''}${csfKflc ? 'k-FLC Index' : ''}).`);
             if (hasCvsPos) basis.push("Central Vein Sign (CVS) positive.");
             if (hasManySites) basis.push(`Widespread lesion distribution: typical lesions present in ${disCount} zones (satisfies 2024 revisions without DIT).`);
