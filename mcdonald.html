@@ -200,87 +200,21 @@
     .toast-item.show{opacity:1;transform:translateY(0)}
     .toast-item .toast-check{color:#5ec978;font-weight:700}
     html[data-theme="dark"] .toast-item{background:var(--paper);color:var(--ink);border:1px solid var(--rule)}
-    /* Unified tool-page hero + disclaimer (shared across MSpectrum tools) */
-    .tool-hero{margin:8px 0 14px;text-align:center}
-    .tool-hero-frame{
-      display:inline-block;
-      padding:14px 34px;
-      border:1.5px solid var(--accent);
-      border-radius:14px;
-      background:linear-gradient(135deg,rgba(30,74,110,0.06) 0%,rgba(42,157,143,0.06) 40%,rgba(123,63,160,0.06) 70%,rgba(230,151,90,0.08) 100%);
-      box-shadow:0 2px 10px rgba(30,74,110,0.08);
-    }
-    .tool-hero .tool-hero-frame h1,
-    .tool-hero .tool-hero-frame h2,
-    .tool-hero .tool-hero-frame h3{
-      margin:0;
-      font-family:var(--serif);
-      font-size:28px;
-      color:var(--accent-ink);
-      font-weight:600;
-      letter-spacing:-.01em;
-      line-height:1.15;
-    }
-    .tool-hero-icon{margin-right:8px}
-    .tool-hero-desc{
-      margin:14px 0 0;
-      padding:14px 20px;
-      background:var(--paper-tint,#f4f7fb);
-      border:1px solid var(--rule);
-      border-left:3px solid var(--accent);
-      border-radius:10px;
-      color:var(--ink-soft);
-      font-size:14.5px;
-      text-align:left;
-      line-height:1.55;
-    }
-    html[data-theme="dark"] .tool-hero-frame{background:linear-gradient(135deg,rgba(106,166,221,0.10) 0%,rgba(42,157,143,0.10) 40%,rgba(155,110,190,0.10) 70%,rgba(230,151,90,0.12) 100%);box-shadow:0 2px 10px rgba(0,0,0,0.35)}
-    html[data-theme="dark"] .tool-hero-desc{background:#1e2636;border-color:var(--rule);color:var(--ink-soft)}
-    @media (max-width:600px){
-      .tool-hero-frame{padding:12px 22px}
-      .tool-hero .tool-hero-frame h1,.tool-hero .tool-hero-frame h2,.tool-hero .tool-hero-frame h3{font-size:22px}
-      .tool-hero-desc{font-size:13.5px;padding:12px 16px}
-    }
-    .tool-disclaimer{
-      position:relative;
-      margin:48px auto 8px;
-      max-width:884px;
-      background:#f4f6f9;
-      border:1px solid var(--rule);
-      border-left:4px solid var(--ink-faint);
-      border-radius:10px;
-      padding:14px 18px;
-      color:var(--ink-soft);
-      font-size:13.5px;
-      line-height:1.55;
-    }
-    .tool-disclaimer-head{
-      display:flex;align-items:center;gap:8px;
-      font-weight:600;
-      margin-bottom:6px;
-      font-size:14px;
-      color:var(--ink);
-    }
-    .tool-disclaimer p{margin:0}
-.disc-list{margin:10px 0 0;padding-left:18px;font-size:12.5px;line-height:1.5;color:var(--ink-soft)}.disc-list li{margin:3px 0}.disc-list b{color:var(--ink)}
-.disc-foot{margin-top:10px;padding-top:8px;border-top:1px dashed var(--rule);font-size:11.5px;color:var(--ink-faint);text-align:center;line-height:1.7}.disc-foot a{color:var(--ink-faint);text-decoration:none}.disc-foot a:hover{color:var(--accent);text-decoration:underline}.disc-foot .dot{margin:0 2px;color:var(--rule-strong)}.disc-foot a,.site-foot a,.app-foot-legal a,.nw{white-space:nowrap}
-.tool-disclaimer{margin-top:28px!important}.tool-disclaimer::before{top:-14px!important}
-.tool-disclaimer,.tool-disclaimer .disc-list{text-align:left}
-@media(max-width:700px){.tool-disclaimer{margin-bottom:64px!important}}
-
+    /* Page title and lead paragraph */
+    .tool-hero{margin:28px 0 16px}
+    .tool-hero h1{margin:0;font-family:var(--serif);font-size:var(--fs-28);font-weight:600;letter-spacing:-.01em;line-height:1.15;color:var(--accent-ink);text-wrap:balance}
+    .tool-hero-desc{margin:12px 0 0;max-width:var(--measure);color:var(--ink-soft);font-size:var(--fs-16);line-height:1.55}
+    .tool-disclaimer{margin:28px auto 8px;max-width:884px;background:var(--paper-tint);border:1px solid var(--rule);border-radius:var(--r-card);padding:14px 18px;color:var(--ink-soft);font-size:var(--fs-14);line-height:1.55;text-align:left}
+    .tool-disclaimer-head{font-weight:600;margin-bottom:6px;font-size:var(--fs-14);color:var(--ink)}
+    .tool-disclaimer p{margin:0;max-width:var(--measure)}
     .tool-disclaimer b{color:var(--ink)}
-    .tool-disclaimer::before{
-      content:"";
-      position:absolute;
-      top:-24px;
-      left:18%;
-      right:18%;
-      height:1px;
-      background:linear-gradient(90deg,transparent 0%,var(--rule-strong) 20%,var(--rule-strong) 80%,transparent 100%);
-      pointer-events:none;
-    }
-    /* ==== Enhancement pack: disclaimer footer, focus, print, mobile ==== */
-    html[data-theme="dark"] .tool-disclaimer::before{background:linear-gradient(90deg,transparent 0%,var(--rule-strong) 20%,var(--rule-strong) 80%,transparent 100%)}
+    .disc-list{margin:10px 0 0;padding-left:18px;font-size:var(--fs-13);line-height:1.5;color:var(--ink-soft);max-width:var(--measure)}
+    .disc-list li{margin:3px 0}
+    .disc-foot{margin-top:10px;padding-top:6px;border-top:1px solid var(--rule);font-size:var(--fs-12);color:var(--ink-faint);line-height:1.7}
+    .disc-foot a{display:inline-block;padding:4px 2px;color:var(--ink-faint);text-decoration:underline;text-underline-offset:2px}
+    .disc-foot a:hover{color:var(--accent)}
+    .disc-foot .dot{margin:0 2px}
+    .disc-foot a,.nw{white-space:nowrap}
 
     /* Accessibility: keyboard focus outline on interactive elements */
     button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[role="button"]:focus-visible,[tabindex]:focus-visible{
@@ -301,41 +235,9 @@
       body{background:#ffffff!important;color:#000000!important}
     }
 
-    /* Mobile polish: keep hero+description readable on small screens */
-    @media (max-width:520px){
-      .tool-hero{margin:6px 0 12px}
-      .tool-hero-frame{padding:10px 18px}
-      .tool-hero-frame h1,.tool-hero-frame h2,.tool-hero-frame h3,
-      .tool-hero .tool-hero-frame h1,.tool-hero .tool-hero-frame h2,.tool-hero .tool-hero-frame h3{font-size:20px}
-      .tool-hero-desc{font-size:13px;padding:11px 14px;margin:10px 0 0}
-      .tool-disclaimer{padding:12px 14px;font-size:12.5px;margin:32px auto 8px}
-      .tool-disclaimer::before{left:10%;right:10%;top:-18px}
-      .tool-disclaimer-head{font-size:13px}
-    }
 
-    /* Dark mode polish for new elements */
-    /* Frame frame border a touch brighter for dark mode */
-    html[data-theme="dark"] .tool-hero-frame{border-color:var(--accent-ink)}
-    html[data-theme="dark"] .tool-disclaimer{background:#1a2432;border-color:#2a3548;color:var(--ink-soft)}
-    html[data-theme="dark"] .tool-disclaimer-head,
-    html[data-theme="dark"] .tool-disclaimer b{color:var(--ink)}
 
     /* Landing screen & disclaimer */
-    .hero {
-      padding: 18px 0 10px;
-    }
-    .hero h1 {
-      font-family: var(--serif);
-      font-size: 34px;
-      margin: 0 0 8px;
-      letter-spacing: -.01em;
-      color: var(--accent-ink);
-    }
-    .hero p {
-      margin: 0;
-      color: var(--ink-soft);
-      font-size: 15px;
-    }
 
 
     .usenote {
@@ -509,7 +411,7 @@
       cursor: pointer;
       transition: all 0.12s ease;
     }
-    .complete-box { margin-top: 12px; padding: 10px 12px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 13.5px; line-height: 1.55; color: var(--ink); text-align: left; }
+    .complete-box { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--rule-strong); background: var(--accent-soft); border-radius: var(--r-card); font-size: 13.5px; line-height: 1.55; color: var(--ink); text-align: left; }
     .complete-title { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 3px; }
     .info-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 6px 0 0; text-align: left; }
     .info-card { border: 1px solid var(--rule); border-radius: 10px; background: var(--paper-tint); padding: 12px 14px; min-width: 0; }
@@ -678,20 +580,18 @@
       font-size: 13px;
       margin-bottom: 20px;
       line-height: 1.5;
-      border-left: 4px solid transparent;
+      border: 1px solid transparent;
       display: none;
     }
     .alert-box.warn {
       background: var(--warn-bg);
       color: var(--warn);
-      border: 1px solid #ffeeba;
-      border-left: 4px solid var(--warn);
+      border-color: var(--warn);
     }
     .alert-box.danger {
       background: var(--bad-bg);
       color: var(--bad);
-      border: 1px solid #f5c6cb;
-      border-left: 4px solid var(--bad);
+      border-color: var(--bad);
       font-weight: 600;
     }
 
@@ -905,9 +805,6 @@
       .brand-subtitle { font-size: 10px; }
       .back { font-size: 12px; padding: 5px 11px; }
       .wrap { padding: 0 12px 32px; }
-      .hero { padding: 22px 0 6px; }
-      .hero h1 { font-size: 25px; }
-      .hero p { font-size: 13.5px; }
       .mcdonald-container { margin-top: 16px; }
       .panel { padding: 18px 15px; }
       .progress-wrap { font-size: 11px; }
@@ -979,11 +876,9 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
     
     <!-- Hero / Landing View -->
     <div id="landing-view">
-      <section class="hero">
-        <div class="tool-hero">
-          <div class="tool-hero-frame"><h1><span class="tool-hero-icon">🔎</span>MS Criteria Checker</h1></div>
-          <div class="tool-hero-desc">Enter the onset course, MRI regions, CSF and susceptibility findings, and the checker tells you which 2024 McDonald category they fulfil and what is still missing, with built-in mimic and older-onset checks.</div>
-        </div>
+      <section class="tool-hero">
+          <h1>MS Criteria Checker</h1>
+          <p class="tool-hero-desc">Enter the onset course, MRI regions, CSF and susceptibility findings, and the checker tells you which 2024 McDonald category they fulfil and what is still missing, with built-in mimic and older-onset checks.</p>
       </section>
 
 <div class="info-cards" role="note">
