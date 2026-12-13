@@ -792,7 +792,7 @@
         
         <!-- Progress Indicator -->
         <div class="progress-wrap">
-          <span id="step-indicator">Step 1 of 5: Profile</span>
+          <span id="step-indicator">Step 1: Patient profile</span>
           <div class="progress-bar">
             <div class="progress-fill" id="step-progress-fill" style="width: 20%;"></div>
           </div>
@@ -1577,8 +1577,11 @@
       else if (stepNumber === 4) stepName = "MRI & visual findings";
       else if (stepNumber === 5) stepName = "Specific biomarkers";
 
-      document.getElementById('step-indicator').innerText = `Step ${currentStepIndex + 1} of ${totalSteps}: ${stepName}`;
-      document.getElementById('step-progress-fill').style.width = `${((currentStepIndex + 1) / totalSteps) * 100}%`;
+      // Steps 3 to 5 exist only for some answers given in steps 1 and 2, so the counter shows a total
+      // from step 2 onward, where it follows the ticked investigations. Step 1 shows no total.
+      const firstStep = (currentStepIndex === 0);
+      document.getElementById('step-indicator').innerText = firstStep ? `Step 1: ${stepName}` : `Step ${currentStepIndex + 1} of ${totalSteps}: ${stepName}`;
+      document.getElementById('step-progress-fill').style.width = `${(firstStep ? 1 / 5 : (currentStepIndex + 1) / totalSteps) * 100}%`;
 
       document.getElementById('btn-prev').disabled = (currentStepIndex === 0);
       
@@ -1596,6 +1599,13 @@
       updateDitNote();
       updateOnWarn();
     }
+
+    // Step 2 decides how many steps follow: keep the counter and the Next / Calculate label in step with the ticks.
+    ['avail_all', 'avail_mri', 'avail_csf', 'avail_visual', 'avail_susc'].forEach(id => {
+      document.getElementById(id).addEventListener('change', () => {
+        if (activeSteps[currentStepIndex] === 2) showStep(2);
+      });
+    });
 
     // Contextual guidance helpers
     function updateVascularNote() {
