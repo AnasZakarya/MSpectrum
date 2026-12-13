@@ -125,7 +125,7 @@ details.qpaste{margin:8px 0 10px;border:1px dashed var(--rule-strong);border-rad
   .panel.split > .panel-side{grid-column:2;position:sticky;top:84px;border:1px solid var(--rule);border-radius:var(--r-card);padding:14px 16px;background:var(--paper-tint,#f7f9fb);max-height:calc(100vh - 100px);overflow:auto}
 }
 @media(max-width:999px){
-  .panel.split > .panel-side{position:sticky;bottom:0;z-index:5;background:var(--paper);margin:14px -16px -16px;padding:8px 16px 12px;border-top:1px solid var(--rule-strong);box-shadow:0 -8px 24px rgba(15,27,42,.10);max-height:60vh;overflow:auto}
+  .panel.split > .panel-side{position:sticky;bottom:0;z-index:5;background:var(--paper);margin:14px -16px -16px;padding:8px 16px 12px;border-top:1px solid var(--rule-strong);box-shadow:0 -8px 24px rgba(15,27,42,.10);max-height:50vh;overflow:auto}
   .panel.split > .panel-side .side-toggle{display:inline-flex;float:right;margin:0 0 6px 12px}
   .panel.split > .panel-side:has(.result-top:empty) .side-toggle{display:none}
   /* collapsed: a bar of about 56px with the score and one button */
@@ -561,6 +561,11 @@ html[data-theme="dark"] details.howto>div{background:var(--paper-tint)!important
 html[data-theme="dark"] .scale button.on .sc-t{color:var(--on-accent)}
 .subhead:has(.gbtn){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px}
 .subhead:has(.gbtn)>span{float:none!important;display:inline-flex;gap:6px}.subhead .gbtn{margin-left:0}
+details>summary{min-height:24px}
+details.qpaste>summary{display:flex;align-items:center;min-height:32px}
+.site-foot a,.disc-foot a{display:inline-block;padding:4px 2px}
+input[type=checkbox]{width:18px;height:18px;margin:0 8px 0 0;vertical-align:-4px}
+label:has(>input[type=checkbox]){display:inline-flex;align-items:center;min-height:32px}
 </style>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
