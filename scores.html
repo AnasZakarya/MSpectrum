@@ -381,9 +381,9 @@ html[data-theme="dark"] .sb-track{background:#2a3446}html[data-theme="dark"] .sb
 .chk-list{display:flex;flex-direction:column;gap:6px}
 .chk-row{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--paper);cursor:pointer;font:inherit;color:var(--ink)}
 .chk-row:hover{border-color:var(--accent)}
-.chk-row .chk-mark{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:#e6edf3;color:var(--ink-soft,#4a5568)}
+.chk-row .chk-mark{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:var(--rule);color:var(--ink-soft,#4a5568)}
 .chk-row.chk-done{background:#eaf6ee!important;border-color:#bfe0c9!important;color:var(--ink)!important;font-weight:400!important}
-.chk-row.chk-done .chk-mark{background:#2f8f4e;color:#fff}
+.chk-row.chk-done .chk-mark{background:var(--good);color:#fff}
 .chk-row .chk-body{display:flex;flex-direction:column;gap:1px;min-width:0}
 .chk-row .chk-name{font-weight:600;font-size:13.5px}
 .chk-row .chk-sub{font-size:12px;color:var(--ink-faint,#6b7280)}
@@ -505,6 +505,10 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
 /* Icons: one inline stroke set (sprite at the top of body), used only for print, download, search, close, reset */
 .ico{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-right:6px}
 .clear-btn .ico{margin:0;vertical-align:middle}
+.pira-leg-rel{color:#8a5a12}
+html[data-theme="dark"] .pira-leg-rel{color:#f0d49a}
+html[data-theme="dark"] .chk-row.chk-done{border-color:#2f6b45!important;color:var(--ink)!important}
+html[data-theme="dark"] .chk-bar{background:var(--rule)}
 </style>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -3692,7 +3696,7 @@ function _piraChart(vs,rel,trace,events){ const ev=vs.filter(v=>v.edss!=null); i
   g+='<polyline points="'+rp.trim()+'" fill="none" style="stroke:var(--accent)" stroke-width="2" stroke-dasharray="6 4"/>';
   g+='<polyline points="'+ev.map(v=>X(v.t)+","+Y(v.edss)).join(" ")+'" fill="none" style="stroke:var(--ink)" stroke-width="2"/>';
   ev.forEach(v=>{ g+='<circle cx="'+X(v.t)+'" cy="'+Y(v.edss)+'" r="4" style="fill:var(--ink)"/>'; });
-  return g+'</svg><div class="note" style="display:flex;gap:14px;flex-wrap:wrap"><span>&#9472; EDSS</span><span style="color:var(--accent)">- - roving EDSS reference</span><span style="color:#b7791f">&#9650; relapse onset (shaded: 30 days before to 90 days after)</span></div>'; }
+  return g+'</svg><div class="note" style="display:flex;gap:14px;flex-wrap:wrap"><span>&#9472; EDSS</span><span style="color:var(--accent)">- - roving EDSS reference</span><span class="pira-leg-rel">&#9650; relapse onset (shaded: 30 days before to 90 days after)</span></div>'; }
 function _pf(m,x){ return m==="EDSS"?Number(x).toFixed(1):String(x); }
 function calcPIRA(){ const vs=_piraRead(), rel=PIRA_REL.map(_pd).filter(x=>x!=null).sort((a,b)=>a-b), comp=el("pira_comp")?el("pira_comp").checked:true;
   if(vs.length<2){ el("pira_out").innerHTML=interp("neutral","Enter at least two dated visits."); return; }
@@ -3724,6 +3728,7 @@ function calcNEDA(){ var r=el("neda_rel").value, m=el("neda_mri").value, pr=el("
 /* Unified dark-mode toggle (shared across MSpectrum pages via localStorage). Opt-in; default light. */
 (function(){
   var css=`html[data-theme="dark"]{--bg:#0f1420;--paper:#1a2130;--paper-tint:#1e2636;--ink:#f1f3f8;--ink-soft:#c2cad8;--ink-faint:#8b94a6;--rule:#2a3446;--rule-strong:#3a4658;--accent:#6aa6dd;--accent-soft:#1e2c3e;--accent-ink:#bcd6f0;--hl:#e6975a;--hl-soft:#3a2a1c;--shadow-sm:0 1px 2px rgba(0,0,0,.35);--shadow-md:0 4px 12px rgba(0,0,0,.45);--shadow-lg:0 12px 32px rgba(0,0,0,.55);}
+html[data-theme="dark"]{color-scheme:dark;accent-color:var(--accent);}
 html[data-theme="dark"] body{background:var(--bg);}
 html[data-theme="dark"] .top,html[data-theme="dark"] .app-header,html[data-theme="dark"] header:not(.sc-page-header){background:var(--paper)!important;border-color:var(--rule)!important;}
 html[data-theme="dark"] .usenote,html[data-theme="dark"] .usenote-green,html[data-theme="dark"] .callout{background:#1e2636!important;border-color:var(--rule)!important;color:var(--ink-soft)!important;}
