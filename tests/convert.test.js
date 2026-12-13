@@ -20,6 +20,10 @@ has('CVLT LDFR T', run('cvlt','c1,8,10,11,12,13,12,40,F,16'), 'LDFR T');
 has('ARMSS 4.0x40=7.03', run('armss','p 4.0 40'), '7.03');
 has('MSSS 4.0x10 (upd 6.26, orig 5.267)', run('msss','p 4.0 10'), '6.26','5.267');
 has('tab-separated', run('gad7','g1\t1\t2\t1\t0\t2\t1\t1'), '8 / 21');
+// ported from the retired batch.test.js (its batchScore() no longer exists; the converter replaced it)
+has('FSS mean of nine 4s = 4.00', run('fss','001 4 4 4 4 4 4 4 4 4'), '4.00','001');
+has('PHQ-9 mild and minimal bands, two patients', run('phq9','001 1 1 1 1 1 1 1 1 1\n002 0 0 0 0 0 0 0 0 0'), '9 / 27','Mild','0 / 27','Minimal','2 patient(s)');
+has('PROMIS-29 all 3s: raw sum 12 per domain, no T-score', run('promis29','001 '+Array(28).fill('3').join(' ')), '>12<');
 has('wrong length flagged', run('phq9','bad 1 2 3'), 'expected 9 values');
 
 module.exports={results};
