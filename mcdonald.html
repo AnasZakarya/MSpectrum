@@ -1185,13 +1185,14 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
 
             <!-- Vascular Risk checklist -->
             <div class="fld" id="vasc-risks-container" style="background:var(--paper-tint); border:1px solid var(--rule); border-radius:var(--radius-sm); padding:10px 12px; margin-top:14px;">
-              <div class="subhead" style="margin:0 0 2px;">Vascular Risk Factors <span class="help-icon" data-tooltip="Hypertension, diabetes, smoking, or hyperlipidaemia. These cause white-matter lesions that can mimic MS.">?</span></div>
-              <div class="hint" style="margin-bottom:8px;"><b>Why we ask:</b> these cause white-matter lesions that can look like MS. <b>Effect:</b> in patients aged &ge; 50, the tool advises confirming MS with a highly specific marker (spinal cord lesion, positive CSF, or select-6 CVS) rather than brain lesions alone.</div>
+              <div class="subhead" style="margin:0 0 2px;">Vascular Risk Factors <span class="help-icon" data-tooltip="Hypertension, diabetes, smoking, hyperlipidaemia, or known macrovascular disease. These cause white-matter lesions that can mimic MS.">?</span></div>
+              <div class="hint" style="margin-bottom:8px;"><b>Why we ask:</b> these cause white-matter lesions that can look like MS. <b>Effect:</b> at age &ge; 50, or with any of these risk factors at any age, the tool advises confirming MS with at least one of: a spinal cord lesion, positive CSF, or select-6 CVS (2024 criteria, Panel 6).</div>
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 2px;">
                 <label class="check-item"><input type="checkbox" id="vasc_hypertension"> Hypertension</label>
                 <label class="check-item"><input type="checkbox" id="vasc_diabetes"> Diabetes</label>
                 <label class="check-item"><input type="checkbox" id="vasc_smoking"> Active Smoking</label>
                 <label class="check-item"><input type="checkbox" id="vasc_hyperlipidemia"> Hyperlipidemia</label>
+                <label class="check-item"><input type="checkbox" id="vasc_macro"> Known macrovascular disease</label>
               </div>
             </div>
 
@@ -1268,7 +1269,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
               </div>
               <div class="fld">
                 <label for="clinical_lesions">CNS sites with objective evidence on examination <span class="help-icon" data-tooltip="How many separate CNS sites show objective signs the examiner can confirm (e.g. an abnormal reflex, a visual-field defect, weakness, or a sensory level) - not symptoms the patient only reports.">?</span></label>
-                <div class="hint">How many separate CNS sites are backed by objective signs on the neurological exam (not symptoms alone)?</div>
+                <div class="hint">How many separate CNS sites are backed by objective signs on the neurological exam (not symptoms alone)? Recorded for context: regions are counted from MRI, OCT or VEP in Step 4.</div>
                 <select id="clinical_lesions">
                   <option value="">-- Select number of sites --</option>
                   <option value="2">&ge; 2 sites (multifocal exam signs)</option>
@@ -1308,12 +1309,9 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
               </div>
             </div>
 
-            <!-- Clinical Shortcut Callout -->
+            <!-- Two-attack note: attacks give DIT only; regions still come from MRI / OCT / VEP -->
             <div id="clinical-shortcut-callout" style="display: none; background: var(--good-bg); border: 1px solid #c3e6cb; border-radius: var(--radius-sm); padding: 12px 14px; margin-top: 14px; font-size: 13px; color: var(--good); line-height: 1.5;">
-              <strong>💡 Clinical Confirmation:</strong> This patient meets the clinical criteria for confirmed MS (&ge; 2 attacks and &ge; 2 lesions). You can click the <strong>Quick Calculate</strong> button below to skip the remaining steps, or click <strong>Next Step</strong> to enter MRI/biomarker details.
-              <div style="margin-top: 8px;">
-                <button type="button" class="gbtn" id="btn-quick-calculate" style="background: var(--good); color:#ffffff; border-color: var(--good); padding: 6px 12px; font-size: 12px; cursor: pointer;">Quick Calculate ✔</button>
-              </div>
+              Two or more attacks satisfy dissemination in time. Continue to enter MRI findings; the 2024 criteria need lesions in the typical regions.
             </div>
           </div>
 
@@ -1362,6 +1360,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
                   <label class="check-item" style="display:block; margin-bottom: 4px;"><input type="checkbox" id="on_oct"> OCT: GCIPL diff &ge; 4 &mu;m OR pRNFL diff &ge; 6 &mu;m</label>
                   <label class="check-item" style="display:block;"><input type="checkbox" id="on_vep"> VEP: delayed latency or interocular delay &ge; 2.5 SD</label>
                   <div class="range-warn" id="on-evidence-warn" style="display:none; margin-top:4px;">Tick at least one positive test; otherwise the optic nerve is not counted as a region.</div>
+                  <div class="range-warn" id="on-ped-warn" style="display:none; margin-top:4px;">Under 18, OCT or VEP alone is not counted: an optic nerve MRI lesion is needed for the optic nerve to count as a region.</div>
                 </div>
               </div>
             </div>
@@ -1386,7 +1385,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
                 <label for="dit_simul">Enhancing and non-enhancing lesions together on the same scan (a single enhancing lesion alone does not satisfy DIT)</label>
               </div>
 
-              <div class="x-checkbox-row">
+              <div class="x-checkbox-row" id="dit-historical-row">
                 <input type="checkbox" id="dit_historical">
                 <label for="dit_historical">A documented earlier clinical relapse involving a different CNS site</label>
               </div>
@@ -1432,7 +1431,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
               <div id="cvs-row" style="display: none;">
                 <div class="x-checkbox-row">
                   <input type="checkbox" id="bio_cvs">
-                  <label for="bio_cvs">Central vein sign (CVS) positive (<b>select-6</b>: &ge; 6 CVS+ lesions, or a majority if &lt; 10 total) <span class="help-icon" data-tooltip="Select-6 rule: positive when &ge; 6 white-matter lesions show a central vein; if fewer than 10 lesions total, CVS+ must be the majority. Use the helper below.">?</span></label>
+                  <label for="bio_cvs"><span id="cvs-label-adult">Central vein sign (CVS) positive (<b>select-6</b>: &ge; 6 CVS+ lesions, or a majority if &lt; 10 total)</span><span id="cvs-label-ped" style="display:none;">Central vein sign (CVS) positive (<b>under 18</b>: more than half of the T2 lesions show a central vein; select-6 is not validated in children)</span> <span class="help-icon" data-tooltip="Select-6 rule: positive when &ge; 6 white-matter lesions show a central vein; if fewer than 10 lesions total, CVS+ must be the majority. Use the helper below.">?</span></label>
                 </div>
                 <div style="margin-top: 6px; margin-bottom: 12px; padding-left: 12px;">
                   <button type="button" class="gbtn" id="open-cvs-modal-btn">🧮 CVS Helper Calculator</button>
@@ -1683,7 +1682,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
     // Inputs triggers
     const inputIds = [
       'age', 'course', 'attacks', 'clinical_lesions', 'prog_months',
-      'vasc_hypertension', 'vasc_diabetes', 'vasc_smoking', 'vasc_hyperlipidemia',
+      'vasc_hypertension', 'vasc_diabetes', 'vasc_smoking', 'vasc_hyperlipidemia', 'vasc_macro',
       'flag_letm', 'flag_bilateral_on', 'flag_disc_edema', 'flag_area_postrema', 'flag_encephalopathy', 'flag_atypical_csf',
       'avail_mri', 'avail_csf', 'avail_visual', 'avail_susc',
       'adem_check', 'adem_satisfied',
@@ -1818,6 +1817,9 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
       const ageV = parseFloat(document.getElementById('age').value);
       const isPed = !isNaN(ageV) && ageV < 18;
       document.getElementById('pediatric-adem-container').style.display = isPed ? 'block' : 'none';
+      // Under 18 the CVS box describes the paediatric rule (2024 Panel 5, p 857), not select-6.
+      document.getElementById('cvs-label-adult').style.display = isPed ? 'none' : '';
+      document.getElementById('cvs-label-ped').style.display = isPed ? '' : 'none';
       if (!isPed) {
         document.getElementById('adem_check').checked = false;
         document.getElementById('adem_satisfied').checked = false;
@@ -1825,27 +1827,18 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
       }
     }
 
-    // Clinical confirmation shortcut display
+    // Two-attack note: shown when >= 2 attacks are entered (DIT met clinically; DIS still needs lesions)
     function checkClinicalShortcut() {
       const course = document.getElementById('course').value;
       const attacks = document.getElementById('attacks').value;
-      const lesions = document.getElementById('clinical_lesions').value;
       const callout = document.getElementById('clinical-shortcut-callout');
 
-      if (course === 'relapsing' && attacks === '2' && lesions === '2') {
+      if (course === 'relapsing' && attacks === '2') {
         callout.style.display = 'block';
       } else {
         callout.style.display = 'none';
       }
     }
-
-    // Quick Calculate click
-    document.getElementById('btn-quick-calculate').addEventListener('click', () => {
-      calculateDiagnosis();
-      document.getElementById('wizard-panel').style.display = 'none';
-      document.getElementById('result-screen').style.display = 'block';
-      document.getElementById('references-sec').style.display = 'block';
-    });
 
     // Step navigation actions
     document.getElementById('btn-prev').addEventListener('click', () => {
@@ -1970,13 +1963,16 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
     function updateVascularNote() {
       const ageVal = parseFloat(document.getElementById('age').value);
       const isOlder = !isNaN(ageVal) && ageVal >= 50;
-      const hasVasc = ['vasc_hypertension','vasc_diabetes','vasc_smoking','vasc_hyperlipidemia']
+      const hasVasc = ['vasc_hypertension','vasc_diabetes','vasc_smoking','vasc_hyperlipidemia','vasc_macro']
         .some(id => document.getElementById(id).checked);
       const el = document.getElementById('step1-vascular-note');
       if (!el) return;
-      // This caution is specific to the older-onset population (age >= 50), where
-      // small-vessel disease and migraine most often mimic MS. It is age-gated.
-      el.style.display = isOlder ? 'block' : 'none';
+      // Panel 6 applies at age >= 50 OR with vascular risk factors at any age, as the engine does.
+      el.style.display = (isOlder || hasVasc) ? 'block' : 'none';
+      if (!isOlder && hasVasc) {
+        el.innerHTML = '<b>Vascular risk factors present.</b> At any age these can cause white-matter lesions that are taken for MS. ' +
+          'The 2024 criteria recommend confirming with at least one highly specific marker (a spinal cord lesion, positive CSF (OCB/k-FLC), or select-6 CVS) rather than brain T2 lesions alone.';
+      }
       if (isOlder) {
         el.innerHTML = '<b>Older-onset presentation (age &ge; 50).</b> At this age, white-matter lesions from small-vessel disease or migraine are common and can be taken for MS. ' +
           (hasVasc ? 'Vascular risk factors are also present, adding to this concern. ' : '') +
@@ -1996,6 +1992,10 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
                       document.getElementById('on_vep').checked;
       const el = document.getElementById('on-evidence-warn');
       if (el) el.style.display = (onChecked && !anyTest) ? 'block' : 'none';
+      const ageV = parseFloat(document.getElementById('age').value);
+      const ped = document.getElementById('on-ped-warn');
+      if (ped) ped.style.display = (onChecked && !isNaN(ageV) && ageV < 18 && !document.getElementById('on_mri').checked &&
+        (document.getElementById('on_oct').checked || document.getElementById('on_vep').checked)) ? 'block' : 'none';
     }
 
     // Dynamic sub-options reveals
@@ -2013,6 +2013,9 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
       document.getElementById('clinical-shortcut-callout').style.display = 'none';
 
       // Clean up course-dependent subgroups so no stale state leaks into the engine
+      // An earlier relapse is not offered in the RIS pathway (RIS has no attacks by definition).
+      document.getElementById('dit-historical-row').style.display = (course === 'ris') ? 'none' : '';
+      if (course === 'ris') document.getElementById('dit_historical').checked = false;
       document.getElementById('dis_sc_2plus').checked = false;
       document.getElementById('sc-prog-subgroup').style.display = 'none';
     });
@@ -2079,7 +2082,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
       let isPositive = false;
       if (isPed) {
         isPositive = (pos / total) > 0.5;
-        resBox.innerText = `Pediatric rule (>50%): ${(pos/total*100).toFixed(1)}% positive -> ${isPositive ? 'POSITIVE' : 'NEGATIVE'}`;
+        resBox.innerText = `Pediatric rule (more than 50% of lesions, 2024 Panel 5): ${(pos/total*100).toFixed(1)}% positive -> ${isPositive ? 'POSITIVE' : 'NEGATIVE'}`;
       } else {
         isPositive = (pos >= 6) || (total < 10 && pos > (total - pos));
         resBox.innerText = `Adult Select 6 rule: ${pos} of ${total} positive -> ${isPositive ? 'POSITIVE' : 'NEGATIVE'}`;
@@ -2124,6 +2127,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
       document.getElementById('sc-prog-subgroup').style.display = 'none';
       document.getElementById('optic-nerve-tests-subgroup').style.display = 'none';
       document.getElementById('clinical-shortcut-callout').style.display = 'none';
+      document.getElementById('dit-historical-row').style.display = '';
 
       activeSteps = getActiveSteps();
       updateStepVisibilities();
@@ -2211,7 +2215,8 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
       const hasVascularRisks = document.getElementById('vasc_hypertension').checked || 
                                document.getElementById('vasc_diabetes').checked || 
                                document.getElementById('vasc_smoking').checked || 
-                               document.getElementById('vasc_hyperlipidemia').checked;
+                               document.getElementById('vasc_hyperlipidemia').checked ||
+                               document.getElementById('vasc_macro').checked;
 
       // Atypical Red Flags list
       const flags = [
@@ -2252,7 +2257,10 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
       let on_mri = onChecked && hasMri && document.getElementById('on_mri').checked;
       let on_oct = onChecked && hasVisual && document.getElementById('on_oct').checked;
       let on_vep = onChecked && hasVisual && document.getElementById('on_vep').checked;
-      let on = onChecked && (on_mri || on_oct || on_vep);
+      // Under 18, OCT and VEP are not validated as the only evidence of optic nerve involvement
+      // (Saidha 2025 p 889; Montalban 2025 p 852), so an optic nerve MRI lesion is required.
+      const onPedNotCounted = isPediatric && onChecked && !on_mri && (on_oct || on_vep);
+      let on = onChecked && (on_mri || (!isPediatric && (on_oct || on_vep)));
 
       let disCount = 0;
       let disLocationsList = [];
@@ -2273,10 +2281,22 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
       // (a second attack at a different time is dissemination in time by definition).
       const newT2 = hasMri && document.getElementById('dit_new_t2').checked;
       const gdPlus = hasMri && document.getElementById('dit_gd_plus').checked;
-      const historical = hasMri && document.getElementById('dit_historical').checked;
+      // An earlier clinical relapse is DIT in the relapsing and progressive arms (Figure 3 footnote).
+      // It is never DIT in the RIS arm: RIS is defined by the absence of attacks, and there DIT is
+      // a new T2 or gadolinium-enhancing lesion only.
+      const historicalTicked = hasMri && document.getElementById('dit_historical').checked;
+      const historical = historicalTicked && course !== 'ris';
       const simulEnh = hasMri && document.getElementById('dit_simul').checked;
       const clinicalDit = (course === 'relapsing') && attacks >= 2;
       const isDitMet = newT2 || gdPlus || historical || simulEnh || clinicalDit;
+      // Name only the DIT evidence that was actually entered (used in the basis lines).
+      const ditText = [
+        newT2 && "new T2 lesion on follow-up MRI",
+        gdPlus && "new gadolinium-enhancing lesion on follow-up MRI",
+        simulEnh && "simultaneous enhancing and non-enhancing lesions",
+        historical && "documented earlier clinical attack",
+        clinicalDit && "&ge; 2 clinical attacks"
+      ].filter(Boolean).join(", ");
 
       // Fluid biomarkers (LP must be available)
       const csfOcb = hasCsf && document.getElementById('bio_ocb').checked;
@@ -2300,6 +2320,19 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
       const needsSpecific = isOlderOnset || hasVascularRisks;
       const specificWho = isOlderOnset ? (hasVascularRisks ? "age ≥ 50 with vascular risk factors" : "age ≥ 50") : "vascular risk factors";
 
+      // Paediatric MOG-IgG advice (2024 Panel 5): strongly recommended under 12 with incident CNS
+      // demyelination, whatever the result category; at 12 to 17 only for presentations not typical of MS.
+      const addPaediatricMog = () => {
+        if (!isPediatric) return;
+        if (ageVal < 12) {
+          nextSteps.unshift(course === 'ris'
+            ? "Pediatric Guideline: MOG-IgG cell-based assay testing is strongly recommended in children &lt; 12 years with incident CNS demyelination or MS-like MRI findings."
+            : "Pediatric Guideline: MOG-IgG cell-based assay testing is strongly recommended in all children &lt; 12 years with incident demyelination.");
+        } else {
+          nextSteps.push("Pediatric Guideline: MOG-IgG cell-based assay testing is recommended in adolescents &ge; 12 years with symptoms not typical of MS.");
+        }
+      };
+
       // 1. Pediatric ADEM Presentation Caveat
       if (isPediatric && document.getElementById('adem_check').checked) {
         const ademSatisfied = document.getElementById('adem_satisfied').checked;
@@ -2315,6 +2348,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
           nextSteps.push("Perform follow-up brain and spine MRI &gt; 90 days from onset to check for new T2 lesions.");
           nextSteps.push("Monitor clinically for any secondary non-encephalopathic relapse.");
           
+          addPaediatricMog();
           updateUI(status, basis, alertMsg, alertType, nextSteps, disLocationsList, ageVal, course, needsSpecific, attacks, csfPositive, isDitMet, cvs, prl, complete);
           return;
         }
@@ -2327,17 +2361,22 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
           basis.push("Radiologically Isolated Syndrome is defined by incidental MRI findings. Brain (&plusmn; spinal cord) MRI must be selected in Step 2 and lesion locations entered before RIS can be assessed.");
           nextSteps.push("Select 'Brain & Spine MRI' in Step 2 and record the affected regions.");
           complete = "Brain (&plusmn; spinal cord) MRI with the lesion locations entered.";
+          addPaediatricMog();
           updateUI(status, basis, alertMsg, alertType, nextSteps, disLocationsList, ageVal, course, needsSpecific, attacks, csfPositive, isDitMet, cvs, prl, complete);
           return;
         }
         const hasDis = disCount >= 2;
         const hasAdd = isDitMet || csfPositive || cvs;
+        if (historicalTicked) {
+          basis.push("A documented earlier clinical relapse was entered. It is not counted as dissemination in time here: RIS is defined by the absence of clinical attacks.");
+          nextSteps.push("A documented relapse means this is not RIS; re-run as relapsing-onset.");
+        }
 
         if (hasDis && hasAdd) {
           status = "2024 McDonald criteria met (RIS-onset)";
           basis.push("Radiologically Isolated Syndrome (RIS - incidental findings only).");
           basis.push(`Dissemination in Space (DIS) met with ${disCount} zones affected (${disLocationsList.join(', ')}).`);
-          if (isDitMet) basis.push("Dissemination in Time (DIT) verified on MRI.");
+          if (isDitMet) basis.push(`Dissemination in Time (DIT) verified on MRI (${ditText}).`);
           if (csfPositive) basis.push(`CSF fluid positivity verified (${csfOcb ? 'OCB' : ''}${csfOcb && csfKflc ? ' / ' : ''}${csfKflc ? 'k-FLC Index' : ''}).`);
           if (cvs) basis.push("Central Vein Sign (CVS) positive.");
         } else if (hasDis) {
@@ -2365,6 +2404,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
           alertMsg = "Brain and spinal cord MRI are needed to apply the 2024 criteria to a progressive course.";
           alertType = "warn";
           nextSteps.push("Obtain brain and spinal cord MRI.");
+          addPaediatricMog();
           updateUI(status, basis, alertMsg, alertType, nextSteps, disLocationsList, ageVal, course, needsSpecific, attacks, csfPositive, isDitMet, cvs, prl, complete);
           return;
         }
@@ -2377,6 +2417,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
           nextSteps.push("Monitor progression and re-evaluate once 12 months are complete.");
           complete = `At least 12 months of steady progression (${progMonths} so far), then DIS (2 of 5 regions or &ge; 2 spinal cord lesions) plus one of: positive CSF, select-6 CVS, DIT, or lesions in &ge; 4 regions.`;
           
+          addPaediatricMog();
           updateUI(status, basis, alertMsg, alertType, nextSteps, disLocationsList, ageVal, course, needsSpecific, attacks, csfPositive, isDitMet, cvs, prl, complete);
           return;
         }
@@ -2397,17 +2438,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
           if (hasKnockout) basis.push(`Widespread distribution: typical lesions in ${disCount} of 5 regions (sufficient without further markers).`);
           if (csfPositive) basis.push(`CSF positivity demonstrated (${csfOcb ? 'OCB' : ''}${csfOcb && csfKflc ? ' / ' : ''}${csfKflc ? 'k-FLC Index' : ''}).`);
           if (cvs) basis.push("Central Vein Sign (select 6) positive.");
-          if (isDitMet) basis.push("Dissemination in Time demonstrated (new T2 or Gd+ lesion).");
-
-          // Older-onset / vascular-risk safety guard (Panel 6): PRL is NOT accepted here.
-          if (needsSpecific) {
-            const hasSpecificConfirm = sc || csfPositive || cvs;
-            if (!hasSpecificConfirm) {
-              alertMsg = `CAUTION (${specificWho}): confirm with at least one highly specific marker (spinal cord lesion, positive CSF, or select-6 CVS) to exclude small-vessel mimics.`;
-              alertType = "danger";
-              nextSteps.push("Obtain spinal cord MRI, lumbar puncture (OCB/k-FLC), or susceptibility MRI (CVS).");
-            }
-          }
+          if (isDitMet) basis.push(`Dissemination in Time demonstrated (${ditText}).`);
         }
         else if (disCount === 1 && !disMetProg) {
           // Single-region progressive presentation - dual-biomarker combinations (branch B).
@@ -2423,12 +2454,6 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
             if (combCsfPrl) basis.push("Met via CSF positivity + &ge; 1 PRL.");
             if (combDitCvs) basis.push("Met via DIT + select-6 CVS.");
             if (combDitPrl) basis.push("Met via DIT + &ge; 1 PRL.");
-            // Older-onset / vascular-risk safety guard (Panel 6), as in the multi-region branch above.
-            if (needsSpecific && !(sc || csfPositive || cvs)) {
-              alertMsg = `CAUTION (${specificWho}): confirm with at least one highly specific marker (spinal cord lesion, positive CSF, or select-6 CVS) to exclude small-vessel mimics.`;
-              alertType = "danger";
-              nextSteps.push("Obtain spinal cord MRI, lumbar puncture (OCB/k-FLC), or susceptibility MRI (CVS).");
-            }
           } else {
             status = "Possible Multiple Sclerosis";
             basis.push(`Progressive course for ${progMonths} months, but dissemination in space is not yet met (single region).`);
@@ -2456,24 +2481,21 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
 
       // 4. Relapsing Onset Pathway
       else {
-        // DIS in the relapsing arm: typical lesions in >= 2 of the 5 topographies on MRI,
-        // OR objective clinical evidence of lesions at >= 2 separate CNS sites.
+        // DIS in the relapsing arm: typical lesions in >= 2 of the 5 topographies (MRI, or
+        // MRI/OCT/VEP for the optic nerve), per 2024 Panel 3 and Figure 3. Examination signs at
+        // >= 2 sites are recorded as context only; they do not stand in for a region.
         const clinicalDis = clinicalLesions >= 2;
-        const disMet = (disCount >= 2) || clinicalDis;
+        const disMet = (disCount >= 2);
 
-        if (!hasMri && !(attacks >= 2 && clinicalDis)) {
+        if (!hasMri) {
           status = "Incomplete - brain MRI required";
           basis.push("Brain MRI (with spinal cord MRI when indicated) is required to assess dissemination in space and time in a relapsing-onset presentation. It was not marked as available in Step 2.");
-          if (clinicalDis) basis.push("Objective clinical evidence of &ge; 2 lesions is present; the 2024 criteria still require brain MRI before the diagnosis is made.");
+          if (attacks >= 2 && clinicalDis) basis.push("Two or more attacks with objective signs at two or more sites met earlier versions of the criteria on clinical grounds. The 2024 revision asks for paraclinical confirmation (MRI first); a diagnosis without it is for exceptional circumstances and is left to the clinician.");
+          else if (clinicalDis) basis.push("Objective clinical evidence of &ge; 2 lesions is present; the 2024 criteria still require brain MRI before the diagnosis is made.");
           nextSteps.push("Obtain brain MRI (and spinal cord MRI when indicated) and re-enter the lesion locations.");
           if (!hasCsf) nextSteps.push("Consider lumbar puncture for OCB or k-FLC Index.");
           complete = "Brain MRI (with spinal cord MRI when indicated) and the lesion locations entered in Step 4.";
         }
-        else if (attacks >= 2 && clinicalDis) {
-          status = "2024 McDonald criteria met";
-          basis.push("Met clinically: &ge; 2 clinical attacks (relapses) with objective clinical evidence of &ge; 2 lesions (multifocal examination signs). Brain MRI is still recommended to support the diagnosis and exclude alternatives.");
-          if (!hasMri) basis.push("No MRI: the 2024 criteria (Panel 1) accept a diagnosis without MRI only in exceptional circumstances.");
-        } 
         else if (disMet) {
           const hasDit = isDitMet;
           const hasCsfPos = csfPositive;
@@ -2482,34 +2504,19 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
 
           if (hasDit || hasCsfPos || hasCvsPos || hasManySites) {
             status = "2024 McDonald criteria met";
-            if (disCount >= 2) basis.push(`Dissemination in Space (DIS) met with ${disCount} locations affected (${disLocationsList.join(', ')}).`);
-            else basis.push(`Dissemination in Space (DIS) met by objective clinical evidence of &ge; 2 lesions on examination${disCount ? ' (MRI: ' + disLocationsList.join(', ') + ')' : ''}.`);
-            if (hasDit) basis.push("Dissemination in Time (DIT) met (new T2 or new enhancing lesion on follow-up, simultaneous enhancing and non-enhancing lesions, or &ge; 2 clinical attacks).");
+            basis.push(`Dissemination in Space (DIS) met with ${disCount} locations affected (${disLocationsList.join(', ')}).`);
+            if (hasDit) basis.push(`Dissemination in Time (DIT) met (${ditText}).`);
             if (hasCsfPos) basis.push(`CSF fluid positivity demonstrated (${csfOcb ? 'OCBs' : ''}${csfOcb && csfKflc ? ' / ' : ''}${csfKflc ? 'k-FLC Index' : ''}).`);
             if (hasCvsPos) basis.push("Central Vein Sign (CVS) positive.");
             if (hasManySites) basis.push(`Widespread lesion distribution: typical lesions present in ${disCount} zones (satisfies 2024 revisions without DIT).`);
-            
-            // Older-onset / Vascular risk safety confirm rule
-            if (needsSpecific) {
-              const hasSpecificConfirm = sc || csfPositive || cvs;
-              if (!hasSpecificConfirm) {
-                alertMsg = `CAUTION (${specificWho}): the criteria were met on brain MRI lesions alone. In this group the 2024 criteria strongly recommend confirming with at least one highly specific marker (a spinal cord lesion, positive CSF, or select-6 CVS) to exclude small-vessel mimics.`;
-                alertType = "danger";
-                nextSteps.push("Schedule spinal cord MRI to search for specific spinal lesions.");
-                nextSteps.push("Perform lumbar puncture for fluid OCB/k-FLC Index.");
-                nextSteps.push("Perform susceptibility brain MRI for CVS Select 6 rule.");
-              }
-            }
           } else {
             status = "Possible Multiple Sclerosis";
-            basis.push(disCount >= 2
-              ? `DIS met with ${disCount} locations (${disLocationsList.join(', ')}), but additional supportive criteria are lacking (requires DIT, CSF+, CVS+, or &ge; 4 zones).`
-              : `DIS met by objective clinical evidence of &ge; 2 lesions, but additional supportive criteria are lacking (requires DIT, CSF+, or CVS+).`);
+            basis.push(`DIS met with ${disCount} locations (${disLocationsList.join(', ')}), but additional supportive criteria are lacking (requires DIT, CSF+, CVS+, or &ge; 4 zones).`);
             
             if (!hasCsf) nextSteps.push("Lumbar puncture for CSF OCBs or k-FLC Index is recommended.");
             if (!hasCvs) nextSteps.push("SWI brain MRI for Central Vein Sign (CVS) is recommended.");
             nextSteps.push("Schedule follow-up brain/spinal cord MRI to evaluate for DIT (new T2 or Gd+ lesions).");
-            complete = "Any one of: DIT (new T2 or enhancing lesion on follow-up MRI, simultaneous enhancing and non-enhancing lesions, or a second clinical attack), positive CSF (OCB or kappa-FLC index), or select-6 CVS" + (disCount >= 2 ? ", or typical lesions in &ge; 4 of the 5 topographies." : ".");
+            complete = "Any one of: DIT (new T2 or enhancing lesion on follow-up MRI, simultaneous enhancing and non-enhancing lesions, or a second clinical attack), positive CSF (OCB or kappa-FLC index), or select-6 CVS, or typical lesions in &ge; 4 of the 5 topographies.";
           }
         } 
         else if (disCount === 1) {
@@ -2531,15 +2538,6 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
             if (combCsfPrl) basis.push("Met via dual biomarkers: CSF positive AND PRL positive.");
             if (combDitCvs) basis.push("Met via dual biomarkers: DIT positive AND select-6 CVS positive.");
             if (combDitPrl) basis.push("Met via dual biomarkers: DIT positive AND PRL positive.");
-            
-            if (needsSpecific) {
-              const hasSpecificConfirm = sc || csfPositive || cvs;
-              if (!hasSpecificConfirm) {
-                alertMsg = `CAUTION (${specificWho}): a spinal cord lesion, positive CSF, or select-6 CVS is preferred here; confirmation using DIT + PRL is less specific in this group.`;
-                alertType = "danger";
-                nextSteps.push("Lumbar puncture (CSF index) or susceptibility MRI (CVS) is recommended.");
-              }
-            }
           } else {
             status = "Possible Multiple Sclerosis (Single Location)";
             basis.push(`Typical lesions present in only 1 CNS location (${disLocationsList.join(', ')}).`);
@@ -2552,7 +2550,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
             
             nextSteps.push(`To confirm MS in a single region, a TIME marker (positive CSF or DIT) PLUS a specificity marker (select-6 CVS or &ge; 1 PRL) is required. Consider: ${missingBiomarkers.join(' and ')}.`);
             nextSteps.push("Note: select-6 CVS + PRL without CSF or DIT is NOT sufficient under the 2024 criteria.");
-            nextSteps.push("Positive VEP/OCT would add the optic nerve as a second region, satisfying DIS.");
+            nextSteps.push(isPediatric ? "An optic nerve MRI lesion would add the optic nerve as a second region, satisfying DIS (under 18, OCT or VEP alone is not counted)." : "Positive VEP/OCT would add the optic nerve as a second region, satisfying DIS.");
             complete = "Either a time marker (positive CSF or DIT) paired with a specificity marker (select-6 CVS or &ge; 1 PRL); or a second topography (for example optic nerve with objective evidence, or spinal cord) plus one of DIT, positive CSF or select-6 CVS.";
           }
         } 
@@ -2561,8 +2559,40 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
           basis.push("No typical demyelinating lesions entered for the 5 CNS topographies, so dissemination in space is not met. A clinical attack with a normal or non-specific MRI remains a clinically isolated syndrome.");
           nextSteps.push("Review the MRI for typical lesions (periventricular, juxtacortical/cortical, infratentorial, spinal cord, optic nerve) and repeat imaging if the clinical suspicion persists.");
           nextSteps.push("Investigate alternative neurological diagnoses (e.g. structural, vascular, inflammatory, functional).");
-          complete = "Typical lesions in &ge; 2 of the 5 topographies (or objective clinical evidence of &ge; 2 lesions) plus one of DIT, positive CSF or select-6 CVS; or a single typical lesion with a time marker (CSF or DIT) paired with select-6 CVS or &ge; 1 PRL.";
+          complete = "Typical lesions in &ge; 2 of the 5 topographies plus one of DIT, positive CSF or select-6 CVS; or a single typical lesion with a time marker (CSF or DIT) paired with select-6 CVS or &ge; 1 PRL.";
         }
+      }
+
+      // Panel 6 safety rule, applied in ONE place to every pathway (relapsing, progressive, RIS):
+      // at age >= 50 or with vascular risk factors, a 'criteria met' result that has no spinal cord
+      // lesion, no positive CSF and no select-6 CVS carries a caution. PRL is not accepted here
+      // (no consensus, 2024 p 859). The paper applies this to RIS as well (p 859).
+      if (status.includes("criteria met") && needsSpecific && !(sc || csfPositive || cvs)) {
+        alertType = "danger";
+        if (course === 'relapsing' && disCount >= 2) {
+          alertMsg = `CAUTION (${specificWho}): the criteria were met without a spinal cord lesion, positive CSF or select-6 CVS. In this group the 2024 criteria strongly recommend confirming with at least one highly specific marker (a spinal cord lesion, positive CSF, or select-6 CVS) to exclude small-vessel mimics.`;
+          nextSteps.push("Schedule spinal cord MRI to search for specific spinal lesions.");
+          nextSteps.push("Perform lumbar puncture for fluid OCB/k-FLC Index.");
+          nextSteps.push("Perform susceptibility brain MRI for CVS Select 6 rule.");
+        } else if (course === 'relapsing') {
+          alertMsg = `CAUTION (${specificWho}): a spinal cord lesion, positive CSF, or select-6 CVS is preferred here; confirmation using DIT + PRL is less specific in this group.`;
+          nextSteps.push("Lumbar puncture (CSF index) or susceptibility MRI (CVS) is recommended.");
+        } else {
+          alertMsg = `CAUTION (${specificWho}): confirm with at least one highly specific marker (spinal cord lesion, positive CSF, or select-6 CVS) to exclude small-vessel mimics.`;
+          nextSteps.push("Obtain spinal cord MRI, lumbar puncture (OCB/k-FLC), or susceptibility MRI (CVS).");
+        }
+      }
+
+      if (isPediatric && cvs) {
+        basis.push("Under 18, the central vein sign is counted only when more than half of the T2 lesions show a central vein (2024 criteria, Panel 5); select-6 is not validated in children.");
+      }
+      if (onPedNotCounted) {
+        basis.push("Optic nerve not counted: under 18, OCT or VEP alone is not recommended as the only evidence of optic nerve involvement (Saidha 2025). An optic nerve MRI lesion is needed.");
+      }
+
+      // Examination signs are context, not a DIS region (2024 Panel 3). Say so when they were entered.
+      if (course === 'relapsing' && hasMri && clinicalLesions >= 2) {
+        basis.push("Examination signs at &ge; 2 CNS sites were recorded. The 2024 criteria count typical lesions in the five regions (on MRI, or on OCT or VEP for the optic nerve), so examination signs alone do not add a region.");
       }
 
       // 5. Atypical Red Flags warning (shown in every category, not only when the criteria are met)
@@ -2574,13 +2604,9 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
       }
 
       // 6. Pediatric MOGAD testing guidelines
-      if (isPediatric && status.includes("criteria met")) {
-        if (ageVal < 12) {
-          nextSteps.push("Pediatric Guideline: MOG-IgG cell-based assay testing is strongly recommended in all children < 12 years with incident demyelination.");
-        } else {
-          nextSteps.push("Pediatric Guideline: MOG-IgG cell-based assay testing is recommended in adolescents &ge; 12 years with symptoms not typical of MS.");
-        }
-      }
+      // (2024 Panel 5, p 858). Shown in every category: MOG-IgG testing is part of excluding a
+      // better explanation and matters most before the criteria are met.
+      addPaediatricMog();
 
       // Core principle: "no better explanation" is part of the criteria, not an afterthought.
       // Until it is confirmed the category stays provisional.

@@ -197,7 +197,7 @@ ok('Strober 2022 reliable change values', JSON.stringify(A.SDMT_RCI) === JSON.st
   ok('CVLT-II FC: cut-off attributed to Schwartz 2016 and Erdodi 2018, not the manual', /Schwartz ES et al\./.test(html) && /Erdodi LA et al\./.test(html) && !/CVLT-II Manual validity cut-off/.test(html) && !/or &le;13/.test(html));
   ok('BICAMS: impairment definition attributed to Parmenter 2010', /Parmenter 2010 definition: more than 1\.5 SD below the control mean/.test(html));
   ok('McDonald: k-FLC tooltip gives the 6.1 consensus cut-off only', /consensus cut-off 6\.1; Hegen H et al\. 2023/.test(mcd) && !/5\.8&ndash;6\.1/.test(mcd));
-  ok('McDonald: clinical-only path without MRI says exceptional circumstances (Panel 1)', /if \(!hasMri\) basis\.push\("No MRI: the 2024 criteria \(Panel 1\) accept a diagnosis without MRI only in exceptional circumstances\."\)/.test(mcd));
+  ok('McDonald: 2 attacks + 2 exam sites without MRI is not met; diagnosis without MRI is for exceptional circumstances (Panel 1)', /The 2024 revision asks for paraclinical confirmation \(MRI first\); a diagnosis without it is for exceptional circumstances/.test(mcd) && !/Met clinically:/.test(mcd));
   // Baldassari 2018 Appendix 1: pace 100 / 50 / 30 m/min; nystagmus 2 = "at 30 degrees but not primary gaze"
   ok('sEDSS: walking pace 100/50/30 m/min (Baldassari 2018 Appendix 1)', /<option value="100">Brisk pace \(100 m\/min\)<\/option><option value="50" selected>Leisurely pace \(50 m\/min\)<\/option><option value="30">/.test(idx));
   ok('sEDSS: nystagmus grade 2 wording follows Appendix 1 (no "sustained")', /"Nystagmus at 30° gaze, none in primary gaze"/.test(idx) && !/Sustained nystagmus on 30/.test(idx));
