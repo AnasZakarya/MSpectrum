@@ -3202,9 +3202,6 @@ html[data-theme="dark"] .sc-align-title{color:#a5d6a7 !important;}
 html[data-theme="dark"] .way-card.checker-card:hover .way-cta{color:#bcd6f0 !important;}
     #theme-toggle { transition: transform .12s ease, box-shadow .12s ease; }
     #theme-toggle:hover { transform: translateY(-1px); }
-    /* ---- Landing: reveal sections/cards as they scroll into view ---- */
-    .reveal-on-scroll { opacity: 0; transform: translateY(26px) scale(.985); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1); will-change: opacity, transform; }
-    .reveal-on-scroll.in { opacity: 1; transform: none; }
     /* Fit the fixed-width EDSS sheet to the screen by SCALING it down (zoom), the same
        idea the desktop two-column view uses. Progressive so it fills each device without overflow.
        The 2-page PDF/print path uses its own @media print rules and is not affected. */
@@ -11739,31 +11736,6 @@ window.scExtractAllZones = async function(){
     document.body.appendChild(b); render();
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",mk); else mk();
-})();
-</script>
-<script>
-/* Landing scroll-reveal: cards fade/slide in as they scroll into view. Degrades safely:
-   if IntersectionObserver is missing the cards just show; under reduced-motion the reveal is
-   instant (the global reduce-motion rule zeroes the transition) so nothing ever stays hidden. */
-(function(){
-  function init(){
-    var els = Array.prototype.slice.call(document.querySelectorAll("#landing .hero, .section-title, .feature-card, .landing-page .way-card, #edss-modes .way-card, #explore .way-card"));
-    if(!els.length) return;
-    if(!("IntersectionObserver" in window)){ els.forEach(function(el){ el.classList.add("in"); }); return; }
-    els.forEach(function(el,i){ el.classList.add("reveal-on-scroll"); el.style.transitionDelay = Math.min((i%3)*70, 210) + "ms"; });
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-    els.forEach(function(el){ io.observe(el); });
-    // Safety: reveal only elements that are actually VISIBLE now (skip cards in hidden
-    // views so they animate when their view opens and the observer fires for them).
-    function sweep(){ els.forEach(function(el){ if(el.classList.contains("in")) return; if(el.offsetParent!==null){ var r=el.getBoundingClientRect(); if(r.top < (window.innerHeight||0) + 60 && r.bottom > -60){ el.classList.add("in"); io.unobserve(el); } } }); }
-    setTimeout(sweep, 1800);
-    // Re-sweep when the app switches views (hash routing / clicks) so hidden cards reveal on show.
-    window.addEventListener("hashchange", function(){ setTimeout(sweep, 60); });
-    document.addEventListener("click", function(){ setTimeout(sweep, 120); }, true);
-  }
-  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
 </script>
 <script>
