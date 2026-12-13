@@ -329,6 +329,7 @@
     /* Reading measure for unboxed prose */
     .hint, .basis-list, .next-steps-list, .result-interp, .refs p { max-width: var(--measure); }
 
+    .step-title, .result-label { scroll-margin-top: 88px; }   /* clear the sticky header when focus moves here */
     .step-title { font-family: var(--serif); font-size: var(--fs-22); font-weight: 600; line-height: 1.2; letter-spacing: -.01em; color: var(--accent-ink); margin: 0 0 12px; }
     .hint { font-size: var(--fs-13); font-weight: 400; line-height: 1.45; color: var(--ink-soft); margin: 2px 0 8px; }
 
@@ -543,14 +544,7 @@
       justify-content: space-between;
       align-items: center;
     }
-    .modal-close {
-      background: none;
-      border: none;
-      color: var(--ink);
-      font-size: var(--fs-22);
-      cursor: pointer;
-      line-height: 1;
-    }
+    .modal-close { width: 40px; height: 40px; margin: -8px -10px -8px 0; background: none; border: none; border-radius: var(--r-ctl); color: var(--ink); font-size: var(--fs-22); line-height: 1; cursor: pointer; }
     .modal-body {
       padding: 18px;
     }
@@ -600,7 +594,7 @@
       position: relative;
       vertical-align: 1px;
     }
-    .help-icon:hover::after {
+    .help-icon:hover::after, .help-icon:focus-visible::after {
       content: attr(data-tooltip);
       position: absolute;
       left: 18px;
@@ -680,7 +674,7 @@
       .clinical-nav .clinical-btn { flex: 1 1 40%; }
       .refs summary { font-size: var(--fs-18); }
       .modal-box { max-width: 100%; }
-      .help-icon:hover::after { width: 180px; left: auto; right: 0; }
+      .help-icon:hover::after, .help-icon:focus-visible::after { width: 180px; left: auto; right: 0; }
     }
 
     @media (max-width: 420px) { .bk-pre { display: none; } .back { text-transform: capitalize; } }
@@ -718,7 +712,7 @@
         </span>
       </a>
       <div class="top-actions">
-        <a class="back" href="index.html">←&nbsp;<span class="bk-pre">MSpectrum </span>home</a>
+        <a class="back" href="index.html"><span aria-hidden="true">←</span><span><span class="bk-pre">MSpectrum </span>home</span></a>
         <button class="back" id="btn-start-top" type="button" style="display:none">Start assessment</button>
         <button class="icon-btn no-print" id="theme-toggle" type="button" aria-label="Switch to dark theme" onclick="toggleTheme()"></button>
       </div>
@@ -1183,10 +1177,10 @@
 
   <!-- CVS Calculator Modal -->
   <div class="modal-overlay" id="cvs-modal">
-    <div class="modal-box">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="cvs-modal-title">
       <div class="modal-hdr">
         <span id="cvs-modal-title">CVS select-6 calculator</span>
-        <button class="modal-close" id="close-cvs-modal">&times;</button>
+        <button class="modal-close" id="close-cvs-modal" type="button" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
         <div class="fld">
@@ -2555,6 +2549,45 @@ function kflcCalc(){ const g=id=>{const v=parseFloat(document.getElementById(id)
   const qlim=3.27*Math.sqrt(qa3*qa3+33)-8.2, IF=qk3>qlim?(1-qlim/qk3)*100:0;
   const pos=idx>=cut;
   out.innerHTML='<b>k-FLC index '+idx.toFixed(2)+'</b> ('+(pos?'at or above':'below')+' the cut-off of '+cut+'). Q<sub>k-FLC</sub> = '+qk3.toFixed(2)+' &times;10<sup>-3</sup>; Q<sub>Alb</sub> = '+qa3.toFixed(2)+' &times;10<sup>-3</sup>; Reiber Q<sub>lim</sub> = '+qlim.toFixed(2)+' &times;10<sup>-3</sup>; intrathecal fraction '+IF.toFixed(0)+'%.'; }
+</script>
+<script>
+/* Keyboard and screen-reader flow. Additive only: it never changes answers, validation or the result.
+   - After Start, Next, Back, Edit and Reset, focus moves to the heading of the view now shown
+     (or to the first field with an error when Next was refused).
+   - The CVS helper behaves as a dialog: focus goes in, Tab stays inside, Escape closes, focus returns.
+   - Help marks can be reached with Tab and show their text on focus. */
+(function(){
+  function $(id){ return document.getElementById(id); }
+  function shown(el){ return !!el && el.offsetParent !== null; }
+  function go(el){ if(!el) return; if(!el.hasAttribute('tabindex')) el.setAttribute('tabindex','-1'); el.focus(); }
+  function currentStep(){ var s=document.querySelectorAll('.wizard-step'); for(var i=0;i<s.length;i++){ if(shown(s[i])) return s[i]; } return null; }
+  function afterMove(before){
+    if(shown($('result-screen'))){ go($('result-heading')); return; }
+    var step=currentStep(); if(!step) return;
+    if(before && before===step){ var bad=step.querySelector('input.oor, select.blank:invalid'); if(bad && shown(bad)){ bad.focus(); return; } }
+    go(step.querySelector('.step-title'));
+  }
+  ['btn-start','btn-next','btn-prev','btn-edit','btn-reset'].forEach(function(id){
+    var b=$(id); if(!b) return; var before=null;
+    b.addEventListener('click',function(){ before=currentStep(); },true);
+    b.addEventListener('click',function(){ afterMove(id==='btn-next'?before:null); });
+  });
+  var modal=$('cvs-modal'), opener=$('open-cvs-modal-btn');
+  if(modal && opener){
+    opener.addEventListener('click',function(){ var f=$('cvs_total_lesions'); if(f && modal.classList.contains('active')) f.focus(); });
+    ['close-cvs-modal','btn-cancel-cvs','btn-apply-cvs'].forEach(function(id){ var b=$(id); if(b) b.addEventListener('click',function(){ if(!modal.classList.contains('active') && shown(opener)) opener.focus(); }); });
+    modal.addEventListener('keydown',function(e){
+      if(e.key==='Escape'){ var c=$('btn-cancel-cvs'); if(c) c.click(); return; }
+      if(e.key!=='Tab') return;
+      var f=[].slice.call(modal.querySelectorAll('button:not([disabled]), input')).filter(shown); if(!f.length) return;
+      if(e.shiftKey && document.activeElement===f[0]){ e.preventDefault(); f[f.length-1].focus(); }
+      else if(!e.shiftKey && document.activeElement===f[f.length-1]){ e.preventDefault(); f[0].focus(); }
+    });
+  }
+  [].forEach.call(document.querySelectorAll('.help-icon[data-tooltip]'),function(h){
+    h.setAttribute('tabindex','0'); h.setAttribute('role','note'); h.setAttribute('aria-label','Help: '+h.getAttribute('data-tooltip'));
+  });
+})();
 </script>
 </body>
 </html>
