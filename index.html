@@ -10217,7 +10217,9 @@ function buildFlatRecord() {
   const inp = { ...FORM_STATE, ...captureState() };
   // v29: score with the same P/T exclusions as the screen (recalc), so the exported EDSS matches.
   const _ptOn = (typeof PT_FLAGS !== "undefined") ? Object.keys(PT_FLAGS).filter(k => PT_FLAGS[k]) : [];
-  const calcIn = Object.assign({}, inp);
+  // The engine must get the same normalised input as the screen (readForm drops blanks and turns
+  // numeric strings into numbers). Raw DOM strings scored an untouched strength field as plegia.
+  const calcIn = readForm();
   _ptOn.forEach(k => { delete calcIn[k]; });
   const r = calculateFullEDSS(calcIn);
   const _sev = v31Severity(inp, r.edss_step), _ch = v31Change(inp, r.edss_step);
@@ -10391,7 +10393,7 @@ function v31Change(inp, edss) {
 function _v31Inputs() {
   const inp = { ...FORM_STATE, ...captureState() };
   const pts = (typeof PT_FLAGS !== "undefined") ? Object.keys(PT_FLAGS).filter(k => PT_FLAGS[k]) : [];
-  const calcIn = Object.assign({}, inp); pts.forEach(k => { delete calcIn[k]; });
+  const calcIn = readForm(); pts.forEach(k => { delete calcIn[k]; });   // same normalised input as recalc()
   return { inp, calcIn, pts };
 }
 

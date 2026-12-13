@@ -72,6 +72,12 @@ ok('blank exam shows a dash in the header readout', /const nv = \(r\.edss_step !
   ok('result panels are watched and replaced by the out-of-range message', /querySelectorAll\('section\.panel \[id\$="_out"\]'\)/.test(sc) && /if\(o\.innerHTML&&_oorIn\(p\)\) o\.innerHTML=_OOR_MSG;/.test(sc));
 }
 
+// Exports must score the same normalised input as the screen. buildFlatRecord() and _v31Inputs() passed raw
+// DOM strings to the engine: with one normal answer entered the screen showed EDSS 0 and the CSV said 5.0.
+ok('CSV / REDCap record scores readForm() input', /function buildFlatRecord\(\) \{[\s\S]{0,900}?const calcIn = readForm\(\);/.test(idx));
+ok('EMR note and extras score readForm() input', /function _v31Inputs\(\) \{[\s\S]{0,400}?const calcIn = readForm\(\);/.test(idx));
+ok('no export path feeds raw captureState() to the engine', !/calcIn = Object\.assign\(\{\}, inp\)/.test(idx));
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));
