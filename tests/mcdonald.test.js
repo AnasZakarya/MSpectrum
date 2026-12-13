@@ -69,6 +69,12 @@ if (load.ok && typeof calculateDiagnosis === 'function') {
   is('M4: RIS + new T2 still met', { ...ris, dis_pv: true, dis_jc: true, dit_new_t2: true }, '2024 McDonald criteria met (RIS-onset)');
   is('M4: relapsing 1 attack + earlier relapse + 2 regions still met', { ...rel, dis_pv: true, dis_jc: true, dit_historical: true }, '2024 McDonald criteria met');
   is('M4: progressive 2 regions + earlier relapse still met', { ...prog, dis_pv: true, dis_jc: true, dit_historical: true }, '2024 McDonald criteria met');
+  // M5 (Saidha 2025 p 889; Montalban 2025 p 852): under 18, OCT or VEP alone does not add the optic nerve.
+  const m5 = is('M5: age 10, PV + optic nerve by OCT only + OCB = single location', { ...rel, age: '10', avail_csf: true, avail_visual: true, dis_pv: true, dis_on: true, on_oct: true, bio_ocb: true }, 'Possible Multiple Sclerosis (Single Location)');
+  results.push({ name: 'M5: basis says why the optic nerve was not counted', ok: /Optic nerve not counted: under 18/.test(m5.basis), info: m5.basis.slice(0, 80) });
+  is('M5: age 17, PV + optic nerve by VEP only + OCB = single location', { ...rel, age: '17', avail_csf: true, avail_visual: true, dis_pv: true, dis_on: true, on_vep: true, bio_ocb: true }, 'Possible Multiple Sclerosis (Single Location)');
+  is('M5: age 10, PV + optic nerve by MRI + OCB = met', { ...rel, age: '10', avail_csf: true, dis_pv: true, dis_on: true, on_mri: true, bio_ocb: true }, '2024 McDonald criteria met');
+  is('M5: age 18, PV + optic nerve by OCT only + OCB = met', { ...rel, age: '18', avail_csf: true, avail_visual: true, dis_pv: true, dis_on: true, on_oct: true, bio_ocb: true }, '2024 McDonald criteria met');
   const cord = is('progressive: 2 cord lesions alone = possible MS', { ...prog, dis_sc: true, dis_sc_2plus: true }, 'Possible Multiple Sclerosis');
   results.push({ name: 'progressive: 2 cord lesions alone is reported as DIS met, not as a single region', ok: /DIS met/.test(cord.basis) && !/not yet met/.test(cord.basis) && !/2 spinal cord lesions/.test(cord.complete), info: cord.basis.slice(0, 90) });
 }

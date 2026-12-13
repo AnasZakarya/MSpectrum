@@ -1359,6 +1359,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
                   <label class="check-item" style="display:block; margin-bottom: 4px;"><input type="checkbox" id="on_oct"> OCT: GCIPL diff &ge; 4 &mu;m OR pRNFL diff &ge; 6 &mu;m</label>
                   <label class="check-item" style="display:block;"><input type="checkbox" id="on_vep"> VEP: delayed latency or interocular delay &ge; 2.5 SD</label>
                   <div class="range-warn" id="on-evidence-warn" style="display:none; margin-top:4px;">Tick at least one positive test; otherwise the optic nerve is not counted as a region.</div>
+                  <div class="range-warn" id="on-ped-warn" style="display:none; margin-top:4px;">Under 18, OCT or VEP alone is not counted: an optic nerve MRI lesion is needed for the optic nerve to count as a region.</div>
                 </div>
               </div>
             </div>
@@ -1984,6 +1985,10 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
                       document.getElementById('on_vep').checked;
       const el = document.getElementById('on-evidence-warn');
       if (el) el.style.display = (onChecked && !anyTest) ? 'block' : 'none';
+      const ageV = parseFloat(document.getElementById('age').value);
+      const ped = document.getElementById('on-ped-warn');
+      if (ped) ped.style.display = (onChecked && !isNaN(ageV) && ageV < 18 && !document.getElementById('on_mri').checked &&
+        (document.getElementById('on_oct').checked || document.getElementById('on_vep').checked)) ? 'block' : 'none';
     }
 
     // Dynamic sub-options reveals
@@ -2244,7 +2249,10 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
       let on_mri = onChecked && hasMri && document.getElementById('on_mri').checked;
       let on_oct = onChecked && hasVisual && document.getElementById('on_oct').checked;
       let on_vep = onChecked && hasVisual && document.getElementById('on_vep').checked;
-      let on = onChecked && (on_mri || on_oct || on_vep);
+      // Under 18, OCT and VEP are not validated as the only evidence of optic nerve involvement
+      // (Saidha 2025 p 889; Montalban 2025 p 852), so an optic nerve MRI lesion is required.
+      const onPedNotCounted = isPediatric && onChecked && !on_mri && (on_oct || on_vep);
+      let on = onChecked && (on_mri || (!isPediatric && (on_oct || on_vep)));
 
       let disCount = 0;
       let disLocationsList = [];
@@ -2509,7 +2517,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
             
             nextSteps.push(`To confirm MS in a single region, a TIME marker (positive CSF or DIT) PLUS a specificity marker (select-6 CVS or &ge; 1 PRL) is required. Consider: ${missingBiomarkers.join(' and ')}.`);
             nextSteps.push("Note: select-6 CVS + PRL without CSF or DIT is NOT sufficient under the 2024 criteria.");
-            nextSteps.push("Positive VEP/OCT would add the optic nerve as a second region, satisfying DIS.");
+            nextSteps.push(isPediatric ? "An optic nerve MRI lesion would add the optic nerve as a second region, satisfying DIS (under 18, OCT or VEP alone is not counted)." : "Positive VEP/OCT would add the optic nerve as a second region, satisfying DIS.");
             complete = "Either a time marker (positive CSF or DIT) paired with a specificity marker (select-6 CVS or &ge; 1 PRL); or a second topography (for example optic nerve with objective evidence, or spinal cord) plus one of DIT, positive CSF or select-6 CVS.";
           }
         } 
@@ -2540,6 +2548,10 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
           alertMsg = `CAUTION (${specificWho}): confirm with at least one highly specific marker (spinal cord lesion, positive CSF, or select-6 CVS) to exclude small-vessel mimics.`;
           nextSteps.push("Obtain spinal cord MRI, lumbar puncture (OCB/k-FLC), or susceptibility MRI (CVS).");
         }
+      }
+
+      if (onPedNotCounted) {
+        basis.push("Optic nerve not counted: under 18, OCT or VEP alone is not recommended as the only evidence of optic nerve involvement (Saidha 2025). An optic nerve MRI lesion is needed.");
       }
 
       // Examination signs are context, not a DIS region (2024 Panel 3). Say so when they were entered.
