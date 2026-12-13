@@ -94,7 +94,6 @@ html[data-theme="dark"] .tool-hero-desc{background:#1e2636;border-color:var(--ru
   color:var(--ink);
 }
 .tool-disclaimer p{margin:0}
-@media(max-width:700px){.fab-clear{padding-bottom:64px!important}}
 .disc-list{margin:10px 0 0;padding-left:18px;font-size:12.5px;line-height:1.5;color:var(--ink-soft)}.disc-list li{margin:3px 0}.disc-list b{color:var(--ink)}
 .site-foot{max-width:1100px;margin:16px auto 0;padding:14px 16px 26px;border-top:1px solid var(--rule);text-align:center;font-size:11.5px;line-height:1.6;color:var(--ink-faint);background:transparent}
 .site-foot p{margin:2px 0}.site-foot a{color:var(--ink-soft);text-decoration:none}.site-foot a:hover{color:var(--accent);text-decoration:underline}.site-foot .dot{margin:0 2px;color:var(--rule-strong)}
@@ -103,7 +102,6 @@ html[data-theme="dark"] .site-foot{background:transparent!important;border-top-c
 .disc-foot{margin-top:10px;padding-top:8px;border-top:1px dashed var(--rule);font-size:11.5px;color:var(--ink-faint);text-align:center;line-height:1.7}.disc-foot a{color:var(--ink-faint);text-decoration:none}.disc-foot a:hover{color:var(--accent);text-decoration:underline}.disc-foot .dot{margin:0 2px;color:var(--rule-strong)}.disc-foot a,.site-foot a,.app-foot-legal a,.nw{white-space:nowrap}
 .tool-disclaimer{margin-top:28px!important}.tool-disclaimer::before{top:-14px!important}
 .tool-disclaimer,.tool-disclaimer .disc-list{text-align:left}
-@media(max-width:700px){.site-foot.fab-clear,.app-foot-legal.fab-clear{padding-bottom:72px!important}.tool-disclaimer{margin-bottom:64px!important}}
 #landing.active ~ .site-foot{display:none}
 
 .tool-disclaimer b{color:var(--ink)}
@@ -2166,12 +2164,6 @@ input[type="checkbox"] {
   .edss-readout-value { font-size: 22px; }
   .edss-explain-btn { padding: 5px 9px; font-size: 11px; }
   .app-main { padding: 20px 14px 96px; }
-  /* Phones: only in the Roadmap view (where the 3rd button - the exam-techniques FAB - is
-     showing) hide the back-to-top button, so the exam FAB (left) and dark toggle (right)
-     sit on the SAME bottom level. Everywhere else (2 buttons only) Top stays. */
-  body:has(#tips-fab[style*="block"]) #scroll-top-btn { display: none !important; }
-  #fab-dock { bottom: 16px !important; right: 12px !important; gap: 8px !important; }
-  #fab-dock #tips-fab { padding: 10px 12px !important; font-size: 12.5px !important; }
   .tabnav-inner { padding: 0 14px; }
   .tab-btn { padding: 10px 12px; font-size: 12px; }
   .card { padding: 16px; }
@@ -3150,8 +3142,6 @@ html[data-theme="dark"] .clinical-notes-body{color:#a5d6a7 !important;}
 html[data-theme="dark"] .clinical-notes-body .rule{color:#a5d6a7 !important;}
 html[data-theme="dark"] .sc-align-title{color:#a5d6a7 !important;}
 html[data-theme="dark"] .way-card.checker-card:hover .way-cta{color:#bcd6f0 !important;}
-    #theme-toggle { transition: transform .12s ease, box-shadow .12s ease; }
-    #theme-toggle:hover { transform: translateY(-1px); }
     /* Fit the fixed-width EDSS sheet to the screen by SCALING it down (zoom), the same
        idea the desktop two-column view uses. Progressive so it fills each device without overflow.
        The 2-page PDF/print path uses its own @media print rules and is not affected. */
@@ -3164,15 +3154,6 @@ html[data-theme="dark"] .way-card.checker-card:hover .way-cta{color:#bcd6f0 !imp
     @media screen and (max-width: 520px) { #sc-review .sc-sheet-card { zoom: 0.5; } }
     @media screen and (max-width: 430px) { #sc-review .sc-sheet-card { zoom: 0.44; } }
     @media screen and (max-width: 380px) { #sc-review .sc-sheet-card { zoom: 0.4; } }
-/* ---- Floating action dock: the theme toggle + Top button live here and are laid out
-   by flexbox (position/size are all set below), so they never overlap or drift. ---- */
-#fab-dock{ position:fixed; right:16px; bottom:16px; z-index:9999; display:flex; flex-direction:row; align-items:center; gap:10px; }
-#fab-dock > *{ position:static !important; top:auto !important; right:auto !important; bottom:auto !important; left:auto !important; margin:0 !important; }
-#fab-dock #theme-toggle{ border-radius:24px !important; padding:10px 14px !important; gap:6px !important; font-size:13px !important; font-weight:700 !important; line-height:1 !important; border:none !important; box-shadow:0 2px 8px rgba(0,0,0,.25) !important; }
-#theme-toggle[data-mode="light"]{ background:#1e4a6e !important; color:#fff !important; }
-#theme-toggle[data-mode="dark"]{ background:var(--hl) !important; color:#1a1f2e !important; }
-#fab-dock #theme-toggle #theme-toggle-lbl{ display:inline !important; }
-body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
 
 /* ============================================================
    Spectrum strip, severity-aware EDSS readout, hero aura,
@@ -3367,11 +3348,40 @@ html[data-theme="dark"] .sc-sheet-wrap { color-scheme: light; }
   html[data-theme="dark"] .er-page [style*="color:#5f6573"] { color: var(--ink-faint) !important; }
 }
 .sc-sheet-wrap span[style*="color:#64748b"] { color: var(--ink-soft) !important; }
+
+/* Theme toggle: a 40px icon button at the right of every view header (same toggleTheme() handler). */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.theme-btn { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--rule-strong); border-radius: 4px; background: var(--paper); color: var(--ink-soft); cursor: pointer; }
+.theme-btn:hover { color: var(--ink); border-color: var(--accent); }
+@media (pointer: coarse) { .theme-btn { width: 44px; height: 44px; } }
+#app .header-grid, .clinical-header, .qc-header { grid-template-columns: auto 1fr auto auto; }
+#landing .header-grid > div:last-child { align-items: center; }
+/* Techniques: part of the tab bar. The tabs scroll inside their own strip; the button stays at the right end. */
+.tabnav { display: flex; flex-wrap: wrap; align-items: center; overflow: visible; }
+.tabnav-inner { flex: 1 1 0; min-width: 0; overflow-x: auto; scrollbar-width: thin; }
+.tabnav .tab-progress { flex: 0 0 100%; }
+#tips-fab { position: static !important; flex: none; margin: 0 16px 0 8px; padding: 0 12px !important; height: 32px; border: 1px solid var(--rule-strong) !important; border-radius: 4px !important; background: var(--paper) !important; color: var(--ink) !important; font-size: 13px !important; font-weight: 600 !important; box-shadow: none !important; }
+#tips-fab:hover { border-color: var(--accent) !important; }
+/* Top: only where it sits in the empty page margin; narrower screens use the footer link. */
+#scroll-top-btn { right: 16px !important; bottom: 16px !important; height: 40px; padding: 0 14px !important; border: 1px solid var(--rule-strong) !important; border-radius: 4px !important; background: var(--paper) !important; color: var(--ink) !important; font-weight: 600 !important; box-shadow: var(--shadow-overlay) !important; }
+@media (max-width: 1359px) { #scroll-top-btn { display: none !important; } }
+@media (max-width: 600px) {
+  #app .header-grid { gap: 8px; }
+  #app .header-grid > div:first-child { gap: 8px !important; }
+  /* Phones: Home, the EDSS readout and the theme toggle share one row; the logo mark returns from 601px. */
+  #app .header-grid img[alt="MSpectrum logo"] { display: none; }
+  #app .edss-readout > div:first-child { min-width: 44px; }
+  #app .edss-explain-btn { padding: 5px 8px; }
+  .home-btn { white-space: nowrap; }
+  .edss-explain-btn { white-space: nowrap; }
+  #tips-fab { margin: 0 10px 0 4px; }
+}
 </style>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
-  <script>(function(){function dk(){try{var t=document.getElementById("theme-toggle");if(!t)return false;var d=document.getElementById("fab-dock");if(!d){d=document.createElement("div");d.id="fab-dock";d.className="no-print";document.body.appendChild(d);}var tf=document.getElementById("tips-fab");if(tf&&tf.parentNode!==d)d.appendChild(tf);var tp=document.getElementById("scroll-top-btn");if(tp&&tp.parentNode!==d)d.appendChild(tp);if(t.parentNode!==d)d.appendChild(t);return true;}catch(e){return true;}}function init(){if(!dk()){var n=0,iv=setInterval(function(){if(dk()||++n>25)clearInterval(iv);},150);}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();})();</script>
+  <script>/* The "Techniques" button (created with the exam tips) sits in the tab bar instead of floating over the form. */
+(function(){function dk(){try{var tf=document.getElementById("tips-fab"),nav=document.getElementById("tabnav");if(!tf||!nav)return false;if(tf.parentNode!==nav)nav.insertBefore(tf,nav.querySelector(".tab-progress"));return true;}catch(e){return true;}}function init(){if(!dk()){var n=0,iv=setInterval(function(){if(dk()||++n>25)clearInterval(iv);},150);}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();})();</script>
 </head>
 <body>
 <!-- Privacy banner (first visit) -->
@@ -3390,7 +3400,7 @@ html[data-theme="dark"] .sc-sheet-wrap { color-scheme: light; }
         <div class="brand-mark" style="display:flex;flex-direction:row;align-items:center;gap:8px;"><img src="mspectrum-logo.svg" alt="MSpectrum logo" width="44" height="46" style="flex-shrink:0;object-fit:contain"><div style="display:flex;flex-direction:column;gap:1px;line-height:1.15;"><span class="ms-brand-name" style="font-size:26px"><em>MS</em>pectrum</span><span class="sub">AutoEDSSguide</span></div></div>
       </a>
       <div></div>
-      <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn-cta" id="landing-start-btn" style="padding:12px 24px; font-size:15px; box-shadow:none;" aria-label="Get started">Get started</button><button class="btn-cta" id="landing-back-btn" style="padding:6px 14px; font-size:13px; box-shadow:none; border-radius:20px; display:none;" aria-label="MSpectrum home">← MSpectrum home</button></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn-cta" id="landing-start-btn" style="padding:12px 24px; font-size:15px; box-shadow:none;" aria-label="Get started">Get started</button><button class="btn-cta" id="landing-back-btn" style="padding:6px 14px; font-size:13px; box-shadow:none; border-radius:20px; display:none;" aria-label="MSpectrum home">← MSpectrum home</button><button type="button" class="theme-btn no-print" id="theme-toggle" data-theme-toggle onclick="toggleTheme()" aria-label="Switch to dark theme"></button></div>
     </div>
   </header>
 
@@ -3684,7 +3694,7 @@ html[data-theme="dark"] .sc-sheet-wrap { color-scheme: light; }
       <div style="display:flex;align-items:center;gap:10px">
         <div style="display:flex;flex-direction:column;line-height:1.12"><span class="brand-mark" style="font-size:21px;"><em>MS</em>pectrum</span><span style="font-size:12px;color:var(--ink-faint);letter-spacing:.06em;text-transform:uppercase;">Sheet Scanner</span></div>
       </div>
-      <div></div>
+      <div style="display:flex;justify-content:flex-end"><button type="button" class="theme-btn no-print" data-theme-toggle onclick="toggleTheme()" aria-label="Switch to dark theme"></button></div>
     </div>
   </header>
 
@@ -4163,6 +4173,7 @@ html[data-theme="dark"] .sc-sheet-wrap { color-scheme: light; }
       <div class="clinical-progress-bar"><div class="clinical-progress-fill" id="clin-progress-fill"></div></div>
       <div class="clinical-progress-text" id="clin-progress-text">Step 1</div>
     </div>
+    <button type="button" class="theme-btn no-print" data-theme-toggle onclick="toggleTheme()" aria-label="Switch to dark theme"></button>
   </header>
   <main class="clinical-main">
     <div id="clin-stage"></div>
@@ -4185,6 +4196,7 @@ html[data-theme="dark"] .sc-sheet-wrap { color-scheme: light; }
         <div class="edss-scale" aria-hidden="true"><i id="fsc-scale-marker"></i></div>
       </div>
       <button type="button" class="clinical-btn" id="fsc-reset-btn">Reset</button>
+      <button type="button" class="theme-btn no-print" data-theme-toggle onclick="toggleTheme()" aria-label="Switch to dark theme"></button>
     </div>
   </header>
   <main class="clinical-main fsc-main">
@@ -4205,6 +4217,7 @@ html[data-theme="dark"] .sc-sheet-wrap { color-scheme: light; }
       <div class="qc-progress-bar"><div class="qc-progress-fill" id="train-progress-fill"></div></div>
       <div class="qc-progress-text" id="train-progress-text">Case 1 of 20</div>
     </div>
+    <button type="button" class="theme-btn no-print" data-theme-toggle onclick="toggleTheme()" aria-label="Switch to dark theme"></button>
   </header>
   <main class="qc-main">
     <div id="train-stage"></div>
@@ -4219,6 +4232,7 @@ html[data-theme="dark"] .sc-sheet-wrap { color-scheme: light; }
       <div class="qc-progress-bar"><div class="qc-progress-fill" id="qc-progress-fill"></div></div>
       <div class="qc-progress-text" id="qc-progress-text">Starting...</div>
     </div>
+    <button type="button" class="theme-btn no-print" data-theme-toggle onclick="toggleTheme()" aria-label="Switch to dark theme"></button>
   </header>
   <main class="qc-main">
     <div id="qc-stage"></div>
@@ -4258,6 +4272,7 @@ html[data-theme="dark"] .sc-sheet-wrap { color-scheme: light; }
         <button class="edss-explain-btn" id="btn-explain" aria-label="How was this scored?">How was this scored?</button>
         <div class="edss-scale" aria-hidden="true"><i id="edss-scale-marker"></i></div>
       </div>
+      <button type="button" class="theme-btn no-print" data-theme-toggle onclick="toggleTheme()" aria-label="Switch to dark theme"></button>
     </div>
   </header>
 
@@ -4276,7 +4291,7 @@ html[data-theme="dark"] .sc-sheet-wrap { color-scheme: light; }
 <!-- MSpectrum footer for sub-pages (main pages carry the same line inside the disclaimer box) -->
 <footer class="site-foot no-print fab-clear">
   <p>MSpectrum supports, but does not replace, clinical judgment. It is not an official product of, or endorsed by, any university, hospital or government agency.</p>
-  <p><span class="nw">&copy; 2026 Wayne State University</span> <span class="dot">·</span> <a href="#about-mspectrum">About</a> <span class="dot">·</span> <a href="#about-disclaimer">Disclaimer</a> <span class="dot">·</span> <a href="#cite">Cite</a> <span class="dot">·</span> <a href="mailto:nour.anas@wayne.edu">Contact</a></p>
+  <p><span class="nw">&copy; 2026 Wayne State University</span> <span class="dot">·</span> <a href="#about-mspectrum">About</a> <span class="dot">·</span> <a href="#about-disclaimer">Disclaimer</a> <span class="dot">·</span> <a href="#cite">Cite</a> <span class="dot">·</span> <a href="mailto:nour.anas@wayne.edu">Contact</a> <span class="dot">·</span> <a href="#" onclick="window.scrollTo({top:0});return false;">Back to top</a></p>
 </footer>
 
 <!-- ========================================================== -->
@@ -11537,9 +11552,9 @@ window.scExtractAllZones = async function(){
 /* Dark-mode toggle. Opt-in: default is light unless the user has chosen dark before. */
 (function(){
   var KEY="mspectrum-theme";
-  var MOON='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
-  var SUN='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
-  function render(){ var b=document.getElementById("theme-toggle"); if(!b) return; var dk=document.documentElement.getAttribute("data-theme")==="dark"; b.setAttribute("data-mode",dk?"dark":"light"); b.innerHTML=(dk?SUN:MOON)+'<span id="theme-toggle-lbl">'+(dk?"Light":"Dark")+'</span>'; }
+  var MOON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  var SUN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  function render(){ var dk=document.documentElement.getAttribute("data-theme")==="dark"; var bs=document.querySelectorAll("[data-theme-toggle]"); for(var i=0;i<bs.length;i++){ var b=bs[i]; b.setAttribute("data-mode",dk?"dark":"light"); b.setAttribute("aria-label",dk?"Switch to light theme":"Switch to dark theme"); b.setAttribute("title",dk?"Light theme":"Dark theme"); b.innerHTML=(dk?SUN:MOON)+'<span class="sr-only">'+(dk?"Light theme":"Dark theme")+'</span>'; } }
   function apply(t){ document.documentElement.setAttribute("data-theme", t); render(); }
   var saved="light";
   try { var s=localStorage.getItem(KEY); if(s==="dark"||s==="light") saved=s; } catch(e){}
@@ -11548,16 +11563,8 @@ window.scExtractAllZones = async function(){
     var cur=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
     apply(cur); try{ localStorage.setItem(KEY,cur); }catch(e){}
   };
-  function mk(){
-    if(document.getElementById("theme-toggle")) return;
-    var b=document.createElement("button");
-    b.id="theme-toggle"; b.type="button"; b.className="no-print";
-    b.setAttribute("aria-label","Toggle dark mode");
-    b.setAttribute("onclick","toggleTheme()");
-    b.style.cssText="position:fixed;top:16px;right:16px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:20px;border:1px solid var(--rule-strong);background:var(--paper);color:var(--ink);font-size:12px;font-weight:600;box-shadow:var(--shadow-md);cursor:pointer;";
-    b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span id="theme-toggle-lbl">'+(saved==="dark"?"Light":"Dark")+'</span>';
-    document.body.appendChild(b); render();
-  }
+  /* The toggle buttons are static markup in each view header; they only need their icon and label. */
+  function mk(){ render(); }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",mk); else mk();
 })();
 </script>
