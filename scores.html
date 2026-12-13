@@ -42,11 +42,11 @@
 }
 *{box-sizing:border-box}
 button,input,select,textarea{font:inherit}
-body{margin:0;background:var(--bg);background-image:radial-gradient(circle at 50% -5%, rgba(30,74,110,0.07), transparent 55%), radial-gradient(rgba(30,74,110,0.09) 1px, transparent 1px);background-size:100% 100%, 22px 22px;background-attachment:fixed;color:var(--ink);font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;line-height:1.5}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;line-height:1.5}
 a{color:var(--accent)}
 .wrap{max-width:920px;margin:0 auto;padding:0 18px 24px}
 @media(max-width:700px){.wrap{padding-bottom:72px}}
-header.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:2px solid var(--accent);}
+header.top{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--rule-strong)}
 .top-inner{max-width:920px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:14px 18px}
 .brand{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--accent-ink);display:flex;align-items:center;font-variation-settings:"opsz" 60;letter-spacing:-0.02em}
 .logo{margin-right:8px;flex-shrink:0}
@@ -151,13 +151,6 @@ html[data-theme="dark"] .panel.split > .panel-side{background:#1e2636;border-col
 .info-title{font-weight:700;font-size:13.5px;color:var(--accent-ink,#1e4a6e)}
 
 
-/* Spectrum strip under header — matches home + EDSS */
-.top{position:relative}
-.top::after{
-  content:""; position:absolute; left:0; right:0; bottom:-1px; height:3px;
-  pointer-events:none; z-index:2;
-  background:linear-gradient(90deg, var(--accent) 0%, #2a9d8f 38%, #7b3fa0 68%, var(--hl) 100%);
-}
 /* Unified tool-page hero + disclaimer (shared across MSpectrum tools) */
 .tool-hero{margin:8px 0 14px;text-align:center}
 .tool-hero-frame{
@@ -225,22 +218,12 @@ html[data-theme="dark"] .tool-hero-desc{background:#1e2636;border-color:var(--ru
 .site-foot p{margin:2px 0}.site-foot a{color:var(--ink-soft);text-decoration:none}.site-foot a:hover{color:var(--accent);text-decoration:underline}.site-foot .dot{margin:0 2px;color:var(--rule-strong)}
 html[data-theme="dark"] .site-foot{background:transparent!important;border-top-color:var(--rule)!important;color:var(--ink-faint)!important}
 .disc-foot{margin-top:10px;padding-top:8px;border-top:1px dashed var(--rule);font-size:11.5px;color:var(--ink-faint);text-align:center;line-height:1.7}.disc-foot a{color:var(--ink-faint);text-decoration:none}.disc-foot a:hover{color:var(--accent);text-decoration:underline}.disc-foot .dot{margin:0 2px;color:var(--rule-strong)}.disc-foot a,.site-foot a,.app-foot-legal a,.nw{white-space:nowrap}
-.tool-disclaimer{margin-top:28px!important}.tool-disclaimer::before{top:-14px!important}
+.tool-disclaimer{margin-top:28px!important}
 body:has(#home:not([style*="none"])) .site-foot,body:has(#p_report.active) .site-foot{display:none}
 .tool-disclaimer,.tool-disclaimer .disc-list{text-align:left}
 @media(max-width:700px){.site-foot.fab-clear,.app-foot-legal.fab-clear{padding-bottom:72px!important}}
 
 .tool-disclaimer b{color:var(--ink)}
-.tool-disclaimer::before{
-  content:"";
-  position:absolute;
-  top:-24px;
-  left:18%;
-  right:18%;
-  height:1px;
-  background:linear-gradient(90deg,transparent 0%,var(--rule-strong) 20%,var(--rule-strong) 80%,transparent 100%);
-  pointer-events:none;
-}
 /* ==== Enhancement pack: disclaimer footer, focus, print, mobile ==== */
 
 /* Smoother panel fade + Check my MS Start button emphasis */
@@ -336,7 +319,6 @@ html[data-theme="dark"] .tool-search input{background:var(--paper);border-color:
 html[data-theme="dark"] .tool-search input:focus{box-shadow:0 0 0 3px rgba(106,166,221,0.20)}
 @media(max-width:520px){.tool-search{max-width:100%;margin:12px 0 6px}}
 
-html[data-theme="dark"] .tool-disclaimer::before{background:linear-gradient(90deg,transparent 0%,var(--rule-strong) 20%,var(--rule-strong) 80%,transparent 100%)}
 
 /* Accessibility: keyboard focus outline on interactive elements */
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[role="button"]:focus-visible,[tabindex]:focus-visible{
@@ -355,7 +337,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   #fab-dock,#theme-toggle,.back,.back-to-explore,.tool-back,
   .patient-bar,.gnav,.privacy-banner{display:none!important}
   body{background:#ffffff!important;color:#000000!important}
-  .app-header::after,.top::after{display:none!important}
 }
 
 /* Mobile polish: keep hero+description readable on small screens */
@@ -366,7 +347,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .tool-hero .tool-hero-frame h1,.tool-hero .tool-hero-frame h2,.tool-hero .tool-hero-frame h3{font-size:20px}
   .tool-hero-desc{font-size:13px;padding:11px 14px;margin:10px 0 0}
   .tool-disclaimer{padding:12px 14px;font-size:12.5px;margin:32px auto 8px}
-  .tool-disclaimer::before{left:10%;right:10%;top:-18px}
   .tool-disclaimer-head{font-size:13px}
 }
 
@@ -3770,7 +3750,7 @@ function calcNEDA(){ var r=el("neda_rel").value, m=el("neda_mri").value, pr=el("
 (function(){
   var css=`html[data-theme="dark"]{--bg:#0f1420;--paper:#1a2130;--paper-tint:#1e2636;--ink:#f1f3f8;--ink-soft:#c2cad8;--ink-faint:#8b94a6;--rule:#2a3446;--rule-strong:#3a4658;--accent:#6aa6dd;--accent-soft:#1e2c3e;--accent-ink:#bcd6f0;--hl:#e6975a;--hl-soft:#3a2a1c;--shadow-sm:0 1px 2px rgba(0,0,0,.35);--shadow-md:0 4px 12px rgba(0,0,0,.45);--shadow-lg:0 12px 32px rgba(0,0,0,.55);}
 html[data-theme="dark"] body{background:var(--bg);}
-html[data-theme="dark"] .top,html[data-theme="dark"] .app-header,html[data-theme="dark"] header:not(.sc-page-header){background:rgba(20,27,40,.96)!important;border-color:var(--rule)!important;}
+html[data-theme="dark"] .top,html[data-theme="dark"] .app-header,html[data-theme="dark"] header:not(.sc-page-header){background:var(--paper)!important;border-color:var(--rule)!important;}
 html[data-theme="dark"] .usenote,html[data-theme="dark"] .usenote-green,html[data-theme="dark"] .callout{background:#1e2636!important;border-color:var(--rule)!important;color:var(--ink-soft)!important;}
 html[data-theme="dark"] footer,html[data-theme="dark"] .app-footer{background:#131a27!important;border-top-color:var(--rule)!important;color:var(--ink-soft)!important;}
 html[data-theme="dark"] details,html[data-theme="dark"] summary,html[data-theme="dark"] .about-toggle,html[data-theme="dark"] .accordion{background:#1e2636!important;border-color:var(--rule)!important;color:var(--ink)!important;}
