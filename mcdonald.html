@@ -65,6 +65,15 @@
       --bad-bg: #fdeaea;
       --neutral: #4a5060;
       --neutral-bg: #f4f6f8;
+      /* Tint borders and the info tint, so both themes read them from tokens */
+      --good-line: #c3e6cb;
+      --warn-line: #ecd9a0;
+      --bad-line: #f0c4c4;
+      --info-bg: #eef4f8;
+      --info-line: #cfe0ec;
+      --info-ink: #274b63;
+      --field-line: #8a8f9a;   /* field boundary, 3:1 on paper */
+      --btn-ink: #ffffff;      /* text on the primary (accent) fill */
       
       --radius-sm: 8px;
       --radius: 14px;
@@ -86,6 +95,8 @@
       --shadow-md: 0 4px 12px rgba(20, 25, 40, 0.06), 0 2px 4px rgba(20, 25, 40, 0.04);
       --shadow-lg: 0 12px 32px rgba(20, 25, 40, 0.08), 0 4px 8px rgba(20, 25, 40, 0.04);
     }
+
+    html { accent-color: var(--accent); }
 
     * {
       box-sizing: border-box;
@@ -181,7 +192,7 @@
       border: 1px solid var(--accent);
       padding: 6px 14px;
       border-radius: 20px;
-      color:#ffffff;
+      color: var(--btn-ink);
       background: var(--accent);
       font-weight: 600;
       transition: all 0.15s;
@@ -205,10 +216,8 @@
 
     /* ==== #3 Toast notifications ==== */
     .toast-container{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:9999;pointer-events:none;display:flex;flex-direction:column;gap:8px;align-items:center}
-    .toast-item{background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:500;box-shadow:0 4px 14px rgba(0,0,0,0.18);display:flex;align-items:center;gap:8px;opacity:0;transform:translateY(20px);transition:opacity .3s ease,transform .3s ease;pointer-events:auto;max-width:90vw}
+    .toast-item{background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:500;box-shadow:0 4px 14px rgba(0,0,0,0.18);display:flex;align-items:center;gap:8px;opacity:0;transform:translateY(20px);transition:opacity .3s ease,transform .3s ease;pointer-events:auto;max-width:90vw}
     .toast-item.show{opacity:1;transform:translateY(0)}
-    .toast-item .toast-check{color:#5ec978;font-weight:700}
-    html[data-theme="dark"] .toast-item{background:var(--paper);color:var(--ink);border:1px solid var(--rule)}
     /* Page title and lead paragraph */
     .tool-hero{margin:28px 0 16px}
     .tool-hero h1{margin:0;font-family:var(--serif);font-size:var(--fs-28);font-weight:600;letter-spacing:-.01em;line-height:1.15;color:var(--accent-ink);text-wrap:balance}
@@ -250,21 +259,21 @@
 
 
     .usenote {
-      background:#eef4f8;
-      border: 1px solid #cfe0ec;
+      background: var(--info-bg);
+      border: 1px solid var(--info-line);
       border-radius: var(--radius-sm);
       padding: 11px 14px;
       font-size: 13px;
-      color:#274b63;
+      color: var(--info-ink);
       margin: 14px 0 0;
       line-height: 1.6;
       text-align: left;
       text-justify: inter-word;
     }
     .usenote-green {
-      background:#f3f7f0;
-      border-color:#d7e4cf;
-      color:#34502f;
+      background: var(--good-bg);
+      border-color: var(--good-line);
+      color: var(--good);
     }
 
     /* Landing info boxes: two colours, both open */
@@ -293,15 +302,13 @@
       border-radius: var(--radius);
       border: 1px solid var(--accent);
       background: var(--accent);
-      color: white;
+      color: var(--btn-ink);
       cursor: pointer;
       transition: all 0.15s;
       text-decoration: none;
       box-shadow: var(--shadow-md);
       margin-top: 18px;
     }
-    /* v37.1: dark mode accent is light blue, so the button text is dark (WCAG AA) */
-    html[data-theme="dark"] .btn-cta { color: #0f1420; }
     .btn-cta:hover {
       background: var(--accent-ink);
       border-color: var(--accent-ink);
@@ -382,24 +389,22 @@
       background: var(--paper-tint);
       color: var(--ink);
       font-family: var(--sans);
-      outline: none;
-      transition: all 0.15s ease;
+      transition: border-color .15s ease-out, background-color .15s ease-out;
     }
     input[type=number]:focus, select:focus {
-      outline: 2px solid #bcd3e6;
       border-color: var(--accent);
-      background:#ffffff;
+      background: var(--paper);
     }
     input.oor {
-      border-color:#c0392b!important;
-      background:#fdeaea!important;
+      border-color: var(--bad);
+      background: var(--bad-bg);
     }
     select.blank, input.blank {
-      border-color:#e0a030!important;
-      background:#fff8e8!important;
+      border-color: var(--warn);
+      background: var(--warn-bg);
     }
     .range-warn {
-      color:#c0392b;
+      color: var(--bad);
       font-size: 11.5px;
       margin-top: 3px;
       font-weight: 600;
@@ -429,7 +434,6 @@
     .info-ico { font-size: 18px; line-height: 1; }
     .info-title { font-weight: 700; font-size: 13.5px; color: var(--accent-ink); }
     @media (max-width: 860px) { .info-cards { grid-template-columns: 1fr; } }
-    html[data-theme="dark"] .info-card { background: #1e2636; border-color: var(--rule); }
     @media (max-width: 720px) {    }
     .x-checkbox-row:hover {
       border-color: var(--rule-strong);
@@ -484,6 +488,11 @@
       cursor: pointer;
     }
 
+    .check-group { background: var(--paper-tint); border: 1px solid var(--rule); border-radius: var(--radius-sm); padding: 10px 12px; margin-top: 14px; }
+    .check-group.flags { background: var(--bad-bg); border-color: var(--bad-line); }
+    .check-group.flags .subhead { color: var(--bad); }
+    .result-interp { font-size: 13.5px; color: var(--ink-soft); background: var(--neutral-bg); border: 1px solid var(--rule); border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 16px; line-height: 1.55; text-align: left; }
+
     .subhead {
       font-weight: 700;
       color: var(--accent-ink);
@@ -523,12 +532,12 @@
     .clinical-btn.primary {
       background: var(--accent);
       border-color: var(--accent);
-      color:#ffffff;
+      color: var(--btn-ink);
     }
     .clinical-btn.primary:hover:not(:disabled) {
       background: var(--accent-ink);
       border-color: var(--accent-ink);
-      color:#ffffff;
+      color: var(--btn-ink);
     }
     .clinical-btn:disabled {
       opacity: 0.35;
@@ -551,17 +560,17 @@
     .result-badge.confirmed {
       background: var(--good-bg);
       color: var(--good);
-      border-color:#c3e6cb;
+      border-color: var(--good-line);
     }
     .result-badge.possible {
       background: var(--warn-bg);
       color: var(--warn);
-      border-color:#ffeeba;
+      border-color: var(--warn-line);
     }
     .result-badge.unlikely {
       background: var(--bad-bg);
       color: var(--bad);
-      border-color:#f5c6cb;
+      border-color: var(--bad-line);
     }
 
     .output-title {
@@ -637,8 +646,9 @@
       border: 1px solid var(--rule);
     }
     .modal-hdr {
-      background: var(--accent);
-      color:#ffffff;
+      background: var(--paper-tint);
+      color: var(--ink);
+      border-bottom: 1px solid var(--rule);
       padding: 14px 18px;
       font-family: var(--serif);
       font-weight: 600;
@@ -650,7 +660,7 @@
     .modal-close {
       background: none;
       border: none;
-      color:#ffffff;
+      color: var(--ink);
       font-size: 22px;
       cursor: pointer;
       line-height: 1;
@@ -671,12 +681,12 @@
     .modal-res.confirmed {
       background: var(--good-bg);
       color: var(--good);
-      border-color:#c3e6cb;
+      border-color: var(--good-line);
     }
     .modal-res.unlikely {
       background: var(--bad-bg);
       color: var(--bad);
-      border-color:#f5c6cb;
+      border-color: var(--bad-line);
     }
     .modal-footer {
       padding: 12px 18px;
@@ -692,7 +702,7 @@
       font-weight: 600;
       border: 1px solid var(--rule-strong);
       border-radius: 6px;
-      background:#ffffff;
+      background: var(--paper);
       color: var(--accent-ink);
       cursor: pointer;
       font-family: var(--sans);
@@ -726,7 +736,7 @@
       top: -10px;
       width: 220px;
       background: var(--ink);
-      color:#ffffff;
+      color: var(--bg);
       font-size: 11px;
       font-weight: 400;
       line-height: 1.4;
@@ -894,7 +904,7 @@
       </div>
 
       <!-- Features (collapsed) -->
-      <div class="refs-sec" style="margin-top:16px; padding:14px 18px; background:#eef4f8; border-color:#cfe0ec;">
+      <div class="refs-sec" style="margin-top:16px; padding:14px 18px;">
         <details class="refs">
           <summary style="font-size:14px; font-family:var(--sans); font-weight:700; color:var(--accent-ink);">Features</summary>
           <div style="margin-top:8px; font-size:13px; color:var(--ink-soft); line-height:1.55;">
@@ -910,7 +920,7 @@
       </div>
 
       <!-- About / methodology -->
-      <div class="refs-sec" style="margin-top:16px; padding:14px 18px; background:#eef4f8; border-color:#cfe0ec;">
+      <div class="refs-sec" style="margin-top:16px; padding:14px 18px;">
         <details class="refs">
           <summary style="font-size:14px; font-family:var(--sans); font-weight:700; color:var(--accent-ink);">About &amp; methodology</summary>
           <div style="margin-top:8px; font-size:13px; color:var(--ink-soft); line-height:1.55;">
@@ -920,7 +930,7 @@
       </div>
 
       <!-- Abbreviations - site-standard collapsible, one per line -->
-      <div class="refs-sec" style="margin-top:16px; padding:14px 18px; background:#eef4f8; border-color:#cfe0ec;">
+      <div class="refs-sec" style="margin-top:16px; padding:14px 18px;">
         <details class="refs">
           <summary style="font-size:14px; font-family:var(--sans); font-weight:700; color:var(--accent-ink);">Abbreviations</summary>
           <div style="margin-top:8px;">
@@ -987,7 +997,7 @@
             </div>
 
             <!-- Vascular Risk checklist -->
-            <div class="fld" id="vasc-risks-container" style="background:var(--paper-tint); border:1px solid var(--rule); border-radius:var(--radius-sm); padding:10px 12px; margin-top:14px;">
+            <div class="fld check-group" id="vasc-risks-container">
               <div class="subhead" style="margin:0 0 2px;">Vascular Risk Factors <span class="help-icon" data-tooltip="Hypertension, diabetes, smoking, hyperlipidaemia, or known macrovascular disease. These cause white-matter lesions that can mimic MS.">?</span></div>
               <div class="hint" style="margin-bottom:8px;"><b>Why we ask:</b> these cause white-matter lesions that can look like MS. <b>Effect:</b> at age &ge; 50, or with any of these risk factors at any age, the tool advises confirming MS with at least one of: a spinal cord lesion, positive CSF, or select-6 CVS (2024 criteria, Panel 6).</div>
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 2px;">
@@ -1000,8 +1010,8 @@
             </div>
 
             <!-- Atypical Mimic Red Flags -->
-            <div class="fld" style="background:#fdf3f3; border:1px solid #f0d5d5; border-radius:var(--radius-sm); padding:10px 12px; margin-top:12px;">
-              <div class="subhead" style="margin:0 0 2px; color:var(--bad);">Atypical Features / Red Flags <span class="help-icon" data-tooltip="Features that are unusual for MS and point toward other diseases such as NMOSD or MOGAD.">?</span></div>
+            <div class="fld check-group flags">
+              <div class="subhead" style="margin:0 0 2px;">Atypical Features / Red Flags <span class="help-icon" data-tooltip="Features that are unusual for MS and point toward other diseases such as NMOSD or MOGAD.">?</span></div>
               <div class="hint" style="margin-bottom:8px;"><b>Why we ask:</b> these are atypical for MS and suggest a mimic. <b>Effect:</b> if MS is otherwise met, the tool recommends testing AQP4-IgG (NMOSD) and MOG-IgG (MOGAD) before finalizing.</div>
               <div style="display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 2px;">
                 <label class="check-item"><input type="checkbox" id="flag_letm"> Longitudinally extensive myelitis (&ge; 3 vertebral segments)</label>
@@ -1113,7 +1123,7 @@
             </div>
 
             <!-- Two-attack note: attacks give DIT only; regions still come from MRI / OCT / VEP -->
-            <div id="clinical-shortcut-callout" style="display: none; background: var(--good-bg); border: 1px solid #c3e6cb; border-radius: var(--radius-sm); padding: 12px 14px; margin-top: 14px; font-size: 13px; color: var(--good); line-height: 1.5;">
+            <div class="usenote usenote-green" id="clinical-shortcut-callout" style="display: none;">
               Two or more attacks satisfy dissemination in time. Continue to enter MRI findings; the 2024 criteria need lesions in the typical regions.
             </div>
           </div>
@@ -1268,7 +1278,7 @@
         <div class="result-badge neutral" id="result-cat-badge">Awaiting Clinical Input...</div>
 
         <!-- Plain-language interpretation -->
-        <div id="result-interpretation" style="display:none; font-size:13.5px; color:var(--ink-soft); background:var(--neutral-bg); border:1px solid var(--rule); border-radius:var(--radius-sm); padding:10px 12px; margin-bottom:16px; line-height:1.55; text-align:left;"></div>
+        <div class="result-interp" id="result-interpretation" style="display:none;"></div>
 
         <!-- Warning Banner -->
         <div class="alert-box" id="result-alert"></div>
@@ -1291,9 +1301,9 @@
         <!-- Action buttons -->
         <div class="clinical-nav" style="gap: 10px;">
           <button class="clinical-btn primary" id="btn-print" style="flex: 1.1;">🖨️ Save as PDF</button>
-          <button class="clinical-btn" id="btn-copy" style="flex: 0.9; background:#ffffff;">📋 Copy</button>
-          <button class="clinical-btn" id="btn-edit" style="flex: 0.9; background:#ffffff;">✏️ Edit</button>
-          <button class="clinical-btn" id="btn-reset" style="flex: 0.7; background:#fafafa;">↻ Reset</button>
+          <button class="clinical-btn" id="btn-copy" style="flex: 0.9;">📋 Copy</button>
+          <button class="clinical-btn" id="btn-edit" style="flex: 0.9;">✏️ Edit</button>
+          <button class="clinical-btn" id="btn-reset" style="flex: 0.7;">↻ Reset</button>
         </div>
       </div><!-- /result-screen -->
       
@@ -2647,212 +2657,8 @@
 <script>
 /* Unified dark-mode toggle (shared across MSpectrum pages via localStorage). Opt-in; default light. */
 (function(){
-  var css=`html[data-theme="dark"]{--bg:#0f1420;--paper:#1a2130;--paper-tint:#1e2636;--ink:#f1f3f8;--ink-soft:#c2cad8;--ink-faint:#8b94a6;--rule:#2a3446;--rule-strong:#3a4658;--accent:#6aa6dd;--accent-soft:#1e2c3e;--accent-ink:#bcd6f0;--hl:#e6975a;--hl-soft:#3a2a1c;--shadow-sm:0 1px 2px rgba(0,0,0,.35);--shadow-md:0 4px 12px rgba(0,0,0,.45);--shadow-lg:0 12px 32px rgba(0,0,0,.55);}
-html[data-theme="dark"] body{background:var(--bg);}
-html[data-theme="dark"] .top,html[data-theme="dark"] .app-header,html[data-theme="dark"] header:not(.sc-page-header){background:rgba(20,27,40,.96)!important;border-color:var(--rule)!important;}
-html[data-theme="dark"] .usenote,html[data-theme="dark"] .usenote-green,html[data-theme="dark"] .callout{background:#1e2636!important;border-color:var(--rule)!important;color:var(--ink-soft)!important;}
-html[data-theme="dark"] footer,html[data-theme="dark"] .app-footer{background:#131a27!important;border-top-color:var(--rule)!important;color:var(--ink-soft)!important;}
-html[data-theme="dark"] details,html[data-theme="dark"] summary,html[data-theme="dark"] .about-toggle,html[data-theme="dark"] .accordion{background:#1e2636!important;border-color:var(--rule)!important;color:var(--ink)!important;}
-html[data-theme="dark"] .card,html[data-theme="dark"] .tool-card,html[data-theme="dark"] .panel{background:var(--paper)!important;border-color:var(--rule)!important;}
-html[data-theme="dark"] input:not([type=checkbox]):not([type=radio]),html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#141b28!important;color:var(--ink)!important;border-color:var(--rule-strong)!important;}
-html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:var(--ink-faint)!important;}
-html[data-theme="dark"] .box-how,html[data-theme="dark"] .box-cover,html[data-theme="dark"] .refs-sec,html[data-theme="dark"] .refs,html[data-theme="dark"] .info-title{background:#1e2636!important;border-color:var(--rule)!important;color:var(--ink)!important;}
-    /* ---- LIGHT SURFACES (inline/hardcoded) -> dark, matched by value. Single place. ---- */
-html[data-theme="dark"] [style*="background:#ffffff"],
-html[data-theme="dark"] [style*="background-color:#ffffff"],
-html[data-theme="dark"] [style*="background:#fcfcfc"],
-html[data-theme="dark"] [style*="background-color:#fcfcfc"],
-html[data-theme="dark"] [style*="background:#fbfcfd"],
-html[data-theme="dark"] [style*="background-color:#fbfcfd"],
-html[data-theme="dark"] [style*="background:#fafdfa"],
-html[data-theme="dark"] [style*="background-color:#fafdfa"],
-html[data-theme="dark"] [style*="background:#f6f6f6"],
-html[data-theme="dark"] [style*="background-color:#f6f6f6"],
-html[data-theme="dark"] [style*="background:#f4f6f8"],
-html[data-theme="dark"] [style*="background-color:#f4f6f8"] { background:#1a2130 !important; color:#f1f3f8 !important; border-color:#2a3446 !important; }
-html[data-theme="dark"] [style*="background:#f8fafc"],
-html[data-theme="dark"] [style*="background-color:#f8fafc"],
-html[data-theme="dark"] [style*="background:#f1f5f9"],
-html[data-theme="dark"] [style*="background-color:#f1f5f9"],
-html[data-theme="dark"] [style*="background:#eef2f6"],
-html[data-theme="dark"] [style*="background-color:#eef2f6"],
-html[data-theme="dark"] [style*="background:#f7f9fc"],
-html[data-theme="dark"] [style*="background-color:#f7f9fc"],
-html[data-theme="dark"] [style*="background:#eef1f4"],
-html[data-theme="dark"] [style*="background-color:#eef1f4"],
-html[data-theme="dark"] [style*="background:#f4f4f4"],
-html[data-theme="dark"] [style*="background-color:#f4f4f4"],
-html[data-theme="dark"] [style*="background:#e4e4e4"],
-html[data-theme="dark"] [style*="background-color:#e4e4e4"],
-html[data-theme="dark"] [style*="background:#e0e0e0"],
-html[data-theme="dark"] [style*="background-color:#e0e0e0"] { background:#141b28 !important; color:#e8ebf2 !important; border-color:#2a3446 !important; }
-html[data-theme="dark"] [style*="background:#eef4f8"],
-html[data-theme="dark"] [style*="background-color:#eef4f8"],
-html[data-theme="dark"] [style*="background:#f3f7fb"],
-html[data-theme="dark"] [style*="background-color:#f3f7fb"],
-html[data-theme="dark"] [style*="background:#edf6fb"],
-html[data-theme="dark"] [style*="background-color:#edf6fb"],
-html[data-theme="dark"] [style*="background:#eef5fb"],
-html[data-theme="dark"] [style*="background-color:#eef5fb"],
-html[data-theme="dark"] [style*="background:#e8eef4"],
-html[data-theme="dark"] [style*="background-color:#e8eef4"],
-html[data-theme="dark"] [style*="background:#e3eef5"],
-html[data-theme="dark"] [style*="background-color:#e3eef5"],
-html[data-theme="dark"] [style*="background:#f0f9ff"],
-html[data-theme="dark"] [style*="background-color:#f0f9ff"],
-html[data-theme="dark"] [style*="background:#e4f0fb"],
-html[data-theme="dark"] [style*="background-color:#e4f0fb"],
-html[data-theme="dark"] [style*="background:#e0f0ff"],
-html[data-theme="dark"] [style*="background-color:#e0f0ff"],
-html[data-theme="dark"] [style*="background:#e0ecff"],
-html[data-theme="dark"] [style*="background-color:#e0ecff"],
-html[data-theme="dark"] [style*="background:#dbeafe"],
-html[data-theme="dark"] [style*="background-color:#dbeafe"],
-html[data-theme="dark"] [style*="background:#d6e9fb"],
-html[data-theme="dark"] [style*="background-color:#d6e9fb"],
-html[data-theme="dark"] [style*="background:#f0f4ff"],
-html[data-theme="dark"] [style*="background-color:#f0f4ff"],
-html[data-theme="dark"] [style*="background:#dbe6f0"],
-html[data-theme="dark"] [style*="background-color:#dbe6f0"],
-html[data-theme="dark"] [style*="background:#e8f0fb"],
-html[data-theme="dark"] [style*="background-color:#e8f0fb"],
-html[data-theme="dark"] [style*="background:#e8f0f8"],
-html[data-theme="dark"] [style*="background-color:#e8f0f8"],
-html[data-theme="dark"] [style*="background:#cfe0ec"],
-html[data-theme="dark"] [style*="background-color:#cfe0ec"],
-html[data-theme="dark"] [style*="background:#f4f7fb"],
-html[data-theme="dark"] [style*="background-color:#f4f7fb"],
-html[data-theme="dark"] [style*="background:#e8edf8"],
-html[data-theme="dark"] [style*="background-color:#e8edf8"],
-html[data-theme="dark"] [style*="background:#f0f7ff"],
-html[data-theme="dark"] [style*="background-color:#f0f7ff"] { background:#16283a !important; color:#bcd6f0 !important; border-color:#2c4a63 !important; }
-html[data-theme="dark"] [style*="background:#fff6e6"],
-html[data-theme="dark"] [style*="background-color:#fff6e6"],
-html[data-theme="dark"] [style*="background:#fff8ec"],
-html[data-theme="dark"] [style*="background-color:#fff8ec"],
-html[data-theme="dark"] [style*="background:#fff8e8"],
-html[data-theme="dark"] [style*="background-color:#fff8e8"],
-html[data-theme="dark"] [style*="background:#fff6df"],
-html[data-theme="dark"] [style*="background-color:#fff6df"],
-html[data-theme="dark"] [style*="background:#fbf7ec"],
-html[data-theme="dark"] [style*="background-color:#fbf7ec"],
-html[data-theme="dark"] [style*="background:#fbf3ea"],
-html[data-theme="dark"] [style*="background-color:#fbf3ea"],
-html[data-theme="dark"] [style*="background:#fff3cd"],
-html[data-theme="dark"] [style*="background-color:#fff3cd"],
-html[data-theme="dark"] [style*="background:#fffbf0"],
-html[data-theme="dark"] [style*="background-color:#fffbf0"],
-html[data-theme="dark"] [style*="background:#fffde7"],
-html[data-theme="dark"] [style*="background-color:#fffde7"],
-html[data-theme="dark"] [style*="background:#fffbeb"],
-html[data-theme="dark"] [style*="background-color:#fffbeb"],
-html[data-theme="dark"] [style*="background:#fef5e8"],
-html[data-theme="dark"] [style*="background-color:#fef5e8"],
-html[data-theme="dark"] [style*="background:#fef3e2"],
-html[data-theme="dark"] [style*="background-color:#fef3e2"],
-html[data-theme="dark"] [style*="background:#fff8ed"],
-html[data-theme="dark"] [style*="background-color:#fff8ed"],
-html[data-theme="dark"] [style*="background:#f0e8cc"],
-html[data-theme="dark"] [style*="background-color:#f0e8cc"],
-html[data-theme="dark"] [style*="background:#f0e2c0"],
-html[data-theme="dark"] [style*="background-color:#f0e2c0"],
-html[data-theme="dark"] [style*="background:#f4ede0"],
-html[data-theme="dark"] [style*="background-color:#f4ede0"],
-html[data-theme="dark"] [style*="background:#faf8f3"],
-html[data-theme="dark"] [style*="background-color:#faf8f3"],
-html[data-theme="dark"] [style*="background:#fdf9f3"],
-html[data-theme="dark"] [style*="background-color:#fdf9f3"],
-html[data-theme="dark"] [style*="background:#fdf2e9"],
-html[data-theme="dark"] [style*="background-color:#fdf2e9"],
-html[data-theme="dark"] [style*="background:#fbe7d4"],
-html[data-theme="dark"] [style*="background-color:#fbe7d4"],
-html[data-theme="dark"] [style*="background:#f5e8da"],
-html[data-theme="dark"] [style*="background-color:#f5e8da"] { background:#322611 !important; color:#f0c987 !important; border-color:#5c4000 !important; }
-html[data-theme="dark"] [style*="background:#edf7ed"],
-html[data-theme="dark"] [style*="background-color:#edf7ed"],
-html[data-theme="dark"] [style*="background:#e8f5e9"],
-html[data-theme="dark"] [style*="background-color:#e8f5e9"],
-html[data-theme="dark"] [style*="background:#f3f7f0"],
-html[data-theme="dark"] [style*="background-color:#f3f7f0"],
-html[data-theme="dark"] [style*="background:#f4fbf4"],
-html[data-theme="dark"] [style*="background-color:#f4fbf4"],
-html[data-theme="dark"] [style*="background:#f2f9f2"],
-html[data-theme="dark"] [style*="background-color:#f2f9f2"],
-html[data-theme="dark"] [style*="background:#f0f4f0"],
-html[data-theme="dark"] [style*="background-color:#f0f4f0"],
-html[data-theme="dark"] [style*="background:#eefaf0"],
-html[data-theme="dark"] [style*="background-color:#eefaf0"],
-html[data-theme="dark"] [style*="background:#eef8ee"],
-html[data-theme="dark"] [style*="background-color:#eef8ee"],
-html[data-theme="dark"] [style*="background:#e7f3ec"],
-html[data-theme="dark"] [style*="background-color:#e7f3ec"],
-html[data-theme="dark"] [style*="background:#e4f3e8"],
-html[data-theme="dark"] [style*="background-color:#e4f3e8"],
-html[data-theme="dark"] [style*="background:#f1f8f2"],
-html[data-theme="dark"] [style*="background-color:#f1f8f2"],
-html[data-theme="dark"] [style*="background:#f0f5f0"],
-html[data-theme="dark"] [style*="background-color:#f0f5f0"],
-html[data-theme="dark"] [style*="background:#d4edda"],
-html[data-theme="dark"] [style*="background-color:#d4edda"],
-html[data-theme="dark"] [style*="background:#e6f4ea"],
-html[data-theme="dark"] [style*="background-color:#e6f4ea"],
-html[data-theme="dark"] [style*="background:#d7e4cf"],
-html[data-theme="dark"] [style*="background-color:#d7e4cf"] { background:#14271a !important; color:#a5d6a7 !important; border-color:#1e5631 !important; }
-html[data-theme="dark"] [style*="background:#fdeaea"],
-html[data-theme="dark"] [style*="background-color:#fdeaea"],
-html[data-theme="dark"] [style*="background:#fdf3f3"],
-html[data-theme="dark"] [style*="background-color:#fdf3f3"],
-html[data-theme="dark"] [style*="background:#fce4e4"],
-html[data-theme="dark"] [style*="background-color:#fce4e4"],
-html[data-theme="dark"] [style*="background:#fde8e8"],
-html[data-theme="dark"] [style*="background-color:#fde8e8"],
-html[data-theme="dark"] [style*="background:#f8d7da"],
-html[data-theme="dark"] [style*="background-color:#f8d7da"],
-html[data-theme="dark"] [style*="background:#f0c2c2"],
-html[data-theme="dark"] [style*="background-color:#f0c2c2"],
-html[data-theme="dark"] [style*="background:#fdf3f0"],
-html[data-theme="dark"] [style*="background-color:#fdf3f0"] { background:#2e1616 !important; color:#f0a3a3 !important; border-color:#5a2828 !important; }
-html[data-theme="dark"] [style*="background:#f0eaf8"],
-html[data-theme="dark"] [style*="background-color:#f0eaf8"],
-html[data-theme="dark"] [style*="background:#e2d9ef"],
-html[data-theme="dark"] [style*="background-color:#e2d9ef"],
-html[data-theme="dark"] [style*="background:#faf8ff"],
-html[data-theme="dark"] [style*="background-color:#faf8ff"],
-html[data-theme="dark"] [style*="background:#fdf6ff"],
-html[data-theme="dark"] [style*="background-color:#fdf6ff"],
-html[data-theme="dark"] [style*="background:#faf6fc"],
-html[data-theme="dark"] [style*="background-color:#faf6fc"] { background:#241a34 !important; color:#d6bff2 !important; border-color:#5a2f80 !important; }
-/* class-based light surfaces */
-html[data-theme="dark"] .usenote{background:#16283a!important;color:#bcd6f0!important;border-color:#2c4a63!important;}
-html[data-theme="dark"] .usenote-green{background:#14271a!important;color:#a5d6a7!important;border-color:#1e5631!important;}
-html[data-theme="dark"] .box-how{background:#14271a!important;border-color:#1e5631!important;}
-html[data-theme="dark"] .box-cover{background:#1a2130!important;border-color:#2a3446!important;}
-html[data-theme="dark"] input[type=number]:focus, html[data-theme="dark"] select:focus{background:#1a2130!important;}
-html[data-theme="dark"] input.oor{background:#2e1616!important;}
-html[data-theme="dark"] select.blank, html[data-theme="dark"] input.blank{background:#322611!important;border-color:#5c4000!important;}
-html[data-theme="dark"] .gbtn{background:#1a2130!important;}
-
-    /* ---- supplemental light-surface catches ---- */
-html[data-theme="dark"] [style*="background:#fff8e6"],
-html[data-theme="dark"] [style*="background-color:#fff8e6"] { background:#322611 !important; color:#f0c987 !important; border-color:#5c4000 !important; }
-html[data-theme="dark"] [style*="background:#fff0e6"],
-html[data-theme="dark"] [style*="background-color:#fff0e6"] { background:#322611 !important; color:#f0c987 !important; border-color:#5c4000 !important; }
-html[data-theme="dark"] [style*="background:#f8f8f8"],
-html[data-theme="dark"] [style*="background-color:#f8f8f8"] { background:#1a2130 !important; color:#f1f3f8 !important; border-color:#2a3446 !important; }
-html[data-theme="dark"] [style*="background:#cbd3dc"],
-html[data-theme="dark"] [style*="background-color:#cbd3dc"] { background:#141b28 !important; color:#e8ebf2 !important; border-color:#2a3446 !important; }
-html[data-theme="dark"] [style*="background:#e2e8f0"],
-html[data-theme="dark"] [style*="background-color:#e2e8f0"] { background:#141b28 !important; color:#e8ebf2 !important; border-color:#2a3446 !important; }
-html[data-theme="dark"] [style*="background:#eef2ee"],
-html[data-theme="dark"] [style*="background-color:#eef2ee"] { background:#14271a !important; color:#a5d6a7 !important; border-color:#1e5631 !important; }
-html[data-theme="dark"] [style*="background:#eef7f0"],
-html[data-theme="dark"] [style*="background-color:#eef7f0"] { background:#14271a !important; color:#a5d6a7 !important; border-color:#1e5631 !important; }
-html[data-theme="dark"] [style*="background:#fafafa"],
-html[data-theme="dark"] [style*="background-color:#fafafa"] { background:#1a2130 !important; color:#f1f3f8 !important; border-color:#2a3446 !important; }
-
-/* lift dark text on dark */
-html[data-theme="dark"] .box-how .info-title{color:#a5d6a7 !important;}
-html[data-theme="dark"] .box-cover .info-title{color:#a5d6a7 !important;}
+  var css=`html[data-theme="dark"]{color-scheme:dark;--bg:#0f1420;--paper:#1a2130;--paper-tint:#1e2636;--ink:#f1f3f8;--ink-soft:#c2cad8;--ink-faint:#9aa3b5;--rule:#2a3446;--rule-strong:#3a4658;--accent:#6aa6dd;--accent-soft:#1e2c3e;--accent-ink:#bcd6f0;--hl:#e6975a;--hl-soft:#3a2a1c;--good:#8fd0a0;--good-bg:#14271a;--good-line:#1e5631;--warn:#f0c987;--warn-bg:#322611;--warn-line:#5c4000;--bad:#f0a3a3;--bad-bg:#2e1616;--bad-line:#5a2828;--neutral:#c2cad8;--neutral-bg:#141b28;--info-bg:#16283a;--info-line:#2c4a63;--info-ink:#bcd6f0;--field-line:#6f7a8e;--btn-ink:#0f1420;--shadow-overlay:0 8px 24px rgba(0,0,0,.5);}
+@media print{html[data-theme="dark"]{color-scheme:light;}}
 `;
   var st=document.createElement("style"); st.textContent=css; document.head.appendChild(st);
   var KEY="mspectrum-theme";
