@@ -58,14 +58,13 @@ header.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);bac
 .hero h1{font-family:var(--serif);font-size:34px;margin:0 0 8px;letter-spacing:-.01em}
 .hero p{margin:0;color:var(--ink-soft)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:18px}
-.card{background:var(--paper);border:1px solid var(--rule);border-radius:var(--radius);padding:16px;cursor:pointer;transition:transform .12s,box-shadow .12s,border-color .12s;animation:rise .4s ease both}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:var(--radius);padding:16px;cursor:pointer;transition:border-color .15s ease-out}
 .card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(20,40,60,.10);border-color:var(--rule-strong)}
 .card .ic{font-size:22px}
 .card h3{margin:8px 0 4px;font-size:16px;font-family:var(--serif)}
 .card .tag{font-size:11px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.06em}
 .card .desc{font-size:13px;color:var(--ink-soft);margin-top:6px}
-@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.panel{display:none;background:var(--paper);border:1px solid var(--rule);border-radius:var(--radius);padding:22px;margin-top:18px;animation:rise .35s ease both}
+.panel{display:none;background:var(--paper);border:1px solid var(--rule);border-radius:var(--radius);padding:22px;margin-top:18px}
 .panel.active{display:block}
 .panel h2{font-family:var(--serif);margin:0 0 2px;font-size:24px}
 .panel .lead{color:var(--ink-soft);font-size:14px;margin:0 0 16px}
@@ -160,7 +159,7 @@ html[data-theme="dark"] .panel.split > .panel-side{background:#1e2636;border-col
   background:linear-gradient(90deg, var(--accent) 0%, #2a9d8f 38%, #7b3fa0 68%, var(--hl) 100%);
 }
 /* Unified tool-page hero + disclaimer (shared across MSpectrum tools) */
-.tool-hero{margin:8px 0 14px;text-align:center;animation:rise .4s ease both}
+.tool-hero{margin:8px 0 14px;text-align:center}
 .tool-hero-frame{
   display:inline-block;
   padding:14px 34px;
@@ -551,9 +550,6 @@ footer{max-width:860px;margin:32px auto 0;padding:16px 22px 8px;border-top:1px s
 .btn:hover,.gbtn:hover,.tool-back:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm)}
 .btn:active,.gbtn:active,.tool-back:active{transform:translateY(0)}
 .tool-card,.pc-card,.item{transition:box-shadow .2s ease, transform .2s ease, border-color .2s ease}
-#home #toolgrid > *{animation:none !important}
-.reveal-on-scroll{opacity:0;transform:translateY(22px) scale(.99);transition:opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform}
-.reveal-on-scroll.in{opacity:1;transform:none}
 /* ---- Floating action dock: buttons flow + reflow automatically, never overlap ---- */
 #fab-dock{ position:fixed; right:16px; bottom:16px; z-index:9999; display:flex; flex-direction:row; align-items:center; gap:10px; }
 #fab-dock > *{ position:static !important; top:auto !important; right:auto !important; bottom:auto !important; left:auto !important; margin:0 !important; }
@@ -1772,7 +1768,7 @@ function _fillScale(prefix,a,b,v){ for(var i=a;i<=b;i++) setScale(prefix,i,v,nul
 function _clearScale(prefix,a,b){ for(var i=a;i<=b;i++){ var e=el(prefix+i); if(e){ e.value=""; if(e.parentNode){ e.parentNode.classList.remove("blank"); e.parentNode.querySelectorAll("button").forEach(function(x){x.classList.remove("on");}); } } } }
 function _flagScale(prefix,a,b,on){ for(var i=a;i<=b;i++){ var e=el(prefix+i); if(e&&e.parentNode) e.parentNode.classList.toggle("blank", on && e.value===""); } }
 
-const _card=(t,i)=>'<div class="card" style="animation-delay:'+(i*0.03)+'s" onclick="showTool(\''+t.id+'\')"><div class="ic">'+t.ic+'</div><h3>'+t.name+'</h3><div class="tag">'+t.tag+'</div><div class="desc">'+t.desc+'</div></div>';
+const _card=(t,i)=>'<div class="card" onclick="showTool(\''+t.id+'\')"><div class="ic">'+t.ic+'</div><h3>'+t.name+'</h3><div class="tag">'+t.tag+'</div><div class="desc">'+t.desc+'</div></div>';
 const _ghead=(title,sub)=>'<div class="grid-head" style="grid-column:1/-1"><span>'+title+'</span><small>'+sub+'</small></div>';
 
 // Score Hub search: filter tool cards live by name/tag/desc/id
@@ -3991,24 +3987,6 @@ html[data-theme="dark"] .pc-howread b{color:#bcd6f0 !important;}
   window.toggleTheme=function(){ var cur=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark"; apply(cur); try{localStorage.setItem(KEY,cur);}catch(e){} };
   function mk(){ if(document.getElementById("theme-toggle"))return; var b=document.createElement("button"); b.id="theme-toggle"; b.type="button"; b.className="no-print"; b.setAttribute("aria-label","Toggle dark mode"); b.setAttribute("onclick","toggleTheme()"); b.style.cssText="position:fixed;top:16px;right:16px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:20px;border:1px solid var(--rule-strong);background:var(--paper);color:var(--ink);font-size:12px;font-weight:600;box-shadow:var(--shadow-md,0 4px 12px rgba(0,0,0,.2));cursor:pointer;"; b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span id="theme-toggle-lbl">'+(saved==="dark"?"Light":"Dark")+'</span>'; document.body.appendChild(b); render(); }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",mk); else mk();
-})();
-</script>
-<script>
-/* Entrance reveal (matches landing). Load-triggered; re-fires when hidden panels show. */
-(function(){
-  var SEL="#home .hero, #home #toolgrid > *";
-  function run(){
-    var els=[].slice.call(document.querySelectorAll(SEL));
-    if(!els.length) return false;
-    if(!("IntersectionObserver" in window)){ els.forEach(function(e){e.classList.add("in");}); return true; }
-    els.forEach(function(e,i){ if(e.classList.contains("reveal-on-scroll"))return; e.classList.add("reveal-on-scroll"); e.style.transitionDelay=Math.min((i%4)*60,240)+"ms"; });
-    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target);}});},{threshold:.1,rootMargin:"0px 0px -5% 0px"});
-    els.forEach(function(e){io.observe(e);});
-    setTimeout(function(){els.forEach(function(e){if(!e.classList.contains("in")&&e.offsetParent!==null){var r=e.getBoundingClientRect();if(r.top<((window.innerHeight||0)+60)&&r.bottom>-60){e.classList.add("in");io.unobserve(e);}}});},1500);
-    return true;
-  }
-  function init(){ if(!run()) setTimeout(run,300); }
-  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
 })();
 </script>
 <style id="mspectrum-mas">
