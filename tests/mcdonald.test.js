@@ -34,7 +34,12 @@ if (load.ok && typeof calculateDiagnosis === 'function') {
   is('relapsing: optic nerve ticked without objective evidence adds no region', { ...rel, avail_csf: true, dis_pv: true, dis_on: true, bio_ocb: true }, 'Possible Multiple Sclerosis (Single Location)');
   is('relapsing: no lesions = clinically isolated syndrome', { ...rel }, 'Criteria not met (clinically isolated syndrome)');
   is('relapsing: no MRI = incomplete', { ...rel, avail_mri: false }, 'Incomplete - brain MRI required');
-  is('relapsing: 2 attacks + 2 clinical lesions, no MRI = met clinically', { ...rel, attacks: '2', clinical_lesions: '2', avail_mri: false }, '2024 McDonald criteria met');
+  // M2 (2024 p 851, Panel 1, Figure 3): no clinical-only route; paraclinical confirmation is required.
+  const m2a = is('M2: 2 attacks + 2 exam sites, no MRI = incomplete', { ...rel, attacks: '2', clinical_lesions: '2', avail_mri: false }, 'Incomplete - brain MRI required');
+  results.push({ name: 'M2: no-MRI result explains the 2024 change', ok: /paraclinical confirmation/.test(m2a.basis), info: m2a.basis.slice(0, 90) });
+  is('M2: 2 attacks + 2 exam sites, MRI normal = CIS, not met', { ...rel, attacks: '2', clinical_lesions: '2' }, 'Criteria not met (clinically isolated syndrome)');
+  is('M2: 2 attacks + 2 regions = met (attack is DIT)', { ...rel, attacks: '2', dis_pv: true, dis_it: true }, '2024 McDonald criteria met');
+  results.push({ name: 'M2: Quick Calculate shortcut is gone', ok: !/btn-quick-calculate|Quick Calculate|confirmed MS/.test(html) });
   is('RIS: 2 regions alone = RIS', { ...ris, dis_pv: true, dis_jc: true }, 'Radiologically Isolated Syndrome (RIS)');
   is('RIS: 2 regions + OCB = criteria met (RIS-onset)', { ...ris, avail_csf: true, dis_pv: true, dis_jc: true, bio_ocb: true }, '2024 McDonald criteria met (RIS-onset)');
   is('RIS: 1 region = non-specific', { ...ris, dis_pv: true }, 'Criteria not met (non-specific incidental lesions)');

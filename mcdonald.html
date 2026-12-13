@@ -1308,12 +1308,9 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
               </div>
             </div>
 
-            <!-- Clinical Shortcut Callout -->
+            <!-- Two-attack note: attacks give DIT only; regions still come from MRI / OCT / VEP -->
             <div id="clinical-shortcut-callout" style="display: none; background: var(--good-bg); border: 1px solid #c3e6cb; border-radius: var(--radius-sm); padding: 12px 14px; margin-top: 14px; font-size: 13px; color: var(--good); line-height: 1.5;">
-              <strong>💡 Clinical Confirmation:</strong> This patient meets the clinical criteria for confirmed MS (&ge; 2 attacks and &ge; 2 lesions). You can click the <strong>Quick Calculate</strong> button below to skip the remaining steps, or click <strong>Next Step</strong> to enter MRI/biomarker details.
-              <div style="margin-top: 8px;">
-                <button type="button" class="gbtn" id="btn-quick-calculate" style="background: var(--good); color:#ffffff; border-color: var(--good); padding: 6px 12px; font-size: 12px; cursor: pointer;">Quick Calculate ✔</button>
-              </div>
+              Two or more attacks satisfy dissemination in time. Continue to enter MRI findings; the 2024 criteria need lesions in the typical regions.
             </div>
           </div>
 
@@ -1825,27 +1822,18 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
       }
     }
 
-    // Clinical confirmation shortcut display
+    // Two-attack note: shown when >= 2 attacks are entered (DIT met clinically; DIS still needs lesions)
     function checkClinicalShortcut() {
       const course = document.getElementById('course').value;
       const attacks = document.getElementById('attacks').value;
-      const lesions = document.getElementById('clinical_lesions').value;
       const callout = document.getElementById('clinical-shortcut-callout');
 
-      if (course === 'relapsing' && attacks === '2' && lesions === '2') {
+      if (course === 'relapsing' && attacks === '2') {
         callout.style.display = 'block';
       } else {
         callout.style.display = 'none';
       }
     }
-
-    // Quick Calculate click
-    document.getElementById('btn-quick-calculate').addEventListener('click', () => {
-      calculateDiagnosis();
-      document.getElementById('wizard-panel').style.display = 'none';
-      document.getElementById('result-screen').style.display = 'block';
-      document.getElementById('references-sec').style.display = 'block';
-    });
 
     // Step navigation actions
     document.getElementById('btn-prev').addEventListener('click', () => {
@@ -2462,19 +2450,15 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
         const clinicalDis = clinicalLesions >= 2;
         const disMet = (disCount >= 2);
 
-        if (!hasMri && !(attacks >= 2 && clinicalDis)) {
+        if (!hasMri) {
           status = "Incomplete - brain MRI required";
           basis.push("Brain MRI (with spinal cord MRI when indicated) is required to assess dissemination in space and time in a relapsing-onset presentation. It was not marked as available in Step 2.");
-          if (clinicalDis) basis.push("Objective clinical evidence of &ge; 2 lesions is present; the 2024 criteria still require brain MRI before the diagnosis is made.");
+          if (attacks >= 2 && clinicalDis) basis.push("Two or more attacks with objective signs at two or more sites met earlier versions of the criteria on clinical grounds. The 2024 revision asks for paraclinical confirmation (MRI first); a diagnosis without it is for exceptional circumstances and is left to the clinician.");
+          else if (clinicalDis) basis.push("Objective clinical evidence of &ge; 2 lesions is present; the 2024 criteria still require brain MRI before the diagnosis is made.");
           nextSteps.push("Obtain brain MRI (and spinal cord MRI when indicated) and re-enter the lesion locations.");
           if (!hasCsf) nextSteps.push("Consider lumbar puncture for OCB or k-FLC Index.");
           complete = "Brain MRI (with spinal cord MRI when indicated) and the lesion locations entered in Step 4.";
         }
-        else if (attacks >= 2 && clinicalDis) {
-          status = "2024 McDonald criteria met";
-          basis.push("Met clinically: &ge; 2 clinical attacks (relapses) with objective clinical evidence of &ge; 2 lesions (multifocal examination signs). Brain MRI is still recommended to support the diagnosis and exclude alternatives.");
-          if (!hasMri) basis.push("No MRI: the 2024 criteria (Panel 1) accept a diagnosis without MRI only in exceptional circumstances.");
-        } 
         else if (disMet) {
           const hasDit = isDitMet;
           const hasCsfPos = csfPositive;
@@ -2564,7 +2548,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
       }
 
       // Examination signs are context, not a DIS region (2024 Panel 3). Say so when they were entered.
-      if (course === 'relapsing' && hasMri && clinicalLesions >= 2 && !(attacks >= 2)) {
+      if (course === 'relapsing' && hasMri && clinicalLesions >= 2) {
         basis.push("Examination signs at &ge; 2 CNS sites were recorded. The 2024 criteria count typical lesions in the five regions (on MRI, or on OCT or VEP for the optic nerve), so examination signs alone do not add a region.");
       }
 
