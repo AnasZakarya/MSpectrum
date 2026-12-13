@@ -3193,6 +3193,16 @@ table, .er-doc, .fsc-card, .system-group-num, input[type="number"] { font-varian
 .exam-tip-body, .clinical-notes-body, .card-note, .section-block > p, #explore-home > p, .fsc-intro, .qc-result-meaning, .train-result { max-width: var(--measure); }
 .system-group-header .exam-toolbar { display: flex; flex-wrap: nowrap; flex: none; gap: 4px; }
 .system-group-title { font-size: 15px; }
+
+/* ---- Final Sheet toolbar: one primary action, exports and saved data grouped, erase actions set apart ---- */
+.final-sheet-toolbar { display: block; max-width: none; margin: 16px 0 20px; padding: 0; }
+.final-sheet-toolbar .label { margin-bottom: 12px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.fs-actions { display: grid; gap: 12px; }
+.fs-act-group { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-left: 96px; }
+.fs-act-label { position: absolute; left: 0; top: 11px; font-size: var(--fs-13); color: var(--ink-faint); }
+.fs-act-danger { margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--rule); }
+.fs-act-danger .fs-act-label { top: 23px; }
+@media (max-width: 600px) { .fs-act-group { padding-left: 0; } .fs-act-label, .fs-act-danger .fs-act-label { position: static; flex-basis: 100%; } .fs-act-main .btn { width: 100%; } }
 </style>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -6250,18 +6260,29 @@ function renderFinalSheet() {
       ${GLOBAL_TOOLBAR}
       <div class="final-sheet-toolbar no-print">
         <div class="label">Final EDSS Examination Record (auto-populated) <span class="fs-engine-stamp" style="display:block;font-size:12px;font-weight:400;color:var(--ink-faint);margin-top:2px">${ENGINE_VERSION} &middot; ${EDSS_SOURCE_HTML}</span></div>
-        <div class="actions" style="margin:0;">
-          <button class="btn btn-primary" id="btn-print">Print / Export to PDF</button>
-          <button class="btn" id="btn-email-sheet" title="Open default email client with pre-filled message">Email sheet</button>
-          <button class="btn" id="btn-save">Save to browser</button>
-          <button class="btn" id="btn-load">Load from browser</button>
-          <button class="btn" id="btn-export-json">Export JSON</button>
-          <button class="btn" id="btn-export-redcap" title="Flat CSV with REDCap-compatible variable names">Export CSV / REDCap</button>
-          <button class="btn" onclick="v31CopyEMRNote()" title="Copy a paste-ready EDSS summary for the clinical note">Copy EMR note</button>
-          <button class="btn" onclick="v31OpenBatch()" title="Score many patients from a CSV file, on this device">Batch CSV scorer</button>
-          <button class="btn" id="btn-export-dict" title="One-time project setup: the data dictionary defines the fields (names, types, labels) to create the REDCap instrument. The data itself goes in via 'Export CSV / REDCap'.">REDCap dictionary (project setup)</button>
-          <button class="btn btn-warn" id="btn-reset">Reset all</button>
-          <button class="btn btn-warn" id="btn-wipe" title="Erase everything MSpectrum saved in this browser (use on shared or clinic computers)">Clear saved data</button>
+        <div class="actions fs-actions" style="margin:0;">
+          <div class="fs-act-group fs-act-main">
+            <button class="btn btn-primary" id="btn-print"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6V2.5h7V6M4.5 11.5H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v3.5a1 1 0 0 1-1 1h-1.5M4.5 9.5h7v4h-7z"/></svg>Print / Export to PDF</button>
+          </div>
+          <div class="fs-act-group" role="group" aria-label="Export">
+            <span class="fs-act-label">Export</span>
+            <button class="btn" onclick="v31CopyEMRNote()" title="Copy a paste-ready EDSS summary for the clinical note"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg>Copy EMR note</button>
+            <button class="btn" id="btn-email-sheet" title="Open default email client with pre-filled message">Email sheet</button>
+            <button class="btn" id="btn-export-redcap" title="Flat CSV with REDCap-compatible variable names"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M2.5 13.5h11"/></svg>Export CSV / REDCap</button>
+            <button class="btn" id="btn-export-json"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M2.5 13.5h11"/></svg>Export JSON</button>
+            <button class="btn" id="btn-export-dict" title="One-time project setup: the data dictionary defines the fields (names, types, labels) to create the REDCap instrument. The data itself goes in via 'Export CSV / REDCap'.">REDCap dictionary (project setup)</button>
+            <button class="btn" onclick="v31OpenBatch()" title="Score many patients from a CSV file, on this device">Batch CSV scorer</button>
+          </div>
+          <div class="fs-act-group" role="group" aria-label="Saved data">
+            <span class="fs-act-label">Saved data</span>
+            <button class="btn" id="btn-save">Save to browser</button>
+            <button class="btn" id="btn-load">Load from browser</button>
+          </div>
+          <div class="fs-act-group fs-act-danger" role="group" aria-label="Erase">
+            <span class="fs-act-label">Erase</span>
+            <button class="btn btn-warn" id="btn-reset">Reset all</button>
+            <button class="btn btn-warn" id="btn-wipe" title="Erase everything MSpectrum saved in this browser (use on shared or clinic computers)">Clear saved data</button>
+          </div>
         </div>
       </div>
 
