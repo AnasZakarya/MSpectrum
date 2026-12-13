@@ -7067,6 +7067,16 @@ function updateTabProgress() {
 
 function fmtScore(v) { return (v === undefined || v === null || isNaN(v)) ? "-" : String(v); }
 
+// True once any exam field (FS findings or walking) differs from the untouched form. The header, the Final Sheet
+// record, the severity line and the EMR note all use this one test, so none of them shows a score for an exam
+// that has not been started.
+function examStarted(inputs) {
+  const base = (typeof window !== "undefined" && window.__formBaseline) || null;
+  if (!base || !inputs) return true;
+  return Object.keys(inputs).some(k => /^(v_|b_|p_|c_|s_|bb_|m_|amb|a_score)/.test(k)
+    && inputs[k] !== base[k] && inputs[k] !== "" && inputs[k] != null);
+}
+
 function recalc() {
   const inputs = readForm();
   var _calcIn=inputs, _dispIn=inputs;
@@ -7081,8 +7091,7 @@ function recalc() {
   // Header EDSS readout. A blank exam shows a dash, not "0.0": the engine scores an empty form as 0.0,
   // which read as a result before anything was examined.
   if (!window.__formBaseline) window.__formBaseline = Object.assign({}, inputs);
-  const _examStarted = Object.keys(inputs).some(k => /^(v_|b_|p_|c_|s_|bb_|m_|amb|a_score)/.test(k)
-    && inputs[k] !== window.__formBaseline[k] && inputs[k] !== "" && inputs[k] != null);
+  const _examStarted = examStarted(inputs);
   const edssEl = document.getElementById("edss-live");
   if (edssEl) {
     const nv = (r.edss_step != null && _examStarted) ? r.edss_step.toFixed(1) : "-";
@@ -7925,7 +7934,8 @@ function buildEdssRecordHTML(r, opts) {
   const fsv = { V: _erVal("fs-visual-raw"), Vc: _erVal("fs-visual-conv"), BS: _erVal("fs-brainstem"), P: _erVal("fs-pyramidal"), C: _erVal("fs-cerebellar"),
     S: _erVal("fs-sensory"), BB: _erVal("fs-bowel-bladder-raw"), BBc: _erVal("fs-bowel-bladder-conv"), CB: _erVal("fs-cerebral") };
   const as = _erVal("sc-amb-score-display") || (r && r.ambulation_score != null ? String(r.ambulation_score) : "");
-  const step = _erVal("edss-step-val") || (r && r.edss_step != null ? Number(r.edss_step).toFixed(1) : "-");
+  const notStarted = !!(opts && opts.notStarted);   // full exam only: nothing examined yet
+  const step = notStarted ? "-" : (_erVal("edss-step-val") || (r && r.edss_step != null ? Number(r.edss_step).toFixed(1) : "-"));
   const d = [_erVal("doe-d1") + _erVal("doe-d2"), _erVal("doe-m1") + _erVal("doe-m2") + _erVal("doe-m3"), _erVal("doe-y1") + _erVal("doe-y2")];
   const exam = (d[0] && d[1] && d[2]) ? d[0] + "-" + d[1] + "-20" + d[2] : "";
   const meta = [["Patient code", _erVal("patient-id")], ["Exam date", exam], ["Rater", _erVal("rater-name")], ["Site / study", [_erVal("centre-nr"), _erVal("study-name")].filter(Boolean).join(" · ")]];
@@ -7938,7 +7948,7 @@ function buildEdssRecordHTML(r, opts) {
   // ---- Page 1
   const amb = rows.filter(function (x) { return x.sec === "A"; });
   let p1 = top("EDSS record", "Generated " + todayLocalISO() + " · " + E(ENGINE_VERSION)) + metaHTML;
-  const why = r ? ((typeof explainRule === "function" ? explainRule(r) : "") + (typeof edssPlainLanguage === "function" ? '<div style="margin-top:4px;color:#33414f">' + edssPlainLanguage(r) + '</div>' : "")) : "";
+  const why = notStarted ? "No exam findings entered yet." : r ? ((typeof explainRule === "function" ? explainRule(r) : "") + (typeof edssPlainLanguage === "function" ? '<div style="margin-top:4px;color:#33414f">' + edssPlainLanguage(r) + '</div>' : "")) : "";
   p1 += '<div class="er-result"><div class="er-step"><span>EDSS</span><b>' + E(step) + '</b></div><div class="er-why"><span class="er-k">How this step was reached</span>' + why + '</div></div>';
   if (_erVal("sc-relapse-exam") === "1") p1 += '<div class="er-why" style="margin:-4px 0 10px"><span class="er-k">During relapse</span>Yes. ' + E(RELAPSE_EXAM_NOTE) + '</div>';
   let sevLine = "";
@@ -8165,12 +8175,12 @@ function syncFinalSheet(inp, r) {
   // EDSS step: respect an explicit manual override on the sheet; otherwise the engine wins.
   if (!(typeof scUserOverrides !== "undefined" && scUserOverrides["edss-step-val"])) {
     const _e = document.getElementById("edss-step-val");
-    if (_e && r.edss_step !== undefined && r.edss_step !== null) _e.value = r.edss_step.toFixed(1);
+    if (_e && r.edss_step !== undefined && r.edss_step !== null) _e.value = examStarted(inp) ? r.edss_step.toFixed(1) : "";
   }
 
   // ── Final sheet = MSpectrum EDSS record (summary + transcription list), built from the sheet values ──
   const container = document.getElementById("fs-sheet-container");
-  if (container) { _ensureErCss(); container.innerHTML = buildEdssRecordHTML(r); }
+  if (container) { _ensureErCss(); container.innerHTML = buildEdssRecordHTML(r, { notStarted: !examStarted(inp) }); }
 }
 
 // ============================================================
@@ -10424,6 +10434,10 @@ function _v31Inputs() {
 
 function v31RenderExtras(inp, r) {
   const el = document.getElementById("fs-extras"); if (!el) return;
+  if (!examStarted(inp)) {
+    el.innerHTML = `<div class="fs-x-dim">ARMSS, MSSS and change vs baseline: shown once exam findings are entered.</div>` + (_duringRelapse(inp) ? `<div class="fs-x-relapse"><b>During relapse</b> ${escHtml(RELAPSE_EXAM_NOTE)}</div>` : "");
+    return;
+  }
   const edss = r && r.edss_step != null ? r.edss_step : null;
   const sev = v31Severity(inp, edss), ch = v31Change(inp, edss);
   const parts = [];
@@ -10447,6 +10461,14 @@ function v31BuildEMRNote() {
   const { inp, calcIn, pts } = _v31Inputs();
   const r = calculateFullEDSS(calcIn);
   const d = inp.pt_exam || todayLocalISO();
+  if (!examStarted(calcIn)) {
+    // Nothing examined yet: no score, FS grades, severity or change in the note (same rule as the header).
+    const blank = [`EDSS - (exam ${d}; no exam findings entered)`];
+    if (_duringRelapse(inp)) blank.push(`During relapse: yes. ${RELAPSE_EXAM_NOTE}`);
+    blank.push(`${EDSS_SOURCE}.`);
+    blank.push(`Scored with MSpectrum AutoEDSSguide (${ENGINE_VERSION}); verify before clinical use.`);
+    return blank.join("\n");
+  }
   const x = r.cerebellar_x ? " (X)" : "";
   const mood = r.cerebral_mood_only ? " (mood change recorded; not counted)" : "";
   const amb = [];

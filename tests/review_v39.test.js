@@ -46,7 +46,7 @@ function cut(src, head) { const a = src.indexOf(head); if (a < 0) return ''; let
 }
 
 // Blank exam: the header readout shows a dash until something clinical is entered.
-ok('blank exam shows a dash in the header readout', /const nv = \(r\.edss_step != null && _examStarted\) \? r\.edss_step\.toFixed\(1\) : "-";/.test(idx) && /const _examStarted = Object\.keys\(inputs\)\.some\(/.test(idx));
+ok('blank exam shows a dash in the header readout', /const nv = \(r\.edss_step != null && _examStarted\) \? r\.edss_step\.toFixed\(1\) : "-";/.test(idx) && /const _examStarted = examStarted\(inputs\);/.test(idx) && /function examStarted\(inputs\) \{/.test(idx));
 
 // CSV exports: text cells that a spreadsheet would run as a formula get a leading apostrophe; numbers do not.
 {
@@ -192,6 +192,26 @@ ok('no export path feeds raw captureState() to the engine', !/calcIn = Object\.a
   ok('index.html uses toISOString only for the full export timestamp', left === 1 && /export_timestamp: new Date\(\)\.toISOString\(\),/.test(own), left + ' uses');
   ok('record, file names and the default exam date use the local day', (own.match(/todayLocalISO\(\)/g) || []).length >= 10);
   ok('mcdonald.html has no UTC calendar date', !/toISOString/.test(read('mcdonald.html')));
+}
+
+// Blank exam: the header showed a dash, but the Final Sheet record and the EMR note still said EDSS 0.0 and the
+// severity line gave ARMSS, MSSS and "improvement" against the baseline. All of them now use examStarted().
+{
+  const src = cut(idx, 'function examStarted(inputs)');
+  const base = { b_dysphag: 0, pt_id: '', amb_assistance: 'none' };
+  const f = new Function('window', src + '; return examStarted;')({ __formBaseline: base });
+  ok('examStarted is false for the untouched form and for identification fields only', src && f({ b_dysphag: 0, amb_assistance: 'none' }) === false && f({ b_dysphag: 0, pt_id: '0042', pt_dob: 1980, pt_baseline_edss: 5.5 }) === false);
+  ok('examStarted is true after one exam answer or a walking entry', f({ b_dysphag: 3 }) === true && f({ b_dysphag: 0, amb_distance_measured: 300 }) === true && f({ a_score: 0 }) === true);
+  const note = cut(idx, 'function v31BuildEMRNote()');
+  const mkNote = started => new Function('_v31Inputs', 'calculateFullEDSS', 'todayLocalISO', 'examStarted', '_duringRelapse', 'RELAPSE_EXAM_NOTE', 'EDSS_SOURCE', 'ENGINE_VERSION', 'AS_LABEL', '_firstVal', 'v31Severity', 'v31Change', 'PT_FLAGS', note + '; return v31BuildEMRNote();')(
+    () => ({ inp: { pt_exam: '2026-12-13', pt_dob: '1980', pt_baseline_edss: '5.5' }, calcIn: {}, pts: [] }), () => ({ edss_step: 0, visual_fs: 0, visual_fs_conv: 0, brainstem_fs: 0, pyramidal_fs: 0, cerebellar_fs: 0, sensory_fs: 0, bb_fs: 0, bb_fs_conv: 0, cerebral_fs: 0, ambulation_score: 0 }),
+    () => '2026-12-13', () => started, () => false, '', 'EDSS: Kurtzke', 'v', { 0: 'unrestricted walking' }, () => undefined, () => ({ armss: 0.33, msss_upd: 0.21 }), () => ({ base: 5.5, delta: -5.5, flag: 'improvement', type: '' }), {});
+  const blank = mkNote(false), full = mkNote(true);
+  ok('EMR note of a blank exam has a dash and no severity or change line', note && /^EDSS - \(exam 2026-12-13; no exam findings entered\)/.test(blank) && !/ARMSS|MSSS|Change vs baseline|FS:/.test(blank), blank.slice(0, 120));
+  ok('EMR note of a started exam is unchanged', /^EDSS 0\.0 \(exam 2026-12-13;/.test(full) && /ARMSS 0\.33/.test(full) && /Change vs baseline EDSS 5\.5: -5\.5/.test(full));
+  const rec = cut(idx, 'function buildEdssRecordHTML(r, opts)');
+  ok('the EDSS record prints a dash for the step when the exam is not started', /const step = notStarted \? "-" :/.test(rec) && /const why = notStarted \? "No exam findings entered yet\." :/.test(rec));
+  ok('the Final Sheet passes the same test to the record and the severity line', /buildEdssRecordHTML\(r, \{ notStarted: !examStarted\(inp\) \}\)/.test(idx) && /if \(!examStarted\(inp\)\) \{\s*el\.innerHTML = `<div class="fs-x-dim">ARMSS, MSSS and change vs baseline: shown once exam findings are entered\./.test(idx));
 }
 
 module.exports = { cases };
