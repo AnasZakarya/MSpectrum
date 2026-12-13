@@ -132,11 +132,28 @@ details.qpaste{margin:8px 0 10px;border:1px dashed var(--rule-strong);border-rad
   .panel.split > .panel-side{grid-column:2;position:sticky;top:84px;border:1px solid var(--rule);border-radius:var(--r-card);padding:14px 16px;background:var(--paper-tint,#f7f9fb);max-height:calc(100vh - 100px);overflow:auto}
 }
 @media(max-width:999px){
-  .panel.split > .panel-side{position:sticky;bottom:0;z-index:5;background:var(--paper);margin:14px -16px -16px;padding:10px 16px 12px;border-top:1px solid var(--rule-strong);box-shadow:0 -8px 24px rgba(15,27,42,.10);max-height:42vh;overflow:auto}
-  .panel.split > .panel-side .result-top{margin-bottom:6px}
-  body.patient-flow .panel.split > .panel-side{position:static;margin:14px 0 0;padding:10px 0 0;box-shadow:none}
-  .panel.split > .panel-side .side-toggle{display:block;margin:0 0 6px auto;}
+  .panel.split > .panel-side{position:sticky;bottom:0;z-index:5;background:var(--paper);margin:14px -16px -16px;padding:8px 16px 12px;border-top:1px solid var(--rule-strong);box-shadow:0 -8px 24px rgba(15,27,42,.10);max-height:60vh;overflow:auto}
+  .panel.split > .panel-side .side-toggle{display:inline-flex;float:right;margin:0 0 6px 12px}
   .panel.split > .panel-side:has(.result-top:empty) .side-toggle{display:none}
+  /* collapsed: a bar of about 56px with the score and one button */
+  body:not(.patient-flow) .panel.split > .panel-side.side-min{display:flex;align-items:center;gap:12px;min-height:56px;max-height:none;overflow:hidden;padding:6px 16px}
+  body:not(.patient-flow) .panel.split > .panel-side.side-min .side-toggle{order:2;float:none;flex:none;margin:0 0 0 auto}
+  body:not(.patient-flow) .panel.split > .panel-side.side-min .result-top{flex:1;min-width:0;margin:0}
+  body:not(.patient-flow) .panel.split > .panel-side.side-min .result-top > :not(:first-child),
+  body:not(.patient-flow) .panel.split > .panel-side.side-min > :not(.result-top):not(.side-toggle){display:none}
+  body:not(.patient-flow) .panel.split > .panel-side.side-min .result-top > :first-child{margin:0;padding-top:0;max-height:44px;overflow:hidden}
+  body:not(.patient-flow) .panel.split > .panel-side.side-min .scoreline{flex-wrap:nowrap;gap:14px;align-items:baseline}
+  body:not(.patient-flow) .panel.split > .panel-side.side-min .bigscore{font-size:var(--fs-22);white-space:nowrap}
+  body:not(.patient-flow) .panel.split > .panel-side.side-min .bigscore small{font-size:var(--fs-12)}
+  body:not(.patient-flow) .panel.split > .panel-side.side-min:has(.result-top:empty) > .side-placeholder{display:block;padding:0;font-size:var(--fs-13)}
+  /* the out-of-range message is never clipped or hidden */
+  body:not(.patient-flow) .panel.split > .panel-side.side-min .result-top:has([data-oor]) > :not([data-oor]){display:none}
+  body:not(.patient-flow) .panel.split > .panel-side.side-min .result-top > [data-oor]{display:block;max-height:none;margin:0;padding:6px 10px;font-size:var(--fs-13)}
+  /* guided patient flow: the result is part of the page, never a sheet */
+  body.patient-flow .panel.split > .panel-side{position:static;margin:14px 0 0;padding:10px 0 0;box-shadow:none;max-height:none;overflow:visible;border-top:1px solid var(--rule)}
+  body.patient-flow .panel.split > .panel-side .side-toggle{display:none}
+}
+.side-toggle{display:none}
   .panel.split > .panel-side.side-min{max-height:none;overflow:hidden}
   .panel.split > .panel-side.side-min .result-top > :not(:first-child),.panel.split > .panel-side.side-min > :not(.result-top):not(.side-toggle){display:none}
   body.patient-flow .panel.split > .panel-side .side-toggle{display:none}
@@ -1480,8 +1497,12 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
         if(k.tagName==="DETAILS" && /howto-read/.test(k.className||"")){ var hr=document.createElement("div"); hr.className="src-divider"; hr.innerHTML='<span>Scoring and sources</span>'; mainBox.appendChild(hr); }
         mainBox.appendChild(k);
       });
-      var tg=document.createElement("button"); tg.type="button"; tg.className="side-toggle no-print"; tg.setAttribute("aria-expanded","true"); tg.textContent="\u25BE Minimize result";
-      tg.onclick=function(){ var min=sideBox.classList.toggle("side-min"); tg.setAttribute("aria-expanded", min?"false":"true"); tg.textContent=min?"\u25B4 Show full result":"\u25BE Minimize result"; };
+      var tg=document.createElement("button"); tg.type="button"; tg.className="side-toggle no-print";
+      // Phones: the sticky sheet starts as a one-line bar and collapses again as soon as the form is touched, so it never covers the question being answered.
+      var setMin=function(min){ sideBox.classList.toggle("side-min",min); tg.setAttribute("aria-expanded",min?"false":"true"); tg.textContent=min?"Show result":"Hide result"; };
+      tg.onclick=function(){ setMin(!sideBox.classList.contains("side-min")); };
+      setMin(true);
+      ["focusin","pointerdown"].forEach(function(ev){ mainBox.addEventListener(ev,function(){ if(!sideBox.classList.contains("side-min")) setMin(true); }); });
       sideBox.appendChild(tg); sideBox.appendChild(res); sideBox.appendChild(ph);
       side.forEach(function(k){ if(k!==res) sideBox.appendChild(k); });
       pn.appendChild(mainBox); pn.appendChild(sideBox);
