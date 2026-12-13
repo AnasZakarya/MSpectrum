@@ -3203,6 +3203,22 @@ table, .er-doc, .fsc-card, .system-group-num, input[type="number"] { font-varian
 .fs-act-danger { margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--rule); }
 .fs-act-danger .fs-act-label { top: 23px; }
 @media (max-width: 600px) { .fs-act-group { padding-left: 0; } .fs-act-label, .fs-act-danger .fs-act-label { position: static; flex-basis: 100%; } .fs-act-main .btn { width: 100%; } }
+
+/* ---- Clinical, EDSS Calculator, Quick Check and Train use the Roadmap header: Home, logo, wordmark, tool name, then progress and the theme toggle ---- */
+.clinical-header, .qc-header { gap: 12px 16px; padding: 14px 24px; border-bottom: 1px solid var(--rule-strong); }
+.view-brand { display: flex; align-items: center; gap: 10px; min-width: 0; text-align: left; }
+.view-brand img { flex: none; }
+.view-brand-text { display: flex; flex-direction: column; gap: 1px; line-height: 1.15; min-width: 0; }
+.view-brand .brand-mark { font-size: 20px; white-space: nowrap; }
+.view-brand-sub { font-family: var(--sans); font-size: var(--fs-12); font-weight: 600; color: var(--ink-faint); }
+@media (max-width: 600px) {
+  .clinical-header, .qc-header { grid-template-columns: auto 1fr auto; padding: 10px 14px; gap: 8px; }
+  .view-brand img, .view-brand .brand-mark { display: none; }
+  .view-brand-sub { font-size: var(--fs-13); color: var(--ink); }
+  .clinical-header > .clinical-progress-wrap, .qc-header > .qc-progress { grid-column: 1 / -1; grid-row: 2; flex-direction: row; align-items: center; min-width: 0; gap: 10px; }
+  .clinical-header > .clinical-progress-wrap .clinical-progress-bar, .qc-header > .qc-progress .qc-progress-bar { flex: 1; width: auto; }
+  #fscalc .clinical-header > div:last-of-type { grid-column: 3; }
+}
 </style>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -3995,7 +4011,7 @@ table, .er-doc, .fsc-card, .system-group-num, input[type="number"] { font-varian
 <section class="clinical-view" id="clinical">
   <header class="clinical-header">
     <button class="home-btn" id="clin-home-btn" aria-label="Home">← Home</button>
-    <div class="clinical-brand brand-mark">Auto<em>EDSS</em>guide · Clinical (sEDSS)</div>
+    <div class="clinical-brand view-brand"><img src="mspectrum-logo.svg" alt="" width="38" height="40"><div class="view-brand-text"><span class="brand-mark"><em>MS</em>pectrum</span><span class="view-brand-sub">AutoEDSSguide &middot; Clinical (sEDSS)</span></div></div>
     <div class="clinical-progress-wrap">
       <div class="clinical-progress-bar"><div class="clinical-progress-fill" id="clin-progress-fill"></div></div>
       <div class="clinical-progress-text" id="clin-progress-text">Step 1</div>
@@ -4012,7 +4028,7 @@ table, .er-doc, .fsc-card, .system-group-num, input[type="number"] { font-varian
 <section class="clinical-view" id="fscalc">
   <header class="clinical-header">
     <button class="home-btn" id="fsc-home-btn" aria-label="Home">&larr; Home</button>
-    <div class="clinical-brand brand-mark">Auto<em>EDSS</em>guide &middot; EDSS Calculator</div>
+    <div class="clinical-brand view-brand"><img src="mspectrum-logo.svg" alt="" width="38" height="40"><div class="view-brand-text"><span class="brand-mark"><em>MS</em>pectrum</span><span class="view-brand-sub">AutoEDSSguide &middot; EDSS Calculator</span></div></div>
     <div style="display:flex;gap:8px;align-items:center">
       <div class="edss-readout" id="fsc-readout">
         <div>
@@ -4039,7 +4055,7 @@ table, .er-doc, .fsc-card, .system-group-num, input[type="number"] { font-varian
 <section class="quick-check-view train-view" id="train">
   <header class="qc-header">
     <button class="home-btn" id="train-home-btn" aria-label="Home">← Home</button>
-    <div class="qc-brand brand-mark">Auto<em>EDSS</em>guide · Train mode</div>
+    <div class="qc-brand view-brand"><img src="mspectrum-logo.svg" alt="" width="38" height="40"><div class="view-brand-text"><span class="brand-mark"><em>MS</em>pectrum</span><span class="view-brand-sub">AutoEDSSguide &middot; Train mode</span></div></div>
     <div class="qc-progress">
       <div class="qc-progress-bar"><div class="qc-progress-fill" id="train-progress-fill"></div></div>
       <div class="qc-progress-text" id="train-progress-text">Case 1 of 20</div>
@@ -4054,7 +4070,7 @@ table, .er-doc, .fsc-card, .system-group-num, input[type="number"] { font-varian
 <section class="quick-check-view" id="quickcheck">
   <header class="qc-header">
     <button class="home-btn" id="qc-home-btn" aria-label="Home">← Home</button>
-    <div class="qc-brand brand-mark">Auto<em>EDSS</em>guide · Quick Check</div>
+    <div class="qc-brand view-brand"><img src="mspectrum-logo.svg" alt="" width="38" height="40"><div class="view-brand-text"><span class="brand-mark"><em>MS</em>pectrum</span><span class="view-brand-sub">AutoEDSSguide &middot; Quick Check</span></div></div>
     <div class="qc-progress">
       <div class="qc-progress-bar"><div class="qc-progress-fill" id="qc-progress-fill"></div></div>
       <div class="qc-progress-text" id="qc-progress-text">Starting...</div>
