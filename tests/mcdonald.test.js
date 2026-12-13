@@ -49,6 +49,20 @@ if (load.ok && typeof calculateDiagnosis === 'function') {
   is('M1: 1 attack, 2 exam sites, MRI normal, OCB = CIS, not met', { ...rel, clinical_lesions: '2', avail_csf: true, bio_ocb: true }, 'Criteria not met (clinically isolated syndrome)');
   const m1b = is('M1: 1 attack, 2 exam sites, 1 region, OCB = single location, not met', { ...rel, clinical_lesions: '2', avail_csf: true, dis_pv: true, bio_ocb: true }, 'Possible Multiple Sclerosis (Single Location)');
   results.push({ name: 'M1: exam signs at 2 sites are reported as context, not as DIS', ok: /Examination signs at/.test(m1b.basis) && !/DIS met/.test(m1b.basis), info: m1b.basis.slice(0, 90) });
+  // M3 (2024 Panel 6, p 859): one Panel 6 check for every arm, RIS included.
+  const caut = (name, o, want, expectCaution, textRe) => { const r = is(name, o, want); results.push({ name: name + ' [caution ' + (expectCaution ? 'shown' : 'absent') + ']', ok: expectCaution ? (/CAUTION/.test(r.alert) && r.alertType === 'danger' && (!textRe || textRe.test(r.alert + ' ' + r.steps))) : !/CAUTION/.test(r.alert), info: r.alert.slice(0, 80) }); };
+  caut('M3: relapsing age 49, brain-only + DIT', { ...rel, age: '49', dis_pv: true, dis_jc: true, dit_new_t2: true }, '2024 McDonald criteria met', false);
+  caut('M3: relapsing age 50, brain-only + DIT', { ...rel, age: '50', dis_pv: true, dis_jc: true, dit_new_t2: true }, '2024 McDonald criteria met', true, /age . 50.*strongly recommend.*Schedule spinal cord MRI/);
+  caut('M3: relapsing age 50, cord lesion + DIT', { ...rel, age: '50', dis_pv: true, dis_sc: true, dit_new_t2: true }, '2024 McDonald criteria met', false);
+  caut('M3: relapsing age 40 + hypertension, brain-only + DIT', { ...rel, age: '40', vasc_hypertension: true, dis_pv: true, dis_jc: true, dit_new_t2: true }, '2024 McDonald criteria met', true, /vascular risk factors/);
+  caut('M3: relapsing age 55, 1 region DIT + PRL', { ...rel, age: '55', avail_susc: true, dis_pv: true, dit_new_t2: true, bio_prl: true }, '2024 McDonald criteria met', true, /DIT \+ PRL is less specific.*Lumbar puncture \(CSF index\)/);
+  caut('M3: progressive age 60, brain-only + DIT', { ...prog, age: '60', dis_pv: true, dis_jc: true, dit_new_t2: true }, '2024 McDonald criteria met', true, /highly specific marker.*Obtain spinal cord MRI/);
+  caut('M3: progressive age 60, 1 brain region DIT + PRL', { ...prog, age: '60', avail_susc: true, dis_pv: true, dit_new_t2: true, bio_prl: true }, '2024 McDonald criteria met', true, /highly specific marker/);
+  caut('M3: progressive age 60, 2 cord lesions + DIT', { ...prog, age: '60', dis_sc: true, dis_sc_2plus: true, dit_new_t2: true }, '2024 McDonald criteria met', false);
+  caut('M3: RIS age 55, brain-only + DIT', { ...ris, age: '55', dis_pv: true, dis_jc: true, dit_new_t2: true }, '2024 McDonald criteria met (RIS-onset)', true, /age . 50.*highly specific marker.*Obtain spinal cord MRI/);
+  caut('M3: RIS age 40 + hypertension, brain-only + DIT', { ...ris, age: '40', vasc_hypertension: true, dis_pv: true, dis_jc: true, dit_new_t2: true }, '2024 McDonald criteria met (RIS-onset)', true, /vascular risk factors/);
+  caut('M3: RIS age 55, cord lesion + DIT', { ...ris, age: '55', dis_pv: true, dis_sc: true, dit_new_t2: true }, '2024 McDonald criteria met (RIS-onset)', false);
+  caut('M3: RIS age 55, not met (DIS only)', { ...ris, age: '55', dis_pv: true, dis_jc: true }, 'Radiologically Isolated Syndrome (RIS)', false);
   const cord = is('progressive: 2 cord lesions alone = possible MS', { ...prog, dis_sc: true, dis_sc_2plus: true }, 'Possible Multiple Sclerosis');
   results.push({ name: 'progressive: 2 cord lesions alone is reported as DIS met, not as a single region', ok: /DIS met/.test(cord.basis) && !/not yet met/.test(cord.basis) && !/2 spinal cord lesions/.test(cord.complete), info: cord.basis.slice(0, 90) });
 }

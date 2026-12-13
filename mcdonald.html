@@ -2386,16 +2386,6 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
           if (csfPositive) basis.push(`CSF positivity demonstrated (${csfOcb ? 'OCB' : ''}${csfOcb && csfKflc ? ' / ' : ''}${csfKflc ? 'k-FLC Index' : ''}).`);
           if (cvs) basis.push("Central Vein Sign (select 6) positive.");
           if (isDitMet) basis.push("Dissemination in Time demonstrated (new T2 or Gd+ lesion).");
-
-          // Older-onset / vascular-risk safety guard (Panel 6): PRL is NOT accepted here.
-          if (needsSpecific) {
-            const hasSpecificConfirm = sc || csfPositive || cvs;
-            if (!hasSpecificConfirm) {
-              alertMsg = `CAUTION (${specificWho}): confirm with at least one highly specific marker (spinal cord lesion, positive CSF, or select-6 CVS) to exclude small-vessel mimics.`;
-              alertType = "danger";
-              nextSteps.push("Obtain spinal cord MRI, lumbar puncture (OCB/k-FLC), or susceptibility MRI (CVS).");
-            }
-          }
         }
         else if (disCount === 1 && !disMetProg) {
           // Single-region progressive presentation - dual-biomarker combinations (branch B).
@@ -2411,12 +2401,6 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
             if (combCsfPrl) basis.push("Met via CSF positivity + &ge; 1 PRL.");
             if (combDitCvs) basis.push("Met via DIT + select-6 CVS.");
             if (combDitPrl) basis.push("Met via DIT + &ge; 1 PRL.");
-            // Older-onset / vascular-risk safety guard (Panel 6), as in the multi-region branch above.
-            if (needsSpecific && !(sc || csfPositive || cvs)) {
-              alertMsg = `CAUTION (${specificWho}): confirm with at least one highly specific marker (spinal cord lesion, positive CSF, or select-6 CVS) to exclude small-vessel mimics.`;
-              alertType = "danger";
-              nextSteps.push("Obtain spinal cord MRI, lumbar puncture (OCB/k-FLC), or susceptibility MRI (CVS).");
-            }
           } else {
             status = "Possible Multiple Sclerosis";
             basis.push(`Progressive course for ${progMonths} months, but dissemination in space is not yet met (single region).`);
@@ -2472,18 +2456,6 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
             if (hasCsfPos) basis.push(`CSF fluid positivity demonstrated (${csfOcb ? 'OCBs' : ''}${csfOcb && csfKflc ? ' / ' : ''}${csfKflc ? 'k-FLC Index' : ''}).`);
             if (hasCvsPos) basis.push("Central Vein Sign (CVS) positive.");
             if (hasManySites) basis.push(`Widespread lesion distribution: typical lesions present in ${disCount} zones (satisfies 2024 revisions without DIT).`);
-            
-            // Older-onset / Vascular risk safety confirm rule
-            if (needsSpecific) {
-              const hasSpecificConfirm = sc || csfPositive || cvs;
-              if (!hasSpecificConfirm) {
-                alertMsg = `CAUTION (${specificWho}): the criteria were met on brain MRI lesions alone. In this group the 2024 criteria strongly recommend confirming with at least one highly specific marker (a spinal cord lesion, positive CSF, or select-6 CVS) to exclude small-vessel mimics.`;
-                alertType = "danger";
-                nextSteps.push("Schedule spinal cord MRI to search for specific spinal lesions.");
-                nextSteps.push("Perform lumbar puncture for fluid OCB/k-FLC Index.");
-                nextSteps.push("Perform susceptibility brain MRI for CVS Select 6 rule.");
-              }
-            }
           } else {
             status = "Possible Multiple Sclerosis";
             basis.push(`DIS met with ${disCount} locations (${disLocationsList.join(', ')}), but additional supportive criteria are lacking (requires DIT, CSF+, CVS+, or &ge; 4 zones).`);
@@ -2513,15 +2485,6 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
             if (combCsfPrl) basis.push("Met via dual biomarkers: CSF positive AND PRL positive.");
             if (combDitCvs) basis.push("Met via dual biomarkers: DIT positive AND select-6 CVS positive.");
             if (combDitPrl) basis.push("Met via dual biomarkers: DIT positive AND PRL positive.");
-            
-            if (needsSpecific) {
-              const hasSpecificConfirm = sc || csfPositive || cvs;
-              if (!hasSpecificConfirm) {
-                alertMsg = `CAUTION (${specificWho}): a spinal cord lesion, positive CSF, or select-6 CVS is preferred here; confirmation using DIT + PRL is less specific in this group.`;
-                alertType = "danger";
-                nextSteps.push("Lumbar puncture (CSF index) or susceptibility MRI (CVS) is recommended.");
-              }
-            }
           } else {
             status = "Possible Multiple Sclerosis (Single Location)";
             basis.push(`Typical lesions present in only 1 CNS location (${disLocationsList.join(', ')}).`);
@@ -2544,6 +2507,26 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
           nextSteps.push("Review the MRI for typical lesions (periventricular, juxtacortical/cortical, infratentorial, spinal cord, optic nerve) and repeat imaging if the clinical suspicion persists.");
           nextSteps.push("Investigate alternative neurological diagnoses (e.g. structural, vascular, inflammatory, functional).");
           complete = "Typical lesions in &ge; 2 of the 5 topographies plus one of DIT, positive CSF or select-6 CVS; or a single typical lesion with a time marker (CSF or DIT) paired with select-6 CVS or &ge; 1 PRL.";
+        }
+      }
+
+      // Panel 6 safety rule, applied in ONE place to every pathway (relapsing, progressive, RIS):
+      // at age >= 50 or with vascular risk factors, a 'criteria met' result that has no spinal cord
+      // lesion, no positive CSF and no select-6 CVS carries a caution. PRL is not accepted here
+      // (no consensus, 2024 p 859). The paper applies this to RIS as well (p 859).
+      if (status.includes("criteria met") && needsSpecific && !(sc || csfPositive || cvs)) {
+        alertType = "danger";
+        if (course === 'relapsing' && disCount >= 2) {
+          alertMsg = `CAUTION (${specificWho}): the criteria were met on brain MRI lesions alone. In this group the 2024 criteria strongly recommend confirming with at least one highly specific marker (a spinal cord lesion, positive CSF, or select-6 CVS) to exclude small-vessel mimics.`;
+          nextSteps.push("Schedule spinal cord MRI to search for specific spinal lesions.");
+          nextSteps.push("Perform lumbar puncture for fluid OCB/k-FLC Index.");
+          nextSteps.push("Perform susceptibility brain MRI for CVS Select 6 rule.");
+        } else if (course === 'relapsing') {
+          alertMsg = `CAUTION (${specificWho}): a spinal cord lesion, positive CSF, or select-6 CVS is preferred here; confirmation using DIT + PRL is less specific in this group.`;
+          nextSteps.push("Lumbar puncture (CSF index) or susceptibility MRI (CVS) is recommended.");
+        } else {
+          alertMsg = `CAUTION (${specificWho}): confirm with at least one highly specific marker (spinal cord lesion, positive CSF, or select-6 CVS) to exclude small-vessel mimics.`;
+          nextSteps.push("Obtain spinal cord MRI, lumbar puncture (OCB/k-FLC), or susceptibility MRI (CVS).");
         }
       }
 
