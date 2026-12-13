@@ -10323,10 +10323,13 @@ function buildFlatRecord() {
   };
 }
 
+// Spreadsheet programs run a cell that starts with = + - @ (or a tab / carriage return) as a formula.
+// A text cell that starts that way gets a leading apostrophe; plain numbers are left unchanged.
+function _csvNoFormula(v) { const s = String(v == null ? "" : v); return (/^[=+\-@\t\r]/.test(s) && !/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(s)) ? "'" + s : s; }
 function objToCSV(obj) {
   const keys = Object.keys(obj);
   const vals = keys.map(k => {
-    const v = String(obj[k] ?? "").replace(/"/g, '""');
+    const v = _csvNoFormula(obj[k] ?? "").replace(/"/g, '""');
     return v.includes(",") || v.includes('"') || v.includes("\n") ? `"${v}"` : v;
   });
   return keys.join(",") + "\n" + vals.join(",");
@@ -10472,7 +10475,7 @@ function v31FieldOptions() {
   walk(CARDS);
   return map;
 }
-function _csvCell(v) { const s = String(v == null ? "" : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+function _csvCell(v) { const s = _csvNoFormula(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
 
 // ---------- Batch CSV scorer ----------
 function _v31ParseCSV(text) {

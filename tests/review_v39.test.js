@@ -48,6 +48,19 @@ function cut(src, head) { const a = src.indexOf(head); if (a < 0) return ''; let
 // Blank exam: the header readout shows a dash until something clinical is entered.
 ok('blank exam shows a dash in the header readout', /const nv = \(r\.edss_step != null && _examStarted\) \? r\.edss_step\.toFixed\(1\) : "-";/.test(idx) && /const _examStarted = Object\.keys\(inputs\)\.some\(/.test(idx));
 
+// CSV exports: text cells that a spreadsheet would run as a formula get a leading apostrophe; numbers do not.
+{
+  const sc = read('scores.html');
+  for (const [page, src] of [['index.html', idx], ['scores.html', sc]]) {
+    const f = new Function(cut(src, 'function _csvNoFormula(v)') + '; return _csvNoFormula;')();
+    ok(page + ': formula-like text is neutralised', f('=1+1') === "'=1+1" && f('@SUM(A1)') === "'@SUM(A1)" && f('+cmd') === "'+cmd" && f('-A12') === "'-A12" && f('\t=x') === "'\t=x");
+    ok(page + ': numbers and ordinary text are unchanged', f('-1.5') === '-1.5' && f('+2') === '+2' && f(-3) === '-3' && f('1e-3') === '1e-3' && f('P-001') === 'P-001' && f('') === '' && f(null) === '' && f(0) === '0');
+  }
+  const objToCSV = new Function(cut(idx, 'function _csvNoFormula(v)') + ';' + cut(idx, 'function objToCSV(obj)') + '; return objToCSV;')();
+  ok('objToCSV neutralises a formula in a free-text field', objToCSV({ record_id: '=HYPERLINK("http://x","y")', edss_final: 3.5 }).split('\n')[1] === '"\'=HYPERLINK(""http://x"",""y"")",3.5');
+  ok('every CSV writer goes through _csvNoFormula', /function _csvCell\(v\) \{ const s = _csvNoFormula\(v\)/.test(idx) && /function _csvSan\(v\)\{ return _csvNoFormula\(/.test(sc) && /convDownload\(\)\{[^\n]*_csvNoFormula\(c\)/.test(sc));
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));

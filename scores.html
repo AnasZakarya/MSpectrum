@@ -2441,7 +2441,10 @@ function _download(fn,txt,mime){ const b=new Blob([txt],{type:mime}); const u=UR
   const a=document.createElement("a"); a.href=u; a.download=fn; document.body.appendChild(a); a.click();
   a.remove(); setTimeout(()=>URL.revokeObjectURL(u),1500);
   try{ if(window.mspectrumToast) window.mspectrumToast("Downloaded "+fn); }catch(e){} }
-function _csvSan(v){ return String(v).replace(/\u2265/g,">=").replace(/\u2264/g,"<=").replace(/\u2212/g,"-").replace(/\u00b1/g,"+/-").replace(/\u2248/g,"~").replace(/\u2192/g,"->").replace(/\u00b7/g,"-").replace(/\u2013/g,"-").replace(/\u2014/g,"-").replace(/\u2032/g,"'").replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/\u00d7/g,"x").replace(/\u2026/g,"..."); }
+// Spreadsheet programs run a cell that starts with = + - @ (or a tab / carriage return) as a formula.
+// A text cell that starts that way gets a leading apostrophe; plain numbers are left unchanged.
+function _csvNoFormula(v) { const s = String(v == null ? "" : v); return (/^[=+\-@\t\r]/.test(s) && !/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(s)) ? "'" + s : s; }
+function _csvSan(v){ return _csvNoFormula(String(v).replace(/\u2265/g,">=").replace(/\u2264/g,"<=").replace(/\u2212/g,"-").replace(/\u00b1/g,"+/-").replace(/\u2248/g,"~").replace(/\u2192/g,"->").replace(/\u00b7/g,"-").replace(/\u2013/g,"-").replace(/\u2014/g,"-").replace(/\u2032/g,"'").replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/\u00d7/g,"x").replace(/\u2026/g,"...")); }
 function _csvHeader(id){ var mm=id.match(/^([a-z]+)_(\d+)$/); if(mm){ var _CSV_TEXTMAP={mq:MSQOL_Q,pr:PROMIS_Q,mf:MFIS_TEXT,fss:FSS_TEXT,phq:PHQ_TEXT,gad:GAD_TEXT,msws:MSWS_TEXT,msis:MSIS_TEXT}; var t=_CSV_TEXTMAP[mm[1]]; if(t&&t[+mm[2]]){ var ss=String(t[+mm[2]]).replace(/<[^>]+>/g,"").replace(/&[a-z]+;/g," ").trim(); if(ss.length>50)ss=ss.slice(0,50)+"..."; return "Q"+mm[2]+" "+ss; } } return id; }
 function exportCSV(toolId,name){ const res=_resultText(toolId); const inp=_collectInputs(toolId);
   if(!res && !Object.keys(inp).length){alert("Enter the scores and view the result first.");return;}
@@ -2561,7 +2564,7 @@ function runConvert(){ _convRaw=null; const sel=el("conv_tool"); const id=sel?se
   html+=rows.map(rr=>'<tr>'+(rr._err?('<td style="padding:3px 8px;color:#9b2c2c">'+esc(rr.ID)+'</td><td colspan="'+(cols.length-1)+'" style="padding:3px 8px;color:#9b2c2c">&#9888; '+esc(rr._err)+'</td>'):cols.map(x=>'<td style="padding:3px 8px;border-bottom:1px solid var(--rule)">'+esc(rr[x])+'</td>').join(""))+'</tr>').join("");
   html+='</tbody></table></div><div class="actions no-print"><button class="btn" onclick="convDownload()">&#128229; Download results CSV</button>'+(id==="promis29"?'<button class="btn" onclick="convPromisHM()">HealthMeasures Scoring Service file</button>':'')+'</div>'+(id==="promis29"?'<div class="note">For official T-scores, upload the HealthMeasures file to the free HealthMeasures Scoring Service (assessmentcenter.net/ac_scoringservice).</div>':'');
   out.innerHTML=html; }
-function convDownload(){ if(!_convResult)return; const cols=_convResult.cols; const esc=c=>'"'+String(c==null?"":c).replace(/"/g,'""')+'"'; const lines=[cols.map(esc).join(",")]; for(const rr of _convResult.rows){ if(rr._err)continue; lines.push(cols.map(c=>esc(rr[c])).join(",")); } _download("MSpectrum_conversions.csv", String.fromCharCode(0xFEFF)+lines.join("\r\n"), "text/csv"); }
+function convDownload(){ if(!_convResult)return; const cols=_convResult.cols; const esc=c=>'"'+_csvNoFormula(c).replace(/"/g,'""')+'"'; const lines=[cols.map(esc).join(",")]; for(const rr of _convResult.rows){ if(rr._err)continue; lines.push(cols.map(c=>esc(rr[c])).join(",")); } _download("MSpectrum_conversions.csv", String.fromCharCode(0xFEFF)+lines.join("\r\n"), "text/csv"); }
 convInit();
 
 const TOOL_INFO={
