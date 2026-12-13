@@ -122,6 +122,25 @@ ok('no export path feeds raw captureState() to the engine', !/calcIn = Object\.a
   ok('Clinician summary does not add an empty MSFC block', !calls.includes('msfc') && !/MSFC/.test(els.clin_out.innerHTML));
 }
 
+// BICAMS and MSFC read inputs that live in other tools. A value outside its valid range gave no result in
+// its own tool but was still scored in the battery (SDMT 150 as z 11.63; PASAT 61 inside the MSFC composite).
+{
+  const sc = read('scores.html');
+  const src = cut(sc, 'function calcMSFC()');
+  const vals = { t25fw_1: '6', t25fw_2: '6', nhpt_d1: '20', nhpt_d2: '20', nhpt_n1: '20', nhpt_n2: '20', pasat_raw: '61' };
+  const outEl = { innerHTML: '' };
+  const run = bad => { new Function('el', '_num', 'scoreT25', 'scoreNHPT', 'zWalk', 'zPeg', 'zPasat', '_zStripHTML', 'interp', '_srcOor', '_SRC_OOR_TXT', src + '; calcMSFC();')(
+    id => id === 'msfc_out' ? outEl : (id in vals ? { value: vals[id] } : null), v => v === '' || v == null ? null : Number(v),
+    (a, b) => (a + b) / 2, (a, b, c, d) => ({ mean: (a + b + c + d) / 4, dA: (a + b) / 2, nA: (c + d) / 2 }),
+    x => x == null ? null : 0.3, nh => nh.mean == null ? null : 0.6, p => p == null ? null : 1.32, () => '', (c, t) => '<p>' + t + '</p>',
+    id => bad.includes(id), 'no result: value out of range'); return outEl.innerHTML; };
+  const good = run([]), bad = run(['pasat_raw']);
+  ok('MSFC composite is given when every component is in range', src && /MSFC z-score/.test(good));
+  ok('MSFC leaves out a component whose tool has a value out of range', !/MSFC z-score/.test(bad) && /Cognition - PASAT-3<\/div><div class="rep-val">z -<\/div><div class="rep-mean">no result: value out of range/.test(bad) && /No composite/.test(bad), bad.slice(0, 200));
+  ok('BICAMS checks the range of the SDMT, BVMT-R and CVLT-II tools before it scores them', /const oorS=_srcOor\("sdmt_raw"\), oorB=_srcOor\("bv1"\), oorC=_srcOor\("cv1"\);\s*const sd=oorS\?null:/.test(sc) && /if\(t\.oor\)\{ have\+\+;/.test(sc));
+  ok('_srcOor uses the range check of the tool that holds the input', /function _srcOor\(id\)\{[^}]*closest\("section\.panel"\)[^}]*_oorIn\(p\)/.test(sc));
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));
