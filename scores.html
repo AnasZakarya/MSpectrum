@@ -3165,6 +3165,14 @@ document.addEventListener("input", function(e){ var t=e.target; if(!t||t.tagName
     t._rw.textContent="Please check - valid range is "+(mn!=null?mn:"?")+" to "+(mx!=null?mx:"?")+"."; }
   else { t.classList.remove("oor"); if(t._rw){t._rw.remove();t._rw=null;} }
 });
+// A value outside its valid range is marked in red (above). The result is also withheld until it is
+// corrected, so an impossible entry cannot produce a score, a z-score or a line in a summary.
+function _oorIn(panel){ return Array.prototype.some.call(panel.querySelectorAll('input[type=number]'), function(t){
+  if(t.value==="") return false; var v=Number(t.value), mn=t.getAttribute("min"), mx=t.getAttribute("max");
+  return isNaN(v)||(mn!==null&&mn!==""&&v<Number(mn))||(mx!==null&&mx!==""&&v>Number(mx)); }); }
+var _OOR_MSG='<div class="interp warn" data-oor="1">No result yet: a value is outside its valid range (marked in red). Correct it to see the score.</div>';
+Array.prototype.forEach.call(document.querySelectorAll('section.panel [id$="_out"]'), function(o){ var p=o.closest('section.panel');
+  new MutationObserver(function(){ if(o.firstElementChild&&o.firstElementChild.getAttribute("data-oor")) return; if(o.innerHTML&&_oorIn(p)) o.innerHTML=_OOR_MSG; }).observe(o,{childList:true}); });
 function openClin(){ showTool("clinreport"); buildClinReport(); }
 function buildClinReport(){
   var tools=TOOLS.filter(function(t){ return t.id!=="batch"; }).map(function(t){ return [t.id, t.name.replace(/&amp;/g,"&")]; });

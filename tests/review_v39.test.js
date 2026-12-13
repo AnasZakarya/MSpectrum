@@ -61,6 +61,17 @@ ok('blank exam shows a dash in the header readout', /const nv = \(r\.edss_step !
   ok('every CSV writer goes through _csvNoFormula', /function _csvCell\(v\) \{ const s = _csvNoFormula\(v\)/.test(idx) && /function _csvSan\(v\)\{ return _csvNoFormula\(/.test(sc) && /convDownload\(\)\{[^\n]*_csvNoFormula\(c\)/.test(sc));
 }
 
+// Score Hub: a panel with an out-of-range number shows no result.
+{
+  const sc = read('scores.html');
+  const _oorIn = new Function(cut(sc, 'function _oorIn(panel)') + '; return _oorIn;')();
+  const inp = (value, min, max) => ({ value, getAttribute: a => (a === 'min' ? min : max) });
+  const panel = list => ({ querySelectorAll: () => list });
+  ok('_oorIn flags a value above max or below min', _oorIn(panel([inp('99999', '0', '110')])) && _oorIn(panel([inp('5', '0', '110'), inp('-5', '0', '60')])));
+  ok('_oorIn accepts in-range, boundary and empty values', !_oorIn(panel([inp('0', '0', '110'), inp('110', '0', '110'), inp('', '0', '60'), inp('7', null, null)])));
+  ok('result panels are watched and replaced by the out-of-range message', /querySelectorAll\('section\.panel \[id\$="_out"\]'\)/.test(sc) && /if\(o\.innerHTML&&_oorIn\(p\)\) o\.innerHTML=_OOR_MSG;/.test(sc));
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));
