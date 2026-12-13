@@ -75,6 +75,16 @@ if (load.ok && typeof calculateDiagnosis === 'function') {
   is('M5: age 17, PV + optic nerve by VEP only + OCB = single location', { ...rel, age: '17', avail_csf: true, avail_visual: true, dis_pv: true, dis_on: true, on_vep: true, bio_ocb: true }, 'Possible Multiple Sclerosis (Single Location)');
   is('M5: age 10, PV + optic nerve by MRI + OCB = met', { ...rel, age: '10', avail_csf: true, dis_pv: true, dis_on: true, on_mri: true, bio_ocb: true }, '2024 McDonald criteria met');
   is('M5: age 18, PV + optic nerve by OCT only + OCB = met', { ...rel, age: '18', avail_csf: true, avail_visual: true, dis_pv: true, dis_on: true, on_oct: true, bio_ocb: true }, '2024 McDonald criteria met');
+  // M6 (2024 Panel 5, p 858): MOG-IgG advice under 18 is shown in every category.
+  const mog = (name, o, re, want) => { const r = run(o); results.push({ name, ok: re.test(r.steps) === want, info: r.status + ' :: ' + r.steps.slice(0, 80) }); };
+  mog('M6: age 11, criteria not met, MOG-IgG strongly recommended', { ...rel, age: '11', dis_pv: true, dis_sc: true }, /^Pediatric Guideline: MOG-IgG cell-based assay testing is strongly recommended/, true);
+  mog('M6: age 11, criteria met, MOG-IgG strongly recommended', { ...rel, age: '11', avail_csf: true, dis_pv: true, dis_sc: true, bio_ocb: true }, /MOG-IgG cell-based assay testing is strongly recommended/, true);
+  mog('M6: age 11, no lesions (CIS), MOG-IgG strongly recommended', { ...rel, age: '11' }, /MOG-IgG cell-based assay testing is strongly recommended/, true);
+  mog('M6: age 10, ADEM not yet satisfied, MOG-IgG strongly recommended', { ...rel, age: '10', adem_check: true, dis_pv: true, dis_sc: true }, /MOG-IgG cell-based assay testing is strongly recommended/, true);
+  mog('M6: age 11, no MRI (incomplete), MOG-IgG strongly recommended', { ...rel, age: '11', avail_mri: false }, /MOG-IgG cell-based assay testing is strongly recommended/, true);
+  mog('M6: age 12, criteria not met, MOG-IgG only if not typical', { ...rel, age: '12', dis_pv: true, dis_sc: true }, /recommended in adolescents &ge; 12 years with symptoms not typical of MS/, true);
+  mog('M6: age 12 is not given the under-12 wording', { ...rel, age: '12', dis_pv: true, dis_sc: true }, /strongly recommended/, false);
+  mog('M6: age 18 gets no paediatric MOG-IgG line', { ...rel, age: '18', dis_pv: true, dis_sc: true }, /Pediatric Guideline/, false);
   const cord = is('progressive: 2 cord lesions alone = possible MS', { ...prog, dis_sc: true, dis_sc_2plus: true }, 'Possible Multiple Sclerosis');
   results.push({ name: 'progressive: 2 cord lesions alone is reported as DIS met, not as a single region', ok: /DIS met/.test(cord.basis) && !/not yet met/.test(cord.basis) && !/2 spinal cord lesions/.test(cord.complete), info: cord.basis.slice(0, 90) });
 }

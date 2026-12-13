@@ -2304,6 +2304,19 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
       const needsSpecific = isOlderOnset || hasVascularRisks;
       const specificWho = isOlderOnset ? (hasVascularRisks ? "age ≥ 50 with vascular risk factors" : "age ≥ 50") : "vascular risk factors";
 
+      // Paediatric MOG-IgG advice (2024 Panel 5): strongly recommended under 12 with incident CNS
+      // demyelination, whatever the result category; at 12 to 17 only for presentations not typical of MS.
+      const addPaediatricMog = () => {
+        if (!isPediatric) return;
+        if (ageVal < 12) {
+          nextSteps.unshift(course === 'ris'
+            ? "Pediatric Guideline: MOG-IgG cell-based assay testing is strongly recommended in children &lt; 12 years with incident CNS demyelination or MS-like MRI findings."
+            : "Pediatric Guideline: MOG-IgG cell-based assay testing is strongly recommended in all children &lt; 12 years with incident demyelination.");
+        } else {
+          nextSteps.push("Pediatric Guideline: MOG-IgG cell-based assay testing is recommended in adolescents &ge; 12 years with symptoms not typical of MS.");
+        }
+      };
+
       // 1. Pediatric ADEM Presentation Caveat
       if (isPediatric && document.getElementById('adem_check').checked) {
         const ademSatisfied = document.getElementById('adem_satisfied').checked;
@@ -2319,6 +2332,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
           nextSteps.push("Perform follow-up brain and spine MRI &gt; 90 days from onset to check for new T2 lesions.");
           nextSteps.push("Monitor clinically for any secondary non-encephalopathic relapse.");
           
+          addPaediatricMog();
           updateUI(status, basis, alertMsg, alertType, nextSteps, disLocationsList, ageVal, course, needsSpecific, attacks, csfPositive, isDitMet, cvs, prl, complete);
           return;
         }
@@ -2331,6 +2345,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
           basis.push("Radiologically Isolated Syndrome is defined by incidental MRI findings. Brain (&plusmn; spinal cord) MRI must be selected in Step 2 and lesion locations entered before RIS can be assessed.");
           nextSteps.push("Select 'Brain & Spine MRI' in Step 2 and record the affected regions.");
           complete = "Brain (&plusmn; spinal cord) MRI with the lesion locations entered.";
+          addPaediatricMog();
           updateUI(status, basis, alertMsg, alertType, nextSteps, disLocationsList, ageVal, course, needsSpecific, attacks, csfPositive, isDitMet, cvs, prl, complete);
           return;
         }
@@ -2373,6 +2388,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
           alertMsg = "Brain and spinal cord MRI are needed to apply the 2024 criteria to a progressive course.";
           alertType = "warn";
           nextSteps.push("Obtain brain and spinal cord MRI.");
+          addPaediatricMog();
           updateUI(status, basis, alertMsg, alertType, nextSteps, disLocationsList, ageVal, course, needsSpecific, attacks, csfPositive, isDitMet, cvs, prl, complete);
           return;
         }
@@ -2385,6 +2401,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
           nextSteps.push("Monitor progression and re-evaluate once 12 months are complete.");
           complete = `At least 12 months of steady progression (${progMonths} so far), then DIS (2 of 5 regions or &ge; 2 spinal cord lesions) plus one of: positive CSF, select-6 CVS, DIT, or lesions in &ge; 4 regions.`;
           
+          addPaediatricMog();
           updateUI(status, basis, alertMsg, alertType, nextSteps, disLocationsList, ageVal, course, needsSpecific, attacks, csfPositive, isDitMet, cvs, prl, complete);
           return;
         }
@@ -2568,13 +2585,9 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
       }
 
       // 6. Pediatric MOGAD testing guidelines
-      if (isPediatric && status.includes("criteria met")) {
-        if (ageVal < 12) {
-          nextSteps.push("Pediatric Guideline: MOG-IgG cell-based assay testing is strongly recommended in all children < 12 years with incident demyelination.");
-        } else {
-          nextSteps.push("Pediatric Guideline: MOG-IgG cell-based assay testing is recommended in adolescents &ge; 12 years with symptoms not typical of MS.");
-        }
-      }
+      // (2024 Panel 5, p 858). Shown in every category: MOG-IgG testing is part of excluding a
+      // better explanation and matters most before the criteria are met.
+      addPaediatricMog();
 
       // Core principle: "no better explanation" is part of the criteria, not an afterthought.
       // Until it is confirmed the category stays provisional.
