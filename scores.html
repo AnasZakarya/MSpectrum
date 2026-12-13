@@ -109,7 +109,7 @@ details.qpaste{margin:8px 0 10px;border:1px dashed var(--rule-strong);border-rad
 .subhead{font-weight:700;color:var(--accent-ink);margin:16px 0 6px;font-size:var(--fs-13);}
 .btn.filled{background:var(--good-bg);border-color:var(--good);color:var(--good)}
 .tool-back{float:right}
-.gbtn{padding:2px 9px;font-size:var(--fs-12);font-weight:600;border:1px solid var(--rule-strong);border-radius:var(--r-ctl);background:#ffffff;color:var(--accent-ink);cursor:pointer;margin-left:5px}
+.gbtn{min-height:28px;padding:3px 10px;font-size:var(--fs-12);font-weight:600;border:1px solid var(--rule-strong);border-radius:var(--r-ctl);background:#ffffff;color:var(--accent-ink);cursor:pointer;margin-left:5px}
 .result{margin-top:18px;border-top:2px solid var(--rule);padding-top:16px}
 .result:empty{display:none}
 .result.result-top{margin:0 0 10px;border-top:none;border-bottom:none;padding:0}
@@ -553,6 +553,10 @@ summary::-webkit-details-marker{display:none}
 summary::before{content:"";flex:none;display:inline-block;width:6px;height:6px;margin:0 10px 2px 3px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s ease-out}
 details[open]>summary::before{transform:rotate(45deg)}
 html[data-theme="dark"] details.howto>div{background:var(--paper-tint)!important;border-color:var(--rule)!important;color:var(--ink-soft)!important}
+/* Touch targets: 24px minimum everywhere, 44px for main controls on phones */
+.tool-search .clear-btn{min-width:28px;min-height:28px}
+.chip button,.chip a{min-width:24px;min-height:24px}
+@media(max-width:560px),(pointer:coarse){.gbtn{min-height:44px;padding:0 14px;font-size:var(--fs-13)}.chk-row{min-height:48px}.ptab input{min-height:40px}}
 </style>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
