@@ -78,6 +78,13 @@ ok('CSV / REDCap record scores readForm() input', /function buildFlatRecord\(\) 
 ok('EMR note and extras score readForm() input', /function _v31Inputs\(\) \{[\s\S]{0,400}?const calcIn = readForm\(\);/.test(idx));
 ok('no export path feeds raw captureState() to the engine', !/calcIn = Object\.assign\(\{\}, inp\)/.test(idx));
 
+// Cognitive norm functions return no score for impossible input (negative age, education or raw score).
+{
+  const sc = read('scores.html');
+  ok('norm functions guard age, education and raw range', ['cvltNormPar', 'bvmtNormPar', 'bvmtDrT', 'ldfrT'].every(f => new RegExp('function ' + f + '\\(raw,age,sex,edu\\)\\{ if\\(raw==null\\|\\|age==null\\|\\|!sex\\|\\|edu==null\\|\\|raw<0\\|\\|raw>\\d+\\|\\|age<=0\\|\\|age>120\\|\\|edu<0\\|\\|edu>30\\) return null;').test(sc)));
+  ok('oral SDMT norms: 663 adults, stratified (not regression-based)', /663 healthy adults stratified/.test(sc) && !/675 healthy adults stratified/.test(sc) && !/Strober 2020 US regression-based/.test(sc));
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));

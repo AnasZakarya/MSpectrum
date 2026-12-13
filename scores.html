@@ -2045,7 +2045,7 @@ function sdmtNorm(){ const raw=_num(el("sdmt_raw").value), age=_num(el("sdmt_age
    if(age<18||age>74) return {oor:true,range:"18-74 (Strober 2020 US oral SDMT norms)"};
    const eb=edu<16?"lo":"hi"; const ms=SDMT_NORM[eb][sex][_ageBand(age)]; const z=(raw-ms[0])/ms[1];
    return {mean:ms[0],sd:ms[1],z:z,pct:Math.max(1,Math.min(99,Math.round(_normCDF(z)*100))),
-     src:"Strober LB et al. Oral SDMT US normative data, 675 healthy adults stratified by age × sex × education, Mult Scler Relat Disord 2020;43:102154."+" Published norms can misclassify impairment when applied to a different population (Marrie RA et al. <em>Front Neurol</em> 2021;11:621010); interpret z-scores with clinical context. They are not a diagnosis"};
+     src:"Strober LB et al. Oral SDMT US normative data, 663 healthy adults stratified by age × sex × education, Mult Scler Relat Disord 2020;43:102154."+" Published norms can misclassify impairment when applied to a different population (Marrie RA et al. <em>Front Neurol</em> 2021;11:621010); interpret z-scores with clinical context. They are not a diagnosis"};
  }
  return null; }
 function calcSDMT(){ const r=_num(el("sdmt_raw").value);
@@ -2061,7 +2061,7 @@ function calcSDMT(){ const r=_num(el("sdmt_raw").value);
   else if(nm){ const icls=nm.z<=-1.5?"bad":(nm.z<=-1?"warn":"good");
     out+=interp(icls,"Norm-based: <b>z = "+nm.z.toFixed(2)+"</b> &middot; <b>T = "+(50+10*nm.z).toFixed(0)+"</b> &middot; ~"+_ord(nm.pct)+" percentile vs the normative reference"+(nm.z<=-1.5?" - impaired range":"")+".")
        +'<div class="note"><b>Norms:</b> '+(nm.src||"Peer-reviewed published norms")+'. Norms from this published paper, not from the test manual. T = 50 + 10&times;z (mean=50, SD=10; T&le;35 ~ impaired). '+_zPlain(nm.z)+'</div>'; }
-  else { out+='<div class="note">Higher is better. '+(ver==="written"?"Enter age, sex &amp; education above for an automatic z-score &amp; percentile (Fellows 2020 US regression-based norms for the written SDMT, ages 18-91).":"Enter age, sex &amp; education above for an automatic z-score &amp; percentile (Strober 2020 US regression-based norms, age × sex × education, ages 18-74).")+' A 4-point change is often cited, but a reliable change needs about 7 to 10 points at 6 months and 8 to 12 at 1 year, at 70% to 90% confidence (Strober 2022). For research use only; verify clinically.</div>'; }
+  else { out+='<div class="note">Higher is better. '+(ver==="written"?"Enter age, sex &amp; education above for an automatic z-score &amp; percentile (Fellows 2020 US regression-based norms for the written SDMT, ages 18-91).":"Enter age, sex &amp; education above for an automatic z-score &amp; percentile (Strober 2020 US norms stratified by age × sex × education, ages 18-74).")+' A 4-point change is often cited, but a reliable change needs about 7 to 10 points at 6 months and 8 to 12 at 1 year, at 70% to 90% confidence (Strober 2022). For research use only; verify clinically.</div>'; }
   out+=sdmtChange(r, ver);
   el("sdmt_out").innerHTML=out;
 }
@@ -2145,8 +2145,8 @@ function calcPDDS(){ const v=el("pdds_v").value;
 function cvltScaledPar(r){ if(r<32)return 2; if(r<=35)return 4; if(r<=43)return 5; if(r<=46)return 6; if(r<=48)return 7; if(r<=51)return 8; if(r<=53)return 9; if(r<=57)return 10; if(r<=60)return 11; if(r<=63)return 12; if(r<=66)return 13; if(r<=70)return 14; if(r<=73)return 15; if(r<=74)return 16; return 18; }
 // BVMT-R Total Learning: Parmenter 2010 Table 1 has no raw range for scaled 16 or 17 (gaps are in the paper): 34-35 = 15, 36 = 18.
 function bvmtScaledPar(r){ /* Parmenter 2010 Table 1, BVMT-R Total Learning raw to scaled */ if(r<=12)return 2; if(r<=13)return 3; if(r<=15)return 4; if(r<=16)return 5; if(r<=19)return 6; if(r<=22)return 7; if(r<=24)return 8; if(r<=26)return 9; if(r<=28)return 10; if(r<=30)return 11; if(r<=31)return 12; if(r<=32)return 13; if(r<=33)return 14; if(r<=35)return 15; return 18; }
-function cvltNormPar(raw,age,sex,edu){ if(raw==null||age==null||!sex||edu==null) return null; const sc=cvltScaledPar(raw); const pred=5.533+(-0.038)*age+0*age*age+2.451*sex+0.093*edu; const sd=2.8248; return {scaled:sc, z:(sc-pred)/sd}; }
-function bvmtNormPar(raw,age,sex,edu){ if(raw==null||age==null||!sex||edu==null) return null; const sc=bvmtScaledPar(raw); const pred=(-3.216)+0.437*age+(-0.006)*age*age+0.844*sex+0.391*edu; const sd=2.70744; return {scaled:sc, z:(sc-pred)/sd}; }
+function cvltNormPar(raw,age,sex,edu){ if(raw==null||age==null||!sex||edu==null||raw<0||raw>80||age<=0||age>120||edu<0||edu>30) return null; const sc=cvltScaledPar(raw); const pred=5.533+(-0.038)*age+0*age*age+2.451*sex+0.093*edu; const sd=2.8248; return {scaled:sc, z:(sc-pred)/sd}; }
+function bvmtNormPar(raw,age,sex,edu){ if(raw==null||age==null||!sex||edu==null||raw<0||raw>36||age<=0||age>120||edu<0||edu>30) return null; const sc=bvmtScaledPar(raw); const pred=(-3.216)+0.437*age+(-0.006)*age*age+0.844*sex+0.391*edu; const sd=2.70744; return {scaled:sc, z:(sc-pred)/sd}; }
 function _zT(z){ return 50+10*z; }
 // Parmenter 2010 healthy controls: N=100, age 20-60 years (mean 44.8), education 12-18 years (Methods).
 function _parRange(age,edu){ const o=[]; if(age!=null&&(age<20||age>60)) o.push("age "+age+" is outside 20-60"); if(edu!=null&&(edu<12||edu>18)) o.push("education "+edu+" y is outside 12-18"); return o.join("; "); }
@@ -2155,7 +2155,7 @@ function _parNote(age,edu){ const r=_parRange(age,edu); return r?'<div class="no
 // Replaces the BVMT-R manual (PAR) age tables. The Learning Index has no published free norm, so it is shown raw only.
 // BVMT-R Delayed Recall: Parmenter 2010 Table 1; no raw range for scaled 4, 7, 11 or 12 (gaps are in the paper): <6 = 3, 6-7 = 5, 8 = 6, 9 = 8, 10 = 9, 11 = 10, 12 = 13.
 function _bvmtDrScaled(r){ if(r<6)return 3; if(r<=7)return 5; if(r<=8)return 6; if(r<=9)return 8; if(r<=10)return 9; if(r<=11)return 10; return 13; }
-function bvmtDrT(raw,age,sex,edu){ if(raw==null||age==null||!sex||edu==null) return null; var sc=_bvmtDrScaled(raw); var pred=5.333+0.279*age-0.004*age*age+0.458*sex+0.01*edu; var z=(sc-pred)/2.37938; return z*10+50; }
+function bvmtDrT(raw,age,sex,edu){ if(raw==null||age==null||!sex||edu==null||raw<0||raw>12||age<=0||age>120||edu<0||edu>30) return null; var sc=_bvmtDrScaled(raw); var pred=5.333+0.279*age-0.004*age*age+0.458*sex+0.01*edu; var z=(sc-pred)/2.37938; return z*10+50; }
 function calcBVMT(){ const a=_num(el("bv1").value),b=_num(el("bv2").value),c=_num(el("bv3").value);
   var _be=[a,b,c].filter(x=>x!==null).length; _flagIds(["bv1","bv2","bv3"], _be>0&&_be<3);
   if(a===null||b===null||c===null){el("bvmt_out").innerHTML="";return;}
@@ -2207,7 +2207,7 @@ function calcCVLT(){ const ts=["cv1","cv2","cv3","cv4","cv5"].map(id=>_num(el(id
 }
 // CVLT-II Delayed Recall: Parmenter 2010 Table 1; no raw range for scaled 11, 14 or 15 (gaps are in the paper): 13 = 10, 14 = 12, 15 = 13, 16 = 16.
 function _ldfrScaled(r){ if(r<6)return 3; if(r<=6)return 4; if(r<=8)return 5; if(r<=9)return 6; if(r<=10)return 7; if(r<=11)return 8; if(r<=12)return 9; if(r<=13)return 10; if(r<=14)return 12; if(r<=15)return 13; return 16; }
-function ldfrT(raw,age,sex,edu){ if(raw==null||age==null||!sex||edu==null) return null; var sc=_ldfrScaled(raw); var pred=1.648+0.245*age-0.003*age*age+1.661*sex+0.073*edu; var z=(sc-pred)/2.93344; return z*10+50; }
+function ldfrT(raw,age,sex,edu){ if(raw==null||age==null||!sex||edu==null||raw<0||raw>16||age<=0||age>120||edu<0||edu>30) return null; var sc=_ldfrScaled(raw); var pred=1.648+0.245*age-0.003*age*age+1.661*sex+0.073*edu; var z=(sc-pred)/2.93344; return z*10+50; }
 function _cvltSub(){ var sdfr=_num(el("cvlt_sdfr").value),ldfr=_num(el("cvlt_ldfr").value),hits=_num(el("cvlt_hits").value),fp=_num(el("cvlt_fp").value),intr=_num(el("cvlt_intr").value),fc=_num(el("cvlt_fc").value);
   var c=[];
   if(sdfr!=null)c.push('<span class="chip">SDFR <b>'+sdfr+'</b>/16</span>');
