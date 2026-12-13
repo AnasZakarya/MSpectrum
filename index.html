@@ -44,8 +44,6 @@
   padding:14px 34px;
   border:1.5px solid var(--accent);
   border-radius:14px;
-  background:linear-gradient(135deg,rgba(30,74,110,0.06) 0%,rgba(42,157,143,0.06) 40%,rgba(123,63,160,0.06) 70%,rgba(230,151,90,0.08) 100%);
-  box-shadow:0 2px 10px rgba(30,74,110,0.08);
 }
 .tool-hero .tool-hero-frame h1,
 .tool-hero .tool-hero-frame h2,
@@ -71,7 +69,6 @@
   text-align:left;
   line-height:1.55;
 }
-html[data-theme="dark"] .tool-hero-frame{background:linear-gradient(135deg,rgba(106,166,221,0.10) 0%,rgba(42,157,143,0.10) 40%,rgba(155,110,190,0.10) 70%,rgba(230,151,90,0.12) 100%);box-shadow:0 2px 10px rgba(0,0,0,0.35)}
 html[data-theme="dark"] .tool-hero-desc{background:#1e2636;border-color:var(--rule);color:var(--ink-soft)}
 @media (max-width:600px){
   .tool-hero-frame{padding:12px 22px}
@@ -182,7 +179,7 @@ html[data-theme="dark"] .toast-item{background:var(--paper);color:var(--ink);bor
 .install-pill-wrap{text-align:center;margin:12px 0 4px}
 .install-pill{
   display:inline-flex;align-items:center;gap:8px;
-  background:linear-gradient(90deg,rgba(30,74,110,0.04),rgba(184,92,26,0.05));
+  background:var(--paper);
   border:1px solid var(--accent-soft);
   border-radius:999px;
   padding:4px 6px 4px 12px;
@@ -193,7 +190,7 @@ html[data-theme="dark"] .toast-item{background:var(--paper);color:var(--ink);bor
 .install-pill .install-btn:hover{background:var(--accent-ink)}
 .install-pill .install-x{background:transparent;border:none;color:var(--ink-faint);cursor:pointer;font-size:14px;line-height:1;padding:0 4px;font-family:inherit}
 .install-pill .install-x:hover{color:var(--ink)}
-html[data-theme="dark"] .install-pill{background:linear-gradient(90deg,rgba(106,166,221,0.08),rgba(230,151,90,0.10));border-color:var(--rule)}
+html[data-theme="dark"] .install-pill{border-color:var(--rule)}
 
 /* Mobile: header Get started button — compact one line */
 @media (max-width:600px){
@@ -246,9 +243,11 @@ html[data-theme="dark"] .tool-disclaimer b{color:var(--ink)}
   --severity-4: #b04a3a;
   --severity-5: #8a3838;
   --severity-6: #5a2828;
-  --shadow-sm: 0 1px 2px rgba(20, 25, 40, 0.04), 0 1px 1px rgba(20, 25, 40, 0.03);
-  --shadow-md: 0 4px 12px rgba(20, 25, 40, 0.06), 0 2px 4px rgba(20, 25, 40, 0.04);
-  --shadow-lg: 0 12px 32px rgba(20, 25, 40, 0.08), 0 4px 8px rgba(20, 25, 40, 0.04);
+  /* Cards and buttons are bordered and flat. Only layers that float (toast, modal, sticky sheet) cast a shadow. */
+  --shadow-overlay: 0 8px 24px rgba(15, 27, 42, .14);
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: var(--shadow-overlay);
   --radius-sm: 4px;
   --radius: 14px;
   --radius-lg: 18px;
@@ -270,9 +269,6 @@ html, body {
   line-height: 1.5;
   color: var(--ink);
   background: var(--bg);
-  background-image: radial-gradient(circle at 50% -5%, rgba(30,74,110,0.07), transparent 55%), radial-gradient(rgba(30,74,110,0.09) 1px, transparent 1px);
-  background-size: 100% 100%, 22px 22px;
-  background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -307,9 +303,8 @@ body {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255,255,255,.94);
-  backdrop-filter: blur(8px);
-  border-bottom: 2px solid var(--accent);
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule-strong);
   padding: 14px 24px;
 }
 #landing .app-header { padding:14px 18px; box-shadow:none; }
@@ -358,7 +353,7 @@ body {
   align-items: center;
   gap: 12px;
   padding: 8px 16px;
-  background: linear-gradient(180deg, var(--accent-soft) 0%, #f4f7fb 100%);
+  background: var(--accent-soft);
   border: 1px solid var(--accent-soft);
   border-radius: var(--radius);
 }
@@ -478,19 +473,7 @@ body {
   font-weight: 700;
   /* letters split via JS */
 }
-.hero h1 .hl-letter {
-  display: inline-block;
-  animation: hl-float 3.6s ease-in-out infinite;
-}
-.hero h1 .hl-letter:nth-child(1) { animation-delay: 0s;    }
-.hero h1 .hl-letter:nth-child(2) { animation-delay: 0.18s; }
-.hero h1 .hl-letter:nth-child(3) { animation-delay: 0.36s; }
-.hero h1 .hl-letter:nth-child(4) { animation-delay: 0.54s; }
-@keyframes hl-float {
-  0%,100% { transform: translateY(0);    opacity: 1;    }
-  40%      { transform: translateY(-5px); opacity: 0.75; }
-  55%      { transform: translateY(-3px); opacity: 0.9;  }
-}
+.hero h1 .hl-letter { display: inline-block; }
 .hero p.tagline {
   font-family: var(--serif);
   font-variation-settings: "opsz" 24;
@@ -531,8 +514,6 @@ body {
 .btn-cta:hover {
   background: var(--accent-ink);
   border-color: var(--accent-ink);
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-lg);
 }
 .btn-cta.secondary {
   background: white;
@@ -594,8 +575,6 @@ body {
   transition: transform .22s cubic-bezier(.2,.7,.2,1), box-shadow .22s ease, border-color .22s ease;
 }
 .feature-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
   border-color: var(--rule-strong);
 }
 .feature-icon {
@@ -635,11 +614,11 @@ body {
 }
 .way-card.patient-card {
   border-color:#d4b896;
-  background: linear-gradient(180deg, #ffffff 0%, #fdf9f3 100%);
+  background: var(--paper);
 }
 .way-card.patient-card:hover {
   border-color: var(--hl);
-  box-shadow: 0 4px 14px rgba(184, 92, 26, 0.12);
+  box-shadow: none;
 }
 .way-card.patient-card .way-cta { color: var(--hl); }
 .way-card.patient-card:hover .way-cta { color:#8e4314; }
@@ -660,8 +639,6 @@ body {
   flex-direction: column;
 }
 .way-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
   border-color: var(--accent);
 }
 .way-card:focus-visible {
@@ -809,7 +786,7 @@ body {
 ============================================================ */
 .clinical-view {
   display: none; flex-direction: column; flex: 1;
-  background: linear-gradient(180deg, #faf8ff 0%, #f0eaf8 100%);
+  background: var(--bg);
   min-height: 100vh;
 }
 .clinical-view.active { display: flex; }
@@ -826,12 +803,12 @@ html[data-theme="dark"] .clinical-brand em { color:#e65c00; }
 .clinical-progress-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; min-width: 180px; }
 .clinical-progress-bar { width: 160px; height: 6px; background: var(--rule); border-radius: 3px; overflow: hidden; }
 @media (max-width: 600px) { .clinical-progress-wrap { min-width: 0; } .clinical-progress-bar { width: 90px; } }
-.clinical-progress-fill { height: 100%; background: linear-gradient(90deg, #7b3fa0 0%, #a855c8 100%); border-radius: 3px; transition: width 0.3s; }
+.clinical-progress-fill { height: 100%; background: var(--accent); border-radius: 3px; transition: width 0.3s; }
 .clinical-progress-text { font-size: 11px; font-variant: small-caps; letter-spacing: 0.1em; color: var(--ink-faint); font-weight: 500; }
 .clinical-main { flex: 1; display: flex; align-items: flex-start; justify-content: center; padding: 40px 24px 80px; }
 .clinical-card {
   background: var(--paper); border-radius: 16px;
-  box-shadow: 0 2px 16px rgba(0,0,0,0.09);
+  box-shadow: none;
   padding: 32px 28px; width: 100%; max-width: 720px;
   animation: clin-fade 0.25s ease;
 }
@@ -890,7 +867,7 @@ html[data-theme="dark"] .clinical-brand em { color:#e65c00; }
 .fsc-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; width: 100%; max-width: 1120px; align-items: start; }
 .fsc-side { position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow-y: auto; border-radius: 14px; }
 @media (max-width: 900px) { .fsc-layout { grid-template-columns: 1fr; } .fsc-side { position: static; } }
-.fsc-card { background: var(--paper); border-radius: 14px; box-shadow: 0 2px 14px rgba(0,0,0,0.07); padding: 18px 20px; margin-bottom: 14px; }
+.fsc-card { background: var(--paper); border-radius: 14px; box-shadow: none; padding: 18px 20px; margin-bottom: 14px; }
 .fsc-intro { font-size: 13.5px; color: var(--ink-soft); line-height: 1.5; margin: 0 0 4px; }
 .fsc-group { font-size: 12.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--accent-ink); margin: 18px 0 10px; border-bottom: 2px solid var(--rule); padding-bottom: 6px; }
 .fsc-h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 2px; }
@@ -945,7 +922,7 @@ html[data-theme="dark"] .fsc-grade { color: #bcd6f0 !important; }
   display: none;
   flex-direction: column;
   flex: 1;
-  background: linear-gradient(180deg, #faf8f3 0%, #f4ede0 100%);
+  background: var(--bg);
 }
 .quick-check-view.active { display: flex; }
 
@@ -982,7 +959,7 @@ html[data-theme="dark"] .fsc-grade { color: #bcd6f0 !important; }
 }
 .qc-progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--hl) 0%, #d97a3a 100%);
+  background: var(--hl);
   width: 0%;
   transition: width 0.3s ease;
 }
@@ -2034,7 +2011,7 @@ input[type="checkbox"] {
   align-items: baseline;
   gap: 14px;
   padding: 16px 18px;
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-ink) 100%);
+  background: var(--accent);
   color: white;
   border-radius: var(--radius);
   margin-bottom: 20px;
@@ -2449,9 +2426,9 @@ input[type="checkbox"] {
   content: "";
   flex: 1;
   height: 2px;
-  background: linear-gradient(to right, #c7d8ee, #e8f0f8);
+  background: var(--rule);
 }
-.system-separator::before { background: linear-gradient(to left, #c7d8ee, #e8f0f8); }
+.system-separator::before { background: var(--rule); }
 .system-separator-label {
   font-size: 0.8rem;
   font-weight: 700;
@@ -2471,7 +2448,7 @@ input[type="checkbox"] {
   border-radius: 12px;
   margin: 0 0 20px 0;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(21,101,192,0.06);
+  box-shadow: none;
 }
 .system-group-header {
   display: flex;
@@ -2588,7 +2565,7 @@ html[data-theme="dark"] .exam-tip-header .tip-hint { color:#7fa6c9; }
 /* ============================================================ */
 /* SCANNER VIEW                                                  */
 /* ============================================================ */
-.scanner-view { display: none; flex-direction: column; min-height: 100vh; background:#eef1f4; background-image: radial-gradient(circle at 50% -5%, rgba(30,74,110,0.06), transparent 55%), radial-gradient(rgba(30,74,110,0.10) 1px, transparent 1px); background-size: 100% 100%, 22px 22px; background-attachment: fixed; }
+.scanner-view { display: none; flex-direction: column; min-height: 100vh; background: var(--bg); }
 .scanner-view.active { display: flex; }
 
 .scanner-main { max-width: 1200px; margin: 0 auto; padding: 20px 16px; width: 100%; }
@@ -2597,7 +2574,7 @@ html[data-theme="dark"] .exam-tip-header .tip-hint { color:#7fa6c9; }
 .sc-upload-card {
   background: white;
   border-radius: 10px;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+  box-shadow: none;
   padding: 28px;
   margin-bottom: 20px;
 }
@@ -2622,7 +2599,7 @@ html[data-theme="dark"] .exam-tip-header .tip-hint { color:#7fa6c9; }
 
 
 /* Processing bar */
-.sc-progress { display: none; background: white; border-radius: 8px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+.sc-progress { display: none; background: white; border-radius: 8px; padding: 20px; margin-bottom: 16px; box-shadow: none; }
 .sc-progress.active { display: block; }
 .sc-progress-bar-wrap { background:#e0e0e0; border-radius: 4px; height: 8px; margin: 10px 0; }
 .sc-progress-bar { height: 8px; border-radius: 4px; background: var(--green,#2a6e2a); width: 0%; transition: width 0.3s; }
@@ -2646,10 +2623,10 @@ html[data-theme="dark"] .exam-tip-header .tip-hint { color:#7fa6c9; }
   font-family: inherit;
 }
 .sc-sheet-wrap * { box-sizing: border-box; }
-.sc-sheet-wrap .sc-sheet-card { background:#f8fafc;border-radius:16px;box-shadow:0 10px 30px -5px rgba(15,23,42,.08),0 8px 16px -6px rgba(15,23,42,.04);overflow:hidden;padding:24px;border:1px solid #e2e8f0; }
+.sc-sheet-wrap .sc-sheet-card { background:#f8fafc;border-radius:16px;box-shadow: none;overflow:hidden;padding:24px;border:1px solid #e2e8f0; }
 .sc-sheet-wrap .sc-pages-container { display:flex;flex-direction:column;gap:32px;padding-bottom:16px;align-items:center; }
 .sc-sheet-wrap .sc-page { width:100%;max-width:860px;min-width:0; }
-.sc-sheet-wrap .sc-page { width:760px;min-width:760px;border:1px solid #cbd5e1;background:white;padding:28px 24px;position:relative;box-shadow:0 4px 12px -2px rgba(15,23,42,.03);color:#000000;line-height:1.3; }
+.sc-sheet-wrap .sc-page { width:760px;min-width:760px;border:1px solid #cbd5e1;background:white;padding:28px 24px;position:relative;box-shadow: none;color:#000000;line-height:1.3; }
 /* Screen-only: on wide screens show two columns - uploaded pages (left) beside our sheet
    pages (right), each uploaded page level with its matching sheet page. The whole review is
    scaled down (zoom) so both columns fit the normal app width. Download/print stay stacked. */
@@ -2819,33 +2796,21 @@ html[data-theme="dark"] #sc-fs-table-body td{color:var(--ink)!important;}
 .ref-list .ref-cite{color:var(--ink-soft)}
 .ref-list .ref-cat{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--hl);font-weight:700;margin:18px 0 6px;border-bottom:2px solid var(--rule);padding-bottom:4px}
 .way-card.hub-card { border-color:#2a9d8f; }
-.way-card.hub-card:hover { border-color:#1f7d72; box-shadow: 0 4px 14px rgba(42,157,143,0.14); }
+.way-card.hub-card:hover { border-color:#1f7d72; box-shadow: none; }
 .way-card.hub-card .way-cta { color:#1e756b; }
-.way-card.checker-card { border-color:#7b3fa0; background: linear-gradient(180deg, #ffffff 0%, #faf6fc 100%); }
-.way-card.checker-card:hover { border-color:#5f2f80; box-shadow: 0 4px 14px rgba(123, 63, 160, 0.14); }
+.way-card.checker-card { border-color:#7b3fa0; }
+.way-card.checker-card:hover { border-color:#5f2f80; box-shadow: none; }
 .way-card.checker-card .way-cta { color:#7b3fa0; }
 .way-card.checker-card:hover .way-cta { color:#4a2464; }
 .way-card.scanner-card { border-color:#4a9a4a; }
 .way-card.scanner-card:hover { border-color: var(--green,#2a6e2a); }
 .way-card.system-card { border-color:#1e6fa3; }
-.way-card.system-card:hover { border-color:#14527a; box-shadow: 0 4px 14px rgba(30,111,163,0.12); }
+.way-card.system-card:hover { border-color:#14527a; box-shadow: none; }
 .way-card.system-card .way-cta { color:#1e6fa3; }
-.way-card.clinical-waycard { border-color:#7b3fa0; background: linear-gradient(180deg, #ffffff 0%, #fdf6ff 100%); }
-.way-card.clinical-waycard:hover { border-color:#5a2a7a; box-shadow: 0 4px 14px rgba(123,63,160,0.12); }
+.way-card.clinical-waycard { border-color:#7b3fa0; }
+.way-card.clinical-waycard:hover { border-color:#5a2a7a; box-shadow: none; }
 .way-card.clinical-waycard .way-cta { color:#7b3fa0; }
 
-    /* Logo animation: neural signal flow along the S + synapse pulse (honours reduced-motion) */
-    @keyframes msFlow { to { stroke-dashoffset: -60; } }
-    @keyframes msPulse { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
-    @keyframes msDraw { 0% { stroke-dashoffset: 100; } 40% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; } }
-    @keyframes msPop { 0%,68%,100% { transform: scale(1); } 76% { transform: scale(1.25); } 84% { transform: scale(.92); } 91% { transform: scale(1.05); } }
-    @keyframes msPopSoft { 0%,74%,100% { transform: scale(1); } 83% { transform: scale(1.09); } 91% { transform: scale(.98); } }
-    @keyframes ribShim { 0%,100% { transform: scale(1); } 6% { transform: scale(1.5); } 14% { transform: scale(1); } }
-    @media (prefers-reduced-motion: no-preference) {
-      svg path[stroke^="url(#mslg"] { animation: msFlow 4s linear infinite; }
-      svg path[stroke="#cfd8dc"] { stroke-dasharray: 100; animation: msDraw 7s ease-in-out infinite; }
-      svg circle[fill="#ff7a1a"] { animation: msPulse 2.6s ease-in-out infinite; }
-    }
     /* Accessibility: honour reduced-motion, and a consistent keyboard focus ring. */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -2918,23 +2883,19 @@ html[data-theme="dark"] #sc-fs-table-body td{color:var(--ink)!important;}
       --rule: #2a3446; --rule-strong: #3a4658;
       --accent: #6aa6dd; --accent-soft: #1e2c3e; --accent-ink: #bcd6f0;
       --hl: #e6975a; --hl-soft: #3a2a1c;
-      --shadow-sm: 0 1px 2px rgba(0,0,0,.35);
-      --shadow-md: 0 4px 12px rgba(0,0,0,.45);
-      --shadow-lg: 0 12px 32px rgba(0,0,0,.55);
+      --shadow-overlay: 0 8px 24px rgba(0, 0, 0, .5);
     }
     html[data-theme="dark"] body {
       background: var(--bg);
-      background-image: radial-gradient(circle at 50% -5%, rgba(106,166,221,0.08), transparent 55%), radial-gradient(rgba(106,166,221,0.05) 1px, transparent 1px);
-      background-size: 100% 100%, 22px 22px;
     }
     /* The clinical EDSS sheet stays light "paper" in dark mode (readability + print fidelity). */
     html[data-theme="dark"] .sc-sheet-wrap, html[data-theme="dark"] .sc-sheet-card, html[data-theme="dark"] .sc-page { color:#000000; }
     html[data-theme="dark"] .sc-sheet-card { background-image: linear-gradient(180deg, #ffffff 0%, #f7f9fc 100%); }
     /* --- Darken hardcoded light surfaces so light text stays visible --- */
-    html[data-theme="dark"] .top, html[data-theme="dark"] .app-header, html[data-theme="dark"] header:not(.sc-page-header) { background: rgba(20,27,40,.96) !important; border-color: var(--rule) !important; }
+    html[data-theme="dark"] .top, html[data-theme="dark"] .app-header, html[data-theme="dark"] header:not(.sc-page-header) { background: var(--paper) !important; border-color: var(--rule) !important; }
     html[data-theme="dark"] .app-footer { background:#131a27 !important; border-top-color: var(--rule) !important; }
     html[data-theme="dark"] .usenote, html[data-theme="dark"] .usenote-green, html[data-theme="dark"] .callout { background:#1e2636 !important; border-color: var(--rule) !important; color: var(--ink-soft) !important; }
-    html[data-theme="dark"] .way-card.patient-card { background: linear-gradient(180deg, #1c2432 0%, #171e2b 100%) !important; border-color: var(--rule-strong) !important; }
+    html[data-theme="dark"] .way-card.patient-card { border-color: var(--rule-strong) !important; }
     html[data-theme="dark"] details, html[data-theme="dark"] summary { background:#1e2636 !important; border-color: var(--rule) !important; color: var(--ink) !important; }
     /* form controls go dark (light text needs a dark field) - but the printable EDSS sheet stays light paper */
     html[data-theme="dark"] input:not([type=checkbox]):not([type=radio]), html[data-theme="dark"] select, html[data-theme="dark"] textarea { background:#141b28 !important; color: var(--ink) !important; border-color: var(--rule-strong) !important; }
@@ -3175,12 +3136,10 @@ html[data-theme="dark"] [style*="background-color:#eef7f0"] { background:#14271a
 html[data-theme="dark"] [style*="background:#fafafa"],
 html[data-theme="dark"] [style*="background-color:#fafafa"] { background:#1a2130 !important; color:#f1f3f8 !important; border-color:#2a3446 !important; }
     /* ---- light gradient surfaces -> flat dark ---- */
-html[data-theme="dark"] .edss-readout{background:#1a2130 !important;background-image:linear-gradient(180deg,#1c2434 0%,#161d2b 100%) !important;border-color:#2a3446 !important;}
-html[data-theme="dark"] .way-card.patient-card{background:#1a2130 !important;background-image:linear-gradient(180deg,#1c2434 0%,#161d2b 100%) !important;border-color:#2a3446 !important;}
-html[data-theme="dark"] .clinical-view{background:#1a2130 !important;background-image:linear-gradient(180deg,#1c2434 0%,#161d2b 100%) !important;border-color:#2a3446 !important;}
-html[data-theme="dark"] .quick-check-view{background:#1a2130 !important;background-image:linear-gradient(180deg,#1c2434 0%,#161d2b 100%) !important;border-color:#2a3446 !important;}
-html[data-theme="dark"] .way-card.checker-card{background:#1a2130 !important;background-image:linear-gradient(180deg,#1c2434 0%,#161d2b 100%) !important;border-color:#2a3446 !important;}
-html[data-theme="dark"] .way-card.clinical-waycard{background:#1a2130 !important;background-image:linear-gradient(180deg,#1c2434 0%,#161d2b 100%) !important;border-color:#2a3446 !important;}
+html[data-theme="dark"] .edss-readout{border-color:#2a3446 !important;}
+html[data-theme="dark"] .way-card.patient-card{border-color:#2a3446 !important;}
+html[data-theme="dark"] .way-card.checker-card{border-color:#2a3446 !important;}
+html[data-theme="dark"] .way-card.clinical-waycard{border-color:#2a3446 !important;}
     /* ---- lift hardcoded dark text so it stays readable on dark ---- */
 html[data-theme="dark"] .way-card.patient-card:hover .way-cta{color:#f0c987 !important;}
 html[data-theme="dark"] .clinical-btn:hover{color:#bcd6f0 !important;}
@@ -3228,11 +3187,6 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
    Spectrum strip, severity-aware EDSS readout, hero aura,
    roadmap progress, FS-pill pulse
 ============================================================ */
-.app-header::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; pointer-events: none;
-  background: linear-gradient(90deg, var(--accent) 0%, #2a9d8f 38%, #7b3fa0 68%, var(--hl) 100%);
-}
-#landing .app-header::after { bottom: -1px; }
 
 .edss-readout { transition: background-color .35s ease, border-color .35s ease; flex-wrap: wrap; row-gap: 0; }
 .edss-provisional { font-size: 11px; line-height: 1.3; color: var(--warn, #9a6700); max-width: 260px; margin-top: 2px; }
@@ -3286,34 +3240,15 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
 }
 body.scrolled-past-hero .hero-scroll-hint{opacity:0;pointer-events:none}
 
-/* v39: one fixed colour wash behind the whole landing page (no animation), so the colour never stops at the hero edge */
-#landing.active { position: relative; isolation: isolate; }
-#landing.active::before {
-  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(60vmax 50vmax at 8% 12%, rgba(42,120,170,.20), rgba(42,120,170,0) 70%),
-    radial-gradient(55vmax 45vmax at 95% 90%, rgba(200,110,40,.16), rgba(200,110,40,0) 70%),
-    radial-gradient(45vmax 40vmax at 55% 55%, rgba(123,63,160,.07), rgba(123,63,160,0) 70%),
-    radial-gradient(rgba(30,74,110,0.09) 1px, transparent 1px) 0 0/22px 22px,
-    var(--bg);
-}
 /* v39: the hero fills the first screen on every size */
 .hero-wrap { min-height: calc(100vh - 76px); min-height: calc(100svh - 76px); display: flex; align-items: center; justify-content: center; }
 .hero-wrap .hero { padding-top: 48px; padding-bottom: 48px; }
-/* v39: axon lines fade out at the bottom instead of stopping at a hard edge */
-#hero-canvas { -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent); mask-image: linear-gradient(to bottom, #000 65%, transparent); }
-/* v39: section divider, two fading lines with the ribbon mark */
-.sec-div { display: flex; align-items: center; justify-content: center; gap: 16px; max-width: 1100px; margin: 12px auto; padding: 0 24px; }
-.sec-div i { display: block; width: 200px; height: 2px; border-radius: 2px; opacity: .85; }
-.sec-div i:first-child { background: linear-gradient(90deg, transparent, var(--accent) 40%, #2a9d8f); }
-.sec-div i:last-child { background: linear-gradient(90deg, #7b3fa0, var(--hl) 60%, transparent); }
-.sec-div img { width: 30px; height: 32px; display: block; }
-@media (max-width: 560px) { .sec-div i { width: 110px; } .sec-div img { width: 24px; height: 26px; } }
+/* Landing sections are separated by a hairline and whitespace. */
+#landing .section-block { border-top: 1px solid var(--rule); }
 #landing .section-block { padding-top: 48px; padding-bottom: 48px; }
-@media print { #landing.active::before, .sec-div { display: none !important; } }
 
 .tab-progress { height: 3px; background: var(--rule); }
-.tab-progress b { display: block; height: 100%; width: var(--w, 0%); background: linear-gradient(90deg, var(--accent), #2a9d8f); transition: width .5s cubic-bezier(.2,.7,.2,1); }
+.tab-progress b { display: block; height: 100%; width: var(--w, 0%); background: var(--accent); transition: width .2s ease-out; }
 .tab-progress-label { margin-left: auto; align-self: center; font-size: 11px; color: var(--ink-soft); white-space: nowrap; padding: 0 4px; }
 @media (max-width: 720px) { .tab-progress-label { display: none; } }
 
@@ -3322,13 +3257,6 @@ body.scrolled-past-hero .hero-scroll-hint{opacity:0;pointer-events:none}
 
 html[data-theme="dark"] .edss-readout[data-band] { background: color-mix(in srgb, var(--band) 24%, #1a2130) !important; background-image: none !important; border-color: color-mix(in srgb, var(--band) 55%, #2a3446) !important; }
 html[data-theme="dark"] .edss-scale i { border-color: #1a2130; }
-html[data-theme="dark"] #landing.active::before { background:
-    radial-gradient(60vmax 50vmax at 8% 12%, rgba(90,160,220,.13), rgba(90,160,220,0) 70%),
-    radial-gradient(55vmax 45vmax at 95% 90%, rgba(235,150,80,.11), rgba(235,150,80,0) 70%),
-    radial-gradient(rgba(106,166,221,0.05) 1px, transparent 1px) 0 0/22px 22px,
-    var(--bg); }
-html[data-theme="dark"] .sec-div i { opacity: 1; }
-html[data-theme="dark"] .sec-div img { filter: brightness(1.35); }
 /* v39: dark-mode buttons readable (axe: white on #6aa6dd was 2.6:1; Learn More was light text on white) */
 html[data-theme="dark"] .btn-cta, html[data-theme="dark"] .btn-cta:hover { color: #0f1420; }
 html[data-theme="dark"] .btn-cta.secondary { background: #1e2636; color: var(--accent-ink); border-color: var(--rule-strong); }
@@ -3338,7 +3266,7 @@ html[data-theme="dark"] .way-card:not(.checker-card) .badge { color: #0f1420 !im
 html[data-theme="dark"] .way-card.hub-card .badge { background: #2a9d8f !important; }
 html[data-theme="dark"] .way-card.hub-card .way-cta { color: #5cc4b6; }
 html[data-theme="dark"] .tab-progress { background: #2a3446; }
-@media print { .app-header::after, .tab-progress, .edss-scale { display: none !important; } }
+@media print { .tab-progress, .edss-scale { display: none !important; } }
 
 /* Info cards: the three notices side by side, full text, icon and title */
 .info-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 0 0 22px; }
@@ -3434,7 +3362,6 @@ details.card-optional .card-optional-body { margin-top: 12px; }
   </header>
 
   <div class="hero-wrap" style="position:relative;overflow:hidden">
-  <canvas id="hero-canvas" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0.38;z-index:0"></canvas>
   <div class="hero" style="position:relative;z-index:1">
     <h1><span class="hl" id="hero-edss-hl">MS</span>pectrum</h1>
     <p class="tagline">One place for the numbers that describe MS: the full EDSS, the scores around it, a patient-friendly report, and the 2024 McDonald criteria. Free, in your browser, nothing uploaded.</p>
@@ -3455,7 +3382,6 @@ details.card-optional .card-optional-body { margin-top: 12px; }
   </div>
   </div><!-- /hero-wrap -->
 
-  <div class="sec-div" aria-hidden="true"><i></i><img src="mspectrum-logo.svg" alt="" width="30" height="32"><i></i></div>
   <div class="section-block" id="explore">
     <h2>Explore MSpectrum</h2>
     <div class="section-rule"></div>
@@ -3573,7 +3499,6 @@ details.card-optional .card-optional-body { margin-top: 12px; }
     </div><!-- /edss-modes -->
   </div>
 
-  <div class="sec-div" aria-hidden="true"><i></i><img src="mspectrum-logo.svg" alt="" width="30" height="32"><i></i></div>
   <div class="section-block" id="features">
     <h2>How it works</h2>
     <div class="section-rule"></div>
@@ -3626,7 +3551,6 @@ details.card-optional .card-optional-body { margin-top: 12px; }
     </div>
   </div>
 
-  <div class="sec-div" aria-hidden="true"><i></i><img src="mspectrum-logo.svg" alt="" width="30" height="32"><i></i></div>
   <div class="section-block about-block" id="about-mspectrum">
     <h2>About MSpectrum</h2>
     <div class="section-rule"></div>
@@ -7911,130 +7835,6 @@ function backToEdssModes() {
   ).join("");
 })();
 
-(function initHeroCanvas() {
-  const canvas = document.getElementById("hero-canvas");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  let W, H, raf, t = 0;
-
-  // Axons: horizontal nerve fibres with travelling signal pulses
-  // (MS motif: myelinated axons, demyelination patches, signal pulses)
-  const AXONS = [];
-  const N_AXONS = 11;
-
-  function resize() {
-    const wrap = canvas.parentElement;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = wrap.offsetWidth; H = wrap.offsetHeight;
-    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    canvas.style.width = W + "px"; canvas.style.height = H + "px";
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    buildAxons();
-  }
-
-  function buildAxons() {
-    AXONS.length = 0;
-    for (let i = 0; i < N_AXONS; i++) {
-      const y = H * (0.07 + i * (0.86 / (N_AXONS - 1)));
-      // demyelination patches: 1–3 gaps per axon
-      const nGaps = 1 + Math.floor(Math.random() * 2);
-      const gaps = Array.from({length: nGaps}, () => ({
-        x: W * (0.15 + Math.random() * 0.7),
-        w: 18 + Math.random() * 28,
-      }));
-      AXONS.push({
-        y,
-        gaps,
-        pulseX: Math.random() * W,       // current position of signal pulse
-        speed: 0.8 + Math.random() * 0.7, // px per frame
-        alpha: 0.18 + Math.random() * 0.22,
-      });
-    }
-  }
-
-  function isInGap(axon, x) {
-    return axon.gaps.some(g => x >= g.x && x <= g.x + g.w);
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-
-    for (const ax of AXONS) {
-      const y = ax.y;
-
-      // Draw axon line in segments (skip gap areas = demyelination)
-      ctx.lineWidth = 1.2;
-      let inSeg = false;
-      for (let x = 0; x <= W; x += 2) {
-        const gap = isInGap(ax, x);
-        if (!gap) {
-          if (!inSeg) { ctx.beginPath(); ctx.moveTo(x, y); inSeg = true; }
-          else ctx.lineTo(x, y);
-        } else {
-          if (inSeg) {
-            ctx.strokeStyle = `rgba(26,86,50,${ax.alpha * 1.4})`;
-            ctx.stroke(); inSeg = false;
-          }
-        }
-      }
-      if (inSeg) { ctx.strokeStyle = `rgba(26,86,50,${ax.alpha * 1.4})`; ctx.stroke(); }
-
-      // Draw myelin sheath nodes (Nodes of Ranvier) - small dots along axon
-      for (let x = 30; x < W; x += 38) {
-        if (!isInGap(ax, x)) {
-          ctx.beginPath();
-          ctx.arc(x, y, 2.2, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(26,86,50,${ax.alpha * 1.8})`;
-          ctx.fill();
-        }
-      }
-
-      // Draw travelling signal pulse (small bright dot)
-      const px = ax.pulseX;
-      if (!isInGap(ax, px)) {
-        const grd = ctx.createRadialGradient(px, y, 0, px, y, 7);
-        grd.addColorStop(0,   `rgba(80,180,80,${ax.alpha * 4})`);
-        grd.addColorStop(0.4, `rgba(40,140,40,${ax.alpha * 2})`);
-        grd.addColorStop(1,   `rgba(26,86,50,0)`);
-        ctx.beginPath();
-        ctx.arc(px, y, 7, 0, Math.PI * 2);
-        ctx.fillStyle = grd;
-        ctx.fill();
-      }
-
-      // Advance pulse
-      ax.pulseX += ax.speed;
-      if (ax.pulseX > W + 10) ax.pulseX = -10;
-    }
-    t++;
-  }
-
-  // Pulses run only while the hero is on screen. With "reduce motion" set in the
-  // operating system, the axons are drawn once and stay still.
-  const still = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  let onScreen = true;
-  function tick() { draw(); raf = requestAnimationFrame(tick); }
-  function start() {
-    if (still) { resize(); draw(); return; }
-    if (!raf && onScreen) { resize(); tick(); }
-  }
-  function stop()  { if (raf)  { cancelAnimationFrame(raf); raf = null; } }
-
-  const landing = document.getElementById("landing");
-  new MutationObserver(() => landing.classList.contains("active") ? start() : stop())
-    .observe(landing, { attributes: true, attributeFilter: ["class"] });
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver((entries) => {
-      onScreen = entries[0].isIntersecting;
-      if (onScreen && landing.classList.contains("active")) start(); else stop();
-    }).observe(canvas.parentElement);
-  }
-  if (landing.classList.contains("active")) start();
-  window.addEventListener("resize", () => {
-    if (raf) resize();
-    else if (still && landing.classList.contains("active")) { resize(); draw(); }
-  });
-})();
 // ── END Hero animation ──────────────────────────────────────
 
 // generate a PDF of the final sheet and ATTACH it via the Web Share
