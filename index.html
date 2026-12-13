@@ -759,14 +759,14 @@ html[data-theme="dark"] .clinical-brand em { color:#e65c00; }
   padding: 14px 16px; cursor: pointer; transition: border-color 0.15s, background 0.15s;
   background: var(--paper);
 }
-.clinical-opt:hover { border-color:#1e4fa3; background:#f0f4ff; }
-.clinical-opt.selected { border-color:#1e4fa3; background:#e8edf8; }
+.clinical-opt:hover { border-color:var(--accent); background:var(--accent-soft); }
+.clinical-opt.selected { border-color:var(--accent); background:var(--accent-soft); }
 .clinical-opt-key {
-  width: 28px; height: 28px; border-radius: 50%; background:#e8edf8;
-  color:#1e4fa3; font-size: 12px; font-weight: 700;
+  width: 28px; height: 28px; border-radius: 50%; background:var(--accent-soft);
+  color:var(--accent); font-size: 12px; font-weight: 700;
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
-.clinical-opt.selected .clinical-opt-key { background:#1e4fa3; color:#ffffff; }
+.clinical-opt.selected .clinical-opt-key { background:var(--accent); color:var(--on-accent); }
 .clinical-opt-body { flex: 1; }
 .clinical-opt-title { font-size: 14px; font-weight: 700; color: var(--ink); }
 .clinical-opt-desc { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
@@ -794,7 +794,7 @@ html[data-theme="dark"] .clinical-brand em { color:#e65c00; }
 .fsc-group { font-size: 13px; font-weight: 700; color: var(--accent-ink); margin: 18px 0 10px; border-bottom: 2px solid var(--rule); padding-bottom: 6px; }
 .fsc-h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 2px; }
 .fsc-h h3 { margin: 0; font-size: 16px; color: var(--ink); }
-.fsc-grade { font-size: 13px; font-weight: 700; color: #1e4fa3; white-space: nowrap; }
+.fsc-grade { font-size: 13px; font-weight: 700; color: var(--accent); white-space: nowrap; }
 .fsc-sub { font-size: 12px; color: var(--ink-soft); margin: 0 0 10px; }
 .fsc-step { font-size: 12px; font-weight: 700; color: var(--ink-soft); margin: 12px 0 6px; }
 .fsc-opts { display: flex; flex-direction: column; gap: 6px; }
@@ -804,7 +804,7 @@ html[data-theme="dark"] .clinical-brand em { color:#e65c00; }
 #fscalc .edss-readout-value { white-space: nowrap; }
 @media (max-width: 600px) { #fscalc .clinical-brand { font-size: 14px; } #fscalc .edss-explain-btn { display: none; } }
 @media (max-width: 600px) { #fscalc .clinical-btn#fsc-reset-btn { display: none; } }
-.fsc-change { margin-left: 8px; font: inherit; font-size: 12px; font-weight: 600; color: #1e4fa3; background: none; border: 1px solid var(--rule); border-radius: var(--r-pill); padding: 1px 9px; cursor: pointer; text-transform: none; letter-spacing: 0; }
+.fsc-change { margin-left: 8px; font: inherit; font-size: 12px; font-weight: 600; color: var(--accent); background: none; border: 1px solid var(--rule); border-radius: var(--r-pill); padding: 1px 9px; cursor: pointer; text-transform: none; letter-spacing: 0; }
 html[data-theme="dark"] .fsc-change { color: #bcd6f0 !important; }
 .fsc-check { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: var(--ink-soft); margin-top: 10px; cursor: pointer; }
 .fsc-check input { margin-top: 2px; }
@@ -827,12 +827,12 @@ html[data-theme="dark"] .fsc-flag.info { background: #16283a !important; color: 
 html[data-theme="dark"] .fsc-grade { color: #bcd6f0 !important; }
 .clinical-result { text-align: center; padding: 8px 0; }
 .clinical-result-label { font-size: 13px; color: var(--ink-soft); margin-bottom: 8px; font-weight: 600; }
-.clinical-result-score { font-size: 72px; font-weight: 900; line-height: 1; color:#1e4fa3; margin-bottom: 8px; }
+.clinical-result-score { font-size: 72px; font-weight: 900; line-height: 1; color:var(--accent); margin-bottom: 8px; }
 .clinical-result-desc { font-size: 15px; color: var(--ink); margin-bottom: 20px; }
 .clinical-fs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0; text-align: left; }
-.clinical-fs-item { background:#f0f4ff; border-radius: var(--r-card); padding: 8px 12px; }
+.clinical-fs-item { background:var(--accent-soft); border-radius: var(--r-card); padding: 8px 12px; }
 .clinical-fs-name { font-size: 12px; color: var(--ink-soft); font-weight: 600; }
-.clinical-fs-val { font-size: 18px; font-weight: 800; color:#1e4fa3; }
+.clinical-fs-val { font-size: 18px; font-weight: 800; color:var(--accent); }
 .clinical-result-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
 .clinical-disclaimer { background:#f8f8f8; border-radius: var(--r-card); padding: 12px 16px; font-size: 12px; color: var(--ink-soft); margin-top: 20px; line-height: 1.6; }
 
@@ -1938,7 +1938,7 @@ input[type="checkbox"] {
    Final Sheet - standard FS layout (EDSS Examination Record)
 ============================================================ */
 .final-sheet-wrap {
-  background:#f0f5f0;
+  background: var(--bg);
   padding: 24px 0 60px;
 }
 .final-sheet-toolbar {
@@ -2118,13 +2118,13 @@ input[type="checkbox"] {
   padding: 2px 10px;
   font-size: 0.75rem;
   border-radius: var(--r-ctl);
-  border: 1px solid #1565c0;
+  border: 1px solid var(--accent);
   background:#e8f0fb;
-  color:#1565c0;
+  color:var(--accent);
   cursor: pointer;
   font-weight: 600;
 }
-.incon-jump-btn:hover { background:#1565c0; color:#ffffff; }
+.incon-jump-btn:hover { background:var(--accent); color:var(--on-accent); }
 
 
 /* ── Exam tips (collapsible) ──────────────────────────────── */
@@ -2152,7 +2152,7 @@ input[type="checkbox"] {
 .rm-fs-label {
   font-weight: 700;
   font-size: .875rem;
-  color:#0a3060;
+  color:var(--accent-ink);
   min-width: 120px;
 }
 .rm-fs-value {
@@ -2187,7 +2187,7 @@ input[type="checkbox"] {
 .fsref-toggle.open .fsref-table { display: table; }
 .fsref-table td { font-size: 0.75rem; padding: 3px 6px; border-bottom: 1px solid #e0ecff; vertical-align: top; }
 .fsref-table .fsref-score {
-  font-weight: 700; color:#1565c0; width: 24px; text-align: center;
+  font-weight: 700; color:var(--accent); width: 24px; text-align: center;
   background:#e8f0fb; border-radius: 4px;
 }
 .fsref-toggle.open .fsref-toggle-label::before { content: "▼ "; }
@@ -2222,17 +2222,17 @@ input[type="checkbox"] {
 .system-separator-label {
   font-size: .8125rem;
   font-weight: 700;
-  color:#1565c0;
+  color:var(--accent);
   white-space: nowrap;
   background:#e8f0fb;
-  border: 1px solid #bdd4ef;
+  border: 1px solid var(--rule-strong);
   border-radius: var(--r-pill);
   padding: 3px 14px;
 }
 
 /* ── System Group Box (Roadmap) ─────────────────────── */
 .system-group {
-  border: 1.5px solid #c7d8ee;
+  border: 1px solid var(--rule-strong);
   border-radius: var(--r-card);
   margin: 0 0 20px 0;
   overflow: hidden;
@@ -2243,13 +2243,14 @@ input[type="checkbox"] {
   align-items: center;
   gap: 10px;
   padding: 10px 16px;
-  background: linear-gradient(135deg, #1565c0 0%, #1e88e5 100%);
-  color:#ffffff;
+  background: var(--paper-tint);
+  color: var(--accent-ink);
+  border-bottom: 1px solid var(--rule);
 }
 .system-group-num {
   font-size: .75rem;
   font-weight: 700;
-  background: rgba(255,255,255,0.2);
+  background: var(--accent-soft);
   border-radius: 50%;
   width: 22px; height: 22px;
   display: flex; align-items: center; justify-content: center;
@@ -2300,7 +2301,7 @@ input[type="checkbox"] {
 /* ── Smooth tip height transition ───────────────────── */
 .exam-tip {
   margin: 8px 0 18px; border-radius: var(--r-ctl);
-  border: 1px solid #b8d4f0; background:#f0f7ff; overflow: hidden;
+  border: 1px solid #b8d4f0; background:var(--accent-soft); overflow: hidden;
 }
 .exam-tip-header {
   display: flex; align-items: center; gap: 5px; padding: 8px 12px;
@@ -2324,30 +2325,30 @@ html[data-theme="dark"] .exam-tip-header .tip-hint { color:#7fa6c9; }
 .exam-tip-body p { margin: 4px 0; }
 .exam-tip-body ul { margin: 4px 0 4px 16px; padding: 0; }
 .exam-tip-body li { margin: 2px 0; }
-.exam-tip-body .cmd { font-style: italic; color:#0a3060; }
-.exam-tip-body strong { color:#0a3060; }
+.exam-tip-body .cmd { font-style: italic; color:var(--accent-ink); }
+.exam-tip-body strong { color:var(--accent-ink); }
 
 /* ── Clinical notes panels ────────────────────────────────── */
 .clinical-notes {
   margin: 16px 0 4px; border-radius: var(--r-card);
-  border: 1.5px solid #2e7d32; background:#f1f8f2; overflow: hidden;
+  border: 1px solid var(--rule-strong); background: var(--paper-tint); overflow: hidden;
 }
 .clinical-notes-header {
   display: flex; align-items: center; gap: 7px; padding: 8px 14px;
-  background:#e8f5e9; font-weight: 700; font-size: .8125rem; color:#1b5e20;
+  background: var(--accent-soft); font-weight: 700; font-size: .8125rem; color: var(--accent-ink);
   cursor: pointer; user-select: none;
 }
 .clinical-notes-header .cn-chevron { margin-left: auto; font-size: 0.75rem; opacity:.6; transition: transform .2s; }
 .clinical-notes-header.open .cn-chevron { transform: rotate(90deg); }
 .clinical-notes-body {
   display: none; padding: 8px 14px 12px;
-  font-size: .8125rem; color:#1b4020; line-height: 1.6;
-  border-top: 1px solid #a5d6a7;
+  font-size: .8125rem; color: var(--ink-soft); line-height: 1.6;
+  border-top: 1px solid var(--rule);
 }
 .clinical-notes-body.open { display: block; }
 .clinical-notes-body ul { margin: 4px 0 4px 16px; padding: 0; }
 .clinical-notes-body li { margin: 3px 0; }
-.clinical-notes-body .rule { font-weight: 600; color:#1b5e20; }
+.clinical-notes-body .rule { font-weight: 600; color: var(--accent-ink); }
 .clinical-notes-body .cmd { font-style: italic; }
 
 /* ============================================================ */
@@ -2867,7 +2868,6 @@ html[data-theme="dark"] .clinical-disclaimer{background:#1a2130!important;}
 html[data-theme="dark"] .qc-disclaimer{background:#322611!important;border-color:#5c4000!important;}
 html[data-theme="dark"] .score-option .score-num{background:#1a2130!important;}
 html[data-theme="dark"] .x-marker-banner{background:#322611!important;border-color:#5c4000!important;}
-html[data-theme="dark"] .final-sheet-wrap{background:#14271a!important;}
 html[data-theme="dark"] .incon-banner{background:#322611!important;border-color:#5c4000!important;}
 html[data-theme="dark"] .incon-banner-header{background:#322611!important;color:#f0c987!important;}
 html[data-theme="dark"] .bilateral-missing{background:#322611!important;}
@@ -2878,8 +2878,6 @@ html[data-theme="dark"] .system-separator-label{background:#16283a!important;col
 html[data-theme="dark"] .exam-tip{background:#16283a!important;border-color:#2c4a63!important;}
 html[data-theme="dark"] .exam-tip-header{background:#16283a!important;color:#bcd6f0!important;}
 html[data-theme="dark"] .exam-tip-header:hover{background:#16283a!important;}
-html[data-theme="dark"] .clinical-notes{background:#14271a!important;}
-html[data-theme="dark"] .clinical-notes-header{background:#14271a!important;color:#a5d6a7!important;}
 html[data-theme="dark"] .scanner-view{background:#141b28!important;}
 html[data-theme="dark"] .sc-progress-bar-wrap{background:#141b28!important;}
 html[data-theme="dark"] .sc-align-panel{background:#1a2130!important;}
@@ -2922,8 +2920,6 @@ html[data-theme="dark"] .vp-row-label{color:#eef1f6 !important;}
 html[data-theme="dark"] .exam-tip-body{color:#bcd6f0 !important;}
 html[data-theme="dark"] .exam-tip-body .cmd{color:#bcd6f0 !important;}
 html[data-theme="dark"] .exam-tip-body strong{color:#bcd6f0 !important;}
-html[data-theme="dark"] .clinical-notes-body{color:#a5d6a7 !important;}
-html[data-theme="dark"] .clinical-notes-body .rule{color:#a5d6a7 !important;}
 html[data-theme="dark"] .sc-align-title{color:#a5d6a7 !important;}
 html[data-theme="dark"] .way-card.checker-card:hover .way-cta{color:#bcd6f0 !important;}
     /* Fit the fixed-width EDSS sheet to the screen by SCALING it down (zoom), the same
@@ -3191,6 +3187,12 @@ table, .er-doc, .fsc-card, .system-group-num, input[type="number"] { font-varian
 .section-subtitle, .way-card .way-sub, .explain-panel .explain-sub { font-family: var(--sans); font-size: var(--fs-13); font-style: normal; color: var(--ink-faint); }
 .edss-readout-label { font-family: var(--sans); font-weight: 600; }
 .callout-title { font-size: var(--fs-13); }
+
+/* ---- Reading measure for prose blocks ---- */
+.field-hint, .clinical-hint, .sc-upload-card > p, .tool-hero-desc, .about-toggle p, .about-toggle li, .callout > :not(.callout-title), .card-question,
+.exam-tip-body, .clinical-notes-body, .card-note, .section-block > p, #explore-home > p, .fsc-intro, .qc-result-meaning, .train-result { max-width: var(--measure); }
+.system-group-header .exam-toolbar { display: flex; flex-wrap: nowrap; flex: none; gap: 4px; }
+.system-group-title { font-size: 15px; }
 </style>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -3946,27 +3948,27 @@ table, .er-doc, .fsc-card, .system-group-num, input[type="number"] { font-varian
           <!-- FS + EDSS summary table -->
           <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:12px;">
             <thead>
-              <tr style="background:#f0f4f0;font-weight:700;text-align:left;">
-                <th style="padding:6px 10px;border:1px solid #cccccc;">Functional System</th>
-                <th style="padding:6px 10px;border:1px solid #cccccc;text-align:center;">Raw FS</th>
-                <th style="padding:6px 10px;border:1px solid #cccccc;text-align:center;">Converted</th>
+              <tr style="background:var(--paper-tint);font-weight:700;text-align:left;">
+                <th style="padding:6px 10px;border:1px solid var(--rule-strong);">Functional System</th>
+                <th style="padding:6px 10px;border:1px solid var(--rule-strong);text-align:center;">Raw FS</th>
+                <th style="padding:6px 10px;border:1px solid var(--rule-strong);text-align:center;">Converted</th>
               </tr>
             </thead>
             <tbody id="sc-fs-table-body">
-              <tr><td style="padding:5px 10px;border:1px solid #eeeeee;">Visual</td><td style="padding:5px 10px;border:1px solid #eeeeee;text-align:center;" id="sc-tbl-vis-raw">-</td><td style="padding:5px 10px;border:1px solid #eeeeee;text-align:center;" id="sc-tbl-vis-conv">-</td></tr>
-              <tr><td style="padding:5px 10px;border:1px solid #eeeeee;">Brainstem</td><td style="padding:5px 10px;border:1px solid #eeeeee;text-align:center;" id="sc-tbl-bs">-</td><td style="padding:5px 10px;border:1px solid #eeeeee;text-align:center;">-</td></tr>
-              <tr><td style="padding:5px 10px;border:1px solid #eeeeee;">Pyramidal</td><td style="padding:5px 10px;border:1px solid #eeeeee;text-align:center;" id="sc-tbl-pyr">-</td><td style="padding:5px 10px;border:1px solid #eeeeee;text-align:center;">-</td></tr>
-              <tr><td style="padding:5px 10px;border:1px solid #eeeeee;">Cerebellar</td><td style="padding:5px 10px;border:1px solid #eeeeee;text-align:center;" id="sc-tbl-crb">-</td><td style="padding:5px 10px;border:1px solid #eeeeee;text-align:center;">-</td></tr>
-              <tr><td style="padding:5px 10px;border:1px solid #eeeeee;">Sensory</td><td style="padding:5px 10px;border:1px solid #eeeeee;text-align:center;" id="sc-tbl-sens">-</td><td style="padding:5px 10px;border:1px solid #eeeeee;text-align:center;">-</td></tr>
-              <tr><td style="padding:5px 10px;border:1px solid #eeeeee;">Bowel / Bladder</td><td style="padding:5px 10px;border:1px solid #eeeeee;text-align:center;" id="sc-tbl-bb-raw">-</td><td style="padding:5px 10px;border:1px solid #eeeeee;text-align:center;" id="sc-tbl-bb-conv">-</td></tr>
-              <tr><td style="padding:5px 10px;border:1px solid #eeeeee;">Cerebral</td><td style="padding:5px 10px;border:1px solid #eeeeee;text-align:center;" id="sc-tbl-cer">-</td><td style="padding:5px 10px;border:1px solid #eeeeee;text-align:center;">-</td></tr>
+              <tr><td style="padding:5px 10px;border:1px solid var(--rule);">Visual</td><td style="padding:5px 10px;border:1px solid var(--rule);text-align:center;" id="sc-tbl-vis-raw">-</td><td style="padding:5px 10px;border:1px solid var(--rule);text-align:center;" id="sc-tbl-vis-conv">-</td></tr>
+              <tr><td style="padding:5px 10px;border:1px solid var(--rule);">Brainstem</td><td style="padding:5px 10px;border:1px solid var(--rule);text-align:center;" id="sc-tbl-bs">-</td><td style="padding:5px 10px;border:1px solid var(--rule);text-align:center;">-</td></tr>
+              <tr><td style="padding:5px 10px;border:1px solid var(--rule);">Pyramidal</td><td style="padding:5px 10px;border:1px solid var(--rule);text-align:center;" id="sc-tbl-pyr">-</td><td style="padding:5px 10px;border:1px solid var(--rule);text-align:center;">-</td></tr>
+              <tr><td style="padding:5px 10px;border:1px solid var(--rule);">Cerebellar</td><td style="padding:5px 10px;border:1px solid var(--rule);text-align:center;" id="sc-tbl-crb">-</td><td style="padding:5px 10px;border:1px solid var(--rule);text-align:center;">-</td></tr>
+              <tr><td style="padding:5px 10px;border:1px solid var(--rule);">Sensory</td><td style="padding:5px 10px;border:1px solid var(--rule);text-align:center;" id="sc-tbl-sens">-</td><td style="padding:5px 10px;border:1px solid var(--rule);text-align:center;">-</td></tr>
+              <tr><td style="padding:5px 10px;border:1px solid var(--rule);">Bowel / Bladder</td><td style="padding:5px 10px;border:1px solid var(--rule);text-align:center;" id="sc-tbl-bb-raw">-</td><td style="padding:5px 10px;border:1px solid var(--rule);text-align:center;" id="sc-tbl-bb-conv">-</td></tr>
+              <tr><td style="padding:5px 10px;border:1px solid var(--rule);">Cerebral</td><td style="padding:5px 10px;border:1px solid var(--rule);text-align:center;" id="sc-tbl-cer">-</td><td style="padding:5px 10px;border:1px solid var(--rule);text-align:center;">-</td></tr>
               <tr>
-                <td style="padding:5px 10px;border:1px solid #eeeeee;">Ambulation Score</td>
-                <td style="padding:5px 10px;border:1px solid #eeeeee;text-align:center;" id="sc-tbl-as" colspan="2">-</td>
+                <td style="padding:5px 10px;border:1px solid var(--rule);">Ambulation Score</td>
+                <td style="padding:5px 10px;border:1px solid var(--rule);text-align:center;" id="sc-tbl-as" colspan="2">-</td>
               </tr>
-              <tr style="background:#e8f5e9;font-weight:700;">
-                <td style="padding:6px 10px;border:1px solid #cccccc;">EDSS Step</td>
-                <td style="padding:6px 10px;border:1px solid #cccccc;text-align:center;font-size:16px;" id="sc-res-edss" colspan="2">-</td>
+              <tr style="background:var(--accent-soft);font-weight:700;">
+                <td style="padding:6px 10px;border:1px solid var(--rule-strong);">EDSS Step</td>
+                <td style="padding:6px 10px;border:1px solid var(--rule-strong);text-align:center;font-size:16px;" id="sc-res-edss" colspan="2">-</td>
               </tr>
             </tbody>
           </table>
