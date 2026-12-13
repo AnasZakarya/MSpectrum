@@ -312,7 +312,7 @@
     .fld {
       margin-bottom: 20px;
     }
-    .fld label {
+    .fld > label:not(.check-item) {
       display: block;
       font-size: 14px;
       font-weight: 700;
@@ -358,76 +358,44 @@
       font-weight: 600;
     }
 
-    /* Custom check row matching .x-checkbox-row */
-    .x-checkbox-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 12px 14px;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-      background: var(--paper-tint);
-      border: 1px solid var(--rule);
-      border-radius: var(--r-ctl);
-      margin-top: 10px;
-      cursor: pointer;
-      transition: all 0.12s ease;
-    }
     .complete-box { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--rule-strong); background: var(--accent-soft); border-radius: var(--r-card); font-size: 13.5px; line-height: 1.55; color: var(--ink); text-align: left; }
     .complete-title { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 3px; }
-    .x-checkbox-row:hover {
-      border-color: var(--rule-strong);
-      background: var(--paper);
+    /* Checkbox rows. The whole row is the label: in .x-checkbox-row the label fills the row and the
+       native checkbox sits on top of its left padding; .check-item is a label that wraps its checkbox.
+       Rows are at least 44px high (48px on phones). The native checkbox takes the page accent colour. */
+    .x-checkbox-row, .check-item {
+      position: relative; display: flex; margin-top: 8px;
+      background: var(--paper); border: 1px solid var(--rule-strong); border-radius: var(--r-ctl);
+      font-size: var(--fs-14); line-height: 20px; font-weight: 500; color: var(--ink);
+      cursor: pointer; -webkit-tap-highlight-color: transparent;
+      transition: border-color .15s ease-out, background-color .15s ease-out;
     }
-    .x-checkbox-row:has(input:checked) {
-      background: var(--hl-soft);
-      border-color: var(--hl);
-    }
-    .x-checkbox-row input[type="checkbox"] {
-      width: 16px;
-      height: 16px;
-      margin-top: 2px;
-      cursor: pointer;
-      accent-color: var(--accent);
-    }
-    .x-checkbox-row label {
-      font-size: 13px;
-      color: var(--ink);
-      cursor: pointer;
-      flex: 1;
-      line-height: 1.4;
-      font-weight: 500;
-    }
-
-    .check-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      color: var(--ink);
-      cursor: pointer;
-      margin-top: 6px;
-      padding: 10px 12px;
-      background: var(--paper-tint);
-      border: 1px solid var(--rule);
-      border-radius: var(--r-ctl);
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-      transition: all 0.12s ease;
-    }
-    .check-item:hover { border-color: var(--rule-strong); background: var(--paper); }
-    .check-item:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
-    .check-item input[type="checkbox"] {
-      margin: 0;
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-      accent-color: var(--accent);
-      cursor: pointer;
+    .x-checkbox-row label { flex: 1; min-height: 44px; padding: 11px 14px 11px 44px; cursor: pointer; }
+    .x-checkbox-row input[type="checkbox"] { position: absolute; left: 14px; top: 12px; }
+    .check-item { align-items: flex-start; gap: 12px; min-height: 44px; padding: 11px 14px; }
+    .x-checkbox-row input[type="checkbox"], .check-item input[type="checkbox"] { width: 18px; height: 18px; margin: 0; flex-shrink: 0; cursor: pointer; }
+    .check-item input[type="checkbox"] { margin-top: 1px; }
+    .x-checkbox-row:hover, .check-item:hover { border-color: var(--field-line); }
+    .x-checkbox-row:has(input:checked), .check-item:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+    /* Keyboard focus is drawn around the whole row, not only the 18px box */
+    .x-checkbox-row:has(input:focus-visible), .check-item:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .x-checkbox-row input:focus-visible, .check-item input:focus-visible { outline: none; }
+    .x-checkbox-row.all { margin-bottom: 16px; }
+    .check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .check-grid .check-item { margin-top: 0; }
+    /* Follow-up questions that belong to the row above */
+    .subgroup { margin: 0 0 0 30px; }
+    .subgroup-title { margin: 10px 0 0; font-size: var(--fs-13); font-weight: 600; color: var(--ink-soft); }
+    @media (max-width: 600px) {
+      .x-checkbox-row label { min-height: 48px; padding-top: 13px; padding-bottom: 13px; }
+      .x-checkbox-row input[type="checkbox"] { top: 14px; }
+      .check-item { min-height: 48px; padding-top: 13px; padding-bottom: 13px; }
+      .check-grid { grid-template-columns: 1fr; }
+      .subgroup { margin-left: 16px; }
     }
 
-    .check-group { background: var(--paper-tint); border: 1px solid var(--rule); border-radius: var(--r-card); padding: 10px 12px; margin-top: 14px; }
-    .check-group.flags { background: var(--bad-bg); border-color: var(--bad-line); }
+    /* Groups of rows are set off by space and a heading, not by a box around boxes */
+    .check-group { margin-top: 28px; }
     .check-group.flags .subhead { color: var(--bad); }
     .result-interp { font-size: 13.5px; color: var(--ink-soft); background: var(--neutral-bg); border: 1px solid var(--rule); border-radius: var(--r-card); padding: 10px 12px; margin-bottom: 16px; line-height: 1.55; text-align: left; }
 
@@ -737,8 +705,6 @@
       .panel { padding: 18px 15px; }
       .progress-wrap { font-size: 11px; }
       input[type=number], select { font-size: 16px; }  /* 16px avoids iOS zoom-on-focus */
-      .x-checkbox-row { padding: 11px 12px; }
-      .x-checkbox-row label, .check-item { font-size: 13px; }
       .result-badge { font-size: 17px; padding: 12px; }
       .clinical-nav { flex-wrap: wrap; }
       .clinical-nav .clinical-btn { flex: 1 1 40%; }
@@ -747,7 +713,7 @@
       .help-icon:hover::after { width: 180px; left: auto; right: 0; }
     }
 
-    @media (max-width: 420px) { .bk-pre { display: none; } }
+    @media (max-width: 420px) { .bk-pre { display: none; } .back { text-transform: capitalize; } }
 
     @media print {
       body { background:#ffffff; color:#000000; font-size: 11pt; }
@@ -893,7 +859,7 @@
             <div class="fld check-group" id="vasc-risks-container">
               <div class="subhead" style="margin:0 0 2px;">Vascular Risk Factors <span class="help-icon" data-tooltip="Hypertension, diabetes, smoking, hyperlipidaemia, or known macrovascular disease. These cause white-matter lesions that can mimic MS.">?</span></div>
               <div class="hint" style="margin-bottom:8px;"><b>Why we ask:</b> these cause white-matter lesions that can look like MS. <b>Effect:</b> at age &ge; 50, or with any of these risk factors at any age, the tool advises confirming MS with at least one of: a spinal cord lesion, positive CSF, or select-6 CVS (2024 criteria, Panel 6).</div>
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 2px;">
+              <div class="check-grid">
                 <label class="check-item"><input type="checkbox" id="vasc_hypertension"> Hypertension</label>
                 <label class="check-item"><input type="checkbox" id="vasc_diabetes"> Diabetes</label>
                 <label class="check-item"><input type="checkbox" id="vasc_smoking"> Active Smoking</label>
@@ -906,7 +872,7 @@
             <div class="fld check-group flags">
               <div class="subhead" style="margin:0 0 2px;">Atypical Features / Red Flags <span class="help-icon" data-tooltip="Features that are unusual for MS and point toward other diseases such as NMOSD or MOGAD.">?</span></div>
               <div class="hint" style="margin-bottom:8px;"><b>Why we ask:</b> these are atypical for MS and suggest a mimic. <b>Effect:</b> if MS is otherwise met, the tool recommends testing AQP4-IgG (NMOSD) and MOG-IgG (MOGAD) before finalizing.</div>
-              <div style="display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 2px;">
+              <div>
                 <label class="check-item"><input type="checkbox" id="flag_letm"> Longitudinally extensive myelitis (&ge; 3 vertebral segments)</label>
                 <label class="check-item"><input type="checkbox" id="flag_bilateral_on"> Bilateral, simultaneous, or severe optic neuritis</label>
                 <label class="check-item"><input type="checkbox" id="flag_disc_edema"> Optic disc swelling or papillitis</label>
@@ -916,8 +882,8 @@
               </div>
             </div>
 
-            <div class="fld" style="margin-top:12px;">
-              <label class="check-item" style="align-items:flex-start;">
+            <div class="fld check-group">
+              <label class="check-item">
                 <input type="checkbox" id="no_better_expl">
                 <span>Other diagnoses have been considered and there is <b>no better explanation</b> for the presentation (MS is a diagnosis of exclusion).</span>
               </label>
@@ -932,7 +898,7 @@
             <h3 style="font-family: var(--serif); font-size: 20px; margin-bottom: 4px; color: var(--accent-ink);">Completed Investigations</h3>
             <p class="hint">Select all completed diagnostic tests. The wizard adapts by only displaying questions for your selections:</p>
             
-            <div class="x-checkbox-row" style="background: var(--accent-soft); border-color: var(--accent); margin-bottom: 12px;">
+            <div class="x-checkbox-row all">
               <input type="checkbox" id="avail_all">
               <label for="avail_all"><b>Select All (Check All Investigations)</b></label>
             </div>
@@ -1007,7 +973,7 @@
                 <input type="checkbox" id="adem_check">
                 <label for="adem_check">Demyelinating onset presented as Acute Disseminated Encephalomyelitis.</label>
               </div>
-              <div class="usenote" id="adem-confirm-box" style="display: none; margin-top: 8px;">
+              <div class="subgroup" id="adem-confirm-box" style="display: none;">
                 <label class="check-item">
                   <input type="checkbox" id="adem_satisfied">
                   <span>Patient had a second typical MS attack OR a new typical T2 lesion on MRI &gt; 90 days after ADEM onset.</span>
@@ -1048,7 +1014,7 @@
                 <input type="checkbox" id="dis_sc">
                 <label for="dis_sc">Spinal Cord typical T2 lesion</label>
               </div>
-              <div class="usenote" id="sc-prog-subgroup" style="display: none; margin-top: 6px; padding: 8px 12px;">
+              <div class="subgroup" id="sc-prog-subgroup" style="display: none;">
                 <label class="check-item">
                   <input type="checkbox" id="dis_sc_2plus"> <span>Patient has <b>&ge; 2 typical spinal cord lesions</b>.</span>
                 </label>
@@ -1060,11 +1026,11 @@
                   <input type="checkbox" id="dis_on">
                   <label for="dis_on">Optic nerve involvement <span class="help-icon" data-tooltip="Counts as a region only with objective evidence: a positive orbital MRI, OCT, or VEP.">?</span></label>
                 </div>
-                <div class="usenote" id="optic-nerve-tests-subgroup" style="display: none; margin-top: 6px; padding: 8px 12px;">
-                  <p style="font-size: 11.5px; font-weight: 700; margin-bottom: 6px;">Select positive supporting visual tests:</p>
-                  <label class="check-item" style="display:block; margin-bottom: 4px;"><input type="checkbox" id="on_mri"> Orbital MRI: typical intrinsic optic nerve lesion</label>
-                  <label class="check-item" style="display:block; margin-bottom: 4px;"><input type="checkbox" id="on_oct"> OCT: GCIPL diff &ge; 4 &mu;m OR pRNFL diff &ge; 6 &mu;m</label>
-                  <label class="check-item" style="display:block;"><input type="checkbox" id="on_vep"> VEP: delayed latency or interocular delay &ge; 2.5 SD</label>
+                <div class="subgroup" id="optic-nerve-tests-subgroup" style="display: none;">
+                  <p class="subgroup-title">Select positive supporting visual tests:</p>
+                  <label class="check-item"><input type="checkbox" id="on_mri"> Orbital MRI: typical intrinsic optic nerve lesion</label>
+                  <label class="check-item"><input type="checkbox" id="on_oct"> OCT: GCIPL diff &ge; 4 &mu;m OR pRNFL diff &ge; 6 &mu;m</label>
+                  <label class="check-item"><input type="checkbox" id="on_vep"> VEP: delayed latency or interocular delay &ge; 2.5 SD</label>
                   <div class="range-warn" id="on-evidence-warn" style="display:none; margin-top:4px;">Tick at least one positive test; otherwise the optic nerve is not counted as a region.</div>
                   <div class="range-warn" id="on-ped-warn" style="display:none; margin-top:4px;">Under 18, OCT or VEP alone is not counted: an optic nerve MRI lesion is needed for the optic nerve to count as a region.</div>
                 </div>
