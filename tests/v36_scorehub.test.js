@@ -141,7 +141,7 @@ rec('FES-I converter: prorate rounds up (15 answered, sum 16 -> 16/15*16 = 17.07
 
 // Gemini round-5 fixes: quick-fill buttons hidden in the patient flow, readable scale labels.
 rec('PROMIS Cog, ABC and FES-I quick-fill rows hidden in patient flow', ['fillPromisCog(5)','fillABC(100)','fillFesi(1)'].every(f => new RegExp('<div class="actions fill-row">\\s*<button class="btn" onclick="' + f.replace(/[()]/g, '\\$&')).test(html)));
-rec('Scale labels at least 9.5px', /\.scale \.sc-t\{font-size:9\.5px/.test(html));
+rec('Scale labels at least 12px', /\.scale \.sc-t\{font-size:var\(--fs-1[2-8]\)/.test(html));
 
 module.exports = { results };
 if (require.main === module) {
