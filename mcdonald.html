@@ -1185,13 +1185,14 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
 
             <!-- Vascular Risk checklist -->
             <div class="fld" id="vasc-risks-container" style="background:var(--paper-tint); border:1px solid var(--rule); border-radius:var(--radius-sm); padding:10px 12px; margin-top:14px;">
-              <div class="subhead" style="margin:0 0 2px;">Vascular Risk Factors <span class="help-icon" data-tooltip="Hypertension, diabetes, smoking, or hyperlipidaemia. These cause white-matter lesions that can mimic MS.">?</span></div>
-              <div class="hint" style="margin-bottom:8px;"><b>Why we ask:</b> these cause white-matter lesions that can look like MS. <b>Effect:</b> in patients aged &ge; 50, the tool advises confirming MS with a highly specific marker (spinal cord lesion, positive CSF, or select-6 CVS) rather than brain lesions alone.</div>
+              <div class="subhead" style="margin:0 0 2px;">Vascular Risk Factors <span class="help-icon" data-tooltip="Hypertension, diabetes, smoking, hyperlipidaemia, or known macrovascular disease. These cause white-matter lesions that can mimic MS.">?</span></div>
+              <div class="hint" style="margin-bottom:8px;"><b>Why we ask:</b> these cause white-matter lesions that can look like MS. <b>Effect:</b> at age &ge; 50, or with any of these risk factors at any age, the tool advises confirming MS with at least one of: a spinal cord lesion, positive CSF, or select-6 CVS (2024 criteria, Panel 6).</div>
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 2px;">
                 <label class="check-item"><input type="checkbox" id="vasc_hypertension"> Hypertension</label>
                 <label class="check-item"><input type="checkbox" id="vasc_diabetes"> Diabetes</label>
                 <label class="check-item"><input type="checkbox" id="vasc_smoking"> Active Smoking</label>
                 <label class="check-item"><input type="checkbox" id="vasc_hyperlipidemia"> Hyperlipidemia</label>
+                <label class="check-item"><input type="checkbox" id="vasc_macro"> Known macrovascular disease</label>
               </div>
             </div>
 
@@ -1681,7 +1682,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
     // Inputs triggers
     const inputIds = [
       'age', 'course', 'attacks', 'clinical_lesions', 'prog_months',
-      'vasc_hypertension', 'vasc_diabetes', 'vasc_smoking', 'vasc_hyperlipidemia',
+      'vasc_hypertension', 'vasc_diabetes', 'vasc_smoking', 'vasc_hyperlipidemia', 'vasc_macro',
       'flag_letm', 'flag_bilateral_on', 'flag_disc_edema', 'flag_area_postrema', 'flag_encephalopathy', 'flag_atypical_csf',
       'avail_mri', 'avail_csf', 'avail_visual', 'avail_susc',
       'adem_check', 'adem_satisfied',
@@ -1959,13 +1960,16 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
     function updateVascularNote() {
       const ageVal = parseFloat(document.getElementById('age').value);
       const isOlder = !isNaN(ageVal) && ageVal >= 50;
-      const hasVasc = ['vasc_hypertension','vasc_diabetes','vasc_smoking','vasc_hyperlipidemia']
+      const hasVasc = ['vasc_hypertension','vasc_diabetes','vasc_smoking','vasc_hyperlipidemia','vasc_macro']
         .some(id => document.getElementById(id).checked);
       const el = document.getElementById('step1-vascular-note');
       if (!el) return;
-      // This caution is specific to the older-onset population (age >= 50), where
-      // small-vessel disease and migraine most often mimic MS. It is age-gated.
-      el.style.display = isOlder ? 'block' : 'none';
+      // Panel 6 applies at age >= 50 OR with vascular risk factors at any age, as the engine does.
+      el.style.display = (isOlder || hasVasc) ? 'block' : 'none';
+      if (!isOlder && hasVasc) {
+        el.innerHTML = '<b>Vascular risk factors present.</b> At any age these can cause white-matter lesions that are taken for MS. ' +
+          'The 2024 criteria recommend confirming with at least one highly specific marker (a spinal cord lesion, positive CSF (OCB/k-FLC), or select-6 CVS) rather than brain T2 lesions alone.';
+      }
       if (isOlder) {
         el.innerHTML = '<b>Older-onset presentation (age &ge; 50).</b> At this age, white-matter lesions from small-vessel disease or migraine are common and can be taken for MS. ' +
           (hasVasc ? 'Vascular risk factors are also present, adding to this concern. ' : '') +
@@ -2208,7 +2212,8 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
       const hasVascularRisks = document.getElementById('vasc_hypertension').checked || 
                                document.getElementById('vasc_diabetes').checked || 
                                document.getElementById('vasc_smoking').checked || 
-                               document.getElementById('vasc_hyperlipidemia').checked;
+                               document.getElementById('vasc_hyperlipidemia').checked ||
+                               document.getElementById('vasc_macro').checked;
 
       // Atypical Red Flags list
       const flags = [
@@ -2554,7 +2559,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
       if (status.includes("criteria met") && needsSpecific && !(sc || csfPositive || cvs)) {
         alertType = "danger";
         if (course === 'relapsing' && disCount >= 2) {
-          alertMsg = `CAUTION (${specificWho}): the criteria were met on brain MRI lesions alone. In this group the 2024 criteria strongly recommend confirming with at least one highly specific marker (a spinal cord lesion, positive CSF, or select-6 CVS) to exclude small-vessel mimics.`;
+          alertMsg = `CAUTION (${specificWho}): the criteria were met without a spinal cord lesion, positive CSF or select-6 CVS. In this group the 2024 criteria strongly recommend confirming with at least one highly specific marker (a spinal cord lesion, positive CSF, or select-6 CVS) to exclude small-vessel mimics.`;
           nextSteps.push("Schedule spinal cord MRI to search for specific spinal lesions.");
           nextSteps.push("Perform lumbar puncture for fluid OCB/k-FLC Index.");
           nextSteps.push("Perform susceptibility brain MRI for CVS Select 6 rule.");

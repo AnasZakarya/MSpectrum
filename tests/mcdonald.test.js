@@ -15,7 +15,7 @@ const results = [
 if (load.ok && typeof calculateDiagnosis === 'function') {
   const $ = id => document.getElementById(id);
   const FIELDS = ['age','course','attacks','clinical_lesions','prog_months'];
-  const BOXES = ['no_better_expl','avail_mri','avail_csf','avail_visual','avail_susc','dis_pv','dis_jc','dis_it','dis_sc','dis_sc_2plus','dis_on','on_mri','on_oct','on_vep','dit_new_t2','dit_gd_plus','dit_historical','dit_simul','bio_ocb','bio_kflc','bio_cvs','bio_prl','adem_check','adem_satisfied','vasc_hypertension','vasc_diabetes','vasc_smoking','vasc_hyperlipidemia','flag_letm','flag_bilateral_on','flag_disc_edema','flag_area_postrema','flag_encephalopathy','flag_atypical_csf'];
+  const BOXES = ['no_better_expl','avail_mri','avail_csf','avail_visual','avail_susc','dis_pv','dis_jc','dis_it','dis_sc','dis_sc_2plus','dis_on','on_mri','on_oct','on_vep','dit_new_t2','dit_gd_plus','dit_historical','dit_simul','bio_ocb','bio_kflc','bio_cvs','bio_prl','adem_check','adem_satisfied','vasc_hypertension','vasc_diabetes','vasc_smoking','vasc_hyperlipidemia','vasc_macro','flag_letm','flag_bilateral_on','flag_disc_edema','flag_area_postrema','flag_encephalopathy','flag_atypical_csf'];
   let got = null; global.updateUI = (...a) => { got = { status: a[0], basis: a[1].join(' | '), alert: a[2] || '', alertType: a[3] || '', steps: (a[4] || []).join(' | '), complete: a[14] || '' }; };
   global.updatePrintLayout = () => {};
   const run = (o) => { FIELDS.forEach(f => $(f).value = ''); BOXES.forEach(b => $(b).checked = false);
@@ -85,6 +85,10 @@ if (load.ok && typeof calculateDiagnosis === 'function') {
   mog('M6: age 12, criteria not met, MOG-IgG only if not typical', { ...rel, age: '12', dis_pv: true, dis_sc: true }, /recommended in adolescents &ge; 12 years with symptoms not typical of MS/, true);
   mog('M6: age 12 is not given the under-12 wording', { ...rel, age: '12', dis_pv: true, dis_sc: true }, /strongly recommended/, false);
   mog('M6: age 18 gets no paediatric MOG-IgG line', { ...rel, age: '18', dis_pv: true, dis_sc: true }, /Pediatric Guideline/, false);
+  // M8 (2024 Panel 6): known macrovascular disease is a listed risk factor; on-page text matches the engine.
+  caut('M8: relapsing age 40 + known macrovascular disease, brain-only + DIT', { ...rel, age: '40', vasc_macro: true, dis_pv: true, dis_jc: true, dit_new_t2: true }, '2024 McDonald criteria met', true, /vascular risk factors.*without a spinal cord lesion, positive CSF or select-6 CVS/);
+  results.push({ name: 'M8: vascular hint states age OR risk factor', ok: /at age &ge; 50, or with any of these risk factors at any age/.test(html) && !/in patients aged &ge; 50, the tool advises/.test(html) });
+  if (typeof updateVascularNote === 'function') { run({ age: '40', vasc_hypertension: true }); updateVascularNote(); const n = $('step1-vascular-note'); results.push({ name: 'M8: Step 1 note is shown under 50 when a vascular risk factor is ticked', ok: n.style.display === 'block' && /Vascular risk factors present/.test(String(n.innerHTML)), info: String(n.style.display) }); run({ age: '40' }); updateVascularNote(); results.push({ name: 'M8: Step 1 note hidden at 40 with no risk factor', ok: $('step1-vascular-note').style.display === 'none' }); }
   const cord = is('progressive: 2 cord lesions alone = possible MS', { ...prog, dis_sc: true, dis_sc_2plus: true }, 'Possible Multiple Sclerosis');
   results.push({ name: 'progressive: 2 cord lesions alone is reported as DIS met, not as a single region', ok: /DIS met/.test(cord.basis) && !/not yet met/.test(cord.basis) && !/2 spinal cord lesions/.test(cord.complete), info: cord.basis.slice(0, 90) });
 }
