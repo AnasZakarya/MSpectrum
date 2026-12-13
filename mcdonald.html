@@ -276,16 +276,20 @@
       color: var(--good);
     }
 
-    /* Landing info boxes: two colours, both open */
-    /* Landing info cards: two colours, always visible, no disclosure marker */
-    .info-card { margin: 16px 0 0; font-size: 13.5px; border-radius: var(--radius-sm); border: 1px solid; padding: 12px 16px; }
-    .info-card .info-title { font-weight: 700; margin-bottom: 8px; }
-    .info-card ul, .info-card ol { margin: 0; padding-left: 18px; }
-    .info-card li { margin-bottom: 5px; line-height: 1.5; }
-    .box-how { background:#f3f7f0; border-color:#d7e4cf; }
-    .box-how .info-title { color:#34502f; }
-    .box-cover { background:#eef7f0; border-color:#cbe3d1; }
-    .box-cover .info-title { color:#2f5d3a; }
+    /* Landing: second paragraph, start button, then closed disclosures in one ruled list */
+    .tool-hero-who { margin: 10px 0 0; max-width: var(--measure); color: var(--ink-soft); font-size: var(--fs-14); line-height: 1.55; }
+    .tool-hero-who b { color: var(--ink); font-weight: 600; }
+    .hero-cta { margin: 20px 0 32px; }
+    .more { border-top: 1px solid var(--rule); max-width: 760px; }
+    .more details { border-bottom: 1px solid var(--rule); }
+    .more summary { display: flex; align-items: center; min-height: 44px; padding: 8px 0; cursor: pointer; list-style: none; font-size: var(--fs-14); font-weight: 600; color: var(--ink); }
+    .more summary::-webkit-details-marker { display: none; }
+    .more summary::before { content: ""; width: 7px; height: 7px; margin: 0 12px 0 3px; flex-shrink: 0; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform .15s ease-out; }
+    .more details[open] > summary::before { transform: rotate(45deg); }
+    .more summary:hover { color: var(--accent); }
+    .more .more-body { margin: 0; padding: 0 0 16px 25px; max-width: var(--measure); font-size: var(--fs-14); line-height: 1.55; color: var(--ink-soft); }
+    .more ol.more-body, .more ul.more-body { padding-left: 43px; }
+    .more .more-body li { margin-bottom: 4px; }
     /* Landing abbreviations use the site-standard .refs collapsible */
     .gloss-line { font-size: 12px; color: var(--ink-soft); padding: 3px 0; border-bottom: 1px solid var(--rule); }
     .gloss-line:last-child { border-bottom: none; }
@@ -307,7 +311,6 @@
       transition: all 0.15s;
       text-decoration: none;
       box-shadow: var(--shadow-md);
-      margin-top: 18px;
     }
     .btn-cta:hover {
       background: var(--accent-ink);
@@ -427,13 +430,6 @@
     }
     .complete-box { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--rule-strong); background: var(--accent-soft); border-radius: var(--r-card); font-size: 13.5px; line-height: 1.55; color: var(--ink); text-align: left; }
     .complete-title { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 3px; }
-    .info-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 6px 0 0; text-align: left; }
-    .info-card { border: 1px solid var(--rule); border-radius: 10px; background: var(--paper-tint); padding: 12px 14px; min-width: 0; }
-    .info-card p { margin: 6px 0 0; font-size: 13px; line-height: 1.55; color: var(--ink-soft); }
-    .info-card-head { display: flex; align-items: center; gap: 8px; }
-    .info-title { font-weight: 700; font-size: 13.5px; color: var(--accent-ink); }
-    @media (max-width: 860px) { .info-cards { grid-template-columns: 1fr; } }
-    @media (max-width: 720px) {    }
     .x-checkbox-row:hover {
       border-color: var(--rule-strong);
       background: var(--paper);
@@ -892,48 +888,36 @@
       <section class="tool-hero">
           <h1>MS Criteria Checker</h1>
           <p class="tool-hero-desc">Enter the onset course, MRI regions, CSF and susceptibility findings, and the checker tells you which 2024 McDonald category they fulfil and what is still missing, with built-in mimic and older-onset checks.</p>
+          <p class="tool-hero-who"><b>Who it is for.</b> Clinicians assessing a suspected first demyelinating event, a progressive course, or incidental MRI findings, with the MRI, CSF and clinical findings at hand. It applies the criteria; the diagnosis stays with the treating neurologist.</p>
       </section>
 
-<div class="info-cards" role="note">
-        <div class="info-card"><div class="info-card-head"><span class="info-title">Who it is for</span></div><p>Clinicians assessing a suspected first demyelinating event, a progressive course, or incidental MRI findings, with the MRI, CSF and clinical findings at hand. It applies the criteria; the diagnosis stays with the treating neurologist.</p></div>
-        <div class="info-card"><div class="info-card-head"><span class="info-title">How it works</span></div><ol style="margin:6px 0 0;padding-left:20px;font-size:13px;line-height:1.6;color:var(--ink-soft)"><li>Enter the patient's <b>age</b> and <b>clinical onset</b> (relapsing, progressive, or RIS).</li><li>Tick which <b>investigations</b> were completed; the tool asks only about those.</li><li>Enter each test's findings: lesion locations, dissemination in time, and biomarkers.</li><li>Review the <b>result</b>: the category, the criteria it rests on, and any safety cautions.</li><li>Save or print the summary as a <b>PDF</b> for the record.</li></ol></div>
-      </div>
-
-      <div class="hero-cta" style="margin:14px 0 14px;text-align:center">
+      <div class="hero-cta">
         <button class="btn-cta" id="btn-start" type="button">Start assessment</button>
       </div>
 
-      <!-- Features (collapsed) -->
-      <div class="refs-sec" style="margin-top:16px; padding:14px 18px;">
-        <details class="refs">
-          <summary style="font-size:14px; font-family:var(--sans); font-weight:700; color:var(--accent-ink);">Features</summary>
-          <div style="margin-top:8px; font-size:13px; color:var(--ink-soft); line-height:1.55;">
-            <ul style="margin:0; padding-left:18px;">
+      <!-- Background reading: closed by default -->
+      <div class="more">
+        <details>
+          <summary>How it works</summary>
+          <ol class="more-body"><li>Enter the patient's <b>age</b> and <b>clinical onset</b> (relapsing, progressive, or RIS).</li><li>Tick which <b>investigations</b> were completed; the tool asks only about those.</li><li>Enter each test's findings: lesion locations, dissemination in time, and biomarkers.</li><li>Review the <b>result</b>: the category, the criteria it rests on, and any safety cautions.</li><li>Save or print the summary as a <b>PDF</b> for the record.</li></ol>
+        </details>
+        <details>
+          <summary>Features</summary>
+          <ul class="more-body">
               <li>Built on the latest 2024 McDonald criteria.</li>
               <li>Checks every diagnostic route, so no scenario is missed.</li>
               <li>Asks only the questions that fit the tests you have.</li>
               <li>Gives a clear result: the diagnosis, the reasons behind it, cautions, and next steps.</li>
               <li>Works fully in your browser and exports to PDF.</li>
             </ul>
-          </div>
         </details>
-      </div>
-
-      <!-- About / methodology -->
-      <div class="refs-sec" style="margin-top:16px; padding:14px 18px;">
-        <details class="refs">
-          <summary style="font-size:14px; font-family:var(--sans); font-weight:700; color:var(--accent-ink);">About &amp; methodology</summary>
-          <div style="margin-top:8px; font-size:13px; color:var(--ink-soft); line-height:1.55;">
-            This calculator implements the diagnostic logic published in Montalban X, Lebrun-Fr&eacute;nay C, Oh J et al. <em>Diagnosis of multiple sclerosis: 2024 revisions of the McDonald criteria.</em> Lancet Neurol 2025;24:850&ndash;865, together with its companion consensus papers on MRI, the visual system, and fluid biomarkers. Thresholds and pathways are taken from those sources; the full reference list appears on the results page. It is an independent educational aid, not affiliated with any commercial application.
-          </div>
+        <details>
+          <summary>About &amp; methodology</summary>
+          <div class="more-body">This calculator implements the diagnostic logic published in Montalban X, Lebrun-Fr&eacute;nay C, Oh J et al. <em>Diagnosis of multiple sclerosis: 2024 revisions of the McDonald criteria.</em> Lancet Neurol 2025;24:850&ndash;865, together with its companion consensus papers on MRI, the visual system, and fluid biomarkers. Thresholds and pathways are taken from those sources; the full reference list appears on the results page. It is an independent educational aid, not affiliated with any commercial application.</div>
         </details>
-      </div>
-
-      <!-- Abbreviations - site-standard collapsible, one per line -->
-      <div class="refs-sec" style="margin-top:16px; padding:14px 18px;">
-        <details class="refs">
-          <summary style="font-size:14px; font-family:var(--sans); font-weight:700; color:var(--accent-ink);">Abbreviations</summary>
-          <div style="margin-top:8px;">
+        <details>
+          <summary>Abbreviations</summary>
+          <div class="more-body">
           <div class="gloss-line"><b>DIS</b>: dissemination in space (lesions in &ge; 2 of 5 CNS regions)</div>
           <div class="gloss-line"><b>DIT</b>: dissemination in time (activity separated in time)</div>
           <div class="gloss-line"><b>CIS</b>: clinically isolated syndrome</div>
