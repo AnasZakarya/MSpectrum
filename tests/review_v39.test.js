@@ -45,6 +45,9 @@ function cut(src, head) { const a = src.indexOf(head); if (a < 0) return ''; let
   }
 }
 
+// Blank exam: the header readout shows a dash until something clinical is entered.
+ok('blank exam shows a dash in the header readout', /const nv = \(r\.edss_step != null && _examStarted\) \? r\.edss_step\.toFixed\(1\) : "-";/.test(idx) && /const _examStarted = Object\.keys\(inputs\)\.some\(/.test(idx));
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));

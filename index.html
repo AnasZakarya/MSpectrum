@@ -7071,22 +7071,26 @@ function recalc() {
   window.__lastResult = r;
   try { v31RenderExtras(inputs, r); } catch (e) {}
 
-  // Header EDSS readout
+  // Header EDSS readout. A blank exam shows a dash, not "0.0": the engine scores an empty form as 0.0,
+  // which read as a result before anything was examined.
+  if (!window.__formBaseline) window.__formBaseline = Object.assign({}, inputs);
+  const _examStarted = Object.keys(inputs).some(k => /^(v_|b_|p_|c_|s_|bb_|m_|amb|a_score)/.test(k)
+    && inputs[k] !== window.__formBaseline[k] && inputs[k] !== "" && inputs[k] != null);
   const edssEl = document.getElementById("edss-live");
   if (edssEl) {
-    const nv = (r.edss_step != null) ? r.edss_step.toFixed(1) : "-";
+    const nv = (r.edss_step != null && _examStarted) ? r.edss_step.toFixed(1) : "-";
     if (edssEl.textContent !== nv) {
       animateEdssReadout(edssEl, nv);
       edssEl.classList.remove("val-flash"); void edssEl.offsetWidth; edssEl.classList.add("val-flash");
     }
-    updateEdssBand(edssEl, r.edss_step);
+    updateEdssBand(edssEl, _examStarted ? r.edss_step : null);
     { const xb = document.getElementById("btn-explain");
       if (xb) { const short = window.matchMedia && window.matchMedia("(max-width: 640px)").matches;
-        xb.textContent = short ? ("Why " + nv + "?") : "How was this scored?"; } }
+        xb.textContent = (short && _examStarted) ? ("Why " + nv + "?") : "How was this scored?"; } }
     const prov = document.getElementById("edss-provisional");
     if (prov) {
       const pv = edssProvisional(_calcIn, r);
-      if (pv && r.edss_step != null) {
+      if (pv && r.edss_step != null && _examStarted) {
         const rng = (pv.range && pv.range.hi > pv.range.lo) ? ` Possible range ${pv.range.lo.toFixed(1)} to ${pv.range.hi.toFixed(1)}${pv.range.unaided ? " if walking is unaided" : ""}.` : "";
         prov.textContent = `Provisional: ${pv.text}.${rng}`;
         prov.hidden = false; edssEl.closest(".edss-readout")?.classList.add("is-provisional");
