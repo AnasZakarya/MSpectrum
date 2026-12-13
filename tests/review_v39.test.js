@@ -155,6 +155,17 @@ ok('no export path feeds raw captureState() to the engine', !/calcIn = Object\.a
   ok('opening the full exam without a scan review changes nothing', run(false) === '', run(false));
 }
 
+// Check my MS: MFIS, FSS and SymptoMScreen rows gave a total or mean from a partly answered form with no
+// note, while the tools themselves warn and the PHQ-9, GAD-7 and PDQ rows say "Incomplete".
+{
+  const sc = read('scores.html');
+  const rep = cut(sc, 'function buildReport()');
+  ok('Check my MS scores MFIS only when all 21 items are answered', /if\(mfAns===21\) mfisScore=scoreMFIS\(mfisObj\);/.test(rep) && !/if\(mfAns>0\) mfisScore=/.test(rep));
+  ok('Check my MS reports a partly answered MFIS as incomplete', /if\(mfAns>0 && mfAns<21\) rows\.push\(\["Fatigue \(MFIS\)", mfAns\+" of 21 answered", "neutral", "Incomplete: the total needs every item\."\]\)/.test(rep));
+  ok('Check my MS scores FSS only when all 9 items are answered', /if\(fss\.answered===9\)\{/.test(rep) && /fss\.answered<9\) rows\.push\(\["Fatigue \(FSS\)", fss\.answered\+" of 9 answered"/.test(rep));
+  ok('Check my MS reports a partly answered SymptoMScreen as incomplete', /if\(sm\.answered>0 && sm\.answered<12\)\{[\s\S]{0,260}sm\.answered\+" of 12 answered"/.test(rep));
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));

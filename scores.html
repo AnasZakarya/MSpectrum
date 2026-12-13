@@ -2941,7 +2941,11 @@ function buildReport(){
 
   // ── SymptoMScreen (overall symptom burden) ────────────────────────
   { const sm=scoreSymptoMScreen(readSMS());
-    if(sm.answered>0){
+    if(sm.answered>0 && sm.answered<12){
+      // A total from fewer than 12 areas is not the SymptoMScreen total; the areas already rated severe are still listed.
+      rows.push(["Overall symptom burden (SymptoMScreen)", sm.answered+" of 12 answered", "neutral", "Incomplete: the total needs every item."]);
+      if(sm.worst.length) flags.push("Symptom burden (SymptoMScreen): "+sm.worst.length+" symptom area(s) rated &ldquo;severe limitation&rdquo; or worse ("+sm.worst.map(i=>SMS_TEXT[i]).join(", ")+") - worth raising with your MS team.");
+    } else if(sm.answered>0){
       const t=sm.total;
       const d = "Total across 12 symptom areas: "+t+" out of 72 (higher = more burden). There is no published cut-off for the total; the areas you rated as a severe limitation or worse are listed below.";
       rows.push(["Overall symptom burden (SymptoMScreen)", t+"/72", "neutral", d]);
@@ -2952,10 +2956,13 @@ function buildReport(){
   // ── Fatigue + Cognition ───────────────────────────────────────────
   let mfisScore=null;
   const mfisObj=readMFIS(), mfAns=Object.values(mfisObj).filter(v=>v!=null).length;
-  if(mfAns>0) mfisScore=scoreMFIS(mfisObj);
+  // Blank MFIS items count as 0 and blank FSS items drop out of the mean, so a partly answered form is reported as incomplete, not as a score.
+  if(mfAns===21) mfisScore=scoreMFIS(mfisObj);
 
   const fss=scoreFSS(readFSS());
-  if(fss.answered>0){
+  if(fss.answered>0 && fss.answered<9) rows.push(["Fatigue (FSS)", fss.answered+" of 9 answered", "neutral", "Incomplete: the mean needs every item."]);
+  if(mfAns>0 && mfAns<21) rows.push(["Fatigue (MFIS)", mfAns+" of 21 answered", "neutral", "Incomplete: the total needs every item."]);
+  if(fss.answered===9){
     const m=fss.mean;
     const d = m<4 ? "Your fatigue score is below 4, the usual cut-off for clinically significant fatigue." :
                     "Your fatigue score is 4 or more, the usual cut-off for clinically significant fatigue (Krupp 1989). Fatigue is one of the most common symptoms of MS.";
