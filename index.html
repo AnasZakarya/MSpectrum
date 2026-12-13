@@ -2746,7 +2746,7 @@ input[type="checkbox"] {
 }
 .tab-nav-bar .tab-nav-btn.primary:hover { background:#1251a3; }
 .tab-nav-bar .tab-nav-btn.invisible { visibility: hidden; pointer-events: none; }
-.tab-nav-label { font-size: 0.7rem; color:#888888; font-weight: 400; }
+.tab-nav-label { font-size: 0.7rem; color:var(--ink-faint); font-weight: 400; }
 
 /* ── System Separator (Phase 3 Roadmap) ─────────────── */
 .system-separator {
@@ -2837,7 +2837,7 @@ input[type="checkbox"] {
   align-self: center;
 }
 .vp-field { padding: 2px 0; }
-.vp-field .field-label { font-size: 0.72rem; color:#888888; }
+.vp-field .field-label { font-size: 0.72rem; color:var(--ink-faint); }
 @media (max-width: 600px) {
   .visual-paired-grid { grid-template-columns: 1fr; }
   .vp-col-head, .vp-row-label { display: none; }
@@ -2854,7 +2854,8 @@ input[type="checkbox"] {
   font-size: 0.9rem; font-weight: 600; color:#1a4a7a;
 }
 .exam-tip-header:hover { background:#d6e9fb; }
-.exam-tip-header .tip-hint { font-weight: 500; font-size: 0.8rem; color:#5a86ad; opacity: .85; }
+.exam-tip-header .tip-hint { font-weight: 500; font-size: 0.8rem; color:#3e6a93; }
+html[data-theme="dark"] .exam-tip-header .tip-hint { color:#7fa6c9; }
 .exam-tip-header .tip-chevron { font-size: 0.65rem; opacity:.7; transition: transform .2s; margin-right: 2px; }
 .exam-tip-header.open .tip-chevron { transform: rotate(90deg); }
 .exam-tip-body {
