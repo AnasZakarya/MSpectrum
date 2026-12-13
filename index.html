@@ -6929,7 +6929,9 @@ function applyState() {
       else if (el.type !== "radio") el.value = v;
     }
     // radios: name=k, value=v
-    const rad = document.querySelector(`#form-root input[type=radio][name="${k}"][value="${v}"]`);
+    // Text fields share this loop: a quote or backslash in a value must not break the selector.
+    const q = x => String(x).replace(/["\\]/g, "\\$&");
+    const rad = document.querySelector(`#form-root input[type=radio][name="${q(k)}"][value="${q(v)}"]`);
     if (rad) rad.checked = true;
   }
 }
