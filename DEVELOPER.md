@@ -57,8 +57,9 @@ PRIVACY-and-HIPAA.md  privacy / HIPAA-conscious usage guide
 - FS combination table (`_fsOnlyStep`, mirrored in `edss_calc._fs_only_step`):
   the FS pattern alone never exceeds 5.0 (steps 5.5 to 8.0 depend on
   ambulation alone, per the published Neurostatus conventions)
-  and a FS 6 forces at least 6.0. Engine 3.2 fixed this (3.1 returned 5.5/6.0
-  from FS alone). Verified against the Sen 2018 worked examples.
+  and a FS grade of 5 or 6 gives 5.0, as in the step table, also when the
+  Ambulation Score is 4 or lower (AS 4 then sets 5.5). Engine 3.2 fixed this
+  (3.1 returned 5.5/6.0 from FS alone). Verified against the Sen 2018 worked examples.
 - Ambulation Score 0 to 15 (`AS_FIXED_EDSS`, `AS_FLOOR_EDSS`, `AS_LABEL`);
   AS 13 to 15 map to 8.5, 9.0 and 9.5. Cerebral FS = max(mentation, fatigue);
   depression or euphoria alone give Cerebral FS 1 on the sheet but not in the step.
