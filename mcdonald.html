@@ -69,6 +69,14 @@
       --radius-sm: 8px;
       --radius: 14px;
       --radius-lg: 18px;
+
+      /* Shared MSpectrum design tokens (same names and values on every page) */
+      --r-ctl: 4px;      /* buttons, inputs, selects, small tags */
+      --r-card: 8px;     /* cards, panels, callouts, sheets */
+      --r-pill: 999px;   /* only chips, status tags, the progress pill */
+      --shadow-overlay: 0 8px 24px rgba(15, 27, 42, .14);   /* only for things that float: toast, modal */
+      --fs-12: .75rem; --fs-13: .8125rem; --fs-14: .875rem; --fs-16: 1rem; --fs-18: 1.125rem; --fs-22: 1.375rem; --fs-28: 1.75rem; --fs-40: 2.5rem;
+      --measure: 68ch;
       
       --serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
       --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
@@ -85,11 +93,11 @@
       padding: 0;
     }
 
+    /* Every control uses the page font (no system-font fallback on buttons or fields) */
+    button, input, select, textarea { font: inherit; }
+
     body {
       background-color: var(--bg);
-      background-image: radial-gradient(circle at 50% -5%, rgba(30,74,110,0.07), transparent 55%), radial-gradient(rgba(30,74,110,0.09) 1px, transparent 1px);
-      background-size: 100% 100%, 22px 22px;
-      background-attachment: fixed;
       color: var(--ink);
       font-family: var(--sans);
       line-height: 1.5;
@@ -116,9 +124,8 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255,255,255,.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 2px solid var(--accent);
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
     }
     .top-inner {
       max-width: 920px;
@@ -176,13 +183,6 @@
     }
 
 
-    /* Spectrum strip under header — matches home + EDSS */
-    .top{position:relative}
-    .top::after{
-      content:""; position:absolute; left:0; right:0; bottom:-1px; height:3px;
-      pointer-events:none; z-index:2;
-      background:linear-gradient(90deg, var(--accent) 0%, #2a9d8f 38%, #7b3fa0 68%, var(--hl) 100%);
-    }
 
     /* ==== #1 Reduced motion (accessibility) ==== */
     @media (prefers-reduced-motion: reduce){
@@ -201,7 +201,7 @@
     .toast-item .toast-check{color:#5ec978;font-weight:700}
     html[data-theme="dark"] .toast-item{background:var(--paper);color:var(--ink);border:1px solid var(--rule)}
     /* Unified tool-page hero + disclaimer (shared across MSpectrum tools) */
-    .tool-hero{margin:8px 0 14px;text-align:center;animation:rise .4s ease both}
+    .tool-hero{margin:8px 0 14px;text-align:center}
     .tool-hero-frame{
       display:inline-block;
       padding:14px 34px;
@@ -299,7 +299,6 @@
       #fab-dock,#theme-toggle,.back,.back-to-explore,.tool-back,
       .patient-bar,.gnav,.privacy-banner{display:none!important}
       body{background:#ffffff!important;color:#000000!important}
-      .app-header::after,.top::after{display:none!important}
     }
 
     /* Mobile polish: keep hero+description readable on small screens */
@@ -324,7 +323,6 @@
     /* Landing screen & disclaimer */
     .hero {
       padding: 18px 0 10px;
-      animation: rise 0.4s ease both;
     }
     .hero h1 {
       font-family: var(--serif);
@@ -360,7 +358,7 @@
 
     /* Landing info boxes: two colours, both open */
     /* Landing info cards: two colours, always visible, no disclosure marker */
-    .info-card { margin: 16px 0 0; font-size: 13.5px; border-radius: var(--radius-sm); border: 1px solid; padding: 12px 16px; animation: rise 0.4s ease both; }
+    .info-card { margin: 16px 0 0; font-size: 13.5px; border-radius: var(--radius-sm); border: 1px solid; padding: 12px 16px; }
     .info-card .info-title { font-weight: 700; margin-bottom: 8px; }
     .info-card ul, .info-card ol { margin: 0; padding-left: 18px; }
     .info-card li { margin-bottom: 5px; line-height: 1.5; }
@@ -413,14 +411,7 @@
       border-radius: var(--radius);
       padding: 28px;
       box-shadow: var(--shadow-sm);
-      animation: rise 0.35s ease both;
     }
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    /* Each wizard step fades/rises in when shown (matches the hub's view transitions) */
-    .wizard-step { animation: rise 0.28s ease both; }
 
     /* Wizard steps progress */
     .progress-wrap {
@@ -734,7 +725,6 @@
       width: 100%;
       box-shadow: var(--shadow-lg);
       overflow: hidden;
-      animation: rise 0.2s ease;
       border: 1px solid var(--rule);
     }
     .modal-hdr {
@@ -946,32 +936,10 @@
       .print-grid-item h5 { font-size: 10pt; font-weight: 700; margin-bottom: 3px; }
       .print-grid-item p { font-size: 9.5pt; margin: 0; }
     }
-      /* Logo animation: neural signal flow along the S + synapse pulse (honours reduced-motion) */
-    @keyframes msFlow { to { stroke-dashoffset: -60; } }
-    @keyframes msPulse { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
-    @media (prefers-reduced-motion: no-preference) {
-      svg path[stroke^="url(#mslg"] { animation: msFlow 4s linear infinite; }
-      svg circle[fill="#ff7a1a"] { animation: msPulse 2.6s ease-in-out infinite; }
-    }
-    /* Logo animation (matches hub): flow + draw + pop + synapse pulse */
-    @keyframes msFlow { to { stroke-dashoffset: -60; } }
-    @keyframes msPulse { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
-    @keyframes msDraw { 0% { stroke-dashoffset: 100; } 40% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; } }
-    @keyframes msPop { 0%,68%,100% { transform: scale(1); } 76% { transform: scale(1.25); } 84% { transform: scale(.92); } 91% { transform: scale(1.05); } }
-    @media (prefers-reduced-motion: no-preference) {
-      svg path[stroke^="url(#mslg"] { animation: msFlow 4s linear infinite; }
-      svg path[stroke="#cfd8dc"] { stroke-dasharray: 100; animation: msDraw 7s ease-in-out infinite; }
-      .logo { transform-origin: center; animation: msPop 4.5s ease-in-out infinite; }
-      svg circle[fill="#ff7a1a"] { animation: msPulse 2.6s ease-in-out infinite; }
-    }
-    @keyframes ribShim { 0%,100% { transform: scale(1); } 6% { transform: scale(1.5); } 14% { transform: scale(1); } }
-    @media (prefers-reduced-motion: no-preference) {  }
 /* ---- interaction polish (buttons + cards) ---- */
 .btn,.gbtn,.tool-back{transition:transform .16s ease, box-shadow .16s ease, background-color .16s ease, border-color .16s ease}
 .btn:hover,.gbtn:hover,.tool-back:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm)}
 .btn:active,.gbtn:active,.tool-back:active{transform:translateY(0)}
-.reveal-on-scroll{opacity:0;transform:translateY(22px) scale(.99);transition:opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform}
-.reveal-on-scroll.in{opacity:1;transform:none}
 /* ---- Floating action dock: buttons flow + reflow automatically, never overlap ---- */
 #fab-dock{ position:fixed; right:16px; bottom:16px; z-index:9999; display:flex; flex-direction:row; align-items:center; gap:10px; }
 #fab-dock > *{ position:static !important; top:auto !important; right:auto !important; bottom:auto !important; left:auto !important; margin:0 !important; }
@@ -3002,24 +2970,6 @@ html[data-theme="dark"] .box-cover .info-title{color:#a5d6a7 !important;}
   window.toggleTheme=function(){ var cur=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark"; apply(cur); try{localStorage.setItem(KEY,cur);}catch(e){} };
   function mk(){ if(document.getElementById("theme-toggle"))return; var b=document.createElement("button"); b.id="theme-toggle"; b.type="button"; b.className="no-print"; b.setAttribute("aria-label","Toggle dark mode"); b.setAttribute("onclick","toggleTheme()"); b.style.cssText="position:fixed;top:16px;right:16px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:20px;border:1px solid var(--rule-strong);background:var(--paper);color:var(--ink);font-size:12px;font-weight:600;box-shadow:var(--shadow-md,0 4px 12px rgba(0,0,0,.2));cursor:pointer;"; b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span id="theme-toggle-lbl">'+(saved==="dark"?"Light":"Dark")+'</span>'; document.body.appendChild(b); render(); }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",mk); else mk();
-})();
-</script>
-<script>
-/* Entrance reveal (matches landing). Load-triggered; re-fires when hidden panels show. */
-(function(){
-  var SEL=".box-cover, .box-how, .wrap > .hero, .wrap > h1";
-  function run(){
-    var els=[].slice.call(document.querySelectorAll(SEL));
-    if(!els.length) return false;
-    if(!("IntersectionObserver" in window)){ els.forEach(function(e){e.classList.add("in");}); return true; }
-    els.forEach(function(e,i){ if(e.classList.contains("reveal-on-scroll"))return; e.classList.add("reveal-on-scroll"); e.style.transitionDelay=Math.min((i%4)*60,240)+"ms"; });
-    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target);}});},{threshold:.1,rootMargin:"0px 0px -5% 0px"});
-    els.forEach(function(e){io.observe(e);});
-    setTimeout(function(){els.forEach(function(e){if(!e.classList.contains("in")&&e.offsetParent!==null){var r=e.getBoundingClientRect();if(r.top<((window.innerHeight||0)+60)&&r.bottom>-60){e.classList.add("in");io.unobserve(e);}}});},1500);
-    return true;
-  }
-  function init(){ if(!run()) setTimeout(run,300); }
-  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
 })();
 </script>
 
