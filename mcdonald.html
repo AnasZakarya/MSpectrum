@@ -2409,8 +2409,9 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
             }
           }
         }
-        else if (disCount === 1) {
-          // Single-region progressive presentation - dual-biomarker combinations (branch B)
+        else if (disCount === 1 && !disMetProg) {
+          // Single-region progressive presentation - dual-biomarker combinations (branch B).
+          // One region with >= 2 cord lesions already meets DIS, so it falls to the "DIS met, no marker yet" message below.
           const combCsfCvs = csfPositive && cvs;
           const combCsfPrl = csfPositive && prl;
           const combDitCvs = isDitMet && cvs;

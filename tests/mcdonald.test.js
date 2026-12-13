@@ -8,6 +8,41 @@ const results = [
   { name: 'found inline script blocks', ok: load.blocks >= 1, info: `${load.blocks} blocks` },
   { name: 'mcdonald.html inline JS loads without throwing', ok: load.ok, info: load.err },
 ];
+
+// Pathway regression checks: drive calculateDiagnosis() through the DOM stub and read what it
+// hands to updateUI(). These lock the current category for each pathway; they are not a
+// clinical validation against the 2024 paper.
+if (load.ok && typeof calculateDiagnosis === 'function') {
+  const $ = id => document.getElementById(id);
+  const FIELDS = ['age','course','attacks','clinical_lesions','prog_months'];
+  const BOXES = ['no_better_expl','avail_mri','avail_csf','avail_visual','avail_susc','dis_pv','dis_jc','dis_it','dis_sc','dis_sc_2plus','dis_on','on_mri','on_oct','on_vep','dit_new_t2','dit_gd_plus','dit_historical','dit_simul','bio_ocb','bio_kflc','bio_cvs','bio_prl','adem_check','adem_satisfied','vasc_hypertension','vasc_diabetes','vasc_smoking','vasc_hyperlipidemia','flag_letm','flag_bilateral_on','flag_disc_edema','flag_area_postrema','flag_encephalopathy','flag_atypical_csf'];
+  let got = null; global.updateUI = (...a) => { got = { status: a[0], basis: a[1].join(' | '), complete: a[14] || '' }; };
+  global.updatePrintLayout = () => {};
+  const run = (o) => { FIELDS.forEach(f => $(f).value = ''); BOXES.forEach(b => $(b).checked = false);
+    for (const [k, v] of Object.entries(o)) { if (typeof v === 'boolean') $(k).checked = v; else $(k).value = v; }
+    got = null; calculateDiagnosis(); return got || { status: '(no result)', basis: '', complete: '' }; };
+  const rel = { age: '30', course: 'relapsing', attacks: '1', clinical_lesions: '1', no_better_expl: true, avail_mri: true };
+  const prog = { age: '45', course: 'progressive', prog_months: '24', no_better_expl: true, avail_mri: true };
+  const ris = { age: '35', course: 'ris', no_better_expl: true, avail_mri: true };
+  const is = (name, o, want) => { const r = run(o); results.push({ name, ok: r.status === want, info: r.status === want ? '' : 'got "' + r.status + '"' }); return r; };
+  is('relapsing: 2 regions + OCB = criteria met', { ...rel, avail_csf: true, dis_pv: true, dis_sc: true, bio_ocb: true }, '2024 McDonald criteria met');
+  is('relapsing: same, exclusion box not ticked = pending', { ...rel, no_better_expl: false, avail_csf: true, dis_pv: true, dis_sc: true, bio_ocb: true }, '2024 McDonald criteria met (pending exclusion of alternatives)');
+  is('relapsing: 2 regions, nothing else = possible MS', { ...rel, dis_pv: true, dis_sc: true }, 'Possible Multiple Sclerosis');
+  is('relapsing: 4 regions alone = criteria met', { ...rel, dis_pv: true, dis_jc: true, dis_it: true, dis_sc: true }, '2024 McDonald criteria met');
+  is('relapsing: 1 region + CSF + CVS = criteria met', { ...rel, avail_csf: true, avail_susc: true, dis_pv: true, bio_ocb: true, bio_cvs: true }, '2024 McDonald criteria met');
+  is('relapsing: 1 region + CVS + PRL (no CSF, no DIT) = not met', { ...rel, avail_susc: true, dis_pv: true, bio_cvs: true, bio_prl: true }, 'Possible Multiple Sclerosis (Single Location)');
+  is('relapsing: optic nerve ticked without objective evidence adds no region', { ...rel, avail_csf: true, dis_pv: true, dis_on: true, bio_ocb: true }, 'Possible Multiple Sclerosis (Single Location)');
+  is('relapsing: no lesions = clinically isolated syndrome', { ...rel }, 'Criteria not met (clinically isolated syndrome)');
+  is('relapsing: no MRI = incomplete', { ...rel, avail_mri: false }, 'Incomplete - brain MRI required');
+  is('relapsing: 2 attacks + 2 clinical lesions, no MRI = met clinically', { ...rel, attacks: '2', clinical_lesions: '2', avail_mri: false }, '2024 McDonald criteria met');
+  is('RIS: 2 regions alone = RIS', { ...ris, dis_pv: true, dis_jc: true }, 'Radiologically Isolated Syndrome (RIS)');
+  is('RIS: 2 regions + OCB = criteria met (RIS-onset)', { ...ris, avail_csf: true, dis_pv: true, dis_jc: true, bio_ocb: true }, '2024 McDonald criteria met (RIS-onset)');
+  is('RIS: 1 region = non-specific', { ...ris, dis_pv: true }, 'Criteria not met (non-specific incidental lesions)');
+  is('progressive: under 12 months = under evaluation', { ...prog, prog_months: '6', dis_pv: true, dis_sc: true }, 'Possible MS (Under Evaluation)');
+  is('progressive: 2 cord lesions + OCB = criteria met', { ...prog, avail_csf: true, dis_sc: true, dis_sc_2plus: true, bio_ocb: true }, '2024 McDonald criteria met');
+  const cord = is('progressive: 2 cord lesions alone = possible MS', { ...prog, dis_sc: true, dis_sc_2plus: true }, 'Possible Multiple Sclerosis');
+  results.push({ name: 'progressive: 2 cord lesions alone is reported as DIS met, not as a single region', ok: /DIS met/.test(cord.basis) && !/not yet met/.test(cord.basis) && !/2 spinal cord lesions/.test(cord.complete), info: cord.basis.slice(0, 90) });
+}
 module.exports = { results };
 if (require.main === module) {
   for (const r of results) console.log(`  ${r.ok?'ok  ':'FAIL'} ${r.name}${r.info?'  ['+r.info+']':''}`);
