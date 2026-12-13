@@ -1268,7 +1268,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
               </div>
               <div class="fld">
                 <label for="clinical_lesions">CNS sites with objective evidence on examination <span class="help-icon" data-tooltip="How many separate CNS sites show objective signs the examiner can confirm (e.g. an abnormal reflex, a visual-field defect, weakness, or a sensory level) - not symptoms the patient only reports.">?</span></label>
-                <div class="hint">How many separate CNS sites are backed by objective signs on the neurological exam (not symptoms alone)?</div>
+                <div class="hint">How many separate CNS sites are backed by objective signs on the neurological exam (not symptoms alone)? Recorded for context: regions are counted from MRI, OCT or VEP in Step 4.</div>
                 <select id="clinical_lesions">
                   <option value="">-- Select number of sites --</option>
                   <option value="2">&ge; 2 sites (multifocal exam signs)</option>
@@ -2456,10 +2456,11 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
 
       // 4. Relapsing Onset Pathway
       else {
-        // DIS in the relapsing arm: typical lesions in >= 2 of the 5 topographies on MRI,
-        // OR objective clinical evidence of lesions at >= 2 separate CNS sites.
+        // DIS in the relapsing arm: typical lesions in >= 2 of the 5 topographies (MRI, or
+        // MRI/OCT/VEP for the optic nerve), per 2024 Panel 3 and Figure 3. Examination signs at
+        // >= 2 sites are recorded as context only; they do not stand in for a region.
         const clinicalDis = clinicalLesions >= 2;
-        const disMet = (disCount >= 2) || clinicalDis;
+        const disMet = (disCount >= 2);
 
         if (!hasMri && !(attacks >= 2 && clinicalDis)) {
           status = "Incomplete - brain MRI required";
@@ -2482,8 +2483,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
 
           if (hasDit || hasCsfPos || hasCvsPos || hasManySites) {
             status = "2024 McDonald criteria met";
-            if (disCount >= 2) basis.push(`Dissemination in Space (DIS) met with ${disCount} locations affected (${disLocationsList.join(', ')}).`);
-            else basis.push(`Dissemination in Space (DIS) met by objective clinical evidence of &ge; 2 lesions on examination${disCount ? ' (MRI: ' + disLocationsList.join(', ') + ')' : ''}.`);
+            basis.push(`Dissemination in Space (DIS) met with ${disCount} locations affected (${disLocationsList.join(', ')}).`);
             if (hasDit) basis.push("Dissemination in Time (DIT) met (new T2 or new enhancing lesion on follow-up, simultaneous enhancing and non-enhancing lesions, or &ge; 2 clinical attacks).");
             if (hasCsfPos) basis.push(`CSF fluid positivity demonstrated (${csfOcb ? 'OCBs' : ''}${csfOcb && csfKflc ? ' / ' : ''}${csfKflc ? 'k-FLC Index' : ''}).`);
             if (hasCvsPos) basis.push("Central Vein Sign (CVS) positive.");
@@ -2502,14 +2502,12 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
             }
           } else {
             status = "Possible Multiple Sclerosis";
-            basis.push(disCount >= 2
-              ? `DIS met with ${disCount} locations (${disLocationsList.join(', ')}), but additional supportive criteria are lacking (requires DIT, CSF+, CVS+, or &ge; 4 zones).`
-              : `DIS met by objective clinical evidence of &ge; 2 lesions, but additional supportive criteria are lacking (requires DIT, CSF+, or CVS+).`);
+            basis.push(`DIS met with ${disCount} locations (${disLocationsList.join(', ')}), but additional supportive criteria are lacking (requires DIT, CSF+, CVS+, or &ge; 4 zones).`);
             
             if (!hasCsf) nextSteps.push("Lumbar puncture for CSF OCBs or k-FLC Index is recommended.");
             if (!hasCvs) nextSteps.push("SWI brain MRI for Central Vein Sign (CVS) is recommended.");
             nextSteps.push("Schedule follow-up brain/spinal cord MRI to evaluate for DIT (new T2 or Gd+ lesions).");
-            complete = "Any one of: DIT (new T2 or enhancing lesion on follow-up MRI, simultaneous enhancing and non-enhancing lesions, or a second clinical attack), positive CSF (OCB or kappa-FLC index), or select-6 CVS" + (disCount >= 2 ? ", or typical lesions in &ge; 4 of the 5 topographies." : ".");
+            complete = "Any one of: DIT (new T2 or enhancing lesion on follow-up MRI, simultaneous enhancing and non-enhancing lesions, or a second clinical attack), positive CSF (OCB or kappa-FLC index), or select-6 CVS, or typical lesions in &ge; 4 of the 5 topographies.";
           }
         } 
         else if (disCount === 1) {
@@ -2561,8 +2559,13 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
           basis.push("No typical demyelinating lesions entered for the 5 CNS topographies, so dissemination in space is not met. A clinical attack with a normal or non-specific MRI remains a clinically isolated syndrome.");
           nextSteps.push("Review the MRI for typical lesions (periventricular, juxtacortical/cortical, infratentorial, spinal cord, optic nerve) and repeat imaging if the clinical suspicion persists.");
           nextSteps.push("Investigate alternative neurological diagnoses (e.g. structural, vascular, inflammatory, functional).");
-          complete = "Typical lesions in &ge; 2 of the 5 topographies (or objective clinical evidence of &ge; 2 lesions) plus one of DIT, positive CSF or select-6 CVS; or a single typical lesion with a time marker (CSF or DIT) paired with select-6 CVS or &ge; 1 PRL.";
+          complete = "Typical lesions in &ge; 2 of the 5 topographies plus one of DIT, positive CSF or select-6 CVS; or a single typical lesion with a time marker (CSF or DIT) paired with select-6 CVS or &ge; 1 PRL.";
         }
+      }
+
+      // Examination signs are context, not a DIS region (2024 Panel 3). Say so when they were entered.
+      if (course === 'relapsing' && hasMri && clinicalLesions >= 2 && !(attacks >= 2)) {
+        basis.push("Examination signs at &ge; 2 CNS sites were recorded. The 2024 criteria count typical lesions in the five regions (on MRI, or on OCT or VEP for the optic nerve), so examination signs alone do not add a region.");
       }
 
       // 5. Atypical Red Flags warning (shown in every category, not only when the criteria are met)

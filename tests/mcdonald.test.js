@@ -16,11 +16,11 @@ if (load.ok && typeof calculateDiagnosis === 'function') {
   const $ = id => document.getElementById(id);
   const FIELDS = ['age','course','attacks','clinical_lesions','prog_months'];
   const BOXES = ['no_better_expl','avail_mri','avail_csf','avail_visual','avail_susc','dis_pv','dis_jc','dis_it','dis_sc','dis_sc_2plus','dis_on','on_mri','on_oct','on_vep','dit_new_t2','dit_gd_plus','dit_historical','dit_simul','bio_ocb','bio_kflc','bio_cvs','bio_prl','adem_check','adem_satisfied','vasc_hypertension','vasc_diabetes','vasc_smoking','vasc_hyperlipidemia','flag_letm','flag_bilateral_on','flag_disc_edema','flag_area_postrema','flag_encephalopathy','flag_atypical_csf'];
-  let got = null; global.updateUI = (...a) => { got = { status: a[0], basis: a[1].join(' | '), complete: a[14] || '' }; };
+  let got = null; global.updateUI = (...a) => { got = { status: a[0], basis: a[1].join(' | '), alert: a[2] || '', alertType: a[3] || '', steps: (a[4] || []).join(' | '), complete: a[14] || '' }; };
   global.updatePrintLayout = () => {};
   const run = (o) => { FIELDS.forEach(f => $(f).value = ''); BOXES.forEach(b => $(b).checked = false);
     for (const [k, v] of Object.entries(o)) { if (typeof v === 'boolean') $(k).checked = v; else $(k).value = v; }
-    got = null; calculateDiagnosis(); return got || { status: '(no result)', basis: '', complete: '' }; };
+    got = null; calculateDiagnosis(); return got || { status: '(no result)', basis: '', alert: '', alertType: '', steps: '', complete: '' }; };
   const rel = { age: '30', course: 'relapsing', attacks: '1', clinical_lesions: '1', no_better_expl: true, avail_mri: true };
   const prog = { age: '45', course: 'progressive', prog_months: '24', no_better_expl: true, avail_mri: true };
   const ris = { age: '35', course: 'ris', no_better_expl: true, avail_mri: true };
@@ -40,6 +40,10 @@ if (load.ok && typeof calculateDiagnosis === 'function') {
   is('RIS: 1 region = non-specific', { ...ris, dis_pv: true }, 'Criteria not met (non-specific incidental lesions)');
   is('progressive: under 12 months = under evaluation', { ...prog, prog_months: '6', dis_pv: true, dis_sc: true }, 'Possible MS (Under Evaluation)');
   is('progressive: 2 cord lesions + OCB = criteria met', { ...prog, avail_csf: true, dis_sc: true, dis_sc_2plus: true, bio_ocb: true }, '2024 McDonald criteria met');
+  // M1 (2024 Panel 3, Figure 3): examination signs do not stand in for a DIS region.
+  is('M1: 1 attack, 2 exam sites, MRI normal, OCB = CIS, not met', { ...rel, clinical_lesions: '2', avail_csf: true, bio_ocb: true }, 'Criteria not met (clinically isolated syndrome)');
+  const m1b = is('M1: 1 attack, 2 exam sites, 1 region, OCB = single location, not met', { ...rel, clinical_lesions: '2', avail_csf: true, dis_pv: true, bio_ocb: true }, 'Possible Multiple Sclerosis (Single Location)');
+  results.push({ name: 'M1: exam signs at 2 sites are reported as context, not as DIS', ok: /Examination signs at/.test(m1b.basis) && !/DIS met/.test(m1b.basis), info: m1b.basis.slice(0, 90) });
   const cord = is('progressive: 2 cord lesions alone = possible MS', { ...prog, dis_sc: true, dis_sc_2plus: true }, 'Possible Multiple Sclerosis');
   results.push({ name: 'progressive: 2 cord lesions alone is reported as DIS met, not as a single region', ok: /DIS met/.test(cord.basis) && !/not yet met/.test(cord.basis) && !/2 spinal cord lesions/.test(cord.complete), info: cord.basis.slice(0, 90) });
 }
