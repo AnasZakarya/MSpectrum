@@ -3786,7 +3786,7 @@ details.card-optional .card-optional-body { margin-top: 12px; }
 <div class="privacy-banner" id="privacy-banner">
   <span class="privacy-icon">🔒</span>
   <span><b>Your data never leaves your device.</b> Nothing is uploaded.</span>
-  <button id="privacy-dismiss" aria-label="Dismiss">Got it &#10005;</button>
+  <button id="privacy-dismiss" aria-label="Got it, dismiss">Got it &#10005;</button>
 </div>
 
 <!-- ========================================================== -->
@@ -3799,7 +3799,7 @@ details.card-optional .card-optional-body { margin-top: 12px; }
         <div class="brand-mark" style="display:flex;flex-direction:row;align-items:center;gap:8px;"><img src="mspectrum-logo.svg" alt="MSpectrum logo" width="44" height="46" style="flex-shrink:0;object-fit:contain"><div style="display:flex;flex-direction:column;gap:1px;line-height:1.15;"><span class="ms-brand-name" style="font-size:26px"><em>MS</em>pectrum</span><span class="sub">AutoEDSSguide</span></div></div>
       </a>
       <div></div>
-      <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn-cta" id="landing-start-btn" style="padding:12px 24px; font-size:15px; box-shadow:none;" aria-label="Get started">Get started</button><button class="btn-cta" id="landing-back-btn" style="padding:6px 14px; font-size:13px; box-shadow:none; border-radius:20px; display:none;" aria-label="Back to MSpectrum">← MSpectrum home</button></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn-cta" id="landing-start-btn" style="padding:12px 24px; font-size:15px; box-shadow:none;" aria-label="Get started">Get started</button><button class="btn-cta" id="landing-back-btn" style="padding:6px 14px; font-size:13px; box-shadow:none; border-radius:20px; display:none;" aria-label="MSpectrum home">← MSpectrum home</button></div>
     </div>
   </header>
 
@@ -4102,7 +4102,7 @@ details.card-optional .card-optional-body { margin-top: 12px; }
 <section class="scanner-view" id="scanner">
   <header class="app-header">
     <div class="header-grid landing">
-      <button class="home-btn" id="sc-home-btn" aria-label="Back to home">← Home</button>
+      <button class="home-btn" id="sc-home-btn" aria-label="Home">← Home</button>
       <div style="display:flex;align-items:center;gap:10px">
         <div style="display:flex;flex-direction:column;line-height:1.12"><span class="brand-mark" style="font-size:21px;"><em>MS</em>pectrum</span><span style="font-size:12px;color:var(--ink-faint);letter-spacing:.06em;text-transform:uppercase;">Sheet Scanner</span></div>
       </div>
@@ -4157,7 +4157,7 @@ details.card-optional .card-optional-body { margin-top: 12px; }
       </div>
 
       <div class="sc-process-row" id="sc-process-row" style="display:none;">
-        <button class="sc-btn sc-btn-primary" id="sc-process-btn" aria-label="Align and read the scanned sheet">Align &amp; read sheet &rarr;</button>
+        <button class="sc-btn sc-btn-primary" id="sc-process-btn" aria-label="Align &amp; read sheet">Align &amp; read sheet &rarr;</button>
         <span class="sc-process-hint" id="sc-process-hint"></span>
       </div>
     </div>
@@ -4580,7 +4580,7 @@ details.card-optional .card-optional-body { margin-top: 12px; }
 <!-- CLINICAL EDSS MODE -->
 <section class="clinical-view" id="clinical">
   <header class="clinical-header">
-    <button class="home-btn" id="clin-home-btn" aria-label="Back to home">← Home</button>
+    <button class="home-btn" id="clin-home-btn" aria-label="Home">← Home</button>
     <div class="clinical-brand brand-mark">Auto<em>EDSS</em>guide · Clinical (sEDSS)</div>
     <div class="clinical-progress-wrap">
       <div class="clinical-progress-bar"><div class="clinical-progress-fill" id="clin-progress-fill"></div></div>
@@ -4596,7 +4596,7 @@ details.card-optional .card-optional-body { margin-top: 12px; }
 <!-- EDSS CALCULATOR (known FS grades + walking) -->
 <section class="clinical-view" id="fscalc">
   <header class="clinical-header">
-    <button class="home-btn" id="fsc-home-btn" aria-label="Back to AutoEDSSguide modes">&larr; Home</button>
+    <button class="home-btn" id="fsc-home-btn" aria-label="Home">&larr; Home</button>
     <div class="clinical-brand brand-mark">Auto<em>EDSS</em>guide &middot; EDSS Calculator</div>
     <div style="display:flex;gap:8px;align-items:center">
       <div class="edss-readout" id="fsc-readout">
@@ -4604,7 +4604,7 @@ details.card-optional .card-optional-body { margin-top: 12px; }
           <div class="edss-readout-label">EDSS</div>
           <div class="edss-readout-value" id="fsc-live">-</div>
         </div>
-        <button type="button" class="edss-explain-btn" id="fsc-explain-btn" aria-label="Show how this EDSS was calculated">How was this scored?</button>
+        <button type="button" class="edss-explain-btn" id="fsc-explain-btn" aria-label="How was this scored?">How was this scored?</button>
         <div class="edss-scale" aria-hidden="true"><i id="fsc-scale-marker"></i></div>
       </div>
       <button type="button" class="clinical-btn" id="fsc-reset-btn">Reset</button>
@@ -4622,7 +4622,7 @@ details.card-optional .card-optional-body { margin-top: 12px; }
 <!-- ========================================================== -->
 <section class="quick-check-view train-view" id="train">
   <header class="qc-header">
-    <button class="home-btn" id="train-home-btn" aria-label="Back to home">← Home</button>
+    <button class="home-btn" id="train-home-btn" aria-label="Home">← Home</button>
     <div class="qc-brand brand-mark">Auto<em>EDSS</em>guide · Train mode</div>
     <div class="qc-progress">
       <div class="qc-progress-bar"><div class="qc-progress-fill" id="train-progress-fill"></div></div>
@@ -4636,7 +4636,7 @@ details.card-optional .card-optional-body { margin-top: 12px; }
 
 <section class="quick-check-view" id="quickcheck">
   <header class="qc-header">
-    <button class="home-btn" id="qc-home-btn" aria-label="Back to home">← Home</button>
+    <button class="home-btn" id="qc-home-btn" aria-label="Home">← Home</button>
     <div class="qc-brand brand-mark">Auto<em>EDSS</em>guide · Quick Check</div>
     <div class="qc-progress">
       <div class="qc-progress-bar"><div class="qc-progress-fill" id="qc-progress-fill"></div></div>
@@ -4655,7 +4655,7 @@ details.card-optional .card-optional-body { margin-top: 12px; }
   <header class="app-header">
     <div class="header-grid">
       <div style="display:flex;align-items:center;gap:12px;min-width:0">
-        <button class="home-btn" id="home-btn" aria-label="Back to home">← Home</button>
+        <button class="home-btn" id="home-btn" aria-label="Home">← Home</button>
         <div style="display:flex;align-items:center;gap:10px;min-width:0"><img src="mspectrum-logo.svg" alt="MSpectrum logo" width="44" height="46" style="flex-shrink:0;object-fit:contain"><div style="display:flex;flex-direction:column;gap:1px;line-height:1.15;">
             <div class="brand-mark" style="font-size:20px;font-variation-settings:'opsz' 60;letter-spacing:-0.02em;white-space:nowrap;"><span><em>MS</em>pectrum</span></div>
             <span style="font-size:12px;letter-spacing:.01em;color:var(--ink-faint);font-weight:600;">AutoEDSSguide</span>
@@ -4678,7 +4678,7 @@ details.card-optional .card-optional-body { margin-top: 12px; }
           <div class="edss-readout-value" id="edss-live">-</div>
           <div class="edss-provisional" id="edss-provisional" hidden></div>
         </div>
-        <button class="edss-explain-btn" id="btn-explain" aria-label="Explain how this EDSS was calculated">How was this scored?</button>
+        <button class="edss-explain-btn" id="btn-explain" aria-label="How was this scored?">How was this scored?</button>
         <div class="edss-scale" aria-hidden="true"><i id="edss-scale-marker"></i></div>
       </div>
     </div>
