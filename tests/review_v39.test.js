@@ -141,6 +141,20 @@ ok('no export path feeds raw captureState() to the engine', !/calcIn = Object\.a
   ok('_srcOor uses the range check of the tool that holds the input', /function _srcOor\(id\)\{[^}]*closest\("section\.panel"\)[^}]*_oorIn\(p\)/.test(sc));
 }
 
+// Sheet Scanner review left open by Home: the full exam's Final Sheet shares the sheet boxes with the scanner,
+// so it stayed empty and kept the scanned patient code and EDSS.
+{
+  const sync = cut(idx, 'function syncFinalSheet(inp, r)');
+  ok('syncFinalSheet only yields to the scanner while the scanner view is open', /getElementById\("scanner"\)\?\.classList\.contains\("active"\) && document\.getElementById\("sc-review"\)\?\.classList\.contains\("active"\)\) return;/.test(sync));
+  const src = cut(idx, 'function showApp(forceView)');
+  const log = []; const cls = on => ({ classList: { remove() {}, add() {}, contains: () => on, toggle() {} }, innerHTML: 'x' });
+  const run = review => { log.length = 0; new Function('document', 'window', 'scReset', 'recalc', 'buildView', 'showToast', 'refreshTipsFab', 'getActiveBuiltView', 'CURRENT_VIEW', src + '; showApp();')(
+    { getElementById: id => id === 'sc-review' ? cls(review) : cls(false), querySelectorAll: () => [] }, { scrollTo() {} },
+    () => log.push('scReset'), () => log.push('recalc'), () => log.push('buildView'), m => log.push('toast'), () => {}, () => 'roadmap', 'roadmap'); return log.join(','); };
+  ok('opening the full exam closes an open scan review and recalculates the sheet', src && run(true) === 'scReset,recalc,toast', run(true));
+  ok('opening the full exam without a scan review changes nothing', run(false) === '', run(false));
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));

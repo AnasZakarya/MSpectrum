@@ -7977,7 +7977,7 @@ function syncFinalSheet(inp, r) {
   // The OCR scanner and the guided sheet share the same box IDs. While the scanner review
   // is active it owns those boxes (computed from the scanned sheet), so the guided-form
   // path must not overwrite them here.
-  if (document.getElementById("sc-review")?.classList.contains("active")) return;
+  if (document.getElementById("scanner")?.classList.contains("active") && document.getElementById("sc-review")?.classList.contains("active")) return;
   // Connect patient identifiers + dates from the input form to the printed sheet header.
   syncPatientHeader(inp);
   // Populate the sheet fields with FORM_STATE values
@@ -8238,6 +8238,13 @@ function showApp(forceView) {
   document.getElementById("landing").classList.remove("active","picking");
   ["scanner","clinical","fscalc","quickcheck","train"].forEach(id => document.getElementById(id)?.classList.remove("active"));
   document.getElementById("app").classList.add("active");
+  // The Sheet Scanner review and the Final Sheet of the full exam use the same sheet boxes. A scan review left open
+  // by pressing Home kept those boxes, so the Final Sheet stayed empty and Email quoted the scanned sheet's EDSS.
+  // Opening the full exam closes the scan review and empties the boxes.
+  let _scanClosed = false;
+  if (document.getElementById("sc-review")?.classList.contains("active")) {
+    try { scReset(); _scanClosed = true; } catch (e) {}
+  }
   // If user picked a specific view from landing, honor it
   if (forceView && (forceView === "roadmap" || forceView === "system")) {
     CURRENT_VIEW = forceView;
@@ -8248,7 +8255,10 @@ function showApp(forceView) {
   if (!document.getElementById("form-root").innerHTML.trim() ||
       (forceView && forceView !== getActiveBuiltView())) {
     buildView(CURRENT_VIEW);
+  } else if (_scanClosed) {
+    recalc();
   }
+  if (_scanClosed) showToast("The scanned sheet was closed. Scan it again to review it.");
   window.scrollTo({ top: 0, behavior: "instant" });
   refreshTipsFab();
 }
