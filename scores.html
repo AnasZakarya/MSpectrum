@@ -146,7 +146,6 @@ html[data-theme="dark"] .panel.split > .panel-side{background:#1e2636;border-col
 .info-card{border:1px solid var(--rule);border-radius:10px;background:var(--paper-tint,#f7f9fb);padding:12px 14px;min-width:0}
 .info-card p{margin:6px 0 0;font-size:13px;line-height:1.55;color:var(--ink-soft,#4a5568)}
 .info-card-head{display:flex;align-items:center;gap:8px}
-.info-ico{font-size:18px;line-height:1}
 .info-title{font-weight:700;font-size:13.5px;color:var(--accent-ink,#1e4a6e)}
 
 
@@ -238,7 +237,6 @@ body:has(#home:not([style*="none"])) .site-foot,body:has(#p_report.active) .site
 .toast-container{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:9999;pointer-events:none;display:flex;flex-direction:column;gap:8px;align-items:center}
 .toast-item{background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:500;box-shadow:0 4px 14px rgba(0,0,0,0.18);display:flex;align-items:center;gap:8px;opacity:0;transform:translateY(20px);transition:opacity .3s ease,transform .3s ease;pointer-events:auto;max-width:90vw}
 .toast-item.show{opacity:1;transform:translateY(0)}
-.toast-item .toast-check{color:#5ec978;font-weight:700}
 html[data-theme="dark"] .toast-item{background:var(--paper);color:var(--ink);border:1px solid var(--rule)}
 
 /* Tool search bar for Score Hub */
@@ -265,14 +263,7 @@ html[data-theme="dark"] .toast-item{background:var(--paper);color:var(--ink);bor
   outline:none;
   box-shadow:0 0 0 3px rgba(30,74,110,0.12);
 }
-.tool-search::before{
-  content:"🔍";
-  position:absolute;
-  left:14px;top:50%;transform:translateY(-50%);
-  font-size:15px;
-  opacity:.55;
-  pointer-events:none;
-}
+.tool-search>.ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--ink-faint);pointer-events:none;margin:0}
 .tool-search .clear-btn{
   position:absolute;
   right:12px;top:50%;transform:translateY(-50%);
@@ -511,6 +502,9 @@ footer{max-width:860px;margin:32px auto 0;padding:16px 22px 8px;border-top:1px s
 #theme-toggle[data-mode="dark"]{ background:var(--hl) !important; color:#1a1f2e !important; }
 #fab-dock #theme-toggle #theme-toggle-lbl{ display:inline !important; }
 body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
+/* Icons: one inline stroke set (sprite at the top of body), used only for print, download, search, close, reset */
+.ico{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-right:6px}
+.clear-btn .ico{margin:0;vertical-align:middle}
 </style>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -518,6 +512,13 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
   <script>(function(){function dk(){try{var t=document.getElementById("theme-toggle");if(!t)return false;var d=document.getElementById("fab-dock");if(!d){d=document.createElement("div");d.id="fab-dock";d.className="no-print";document.body.appendChild(d);}var tp=document.getElementById("scroll-top-btn");if(tp&&tp.parentNode!==d)d.appendChild(tp);if(t.parentNode!==d)d.appendChild(t);return true;}catch(e){return true;}}function init(){if(!dk()){var n=0,iv=setInterval(function(){if(dk()||++n>25)clearInterval(iv);},150);}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();})();</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-print" viewBox="0 0 16 16"><path d="M4.5 6V2.5h7V6M4.5 11.5h-2V6h11v5.5h-2M4.5 9.5h7v4h-7z"/></symbol>
+<symbol id="i-download" viewBox="0 0 16 16"><path d="M8 2.5v8M4.75 7.5 8 10.75l3.25-3.25M2.5 13.5h11"/></symbol>
+<symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></symbol>
+<symbol id="i-close" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></symbol>
+<symbol id="i-reset" viewBox="0 0 16 16"><path d="M3 8a5 5 0 1 0 1.5-3.55M3 3v3h3"/></symbol>
+</defs></svg>
 <header class="top"><div class="top-inner">
   <div style="display:flex;align-items:center;gap:10px"><img src="mspectrum-logo.svg" alt="MSpectrum logo" width="44" height="46" style="flex-shrink:0;object-fit:contain"><div style="display:flex;flex-direction:column;gap:1px;line-height:1.15"><span class="brand"><em>MS</em>pectrum</span><span class="sub" id="brandSub">MS Score Hub</span></div></div>
   <a class="back" href="index.html">&larr; MSpectrum home</a>
@@ -531,8 +532,8 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
       <div class="tool-hero-desc">Stateless calculators and questionnaires for the measures used alongside the EDSS: cognition, fatigue, mood, walking, quality of life and disease severity. Pick a tool, enter the data, and get the result with its plain-language meaning.</div>
     </div>
     <div class="info-cards" role="note">
-      <div class="info-card"><div class="info-card-head"><span class="info-ico">👥</span><span class="info-title">Who can use each tool</span></div><p>Self-report questionnaires can be filled by the <b>patient</b> directly. For the free instruments (PDDS, MFIS, PHQ-9, GAD-7, FES-I, SymptoMScreen, the MSQLI scales, RAND-36 and the Sleep Condition Indicator) the full question text and answer options are shown. For copyrighted questionnaires (MSQOL-54, PROMIS-29, FSS, MSWS-12, MSIS-29, ABC, FSMC) only short topic labels are shown: enter the answers from your own copy of the official form. Every result is explained in plain language. Performance tests (SDMT, BVMT-R, CVLT-II, T25FW, 9-HPT, PASAT, 6MWT, LCVA) and the composites (BICAMS, MSFC) are <b>administered by a clinician</b>, who enters the raw results here.</p></div>
-      <div class="info-card"><div class="info-card-head"><span class="info-ico">⚡</span><span class="info-title">How it works</span></div><p>Every result updates <b>automatically</b> as you fill the boxes; there is no Calculate button (except the composites BICAMS and MSFC, which pull from other tools). Once you start a questionnaire, any <b>unanswered items are highlighted in amber</b> so you can see exactly what is missing. Age, sex and education entered once in "This patient" feed every norm-based tool. Nothing is stored or uploaded.</p></div>
+      <div class="info-card"><div class="info-card-head"><span class="info-title">Who can use each tool</span></div><p>Self-report questionnaires can be filled by the <b>patient</b> directly. For the free instruments (PDDS, MFIS, PHQ-9, GAD-7, FES-I, SymptoMScreen, the MSQLI scales, RAND-36 and the Sleep Condition Indicator) the full question text and answer options are shown. For copyrighted questionnaires (MSQOL-54, PROMIS-29, FSS, MSWS-12, MSIS-29, ABC, FSMC) only short topic labels are shown: enter the answers from your own copy of the official form. Every result is explained in plain language. Performance tests (SDMT, BVMT-R, CVLT-II, T25FW, 9-HPT, PASAT, 6MWT, LCVA) and the composites (BICAMS, MSFC) are <b>administered by a clinician</b>, who enters the raw results here.</p></div>
+      <div class="info-card"><div class="info-card-head"><span class="info-title">How it works</span></div><p>Every result updates <b>automatically</b> as you fill the boxes; there is no Calculate button (except the composites BICAMS and MSFC, which pull from other tools). Once you start a questionnaire, any <b>unanswered items are highlighted in amber</b> so you can see exactly what is missing. Age, sex and education entered once in "This patient" feed every norm-based tool. Nothing is stored or uploaded.</p></div>
     </div>
   </section>
     <div class="patient-bar no-print" id="patient-bar">
@@ -544,15 +545,16 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
       <span class="pb-hint">Optional. Feeds the norms in SDMT, BVMT-R, CVLT-II, BICAMS, 6MWT and ARMSS/MSSS so you enter them once. Nothing is stored.</span>
     </div>
     <div class="tool-search no-print">
+      <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
       <input type="search" id="toolSearchInput" placeholder="Search tools (e.g. PROMIS, SDMT, walking, mood)" aria-label="Search tools" oninput="filterTools(this.value)">
-      <kbd class="kbd-hint">/</kbd><button type="button" class="clear-btn" aria-label="Clear search" onclick="document.getElementById('toolSearchInput').value='';filterTools('')">✕</button>
+      <kbd class="kbd-hint">/</kbd><button type="button" class="clear-btn" aria-label="Clear search" onclick="document.getElementById('toolSearchInput').value='';filterTools('')"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
     <div class="grid" id="toolgrid"></div>
     <div class="tool-search-empty" id="toolSearchEmpty">No tools match your search. Try another word (e.g. "cognition", "walk", "quality").</div>
-    <div style="text-align:center;margin-top:20px"><button class="btn" onclick="openClin()" style="background:var(--accent);color:#ffffff;border-color:var(--accent);font-size:14px;padding:10px 18px">📋 Compile clinician summary (all entered tools)</button></div>
+    <div style="text-align:center;margin-top:20px"><button class="btn" onclick="openClin()" style="background:var(--accent);color:#ffffff;border-color:var(--accent);font-size:14px;padding:10px 18px">Compile clinician summary (all entered tools)</button></div>
     <!-- MSpectrum disclaimer: page sentence + page point, then the 3 shared points (same text on every main page) -->
     <div class="tool-disclaimer no-print" data-disc="hub">
-      <div class="tool-disclaimer-head"><span aria-hidden="true">ℹ️</span><span>Use and limitations</span></div>
+      <div class="tool-disclaimer-head"><span>Use and limitations</span></div>
       <p>The Score Hub scores published instruments from the answers or numbers you enter and explains what the results mean. Interpretation, diagnosis and treatment remain the decision of a qualified clinician.</p><ul class="disc-list">
       <li><b>Questionnaires and norms.</b> Copyrighted questionnaires are scored from the numbers you enter; use the official forms. Norm-based results compare a score with a reference group and do not, on their own, show impairment in one person. Cognitive tests must be given and interpreted by a trained professional.</li>
       <li><b>Not a medical device.</b> Not reviewed, cleared or approved by the U.S. FDA. Provided &quot;as is&quot;, without warranty; the authors accept no liability for its use.</li>
@@ -582,13 +584,13 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
       <div class="fld"><label for="sdmt_int">Time between tests</label><select id="sdmt_int" oninput="calcSDMT()"><option value="6">About 6 months</option><option value="12">About 1 year</option></select></div>
     </div>
     <div class="result" id="sdmt_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
 <b>Raw score:</b> Correct symbol-to-digit substitutions in 90 seconds (range 0&ndash;110). Higher = better processing speed.<br>
 <b>z-score (automatic norm):</b> Compares the raw score to matched healthy people (same age, sex, education). z = 0 is the population average; z &le; &minus;1.5 is the impairment cut-off used across MS cognitive research (Benedict RHB et al. <em>J Int Neuropsychol Soc</em> 2006;12:549&ndash;58; Langdon DW et al. <em>Mult Scler</em> 2012;18:891&ndash;8).<br>
 <b>Change between visits:</b> a 4-point (or 10%) change is often cited (Benedict RHB et al. <em>Mult Scler</em> 2017;23(5):721&ndash;33). In 219 healthy adults, a statistically reliable change needed about 7 to 10 points over 6 months and 8 to 12 points over 1 year (at 70% to 90% confidence) (Strober LB et al. <em>Mult Scler Relat Disord</em> 2022;57:103405), so treat smaller changes with caution.<br>
 <b>Norms source</b> (published papers, not the test manual): Oral: Strober LB et al. <em>Mult Scler Relat Disord</em> 2020;43:102154 (663 healthy US adults, Table 5; norms stratified by age, sex and education). Written: Fellows RP, Schmitter-Edgecombe M. <em>Arch Clin Neuropsychol</em> 2020;35(1):105&ndash;115 (536 healthy US adults aged 18&ndash;91; regression on age, sex and education).
 </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('sdmt','SDMT')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('sdmt','SDMT')">Researcher: CSV</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('sdmt','SDMT')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('sdmt','SDMT')">Researcher: CSV</button></div>
   </section>
 
   <section class="panel" id="p_pdds">
@@ -599,12 +601,12 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
     <details open style="margin:2px 0 8px"><summary style="cursor:pointer;font-size:13px;color:#1e4a6e;font-weight:600">Steps 0–8 (tap one to select)</summary><div class="items" style="margin-top:8px"><div class="item pdds-opt" data-v="0" onclick="setPdds(0)" style="grid-template-columns:auto 1fr;cursor:pointer;border-radius:8px;padding:6px 8px"><span class="qn">0</span><span><b>Normal:</b> I may have some mild symptoms, mostly sensory due to MS but they do not limit my activity. If I do have an attack, I return to normal when the attack has passed.</span></div><div class="item pdds-opt" data-v="1" onclick="setPdds(1)" style="grid-template-columns:auto 1fr;cursor:pointer;border-radius:8px;padding:6px 8px"><span class="qn">1</span><span><b>Mild Disability:</b> I have some noticeable symptoms from my MS but they are minor and have only a small effect on my lifestyle.</span></div><div class="item pdds-opt" data-v="2" onclick="setPdds(2)" style="grid-template-columns:auto 1fr;cursor:pointer;border-radius:8px;padding:6px 8px"><span class="qn">2</span><span><b>Moderate Disability:</b> I don't have any limitations in my walking ability. However, I do have significant problems due to MS that limit daily activities in other ways.</span></div><div class="item pdds-opt" data-v="3" onclick="setPdds(3)" style="grid-template-columns:auto 1fr;cursor:pointer;border-radius:8px;padding:6px 8px"><span class="qn">3</span><span><b>Gait Disability:</b> MS does interfere with my activities, especially my walking. I can work a full day, but athletic or physically demanding activities are more difficult than they used to be. I usually don't need a cane or other assistance to walk, but I might need some assistance during an attack.</span></div><div class="item pdds-opt" data-v="4" onclick="setPdds(4)" style="grid-template-columns:auto 1fr;cursor:pointer;border-radius:8px;padding:6px 8px"><span class="qn">4</span><span><b>Early Cane:</b> I use a cane or a single crutch or some other form of support (such as touching a wall or leaning on someone's arm) for walking all the time or part of the time, especially when walking outside. I think I can walk 25 feet in 20 seconds without a cane or crutch. I always need some assistance (cane or crutch) if I want to walk as far as 3 blocks.</span></div><div class="item pdds-opt" data-v="5" onclick="setPdds(5)" style="grid-template-columns:auto 1fr;cursor:pointer;border-radius:8px;padding:6px 8px"><span class="qn">5</span><span><b>Late Cane:</b> To be able to walk 25 feet, I have to have a cane, crutch or someone to hold onto. I can get around the house or other buildings by holding onto furniture or touching the walls for support. I may use a scooter or wheelchair if I want to go greater distances.</span></div><div class="item pdds-opt" data-v="6" onclick="setPdds(6)" style="grid-template-columns:auto 1fr;cursor:pointer;border-radius:8px;padding:6px 8px"><span class="qn">6</span><span><b>Bilateral Support:</b> To be able to walk as far as 25 feet I must have 2 canes or crutches or a walker. I may use a scooter or wheelchair for longer distances.</span></div><div class="item pdds-opt" data-v="7" onclick="setPdds(7)" style="grid-template-columns:auto 1fr;cursor:pointer;border-radius:8px;padding:6px 8px"><span class="qn">7</span><span><b>Wheelchair/Scooter:</b> My main form of mobility is a wheelchair. I may be able to stand and/or take one or two steps, but I can't walk 25 feet, even with crutches or a walker.</span></div><div class="item pdds-opt" data-v="8" onclick="setPdds(8)" style="grid-template-columns:auto 1fr;cursor:pointer;border-radius:8px;padding:6px 8px"><span class="qn">8</span><span><b>Bedridden:</b> Unable to sit in a wheelchair for more than one hour.</span></div></div></details>
     <div class="row"><div class="fld"><label for="pdds_dur">Years since first MS symptoms <span class="hint">optional, for P-MSSS (0&ndash;45)</span></label><input type="number" id="pdds_dur" min="0" max="45" step="1" oninput="calcPDDS()"></div></div>
     <div class="result" id="pdds_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
 <b>Scoring:</b> Single ordinal item - patient selects one step (0 = Normal, 8 = Bedridden). The selected step is the score; no calculation needed.<br>
 <b>Relationship to EDSS:</b> Strong correlation with clinician-rated EDSS (&#961; = 0.78, Spearman; Learmonth YC et al. <em>BMC Neurol</em> 2013). Not interchangeable: PDDS captures lived walking experience; EDSS covers all neurological functions.<br>
 <b>Reference:</b> Hohol MJ, Orav EJ, Weiner HL. <em>Neurology</em> 1995;45(2):251&ndash;5. Self-report version: Marrie RA, Goldman M. <em>Mult Scler</em> 2007;13(9):1176&ndash;82. Learmonth YC et al. <em>BMC Neurol</em> 2013;13:37. PDDS is free to use, with the NARCOMS credit line. The PDDS is provided for use by the NARCOMS Registry (www.narcoms.org/pdds). NARCOMS is supported in part by the Consortium of Multiple Sclerosis Centers (CMSC) and the CMSC Foundation.
 </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('pdds','PDDS')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('pdds','PDDS')">Researcher: CSV</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('pdds','PDDS')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('pdds','PDDS')">Researcher: CSV</button></div>
   </section>
 
   <section class="panel" id="p_bvmt">
@@ -625,7 +627,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
     </div>
     <div class="note">Enter age, sex &amp; education for z + T scores (impaired at z &le; &minus;1.5 / T &le; 35). Published norms can misclassify impairment when applied to a different population (Marrie RA et al. <em>Front Neurol</em> 2021;11:621010); interpret with clinical context.</div>
     <div class="result" id="bvmt_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
 <b>Total score (T1+T2+T3):</b> each of the 6 figures is scored 0&ndash;2 per trial (accuracy and location), so each trial is 0&ndash;12 and the total is 0&ndash;36. Higher = better visual memory.<br>
 <b>Learning score:</b> the better of Trial 2 or Trial 3, minus Trial 1; positive values indicate acquisition across trials.<br>
 <b>Delayed Recall (optional):</b> Score after a ~25-min delay (0&ndash;12). T-score from the Parmenter 2010 MACFIMS regression norms (needs age, sex and education).<br>
@@ -633,7 +635,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
 <b>Why regression norms:</b> Parmenter et al. showed that regression-based norms identify more impairment cases in MS that discrete manual tables miss, by adjusting continuously for demographics instead of using fixed age brackets.<br>
 <b>Reference:</b> Benedict RHB. BVMT-R manual. PAR, 1997 (test instrument; its norm tables are not used here). Delayed Recall norms: Parmenter BA et al. <em>J Int Neuropsychol Soc</em> 2010;16:6&ndash;16.
 </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('bvmt','BVMT-R')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('bvmt','BVMT-R')">Researcher: CSV</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('bvmt','BVMT-R')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('bvmt','BVMT-R')">Researcher: CSV</button></div>
   </section>
 
   <section class="panel" id="p_cvlt">
@@ -669,7 +671,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
     </div>
     <div class="note">Raw + derived metrics (d&prime;, discriminability). Demographically-corrected T-scores use the Parmenter 2010 CVLT-II MS norms (LDFR).</div></div>
     <div class="result" id="cvlt_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
 <b>Total T1&ndash;T5:</b> Sum of 5 immediate-recall trials of a 16-word list (max 80). Higher = better verbal learning and memory.<br>
 <b>Learning slope:</b> Linear regression slope across the 5 trials; positive = normal acquisition curve; flat or negative = impaired learning.<br>
 <b>SDFR / LDFR:</b> Short-delay free recall (~2 min) and long-delay free recall (~20 min), each 0&ndash;16. LDFR T-score via MS-specific norms (Parmenter 2010).<br>
@@ -679,7 +681,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
 <b>Why regression norms:</b> Parmenter et al. showed that regression-based norms identify more impairment cases in MS that discrete manual tables miss, by adjusting continuously for demographics instead of using fixed age brackets.<br>
 <b>Reference:</b> Delis DC et al. CVLT-II manual. Pearson, 2000 (test instrument; MSpectrum is not affiliated with or endorsed by Pearson). LDFR T-score from Parmenter 2010.
 </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('cvlt','CVLT-II')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('cvlt','CVLT-II')">Researcher: CSV</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('cvlt','CVLT-II')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('cvlt','CVLT-II')">Researcher: CSV</button></div>
   </section>
 
   <section class="panel" id="p_mfis">
@@ -688,13 +690,13 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
     <div class="actions fill-row"><button class="btn" onclick="fillMFIS(0)">All 0</button><button class="btn" onclick="fillMFIS(4)">All 4</button><button class="btn" onclick="clearMFIS()">Clear</button></div>
     <div class="items" id="mfis_items"></div>
     <div class="result" id="mfis_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
 <b>Scoring:</b> 21 items &times; 0&ndash;4 &rarr; total 0&ndash;84 (higher = greater fatigue impact). Three subscales: Physical (9 items, 0&ndash;36), Cognitive (10 items, 0&ndash;40), Psychosocial (2 items, 0&ndash;8).<br>
 <b>Cut-off:</b> Total &ge; 38 = clinically significant fatigue impact on daily functioning (Flachenecker P et al. <em>Mult Scler</em> 2002;8(6):523&ndash;6).<br>
 <b>Clinically meaningful change:</b> about 4 points on the total (minimal important difference, Rooney S et al. <em>Mult Scler Relat Disord</em> 2019;35:158&ndash;63). Other studies have used different cut-offs; 38 is the value reported by Flachenecker 2002.<br>
 <b>Reference:</b> Fisk JD et al. <em>Clin Infect Dis</em> 1994;18(Suppl 1):S79&ndash;83. 21-item version: NMSS Clinical Practice Guidelines 1998. MFIS is free; distributed in the National MS Society MSQLI manual (1997).
 </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('mfis','MFIS')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('mfis','MFIS')">Researcher: CSV</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('mfis','MFIS')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('mfis','MFIS')">Researcher: CSV</button></div>
   </section>
 
   <section class="panel" id="p_msqol">
@@ -704,14 +706,14 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
     <div class="actions fill-row"><button class="btn" onclick="clearMSQOL()">Clear all</button></div>
     <div class="note">MSQOL-54 is copyrighted (&copy; 1995 University of California, Los Angeles). MSpectrum does not reproduce its items; labels are short reminders. Users are responsible for any permission the owner requires.</div>
     <div class="result" id="msqol_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
 <b>Scoring:</b> 54 items recoded to 0&ndash;100 (higher = better quality of life); subscale score = mean of answered items. Partial completion is allowed per subscale.<br>
 <b>Physical Health Composite (PHC):</b> Weighted average of 8 subscales: 0.17&times;PF + 0.17&times;HP + 0.12&times;Energy + 0.12&times;Role-P + 0.11&times;Pain + 0.08&times;Sexual + 0.12&times;Social + 0.11&times;HealthDistress. <em>All 8 subscales must be complete.</em><br>
 <b>Mental Health Composite (MHC):</b> 0.14&times;HealthDistress + 0.18&times;OverallQoL + 0.29&times;Emotional + 0.24&times;Role-E + 0.15&times;Cognitive. <em>All 5 subscales must be complete.</em><br>
 <b>No universal cut-off exists</b> for MSQOL-54.<br>
 <b>Reference:</b> Vickrey BG et al. <em>Qual Life Res</em> 1995;4(3):187&ndash;206. Composite weights: MSQOL-54 scoring manual (Vickrey BG, UCLA).
 </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('msqol','MSQOL-54')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('msqol','MSQOL-54')">Researcher: CSV</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('msqol','MSQOL-54')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('msqol','MSQOL-54')">Researcher: CSV</button></div>
   </section>
 
   <section class="panel" id="p_promis">
@@ -720,12 +722,12 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
     <div id="promis_items"></div>
     <div class="actions fill-row"><button class="btn" onclick="clearPROMIS()">Clear all</button></div>
     <div class="result" id="promis_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
 <b>Scoring:</b> 7 domains &times; 4 items rated 1&ndash;5 &rarr; raw domain sum (4&ndash;20). Pain intensity is a separate 0&ndash;10 item.<br>
 <b>T-scores:</b> not computed here. Official PROMIS T-scores need the HealthMeasures scoring tables, which are not included in MSpectrum. To get them, press <b>HealthMeasures Scoring Service file</b> and upload the file to the free HealthMeasures Scoring Service (assessmentcenter.net/ac_scoringservice), which returns the official T-scores and standard errors. The bulk converter makes the same file for many patients.<br>
 <b>Reference:</b> Cella D et al. <em>J Clin Epidemiol</em> 2010;63(11):1179&ndash;94. PROMIS-29 Profile v2.1, HealthMeasures (Northwestern University). PROMIS&reg; is a registered trademark of the U.S. Department of Health and Human Services.
 </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('promis','PROMIS-29')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('promis','PROMIS-29')">Researcher: CSV</button><button class="btn" onclick="promisHMExport()">HealthMeasures Scoring Service file</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('promis','PROMIS-29')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('promis','PROMIS-29')">Researcher: CSV</button><button class="btn" onclick="promisHMExport()">HealthMeasures Scoring Service file</button></div>
   </section>
 
   <section class="panel" id="p_fss">
@@ -734,13 +736,13 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
     <div class="actions fill-row"><button class="btn" onclick="fillFSS(1)">All 1</button><button class="btn" onclick="fillFSS(7)">All 7</button><button class="btn" onclick="clearFSS()">Clear</button></div>
     <div class="items" id="fss_items"></div>
     <div class="result" id="fss_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
 <b>Scoring:</b> 9 statements rated 1&ndash;7; score = mean of 9 items (range 1.0&ndash;7.0). Higher = more severe fatigue.<br>
 <b>Cut-off:</b> Mean &ge; 4.0 = clinically significant fatigue. Original validation: healthy controls averaged 2.3 and people with MS 4.8; 1 of 20 controls (5%) and 91% of people with MS scored 4 or more (Krupp LB et al. <em>Arch Neurol</em> 1989, Table 3).<br>
 <b>Clinically meaningful change:</b> about 0.45 points in the mean (minimal important difference, Rooney S et al. <em>Mult Scler Relat Disord</em> 2019;35:158&ndash;63).<br>
 <b>Reference:</b> Krupp LB, LaRocca NG, Muir-Nash J, Steinberg AD. <em>Arch Neurol</em> 1989;46(10):1121&ndash;3. FSS is copyrighted; item wording is not reproduced. Users are responsible for any permission the owner requires.
 </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('fss','FSS')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('fss','FSS')">Researcher: CSV</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('fss','FSS')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('fss','FSS')">Researcher: CSV</button></div>
   </section>
 
   <section class="panel" id="p_phq9">
@@ -749,7 +751,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
     <div class="actions fill-row"><button class="btn" onclick="fillPHQ(0)">All 0</button><button class="btn" onclick="fillPHQ(3)">All 3</button><button class="btn" onclick="clearPHQ()">Clear</button></div>
     <div class="items" id="phq_items"></div>
     <div class="result" id="phq9_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
 <b>Scoring:</b> 9 items rated 0 (not at all) to 3 (nearly every day); total 0&ndash;27. Higher = more depressive symptoms.<br>
 <b>Severity bands:</b> 0&ndash;4 = Minimal &nbsp;&bull;&nbsp; 5&ndash;9 = Mild &nbsp;&bull;&nbsp; 10&ndash;14 = Moderate &nbsp;&bull;&nbsp; 15&ndash;19 = Moderately severe &nbsp;&bull;&nbsp; 20&ndash;27 = Severe (Kroenke K et al. <em>J Gen Intern Med</em> 2001).<br>
 <b>Screening cut-off:</b> &ge; 10 = likely clinically significant depression (sensitivity 88%, specificity 88% for major depressive disorder; Kroenke 2001).<br>
@@ -757,7 +759,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
 <b>Note in MS:</b> Somatic item overlap (fatigue, sleep, concentration) may inflate scores; a cut-off of &ge; 11 is used in some MS-specific studies (cut-point 11: sensitivity 95%, specificity 88.3% for major depression; Patten SB et al. <em>Mult Scler</em> 2015;21(8):1064&ndash;71).<br>
 <b>Reference:</b> Kroenke K, Spitzer RL, Williams JBW. <em>J Gen Intern Med</em> 2001;16(9):606&ndash;13. Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission is required to reproduce, translate, display or distribute.
 </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('phq9','PHQ-9')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('phq9','PHQ-9')">Researcher: CSV</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('phq9','PHQ-9')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('phq9','PHQ-9')">Researcher: CSV</button></div>
   </section>
 
   <section class="panel" id="p_gad7">
@@ -766,14 +768,14 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
     <div class="actions fill-row"><button class="btn" onclick="fillGAD(0)">All 0</button><button class="btn" onclick="fillGAD(3)">All 3</button><button class="btn" onclick="clearGAD()">Clear</button></div>
     <div class="items" id="gad_items"></div>
     <div class="result" id="gad7_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
 <b>Scoring:</b> 7 items rated 0 (not at all) to 3 (nearly every day); total 0&ndash;21. Higher = more anxiety symptoms.<br>
 <b>Severity bands:</b> 0&ndash;4 = Minimal &nbsp;&bull;&nbsp; 5&ndash;9 = Mild &nbsp;&bull;&nbsp; 10&ndash;14 = Moderate &nbsp;&bull;&nbsp; 15&ndash;21 = Severe (Spitzer RL et al. <em>Arch Intern Med</em> 2006).<br>
 <b>Screening cut-off:</b> &ge; 10 = likely clinically significant anxiety (sensitivity 89%, specificity 82% for generalised anxiety disorder; Spitzer 2006).<br>
 <b>Clinically meaningful change:</b> a change of about 4 points is the estimated minimal clinically important difference (Toussaint A et al. <em>J Affect Disord</em> 2020;265:395&ndash;401).<br>
 <b>Reference:</b> Spitzer RL, Kroenke K, Williams JBW, L&ouml;we B. <em>Arch Intern Med</em> 2006;166(10):1092&ndash;7. Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission is required to reproduce, translate, display or distribute.
 </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('gad7','GAD-7')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('gad7','GAD-7')">Researcher: CSV</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('gad7','GAD-7')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('gad7','GAD-7')">Researcher: CSV</button></div>
   </section>
 
   <section class="panel" id="p_msws">
@@ -783,13 +785,13 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
     <div class="items" id="msws_items"></div>
     <div class="note">MSWS-12 is copyrighted (&copy; 2000 Neurological Outcome Measures Unit). MSpectrum does not reproduce its items; users are responsible for any licence the owner requires.</div>
     <div class="result" id="msws_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
 <b>Scoring:</b> 12 items rated 1&ndash;5 (all 12 required). Transformation: <b>(raw sum &minus; 12) &divide; 48 &times; 100</b> &rarr; 0&ndash;100. A score of 0 = no walking limitation; 100 = maximum limitation.<br>
 <b>Interpretation:</b> No universal cut-off.<br>
 <b>Minimal clinically important difference (MCID):</b> about 10 points (Baert I et al. <em>Neurorehabil Neural Repair</em> 2014;28:621&ndash;31).<br>
 <b>Reference:</b> Hobart JC, Riazi A, Lamping DL, Fitzpatrick R, Thompson AJ. <em>Neurology</em> 2003;60(1):31&ndash;6. Licensed instrument; short topic labels used here.
 </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('msws','MSWS-12')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('msws','MSWS-12')">Researcher: CSV</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('msws','MSWS-12')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('msws','MSWS-12')">Researcher: CSV</button></div>
   </section>
 
   <section class="panel" id="p_msis">
@@ -799,7 +801,7 @@ body:has(#gnav[style*="flex"]) #fab-dock{ bottom:76px; }
     <div class="items" id="msis_items"></div>
     <div class="note">MSIS-29 is copyrighted (&copy; University of Plymouth and Plymouth Hospitals NHS Trust). MSpectrum does not reproduce its items; users are responsible for any licence the owner requires.</div>
     <div class="result" id="msis_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
 <b>Physical subscale (items 1&ndash;20):</b> All 20 items required. <b>(raw sum &minus; 20) &divide; 80 &times; 100</b> &rarr; 0&ndash;100.<br>
 <b>Psychological subscale (items 21&ndash;29):</b> All 9 items required. <b>(raw sum &minus; 9) &divide; 36 &times; 100</b> &rarr; 0&ndash;100.<br>
 Higher score = greater MS impact on that domain. Items are rated 1 (not at all) to 5 (extremely).<br>
@@ -807,28 +809,28 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
 <b>Minimal important change (Physical subscale):</b> 7 points at EDSS 0 to 5, 8 points at EDSS 5.5 to 8.5 (Costelloe L et al. <em>J Neurol Neurosurg Psychiatry</em> 2007;78:841&ndash;4).<br>
 <b>Reference:</b> Hobart J, Lamping D, Fitzpatrick R, Riazi A, Thompson A. <em>Brain</em> 2001;124(Pt 5):962&ndash;73. Licensed instrument; short topic labels used here.
 </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('msis','MSIS-29')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('msis','MSIS-29')">Researcher: CSV</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('msis','MSIS-29')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('msis','MSIS-29')">Researcher: CSV</button></div>
   </section>
 
   <section class="panel" id="p_edss">
     <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
     <h2>MS severity (ARMSS / MSSS)</h2>
     <p class="lead">EDSS is your overall neurological disability level (0&ndash;9.5). Most people don&rsquo;t know it off-hand - that&rsquo;s normal. Your neurologist can tell you your EDSS. The short <b>Quick Check</b> gives only an estimated range (not an exact number). The severity scores below need an exact EDSS, so if you only have a range, skip this step; the other questionnaires work without it.</p>
-    <a class="btn" href="index.html#quickcheck" target="_blank" rel="noopener" style="display:block;text-align:center;background:var(--accent);color:#ffffff;border-color:var(--accent);font-size:15px;padding:12px;margin:6px 0 16px;text-decoration:none">🧠 Answer the Quick Check to estimate your EDSS range &rarr; <span style="font-weight:400;font-size:12px;opacity:.85">(opens in a new tab - come back here to continue)</span></a>
+    <a class="btn" href="index.html#quickcheck" target="_blank" rel="noopener" style="display:block;text-align:center;background:var(--accent);color:#ffffff;border-color:var(--accent);font-size:15px;padding:12px;margin:6px 0 16px;text-decoration:none">Answer the Quick Check to estimate your EDSS range &rarr; <span style="font-weight:400;font-size:12px;opacity:.85">(opens in a new tab - come back here to continue)</span></a>
     <div class="row">
       <div class="fld"><label for="edss_v">Your EDSS <span class="hint">from your neurologist; skip if you only have a Quick Check range</span></label><select id="edss_v" oninput="calcEDSSage()"><option value="">- select -</option><option value="0">0</option><option value="1">1</option><option value="1.5">1.5</option><option value="2">2</option><option value="2.5">2.5</option><option value="3">3</option><option value="3.5">3.5</option><option value="4">4</option><option value="4.5">4.5</option><option value="5">5</option><option value="5.5">5.5</option><option value="6">6</option><option value="6.5">6.5</option><option value="7">7</option><option value="7.5">7.5</option><option value="8">8</option><option value="8.5">8.5</option><option value="9">9</option><option value="9.5">9.5</option></select></div>
       <div class="fld"><label for="edss_age">Age (years) <span class="hint">for ARMSS</span></label><input type="number" id="edss_age" min="10" max="100" oninput="calcEDSSage()"></div>
       <div class="fld"><label for="edss_dur">Disease duration (years) <span class="hint">for MSSS, optional</span></label><input type="number" id="edss_dur" min="0" max="40" oninput="calcEDSSage()"></div>
     </div>
     <div class="result" id="edss_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
 <b>ARMSS (Age-Related MS Severity Score):</b> Compares your EDSS to MS patients worldwide of the same age using a global calibration matrix (Manouchehrinia A et al. <em>Mult Scler</em> 2017;23:1938&ndash;46). Score 0&ndash;10; 5.0 = median disability for your age. &gt; 5 = more disabled than the median patient at that age.<br>
 <b>Updated (global) MSSS:</b> Compares EDSS to MS patients with the same disease duration, using the global matrix of Manouchehrinia A et al. <em>Mult Scler</em> 2017;23:1938&ndash;46 (method of Roxburgh RH et al. <em>Neurology</em> 2005;64:1144&ndash;51). Score 0&ndash;10; 5.0 = median at that disease duration.<br>
 <b>Original MSSS:</b> From the original Roxburgh 2005 lookup table (slightly different calibration).<br>
 <b>These are cross-sectional severity benchmarks, not prognostic tools</b> - they show where the patient stands relative to the MS population, not where they are headed.<br>
 <b>Both ARMSS (Manouchehrinia 2017) and MSSS (Roxburgh 2005) are validated, published research measures</b> for comparing disability with peers; use them for research and context, not as a stand-alone individual clinical decision.
 </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('edss','MS severity')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('edss','MS severity')">Researcher: CSV</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('edss','MS severity')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('edss','MS severity')">Researcher: CSV</button></div>
   </section>
 
   <section class="panel" id="p_smscreen">
@@ -837,12 +839,12 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     <div class="actions fill-row"><button class="btn" onclick="fillSMS(0)">All 0</button><button class="btn" onclick="fillSMS(6)">All 6</button><button class="btn" onclick="clearSMS()">Clear</button></div>
     <div class="items" id="sms_items"></div>
     <div class="result" id="smscreen_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
 <b>Scoring:</b> 12 symptom domains, each 0&ndash;6; total = sum (range 0&ndash;72). Higher = worse overall symptom burden; the individual domains are also useful to track.<br>
 <b>Use:</b> A brief, validated global measure of MS symptom severity, good for tracking change over time. There is no fixed "abnormal" cut-off - read the total together with the individual domains.<br>
 <b>Reference:</b> Green R, Kalina J, Ford R, Pandey K, Kister I. SymptoMScreen: a tool for rapid assessment of symptom severity in MS across multiple domains. <em>Appl Neuropsychol Adult</em> 2017;24(2):183&ndash;9. Domains, descriptors, answer options and instruction as in Figure 1 of that article. SymptoMScreen is free to use (symptomscreen.org), with attribution.
 </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('smscreen','SymptoMScreen')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('smscreen','SymptoMScreen')">Researcher: CSV</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('smscreen','SymptoMScreen')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('smscreen','SymptoMScreen')">Researcher: CSV</button></div>
   </section>
 
   <section class="panel" id="p_mas">
@@ -851,12 +853,12 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     <div class="actions fill-row"><button class="btn" onclick="fillMAS('0')">All 0</button><button class="btn" onclick="clearMAS()">Clear</button></div>
     <div class="items" id="mas_items"></div>
     <div class="result" id="mas_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
 <b>Grades (Bohannon &amp; Smith 1987):</b> 0 = no increase in tone; 1 = slight increase, a catch and release or minimal resistance at the end of range; 1+ = slight increase, a catch then minimal resistance through less than half the range; 2 = more marked increase through most of the range, but the part is still easily moved; 3 = considerable increase, passive movement difficult; 4 = the part is rigid in flexion or extension.<br>
 <b>Use:</b> Grade during a slow passive stretch. There is no validated total; report the per-muscle grades and re-grade the same muscles at each visit to track change.<br>
 <b>Reference:</b> Bohannon RW, Smith MB. Interrater reliability of a modified Ashworth scale of muscle spasticity. <em>Phys Ther</em> 1987;67(2):206&ndash;7.
 </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('mas','Modified Ashworth Scale')">📄 Save summary</button><button class="btn" onclick="exportCSV('mas','Modified Ashworth Scale')">Researcher: CSV</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('mas','Modified Ashworth Scale')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save summary</button><button class="btn" onclick="exportCSV('mas','Modified Ashworth Scale')">Researcher: CSV</button></div>
   </section>
 
   <section class="panel" id="p_sixmwt">
@@ -873,13 +875,13 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     </div>
     <div class="actions fill-row"><button class="btn" onclick="clear6MWT()">Clear</button></div>
     <div class="result" id="sixmwt_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
 <b>Scoring:</b> Distance in metres walked in 6 minutes. Higher = better endurance; in MS it captures walking fatigability better than the short T25FW.<br>
 <b>% predicted (optional):</b> Enright &amp; Sherrill reference equations for healthy adults - Men: 7.57&times;ht(cm) &minus; 5.02&times;age &minus; 1.76&times;wt(kg) &minus; 309; Women: 2.11&times;ht(cm) &minus; 2.29&times;wt(kg) &minus; 5.78&times;age + 667. General (non-MS) norms, shown only as context.<br>
 <b>Meaningful change in MS:</b> about 22 m from the patient&rsquo;s view (9 m from the therapist&rsquo;s view, not significant), after rehabilitation in 290 people with MS (Baert I et al. <em>Neurorehabil Neural Repair</em> 2014;28(7):621&ndash;31).<br>
 <b>Reference:</b> Enright PL, Sherrill DL. <em>Am J Respir Crit Care Med</em> 1998;158:1384&ndash;7; Goldman MD, Marrie RA, Cohen JA. <em>Mult Scler</em> 2008;14(3):383&ndash;90 (6MWT in MS).
 </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('sixmwt','6MWT')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('sixmwt','6MWT')">Researcher: CSV</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('sixmwt','6MWT')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('sixmwt','6MWT')">Researcher: CSV</button></div>
   </section>
 
   <section class="panel" id="p_fsmc">
@@ -891,12 +893,12 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     <div class="actions fill-row"><button class="btn" onclick="fillFSMC(1)">All 1</button><button class="btn" onclick="fillFSMC(5)">All 5</button><button class="btn" onclick="clearFSMC()">Clear</button></div>
     <div class="items" id="fsmc_items"></div>
     <div class="result" id="fsmc_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
 <b>Scoring:</b> 20 items &times; 1&ndash;5; total 20&ndash;100. Cognitive subscale = items 1, 4, 7, 8, 11, 13, 15, 17, 18, 20; Motor subscale = items 2, 3, 5, 6, 9, 10, 12, 14, 16, 19 (each 10&ndash;50). Higher = more fatigue.<br>
 <b>Total cut-offs (Penner 2009, Table 7):</b> &lt; 43 no fatigue &middot; &ge; 43 mild &middot; &ge; 53 moderate &middot; &ge; 63 severe. <b>Motor:</b> &ge; 22 mild, &ge; 27 moderate, &ge; 32 severe. <b>Cognitive:</b> &ge; 22 mild, &ge; 28 moderate, &ge; 34 severe.<br>
 <b>Reference:</b> Penner IK, Raselli C, St&ouml;cklin M, Opwis K, Kappos L, Calabrese P. <em>Mult Scler</em> 2009;15(12):1509&ndash;17.
 </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('fsmc','FSMC')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('fsmc','FSMC')">Researcher: CSV</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('fsmc','FSMC')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('fsmc','FSMC')">Researcher: CSV</button></div>
   </section>
 
   <section class="panel" id="p_report" style="background:transparent;border:none;padding:0;box-shadow:none">
@@ -905,17 +907,17 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
       <div class="tool-hero-desc">A plain-language read on how MS is affecting you, built from published questionnaires and your own answers. Work through them and you get one summary to understand your situation and discuss it with your care team.</div>
     </div>
     <div class="info-cards" role="note">
-      <div class="info-card"><div class="info-card-head"><span class="info-ico">⚡</span><span class="info-title">How it works</span></div><p>Answer the questionnaires in order: press <b>Start</b> and you are guided from one to the next, or open any of them from the list below in any order. Stop and come back any time. At the end you get a single plain-language summary. Everything runs in your browser and <b>nothing is stored</b>.</p></div>
-      <div class="info-card"><div class="info-card-head"><span class="info-ico">📋</span><span class="info-title">What this covers</span></div><p>Thirteen short questionnaires you can answer yourself: your EDSS and age (if you know your EDSS from your neurologist), disability (PDDS), falls concern (FES-I), fatigue (MFIS), everyday thinking (PDQ), symptoms (SymptoMScreen), bladder (BLCS), bowel (BWCS), sleep (SCI), mood (PHQ-9, GAD-7), pain (0&ndash;10) and quality of life (RAND-36). Skip any you prefer. It does <b>not</b> include an examined EDSS or the clinician cognitive tests (SDMT, BVMT-R, CVLT-II), so a normal report does not rule out cognitive change.</p></div>
+      <div class="info-card"><div class="info-card-head"><span class="info-title">How it works</span></div><p>Answer the questionnaires in order: press <b>Start</b> and you are guided from one to the next, or open any of them from the list below in any order. Stop and come back any time. At the end you get a single plain-language summary. Everything runs in your browser and <b>nothing is stored</b>.</p></div>
+      <div class="info-card"><div class="info-card-head"><span class="info-title">What this covers</span></div><p>Thirteen short questionnaires you can answer yourself: your EDSS and age (if you know your EDSS from your neurologist), disability (PDDS), falls concern (FES-I), fatigue (MFIS), everyday thinking (PDQ), symptoms (SymptoMScreen), bladder (BLCS), bowel (BWCS), sleep (SCI), mood (PHQ-9, GAD-7), pain (0&ndash;10) and quality of life (RAND-36). Skip any you prefer. It does <b>not</b> include an examined EDSS or the clinician cognitive tests (SDMT, BVMT-R, CVLT-II), so a normal report does not rule out cognitive change.</p></div>
     </div>
     <div class="report-flow" style="background:#eef5fb;border:1px solid #cfe0ec;border-radius:14px;padding:16px 16px 8px;margin-top:14px">
     <div id="report_checklist"></div>
     <div class="result" id="report_out"></div>
-    <div class="actions no-print" id="report_actions" style="display:none"><button class="btn" onclick="reportPDF()">📄 Save my report</button></div>
+    <div class="actions no-print" id="report_actions" style="display:none"><button class="btn" onclick="reportPDF()"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save my report</button></div>
     </div>
     <!-- MSpectrum disclaimer: page sentence + page point, then the 3 shared points (same text on every main page) -->
     <div class="tool-disclaimer no-print" data-disc="report">
-      <div class="tool-disclaimer-head"><span aria-hidden="true">ℹ️</span><span>Use and limitations</span></div>
+      <div class="tool-disclaimer-head"><span>Use and limitations</span></div>
       <p>This report is built from your own answers. It helps you understand how MS affects you and what to discuss with your care team. It is not a diagnosis and does not replace a visit.</p><ul class="disc-list">
       <li><b>If you feel unsafe.</b> If you have thoughts of self-harm, or someone may be in danger, call or text 988 in the US, or contact local emergency services.</li>
       <li><b>Not a medical device.</b> Not reviewed, cleared or approved by the U.S. FDA. Provided &quot;as is&quot;, without warranty; the authors accept no liability for its use.</li>
@@ -934,13 +936,13 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
       <div class="fld"><label>Trial 2 (sec) <span class="hint">&gt; 0</span></label><span class="ms-time-wrap"><input type="number" id="t25fw_2" min="0" step="0.1" oninput="calcT25FW()"><button type="button" class="ms-timer no-print" data-target="t25fw_2" title="Stopwatch: tap to start, tap again to stop and fill this time" aria-label="Stopwatch">&#9201;</button></span></div>
     </div>
     <div class="result" id="t25fw_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
 <b>Scoring:</b> Average of two consecutive 25-foot (7.62 m) timed walks (seconds). Lower = faster = better walking speed.<br>
 <b>MSFC reference values (NMSS Task Force / Fischer 2001 MSFC Manual):</b> Mean = 9.54 sec, SD = 11.41 sec in the MS reference cohort. The z-score formula is: z = &minus;(time &minus; 9.54) / 11.41 (sign flipped so positive z = better than reference).<br>
 <b>Meaningful change:</b> A &ge; 20% increase in time (worsening) is the commonly used clinically meaningful threshold in MS trials (Kragt JJ et al. <em>Mult Scler</em> 2006;12:594&ndash;8).<br>
 <b>Reference:</b> Fischer JS, Rudick RA, Cutter GR, Reingold SC. <em>Mult Scler</em> 1999;5(4):244&ndash;50. NMSS Task Force MSFC Scoring Manual (Fischer JS et al., 2001).
 </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('t25fw','T25FW')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('t25fw','T25FW')">Researcher: CSV</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('t25fw','T25FW')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('t25fw','T25FW')">Researcher: CSV</button></div>
   </section>
 
   <section class="panel" id="p_nhpt">
@@ -955,14 +957,14 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
       <div class="fld"><label>Non-dominant - Trial 2 (sec) <span class="hint">&gt; 0</span></label><span class="ms-time-wrap"><input type="number" id="nhpt_n2" min="0" step="0.1" oninput="calcNHPT()"><button type="button" class="ms-timer no-print" data-target="nhpt_n2" title="Stopwatch: tap to start, tap again to stop and fill this time" aria-label="Stopwatch">&#9201;</button></span></div>
     </div>
     <div class="result" id="nhpt_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
 <b>Scoring:</b> Average of 2 trials per hand (place and remove 9 pegs). Lower time = better dexterity. Both hands averaged for the MSFC.<br>
 <b>MSFC z-score uses the reciprocal</b> (1/time, so faster = larger value): z = (mean 1/time &minus; 0.0439) / 0.0101, where the reference mean is 0.0439 s<sup>&minus;1</sup> (equivalent to ~22.8 sec average across both hands in the MS reference cohort) and SD = 0.0101 s<sup>&minus;1</sup> (NMSS Task Force / Fischer 2001 MSFC Manual).<br>
 <b>Healthy-adult norms:</b> published by age and sex in Mathiowetz V et al. <em>Occup Ther J Res</em> 1985;5(1):24&ndash;38. MSpectrum compares only with the MS Task Force reference above.<br>
 <b>Meaningful change:</b> &ge; 20% change in time (Kragt 2006).<br>
 <b>Reference:</b> Mathiowetz V et al. <em>Occup Ther J Res</em> 1985;5(1):24&ndash;38. Fischer JS et al. <em>Mult Scler</em> 1999;5(4):244&ndash;50.
 </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('nhpt','9-HPT')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('nhpt','9-HPT')">Researcher: CSV</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('nhpt','9-HPT')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('nhpt','9-HPT')">Researcher: CSV</button></div>
   </section>
 
   <section class="panel" id="p_bicams">
@@ -974,25 +976,25 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
       <div class="fld"><label for="bic_sex">Sex</label><select id="bic_sex" oninput="calcBICAMS()"><option value="">- select -</option><option value="M">Male</option><option value="F">Female</option></select></div>
       <div class="fld"><label for="bic_edu">Education (years) <span class="hint">e.g. 12&ndash;18</span></label><input type="number" id="bic_edu" min="0" max="25" oninput="calcBICAMS()"></div>
     </div>
-    <div class="report-chk"><button class="btn" id="bicbtn_sdmt" onclick="openSub('sdmt','bicams')">1. SDMT &rarr;</button><button class="btn" id="bicbtn_cvlt" onclick="openSub('cvlt','bicams')">2. CVLT-II &rarr;</button><button class="btn" id="bicbtn_bvmt" onclick="openSub('bvmt','bicams')">3. BVMT-R &rarr;</button></div>
+    <div class="report-chk"><button class="btn" id="bicbtn_sdmt" onclick="openSub('sdmt','bicams')">1. SDMT</button><button class="btn" id="bicbtn_cvlt" onclick="openSub('cvlt','bicams')">2. CVLT-II</button><button class="btn" id="bicbtn_bvmt" onclick="openSub('bvmt','bicams')">3. BVMT-R</button></div>
     <div class="actions"><button class="btn" style="background:var(--accent);color:#ffffff;border-color:var(--accent)" onclick="calcBICAMS()">Calculate BICAMS</button></div>
     <div class="result" id="bicams_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
 <b>Three domains:</b> Processing speed (SDMT), verbal memory (CVLT-II T1&ndash;5 total), visual memory (BVMT-R T1+T2+T3 total).<br>
 <b>z-scores:</b> Each raw score compared with healthy adults matched for age, sex and education: SDMT with Strober 2020 (oral) or Fellows 2020 (written); CVLT-II and BVMT-R with Parmenter 2010 (MACFIMS regression; controls aged 20&ndash;60). z = 0 is the healthy-population average; z &le; &minus;1.5 = impaired for that domain (Parmenter 2010 definition: more than 1.5 SD below the control mean).<br>
 <b>Impairment criterion used here:</b> a domain is impaired at z &le; &minus;1.5; the summary counts impaired domains. Studies differ on how many impaired tests define an impaired patient; state which rule you use when reporting.<br>
 <b>Reference:</b> Langdon DW et al. <em>Mult Scler J</em> 2012;18(6):891&ndash;8. Norms: Strober LB et al. <em>Mult Scler Relat Disord</em> 2020;43:102154; Fellows RP, Schmitter-Edgecombe M. <em>Arch Clin Neuropsychol</em> 2020;35(1):105&ndash;15; Parmenter BA et al. <em>J Int Neuropsychol Soc</em> 2010;16(1):6&ndash;16.
 </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('bicams','BICAMS')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('bicams','BICAMS')">Researcher: CSV</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('bicams','BICAMS')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('bicams','BICAMS')">Researcher: CSV</button></div>
   </section>
 
   <section class="panel" id="p_msfc">
     <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
     <h2>MSFC</h2><p class="lead">Multiple Sclerosis Functional Composite - the average of three z-scores: arm (9-HPT), leg (T25FW) and cognition (PASAT-3). Standardised <b>automatically</b> against the NMSS Task Force reference - no reference numbers needed. Enter T25FW, 9-HPT and PASAT-3 in their tools (buttons below).</p>
-    <div class="report-chk"><button class="btn" id="msfcbtn_t25fw" onclick="openSub('t25fw','msfc')">T25FW &rarr;</button><button class="btn" id="msfcbtn_nhpt" onclick="openSub('nhpt','msfc')">9-HPT &rarr;</button><button class="btn" id="msfcbtn_pasat" onclick="openSub('pasat','msfc')">PASAT-3 &rarr;</button></div>
+    <div class="report-chk"><button class="btn" id="msfcbtn_t25fw" onclick="openSub('t25fw','msfc')">T25FW</button><button class="btn" id="msfcbtn_nhpt" onclick="openSub('nhpt','msfc')">9-HPT</button><button class="btn" id="msfcbtn_pasat" onclick="openSub('pasat','msfc')">PASAT-3</button></div>
     <div class="actions"><button class="btn" style="background:var(--accent);color:#ffffff;border-color:var(--accent)" onclick="calcMSFC()">Calculate MSFC</button></div>
     <div class="result" id="msfc_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
 <b>Three z-scores averaged (NMSS Task Force / Fischer 2001 Manual):</b><br>
 &bull; <b>z<sub>arm</sub></b> (9-HPT) = (mean 1/time &minus; 0.0439) / 0.0101 &nbsp; [reciprocal; faster = positive]<br>
 &bull; <b>z<sub>leg</sub></b> (T25FW) = &minus;(time &minus; 9.54) / 11.41 &nbsp; [faster = positive]<br>
@@ -1000,7 +1002,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
 <b>MSFC = (z<sub>arm</sub> + z<sub>leg</sub> + z<sub>cog</sub>) / 3.</b> Score = 0 is reference-cohort average; negative = below reference. The MSFC has no established minimal clinically important difference; compare with the person\'s own baseline and with the component changes (20% in T25FW or 9-HPT, Kragt 2006).<br>
 <b>Reference:</b> Fischer JS et al. <em>Mult Scler</em> 1999;5(4):244&ndash;50. NMSS Task Force MSFC Administration and Scoring Manual (Fischer JS et al., 2001).
 </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('msfc','MSFC')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('msfc','MSFC')">Researcher: CSV</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('msfc','MSFC')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('msfc','MSFC')">Researcher: CSV</button></div>
   </section>
 
   <section class="panel" id="p_pasat">
@@ -1008,13 +1010,13 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     <h2>PASAT-3</h2><p class="lead">Paced Auditory Serial Addition Test (3-second version) - working memory &amp; processing speed. Enter the number of correct responses (0-60). Clinician-administered.</p>
     <div class="row"><div class="fld"><label for="pasat_raw">Correct responses <span class="hint">0-60</span></label><input type="number" id="pasat_raw" min="0" max="60" oninput="calcPASAT()"></div></div>
     <div class="result" id="pasat_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
 <b>Task:</b> 61 single digits presented 3 seconds apart; the patient says the sum of the current + immediately preceding digit. Correct responses: 0&ndash;60 (the first digit pair cannot be scored).<br>
 <b>z-score (MSFC reference):</b> z = (score &minus; 45.03) / 12.08 using NMSS Task Force reference values (Fischer 2001 MSFC Manual). z = 0 = MS reference cohort average (not healthy norms); no impairment cut-off is published for this reference.<br>
 
 <b>Reference:</b> Gronwall DMA. <em>Percept Mot Skills</em> 1977;44:367&ndash;73. Fischer JS et al. <em>Mult Scler</em> 1999;5(4):244&ndash;50. NMSS Task Force MSFC Manual (2001).
 </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('pasat','PASAT-3')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('pasat','PASAT-3')">Researcher: CSV</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('pasat','PASAT-3')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('pasat','PASAT-3')">Researcher: CSV</button></div>
   </section>
 
   <section class="panel" id="p_clinreport">
@@ -1022,13 +1024,13 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     <h2>Clinician summary</h2><p class="lead">A consolidated, printable summary of every tool you have filled in this session (raw scores + z/T + interpretation). For clinical records and research; not a diagnosis.</p>
     <div class="actions"><button class="btn" style="background:var(--accent);color:#ffffff;border-color:var(--accent)" onclick="buildClinReport()">Compile / refresh</button></div>
     <div class="result" id="clin_out"></div>
-    <div class="actions no-print" id="clin_actions" style="display:none"><button class="btn" onclick="clinReportPDF()">📄 Save / print as PDF</button></div>
+    <div class="actions no-print" id="clin_actions" style="display:none"><button class="btn" onclick="clinReportPDF()"><svg class="ico" aria-hidden="true"><use href="#i-print"/></svg>Save / print as PDF</button></div>
   </section>
 
   <div id="gnav" class="gnav" style="display:none">
     <button class="btn" id="gnav_prev" onclick="guidedPrev()">&larr; Previous</button>
     <span id="gnav_step"></span>
-    <button class="btn" id="gnav_next" style="background:var(--accent);color:#ffffff;border-color:var(--accent)" onclick="guidedNext()">Next &rarr;</button>
+    <button class="btn" id="gnav_next" style="background:var(--accent);color:#ffffff;border-color:var(--accent)" onclick="guidedNext()">Next</button>
   </div>
 
   <div id="printcard" class="pc-overlay" onclick="if(event.target===this)closePC()">
@@ -1038,7 +1040,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
       <p id="pc_subtitle" class="pc-subtitle"></p>
       <div id="pc_body"></div>
       <p class="pc-foot">Scores computed from your responses using validated, published algorithms. For discussion with your clinician only - not a diagnosis. Computed on your device; nothing is stored.</p>
-      <div class="pc-actions no-print"><button class="btn" onclick="pcSaveImage()" style="background:var(--accent);color:#ffffff;border-color:var(--accent)">📸 Save as image</button><button class="btn" onclick="_printCard()">💾 Save PDF / print</button><button class="btn" onclick="closePC()">Close</button></div>
+      <div class="pc-actions no-print"><button class="btn" onclick="pcSaveImage()" style="background:var(--accent);color:#ffffff;border-color:var(--accent)"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save as image</button><button class="btn" onclick="_printCard()"><svg class="ico" aria-hidden="true"><use href="#i-print"/></svg>Save PDF / print</button><button class="btn" onclick="closePC()">Close</button></div>
     </div>
   </div>
 
@@ -1055,12 +1057,12 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     </div>
     <div class="items" id="promiscog_items"></div>
     <div class="result" id="promiscog_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
       <b>Scoring:</b> 4 positive-framed cognitive statements rated 1 (Not at all) to 5 (Very much). Raw sum ranges from 4 to 20. Higher = better perceived cognitive functioning.<br>
       <b>T-score:</b> not computed. Official PROMIS T-scores need the HealthMeasures scoring tables, which are not included in MSpectrum.<br>
       <b>Reference:</b> HealthMeasures, Northwestern University. Cella D et al. <em>J Clin Epidemiol</em> 2010. PROMIS&reg; is a registered trademark of the U.S. Department of Health and Human Services.
     </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('promiscog','PROMIS Cog 4a')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('promiscog','PROMIS Cog 4a')">📊 Researcher: CSV</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('promiscog','PROMIS Cog 4a')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('promiscog','PROMIS Cog 4a')">Researcher: CSV</button></div>
   </section>
 
   <!-- PANEL: PROMIS Pain Intensity -->
@@ -1088,7 +1090,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
       </div>
     </div>
     <div class="result" id="promispain_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
       <b>Scoring:</b> Single numeric scale item rating from 0 (No pain) to 10 (Worst pain imaginable).<br>
       <b>Clinical Severity Categories:</b>
       <ul>
@@ -1100,7 +1102,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
       </ul>
       <b>Reference:</b> Cella D et al. <em>Value Health</em> 2019;22(5):537&ndash;44 (PROMIS adult profiles, average pain intensity 0&ndash;10).
     </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('promispain','PROMIS Pain')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('promispain','PROMIS Pain')">📊 Researcher: CSV</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('promispain','PROMIS Pain')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('promispain','PROMIS Pain')">Researcher: CSV</button></div>
   </section>
 
   <!-- PANEL: ABC Scale -->
@@ -1115,7 +1117,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     </div>
     <div class="items" id="abc_items"></div>
     <div class="result" id="abc_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
       <b>Scoring:</b> 16 items rated from 0% (no confidence) to 100% (complete confidence). Overall score is the mean of the 16 items (0&ndash;100%; Powell &amp; Myers 1995); all 16 items are needed.<br>
       <b>Interpretation Bands:</b>
       <ul>
@@ -1127,7 +1129,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
       <b>Fall risk threshold:</b> below 67% predicts falls in community-dwelling older adults (Lajoie Y, Gallagher SP. <em>Arch Gerontol Geriatr</em> 2004;38:11&ndash;26). This cut-off (sensitivity 84.4%, specificity 87.5%) comes from older adults, not people with MS; use it as a guide, not a rule.<br>
       <b>Reference:</b> Powell LE, Myers AM. <em>J Gerontol A Biol Sci Med Sci</em> 1995;50A(1):M28-34.
     </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('abc','ABC Scale')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('abc','ABC Scale')">📊 Researcher: CSV</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('abc','ABC Scale')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('abc','ABC Scale')">Researcher: CSV</button></div>
   </section>
 
   <!-- PANEL: FES-I -->
@@ -1143,7 +1145,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     </div>
     <div class="items" id="fesi_items"></div>
     <div class="result" id="fesi_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
       <b>Scoring:</b> 16 items rated 1 (Not at all concerned) to 4 (Very concerned). Total score is the sum of all 16 items (range 16&ndash;64). Higher scores indicate greater concern about falling.<br>
       <b>Concern Levels:</b>
       <ul>
@@ -1153,7 +1155,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
       </ul>
       <b>Reference:</b> Items: Yardley L, Beyer N, Hauer K, Kempen G, Piot-Ziegler C, Todd C. <em>Age Ageing</em> 2005;34(6):614&ndash;9. FES-I is free for researchers and clinicians when referenced (University of Manchester). Cut-points (16&ndash;19 low, 20&ndash;27 moderate, 28&ndash;64 high concern): Delbaere K, Close JCT, Mikolaizak AS et al. <em>Age Ageing</em> 2010;39(2):210&ndash;6, from community-dwelling adults aged 70&ndash;90; the authors call them preliminary.
     </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('fesi','FES-I')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('fesi','FES-I')">📊 Researcher: CSV</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('fesi','FES-I')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('fesi','FES-I')">Researcher: CSV</button></div>
   </section>
 
   <!-- PANEL: Low-Contrast Visual Acuity (LCVA) -->
@@ -1182,12 +1184,12 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
       </div>
     </div>
     <div class="result" id="lcva_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
       <b>Scoring:</b> Record the number of letters read correctly (0 to 70) for each eye at both contrast levels. Sloan low-contrast charts have 14 lines of 5 letters (70 letters).<br>
       <b>Normal values:</b> MSpectrum does not label a score as normal or abnormal, because no published monocular reference table is applied here. Use the score to track change in the same eye over time.<br>
       <b>Change over time:</b> A change of <b>7 letters or more</b> is considered clinically meaningful and beyond test-retest variability (MSOAC review: Balcer LJ et al. <em>Mult Scler</em> 2017;23(5):734&ndash;47). The natalizumab trials first used a 10-letter (2-line) worsening sustained for 12 weeks (Balcer LJ et al. <em>Neurology</em> 2007;68(16):1299&ndash;305).<br><b>Reference:</b> Sloan LL. <em>Am J Ophthalmol</em> 1959;48:807&ndash;13; Balcer LJ et al. <em>Neurology</em> 2003;61(10):1367&ndash;73; Balcer LJ et al. <em>Neurology</em> 2007;68(16):1299&ndash;305; Balcer LJ et al. <em>Mult Scler</em> 2017;23(5):734&ndash;47.
     </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('lcva','LCVA')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('lcva','LCVA')">📊 Researcher: CSV</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('lcva','LCVA')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('lcva','LCVA')">Researcher: CSV</button></div>
   </section>
 
   <!-- PANEL: ARR -->
@@ -1201,11 +1203,11 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
       <div class="fld"><label for="arr_unit">Period unit</label><select id="arr_unit" oninput="calcARR()"><option value="years">Years</option><option value="months">Months</option></select></div>
     </div>
     <div class="result" id="arr_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
       <b>ARR = number of relapses &divide; years observed.</b> Example: 2 relapses over 18 months = 2 &divide; 1.5 = 1.33/year.<br>
       ARR is a group measure and a descriptive rate, not an individual target or a treatment decision. MSpectrum reports the rate without grading it.
     </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('arr','ARR')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('arr','ARR')">Researcher: CSV</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('arr','ARR')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('arr','ARR')">Researcher: CSV</button></div>
   </section>
 
   <!-- PANEL: CDP -->
@@ -1226,12 +1228,12 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
       <div class="fld"><label for="cdp_hptf">9-HPT follow-up (s) <span class="hint">mean of both hands</span></label><input type="number" id="cdp_hptf" min="0" step="0.1" oninput="calcCDP()"></div>
     </div>
     <div class="result" id="cdp_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
       <b>Progression threshold (increase from baseline EDSS):</b> baseline 0 &rarr; &ge; 1.5; baseline 1.0&ndash;5.0 &rarr; &ge; 1.0; baseline 5.5 or more &rarr; &ge; 0.5 (harmonized definition, M&uuml;ller 2023).<br>
       <b>Confirmed</b> means the higher EDSS is sustained at a repeat assessment no earlier than 3 months later (preferably 6 or 12 months); a single-visit increase is only <em>possible</em> progression. Older trials used 1.0&ndash;5.5 / 6.0 or more, so cut-offs vary slightly between studies. Reference definition, not a diagnosis.<br>
       <b>Composite CDP (cCDP):</b> progression on <em>any one</em> of EDSS (thresholds above), T25FW or 9-HPT. For the timed tests MSpectrum uses the harmonized threshold of more than 20% slower than baseline (M&uuml;ller 2023), the same rule as the PIRA / RAW tool; the 9-HPT value is the mean of both hands. Trial definitions differ in detail: MUSETTE / GAVOTTE counted an EDSS increase of at least 1.0 from a baseline of 5.5 or less (0.5 above 5.5) or an increase of at least 20% in T25FW or 9-HPT, confirmed at 12 weeks (Hauser SL et al. <em>Lancet</em> 2026;407:2180&ndash;94); ASCEND assessed the 9-HPT on each hand and confirmed it on the same hand (ClinicalTrials.gov NCT01416181).
     </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('cdp','CDP')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('cdp','CDP')">Researcher: CSV</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('cdp','CDP')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('cdp','CDP')">Researcher: CSV</button></div>
   </section>
 
 
@@ -1251,11 +1253,11 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     <label style="font-size:13.5px"><input type="checkbox" id="pira_comp" checked> Use T25FW / 9-HPT / SDMT when entered (composite)</label>
     <div class="actions"><button class="btn primary" onclick="calcPIRA()">Classify</button></div>
     <div class="result" id="pira_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
       <b>Rules (M&uuml;ller 2023):</b> roving reference, reset when a lower (better) score is confirmed at the next visit, or to the sustained level after a confirmed worsening (including a relapse with residual disability); EDSS increase &ge; 1.5 from 0, &ge; 1.0 from 1.0&ndash;5.0, &ge; 0.5 from 5.5 or more; T25FW or 9-HPT more than 20% slower; SDMT &ge; 4 points or more than 10% lower; confirmation at the first visit at least 3 months (90 days) later; for PIRA, neither the increase nor the confirmation falls within 30 days before to 90 days after a relapse onset. A confirmed worsening whose increase falls in a relapse window is RAW. Each measure is followed against its own reference. Sustained: still above the threshold at every later visit, with the last visit at least 12 months later (M&uuml;ller 2023).<br>
       <b>Reference:</b> M&uuml;ller J, Cagol A, Lorscheider J et al. Harmonizing definitions for progression independent of relapse activity in multiple sclerosis: a systematic review. <em>JAMA Neurol</em> 2023;80(11):1232&ndash;45. RAW: Kappos L et al. <em>JAMA Neurol</em> 2020;77(9):1132&ndash;40.
     </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('pira','PIRA / RAW')">📄 Save patient summary</button><button class="btn" onclick="piraExportCSV()">📊 Researcher: CSV</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('pira','PIRA / RAW')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="piraExportCSV()">Researcher: CSV</button></div>
   </section>
   <!-- PANEL: NEDA -->
   <section class="panel" id="p_neda">
@@ -1269,12 +1271,12 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
       <div class="fld"><label for="neda_bvl">Brain volume loss &gt; 0.4%/yr? <span class="hint">NEDA-4 only, optional</span></label><select id="neda_bvl" oninput="calcNEDA()"><option value="">Skip (NEDA-3 only)</option><option value="no">No (&le; 0.4%)</option><option value="yes">Yes (&gt; 0.4%)</option></select></div>
     </div>
     <div class="result" id="neda_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
       <b>NEDA-3</b> = none of: (1) relapses, (2) MRI activity (new/enlarging T2 or gadolinium-enhancing lesions), (3) confirmed EDSS progression - over the period.<br>
       <b>NEDA-4</b> adds a fourth criterion: annualized brain volume loss &le; 0.4%.<br>
       Any single item present = evidence of disease activity, and NEDA is not met. A snapshot status, not a diagnosis.
     </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('neda','NEDA')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('neda','NEDA')">Researcher: CSV</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('neda','NEDA')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('neda','NEDA')">Researcher: CSV</button></div>
   </section>
 
   <!-- PANEL: MAGNIMS score (v38) -->
@@ -1287,13 +1289,13 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
       <div class="fld"><label for="magnims_t2">New T2 lesions <span class="hint">between two brain MRIs about 12 months apart on the same DMT</span></label><input type="number" id="magnims_t2" min="0" step="1" oninput="calcMAGNIMS()"></div>
     </div>
     <div class="result" id="magnims_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
       <b>Score:</b> 0 = no relapse and fewer than 3 new T2 lesions; 1 = 1 relapse, or 3 or more new T2 lesions; 2 = 1 relapse and 3 or more new T2 lesions, or 2 or more relapses. Relapses and lesions are counted over about 12 months on the same DMT: the first year of treatment in Sormani 2016; in Kunchok 2021, 12 months (&plusmn;6) between two brain MRIs, with the DMT started at least 3 months before the first MRI, counting new or enlarging T2 lesions.<br>
       <b>Original study:</b> 1,280 patients with relapsing-remitting MS on interferon-beta in 9 MAGNIMS centres. At 3 years, treatment failure (EDSS worsening or a switch for lack of effect) was 17%, 27% and 48% for scores 0, 1 and 2; EDSS worsening alone was 15%, 22% and 29% (Sormani MP et al. <em>Neurology</em> 2016;87(2):134&ndash;40).<br>
       <b>Validation:</b> 2,293 patients in MSBase on interferon-beta, natalizumab, fingolimod or glatiramer acetate (median follow-up 3.0 years after the second MRI). Score 2 was linked to more disability worsening than score 0 (HR 1.72 on all DMTs; 2.00 on interferon-beta); score 1 was not. Adding gadolinium-enhancing lesions did not improve the score (Kunchok A et al. <em>Mult Scler</em> 2021;27(5):695&ndash;705).<br>
       <b>Limits:</b> group-level risk, not a prediction for one patient; patients on anti-CD20 or other newer DMTs were not part of the analysis.
     </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('magnims','MAGNIMS score')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('magnims','MAGNIMS score')">Researcher: CSV</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('magnims','MAGNIMS score')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('magnims','MAGNIMS score')">Researcher: CSV</button></div>
   </section>
 
   <!-- PANEL: sNfL Z-score band (v38) -->
@@ -1308,13 +1310,13 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
       <div class="fld"><label for="snfl_bmi">BMI (kg/m&sup2;) <span class="hint">17.5&ndash;32.4</span></label><input type="number" id="snfl_bmi" min="17.5" max="32.4" step="0.1" oninput="calcSNFL()"></div>
     </div>
     <div class="result" id="snfl_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
       <b>Method:</b> the reference table gives the sNfL concentration at Z-scores &minus;2, &minus;1, 0, 1, 1.5, 2, 2.5 and 3 for ages 20 to 75 (5-year steps) and BMI 20, 25 and 30. MSpectrum uses the nearest age and BMI row and reports the two Z-scores the value falls between. A Z-score of 1 equals the 84th percentile and 1.5 the 93rd.<br>
       <b>Reference data:</b> 4,532 controls aged 18 to 81 from four European and North American cohorts, modelled for age and BMI (Benkert P et al. <em>Lancet Neurol</em> 2022;21(3):246&ndash;57, Supplementary Table 3). Plasma values are converted with sNfL = &minus;0.33 + 1.11 &times; plasma NfL (same paper, Supplementary Methods).<br>
       <b>What the paper found:</b> higher Z-scores went with a gradually higher risk of future relapses, lesion formation and disability worsening; a Z-score above 1.5 was linked to about 3 times higher odds of future clinical or MRI disease activity (OR 3.15), and to higher odds also in patients with no evidence of disease activity (OR 2.66).<br>
       <b>Limits:</b> approximate band only; the table applies to the Simoa assay used in the paper; informs, does not diagnose. The exact Z-score needs the authors&rsquo; online reference calculator.
     </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('snfl','sNfL')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('snfl','sNfL')">Researcher: CSV</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('snfl','sNfL')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('snfl','sNfL')">Researcher: CSV</button></div>
   </section>
 
   <!-- PANEL: Hauser Ambulation Index (v38) -->
@@ -1329,12 +1331,12 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
       <div class="fld"><label for="hai_nw">4. If cannot walk 25 feet</label><select id="hai_nw" oninput="calcHauserAI()"><option value="">- select -</option><option value="7">Several steps with two-sided support</option><option value="8">Wheelchair; transfers without help</option><option value="9">Wheelchair; cannot transfer without help</option></select></div>
     </div>
     <div class="result" id="hauserai_out"></div>
-    <details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div>
+    <details class="howto-read" open><summary>Scoring and sources</summary><div>
       <b>Grades</b> (MSpectrum wording of the published definitions):<br>0 = No symptoms; fully active.<br>1 = Walks normally, but fatigue gets in the way of athletic or other demanding activities.<br>2 = Abnormal gait or occasional imbalance; family or friends notice the gait problem; walks 25 feet in 10 seconds or less.<br>3 = Walks without help or aid; 25 feet in 20 seconds or less.<br>4 = Needs one-sided support (cane or single crutch); 25 feet in 20 seconds or less.<br>5 = Needs two-sided support (canes, crutches or walker) and walks 25 feet in 20 seconds or less; or one-sided support but more than 20 seconds.<br>6 = Needs two-sided support and more than 20 seconds for 25 feet; may use a wheelchair at times.<br>7 = Walking limited to several steps with two-sided support; cannot walk 25 feet; may use a wheelchair for most activities.<br>8 = Uses a wheelchair; transfers without help.<br>9 = Uses a wheelchair; cannot transfer without help.<br>
       Grades 5 to 7 are set by walking ability over 25 feet, not by how much the patient uses a wheelchair. Walking 25 feet without an aid in more than 20 seconds has no grade in the index. Without an aid, MSpectrum separates grades 2 and 3 by the 10-second limit written in grade 2.<br>
       <b>Reference:</b> Hauser SL, Dawson DM, Lehrich JR et al. Intensive immunosuppression in progressive multiple sclerosis. <em>N Engl J Med</em> 1983;308(4):173&ndash;80 (Appendix 2).
     </div></details>
-    <div class="actions no-print"><button class="btn" onclick="patientSummary('hauserai','Ambulation Index')">📄 Save patient summary</button><button class="btn" onclick="exportCSV('hauserai','Ambulation Index')">Researcher: CSV</button></div>
+    <div class="actions no-print"><button class="btn" onclick="patientSummary('hauserai','Ambulation Index')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('hauserai','Ambulation Index')">Researcher: CSV</button></div>
   </section>
 
 
@@ -1707,7 +1709,7 @@ function _a11yLabels(root){ root=root||document; if(!root.querySelectorAll) retu
     it.querySelectorAll("select,input:not([type=hidden]),textarea").forEach(function(c){ if(!c.getAttribute("aria-label")&&!(c.labels&&c.labels.length)) c.setAttribute("aria-label",t); }); }); }
 document.addEventListener("DOMContentLoaded",function(){ try{_a11yLabels(document);}catch(e){} });
 function showTool(id){try{document.body.classList.toggle("patient-flow", !!(GUIDED||RETURN_TO==="report"));}catch(e){} if(el("home").style.display!=="none"){window._hubSY=window.scrollY;}var cur=document.querySelector(".panel.active");function _sw(){el("home").style.display="none";document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active","panel-exit"));el("p_"+id).classList.add("active");try{_a11yLabels(el("p_"+id));}catch(e){}var _bs=document.getElementById('brandSub');if(_bs)_bs.textContent=(id==='report'?'Check my MS':((_TMAP[id]&&_TMAP[id].name)||'MS Score Hub'));if(id!=="report"){var bk=document.querySelector("#p_"+id+" .tool-back");if(bk){var nm={bicams:"BICAMS",msfc:"MSFC",report:"Check my MS"};bk.textContent=(RETURN_TO&&nm[RETURN_TO])?("← Back to "+nm[RETURN_TO]):"← Back to Score Hub";}}try{if(id==="bicams")calcBICAMS();else if(id==="msfc")calcMSFC();}catch(e){}window.scrollTo({top:0,behavior:"smooth"});}if(cur){cur.classList.add("panel-exit");setTimeout(_sw,130);}else{_sw();}}
-(function(){if(typeof document==="undefined")return;var mk=function(){if(document.getElementById("scroll-top-btn"))return;var btn=document.createElement("button");btn.id="scroll-top-btn";btn.className="no-print";btn.textContent="\u2191 Top";btn.setAttribute("aria-label","Scroll to top");btn.style.cssText="position:fixed;bottom:20px;right:20px;z-index:200;display:none;padding:10px 14px;border:none;border-radius:24px;background:#1e4a6e;color:#ffffff;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);";btn.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};document.body.appendChild(btn);window.addEventListener("scroll",function(){btn.style.display=window.scrollY>300?"block":"none";},{passive:true});};if(document.body)mk();else document.addEventListener("DOMContentLoaded",mk);})();
+(function(){if(typeof document==="undefined")return;var mk=function(){if(document.getElementById("scroll-top-btn"))return;var btn=document.createElement("button");btn.id="scroll-top-btn";btn.className="no-print";btn.textContent="Top";btn.setAttribute("aria-label","Scroll to top");btn.style.cssText="position:fixed;bottom:20px;right:20px;z-index:200;display:none;padding:10px 14px;border:none;border-radius:24px;background:#1e4a6e;color:#ffffff;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);";btn.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};document.body.appendChild(btn);window.addEventListener("scroll",function(){btn.style.display=window.scrollY>300?"block":"none";},{passive:true});};if(document.body)mk();else document.addEventListener("DOMContentLoaded",mk);})();
 function _ord(n){ const v=Math.round(+n), t=v%100; return v+((t>=11&&t<=13)?"th":(["th","st","nd","rd"][v%10]||"th")); }
 function interp(cls,txt){ return '<div class="interp '+cls+'">'+txt+'</div>'; }
 // Bands follow Parmenter 2010: impaired = more than 1.5 SD below the control mean; borderline = 0.5 to 1.5 SD below.
@@ -1927,10 +1929,10 @@ function clearMSQLI(id){ if(!MSQLI_SCALES[id]) return; const n=MSQLI_SCALES[id].
 (function(){ if(typeof document==="undefined"||!el("p_promiscog")) return; let html="";
   for(const id of Object.keys(MSQLI_SCALES)){ const S=MSQLI_SCALES[id];
     const rows=S.items.map((t,k)=>{ const i=k+1, opts=(S.itemOpts&&S.itemOpts[i])||S.opts; const lab=(S.itemOpts&&S.itemOpts[i])||!S.stem?t:(S.stem+" "+t); return _scaleRow(id+"_",i,lab,opts,"function(){calcMSQLI('"+id+"')}"); }).join("");
-    html+='<section class="panel" id="p_'+id+'"><button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button><h2>'+S.name+'</h2><p class="lead" style="font-style:italic">'+S.instr+'</p>'+(S.note?'<div class="note">'+S.note+'</div>':'')+'<div class="actions"><button class="btn" onclick="clearMSQLI(\''+id+'\')">Clear</button></div><div class="items" id="'+id+'_items">'+rows+'</div><div class="result" id="'+id+'_out"></div><details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div><b>Scoring:</b> '+(S.scoring||('sum of the raw item scores (range '+S.min+'&ndash;'+S.max+'); higher scores indicate '+S.hi+'.'))+'<br><b>Reference:</b> '+(S.ref||MSQLI_REF)+'</div></details><div class="actions no-print"><button class="btn" onclick="patientSummary(\''+id+'\',\''+S.short+'\')">📄 Save patient summary</button><button class="btn" onclick="exportCSV(\''+id+'\',\''+S.short+'\')">📊 Researcher: CSV</button></div></section>'; }
+    html+='<section class="panel" id="p_'+id+'"><button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button><h2>'+S.name+'</h2><p class="lead" style="font-style:italic">'+S.instr+'</p>'+(S.note?'<div class="note">'+S.note+'</div>':'')+'<div class="actions"><button class="btn" onclick="clearMSQLI(\''+id+'\')">Clear</button></div><div class="items" id="'+id+'_items">'+rows+'</div><div class="result" id="'+id+'_out"></div><details class="howto-read" open><summary>Scoring and sources</summary><div><b>Scoring:</b> '+(S.scoring||('sum of the raw item scores (range '+S.min+'&ndash;'+S.max+'); higher scores indicate '+S.hi+'.'))+'<br><b>Reference:</b> '+(S.ref||MSQLI_REF)+'</div></details><div class="actions no-print"><button class="btn" onclick="patientSummary(\''+id+'\',\''+S.short+'\')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV(\''+id+'\',\''+S.short+'\')">Researcher: CSV</button></div></section>'; }
   // Timed Up and Go and 2-Minute Walk Test
-  html+='<section class="panel" id="p_tug"><button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button><h2>Timed Up and Go (TUG)</h2><p class="lead">From sitting in a chair with arms: stand up, walk 3 m (10 feet) to a mark, turn, walk back and sit down. Usual walking aid and footwear; no physical help. Time in seconds; record one or two trials.</p><div class="row"><div class="fld"><label for="tug_1">Trial 1 (s)</label><input type="number" id="tug_1" min="0" step="0.1" oninput="calcTUG()"></div><div class="fld"><label for="tug_2">Trial 2 (s) <span class="hint">optional</span></label><input type="number" id="tug_2" min="0" step="0.1" oninput="calcTUG()"></div></div><div class="result" id="tug_out"></div><details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div><b>Score:</b> time in seconds (mean of the trials entered); lower = better. In 285 people with MS the mean TUG was 9.3 s (SD 5.1) (Kalron A et al. <em>Eur J Phys Rehabil Med</em> 2017;53(6):841&ndash;7). In moderate MS one trial is enough, and a real change needs about &minus;23% or +31% (smallest real difference; Nilsag&aring;rd Y et al. <em>Physiother Res Int</em> 2007;12(2):105&ndash;14). A cut-off of 9 s or more did not predict falls well in MS (Quinn G et al. <em>Clin Rehabil</em> 2019;33(2):317&ndash;26).<br><b>Reference:</b> Podsiadlo D, Richardson S. <em>J Am Geriatr Soc</em> 1991;39(2):142&ndash;8.</div></details><div class="actions no-print"><button class="btn" onclick="patientSummary(\'tug\',\'TUG\')">📄 Save patient summary</button><button class="btn" onclick="exportCSV(\'tug\',\'TUG\')">📊 Researcher: CSV</button></div></section>';
-  html+='<section class="panel" id="p_twomwt"><button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button><h2>2-Minute Walk Test (2MWT)</h2><p class="lead">Distance walked in 2 minutes at a fast, safe speed on a flat course, with the usual walking aid.</p><div class="row"><div class="fld"><label for="twomwt_m">Distance (m)</label><input type="number" id="twomwt_m" min="0" oninput="calcTwoMWT()"></div></div><div class="result" id="twomwt_out"></div><details class="howto-read" open><summary>&#8505; Scoring and sources</summary><div><b>Score:</b> metres walked in 2 minutes; higher = better. In MS the 2MWT correlates closely with the 6MWT (r = 0.947) and explains 89% of its variance (Scalzitti DA et al. <em>Int J MS Care</em> 2018;20(4):158&ndash;63).<br><b>Meaningful change in MS:</b> about 10 m from the patient&rsquo;s view and 7 m from the therapist&rsquo;s view, after rehabilitation (Baert I et al. <em>Neurorehabil Neural Repair</em> 2014;28(7):621&ndash;31).</div></details><div class="actions no-print"><button class="btn" onclick="patientSummary(\'twomwt\',\'2MWT\')">📄 Save patient summary</button><button class="btn" onclick="exportCSV(\'twomwt\',\'2MWT\')">📊 Researcher: CSV</button></div></section>';
+  html+='<section class="panel" id="p_tug"><button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button><h2>Timed Up and Go (TUG)</h2><p class="lead">From sitting in a chair with arms: stand up, walk 3 m (10 feet) to a mark, turn, walk back and sit down. Usual walking aid and footwear; no physical help. Time in seconds; record one or two trials.</p><div class="row"><div class="fld"><label for="tug_1">Trial 1 (s)</label><input type="number" id="tug_1" min="0" step="0.1" oninput="calcTUG()"></div><div class="fld"><label for="tug_2">Trial 2 (s) <span class="hint">optional</span></label><input type="number" id="tug_2" min="0" step="0.1" oninput="calcTUG()"></div></div><div class="result" id="tug_out"></div><details class="howto-read" open><summary>Scoring and sources</summary><div><b>Score:</b> time in seconds (mean of the trials entered); lower = better. In 285 people with MS the mean TUG was 9.3 s (SD 5.1) (Kalron A et al. <em>Eur J Phys Rehabil Med</em> 2017;53(6):841&ndash;7). In moderate MS one trial is enough, and a real change needs about &minus;23% or +31% (smallest real difference; Nilsag&aring;rd Y et al. <em>Physiother Res Int</em> 2007;12(2):105&ndash;14). A cut-off of 9 s or more did not predict falls well in MS (Quinn G et al. <em>Clin Rehabil</em> 2019;33(2):317&ndash;26).<br><b>Reference:</b> Podsiadlo D, Richardson S. <em>J Am Geriatr Soc</em> 1991;39(2):142&ndash;8.</div></details><div class="actions no-print"><button class="btn" onclick="patientSummary(\'tug\',\'TUG\')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV(\'tug\',\'TUG\')">Researcher: CSV</button></div></section>';
+  html+='<section class="panel" id="p_twomwt"><button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button><h2>2-Minute Walk Test (2MWT)</h2><p class="lead">Distance walked in 2 minutes at a fast, safe speed on a flat course, with the usual walking aid.</p><div class="row"><div class="fld"><label for="twomwt_m">Distance (m)</label><input type="number" id="twomwt_m" min="0" oninput="calcTwoMWT()"></div></div><div class="result" id="twomwt_out"></div><details class="howto-read" open><summary>Scoring and sources</summary><div><b>Score:</b> metres walked in 2 minutes; higher = better. In MS the 2MWT correlates closely with the 6MWT (r = 0.947) and explains 89% of its variance (Scalzitti DA et al. <em>Int J MS Care</em> 2018;20(4):158&ndash;63).<br><b>Meaningful change in MS:</b> about 10 m from the patient&rsquo;s view and 7 m from the therapist&rsquo;s view, after rehabilitation (Baert I et al. <em>Neurorehabil Neural Repair</em> 2014;28(7):621&ndash;31).</div></details><div class="actions no-print"><button class="btn" onclick="patientSummary(\'twomwt\',\'2MWT\')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV(\'twomwt\',\'2MWT\')">Researcher: CSV</button></div></section>';
   el("p_promiscog").insertAdjacentHTML("beforebegin", html); })();
 function calcTUG(){ const a=_num(el("tug_1").value), b=_num(el("tug_2").value); const v=[a,b].filter(x=>x!=null&&x>0); if(!v.length){ el("tug_out").innerHTML=""; return; }
   const m=v.reduce((x,y)=>x+y,0)/v.length;
@@ -2159,7 +2161,7 @@ function calcMFIS(){ const o=readMFIS(); const answered=Object.values(o).filter(
   let cls = r.total>=38?"warn":"good";
   let msg = r.total>=38 ? "Total ≥ 38 - suggests clinically significant fatigue (cut-off from Flachenecker 2002)." : "Below the 38 cut-off for significant fatigue (Flachenecker 2002).";
   if(answered<21 && r.total<38){ cls="neutral"; msg = "Only "+answered+" of 21 items answered (partial total "+r.total+"). The cut-off of 38 can be judged once all items are answered."; }
-  else if(answered<21) msg = "⚠ Only "+answered+"/21 items answered - blanks count as 0 and lower the total. "+msg;
+  else if(answered<21) msg = "Only "+answered+"/21 items answered - blanks count as 0 and lower the total. "+msg;
   el("mfis_out").innerHTML='<div class="scoreline"><div class="bigscore">'+r.total+'<small> / 84 Total</small></div></div><div class="chips"><span class="chip">Physical <b>'+r.phys+'</b><small> /36</small></span><span class="chip">Cognitive <b>'+r.cog+'</b><small> /40</small></span><span class="chip">Psychosocial <b>'+r.psy+'</b><small> /8</small></span></div>'+interp(cls,msg)+'<div class="note">Higher = greater impact of fatigue. Subscales are simple sums of their items (no recoding).</div>';
 }
 function fillMFIS(v){ _fillScale("mf_",1,21,v); calcMFIS(); }
@@ -2330,7 +2332,7 @@ var HOWTO={
  msqol:"Answer every item. Each section has Normal / Max / Reset buttons. Scores update automatically; any unanswered item is highlighted in amber so you can find what is missing.",
  promis:"Answer all items in each domain plus the pain rating. Raw domain sums update automatically; a domain needs all four of its items, and blanks are highlighted in amber."
 };
-document.querySelectorAll(".panel").forEach(function(p){ var id=(p.id||"").replace("p_",""); var t=HOWTO[id]; if(!t) return; var lead=p.querySelector(".lead"); var d=document.createElement("details"); d.className="howto"; d.open=true; d.innerHTML='<summary>\u2139\uFE0F How it works</summary><div>'+t+'</div>'; if(lead&&lead.parentNode){ lead.parentNode.insertBefore(d,lead.nextSibling);} else { p.insertBefore(d,p.firstChild);} });
+document.querySelectorAll(".panel").forEach(function(p){ var id=(p.id||"").replace("p_",""); var t=HOWTO[id]; if(!t) return; var lead=p.querySelector(".lead"); var d=document.createElement("details"); d.className="howto"; d.open=true; d.innerHTML='<summary>How it works</summary><div>'+t+'</div>'; if(lead&&lead.parentNode){ lead.parentNode.insertBefore(d,lead.nextSibling);} else { p.insertBefore(d,p.firstChild);} });
 
 // ===== Export / print utilities =====
 var EXPORT_SRC={ bicams:["bicams","sdmt","cvlt","bvmt"], msfc:["msfc","t25fw","nhpt","pasat"] };
@@ -2729,7 +2731,7 @@ function readMSIS(){const o={};for(let i=1;i<=29;i++)o[i]=_num(el("msis_"+i).val
 function calcMSIS(){const o=readMSIS();const ans=Object.values(o).filter(v=>v!=null).length;if(ans===0){el("msis_out").innerHTML="";return;} _flagScale("msis_",1,29,ans<29);
   const r=scoreMSIS(o); const f=v=>v==null?'<span style="color:#9b2c2c">NA</span>':v.toFixed(1);
   const band=v=>"neutral"; // no published MSIS-29 cut-offs
-  const note=(r.physAns<20||r.psyAns<9)?("⚠ A subscale needs all its items for a 0–100 score (Physical "+r.physAns+"/20, Psychological "+r.psyAns+"/9). "):"";
+  const note=(r.physAns<20||r.psyAns<9)?("A subscale needs all its items for a 0–100 score (Physical "+r.physAns+"/20, Psychological "+r.psyAns+"/9). "):"";
   const worse = r.physT!=null&&r.psyT!=null ? (r.physT>=r.psyT?"physical":"psychological") : null;
   const msg = worse ? ("Higher = greater impact of MS. The "+worse+" impact is currently the larger of the two.") : "Higher = greater impact of MS on this aspect of life.";
   el("msis_out").innerHTML='<div class="scoreline"><div class="bigscore">'+f(r.physT)+'<small> Physical /100</small></div><div class="bigscore">'+f(r.psyT)+'<small> Psychological /100</small></div></div>'+interp(band(r.physT==null?r.psyT:Math.max(r.physT,r.psyT||0)),msg)+'<div class="note">'+note+'Each subscale: ((sum−min)/range)×100. Patient-reported overall impact of MS.</div>';}
@@ -2821,10 +2823,10 @@ function renderChecklist(){
       +'<span class="chk-body"><span class="chk-name">'+f[1]+'</span><span class="chk-sub">'+(m.sub||"")+'</span></span>'
       +'<span class="chk-min">'+(m.min||1)+' min</span></button>'; }).join("");
   const primary = doneN===0
-    ? '<button class="btn btn-primary-lg" onclick="startGuided()">\u25B6 Start questionnaires</button>'
+    ? '<button class="btn btn-primary-lg" onclick="startGuided()">Start questionnaires</button>'
     : (firstTodo>=0
         ? '<button class="btn btn-primary-lg" onclick="_startGuidedAt('+firstTodo+')">Continue: '+GFLOW[firstTodo][1]+' \u2192</button>'
-        : '<button class="btn btn-primary-lg" onclick="buildReport()">📋 Generate my report</button>');
+        : '<button class="btn btn-primary-lg" onclick="buildReport()">Generate my report</button>');
   _host.innerHTML='<div class="chk-head"><div class="chk-count">'+GFLOW.length+' short questionnaires, about '+total+' minutes in total. Any order; stop and come back any time.</div>'
     +'<div class="chk-progress" aria-label="Progress"><span class="chk-progress-txt"><b>'+doneN+' of '+GFLOW.length+'</b> done<span class="chk-progress-pct"> · '+Math.round(100*doneN/GFLOW.length)+'%</span>'+(doneN>0&&doneN<GFLOW.length?'<span class="chk-progress-left"> · ~'+GFLOW.filter(f=>!_gflowDone(f[0])).reduce((s,f)=>s+((GFLOW_META[f[0]]||{}).min||1),0)+' min left</span>':'')+'</span><span class="chk-bar"><span class="chk-bar-fill" style="width:'+Math.round(100*doneN/GFLOW.length)+'%"></span></span></div></div>'
     +'<div class="actions" style="margin:6px 0 10px">'+primary+'</div>'
@@ -3002,7 +3004,7 @@ function buildReport(){
     el("report_actions").style.display="none"; return;
   }
   let html='<div class="subhead">Your self-report summary - '+new Date().toLocaleDateString()+'</div>';
-  if(urgent) html+='<div class="rep-urgent">⚠ '+urgent+'</div>';
+  if(urgent) html+='<div class="rep-urgent">'+urgent+'</div>';
   html+=rows.map(r=>'<div class="rep-row '+r[2]+'"><div class="rep-dom">'+r[0]+'</div><div class="rep-val">'+r[1]+'</div><div class="rep-mean">'+r[3]+'</div></div>').join("");
   if(flags.length){
     html+='<div class="subhead">Scores that need attention</div><ul class="rep-flags">'+flags.map(f=>'<li>'+f+'</li>').join("")+'</ul>';
@@ -3427,7 +3429,7 @@ function calcLCVA() {
   });
   
   if (invalid) {
-    el("lcva_out").innerHTML = interp("bad", "⚠️ Out of range: Sloan chart letter scores must be between 0 and 70.");
+    el("lcva_out").innerHTML = interp("bad", "Out of range: Sloan chart letter scores must be between 0 and 70.");
     return;
   }
   
@@ -4031,7 +4033,7 @@ function clearMAS(){ MAS_MUSCLES.forEach(function(m){ ["R","L"].forEach(function
     if(!c){ c=document.createElement('div'); c.id='__mspec_toasts'; c.className='toast-container'; document.body.appendChild(c); }
     var t = document.createElement('div');
     t.className='toast-item';
-    t.innerHTML='<span class="toast-check">✓</span><span>'+String(msg).replace(/</g,'&lt;')+'</span>';
+    t.innerHTML='<span>'+String(msg).replace(/</g,'&lt;')+'</span>';
     c.appendChild(t);
     requestAnimationFrame(function(){ t.classList.add('show'); });
     setTimeout(function(){ t.classList.remove('show'); setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); }, 400); }, 2400);
