@@ -2624,7 +2624,7 @@ function patientSummary(toolId,name){ const r=el(toolId+"_out");
   const panel=el("p_"+toolId);
   if(panel){const hwDiv=panel.querySelector("details.howto-read>div");
     if(hwDiv){const hw=document.createElement("div");hw.className="pc-howread";
-      hw.innerHTML="<b>\u2139\uFE0F How to read this score</b>"+hwDiv.innerHTML;
+      hw.innerHTML="<b>How to read this score</b>"+hwDiv.innerHTML;
       el("pc_body").appendChild(hw);}}
   el("printcard").classList.add("show"); }
 function closePC(){ el("printcard").classList.remove("show"); }
