@@ -34,6 +34,17 @@ function cut(src, head) { const a = src.indexOf(head); if (a < 0) return ''; let
   ok('piraRender keeps ordinary values', tb.innerHTML.includes('value="2024-01-01"'));
 }
 
+// The ARMSS / MSSS reference tables are stored twice (AutoEDSSguide and the Score Hub).
+// Nothing kept the two copies equal, so an edit to one page could change the severity score on that page only.
+{
+  const sc = read('scores.html');
+  for (const name of ['GLOBAL_ARMSS', 'GLOBAL_MSSS_ORIG', 'GLOBAL_MSSS_UPD']) {
+    const re = new RegExp('^var ' + name + '=\\{.*$', 'm');
+    const a = (idx.match(re) || [''])[0], b = (sc.match(re) || [''])[0];
+    ok(name + ' is the same table in index.html and scores.html', a.length > 1000 && a === b, a.length + ' vs ' + b.length + ' chars');
+  }
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));
