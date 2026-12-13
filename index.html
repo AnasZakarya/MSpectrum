@@ -3197,6 +3197,44 @@ table, .er-doc, .fsc-card, .system-group-num, input[type="number"] { font-varian
 #landing #explore { padding-top: 32px; border-top: 0; }
 .hero-cta[hidden] { display: none; }
 #landing .install-pill-wrap { text-align: left; margin: 0 0 12px; }
+
+/* ---- One disclosure marker: a small chevron before the label; it points right when closed and down when open ---- */
+.about-toggle > summary, .explain-steps-toggle > summary, .explain-wwc > summary { list-style: none; }
+.about-toggle > summary::-webkit-details-marker, .explain-steps-toggle > summary::-webkit-details-marker, .explain-wwc > summary::-webkit-details-marker { display: none; }
+.tip-chevron, .cn-chevron, .incon-toggle-icon { order: -1; flex: none; display: inline-flex; align-items: center; margin: 0 !important; font-size: 0 !important; opacity: 1 !important; transform: none !important; }
+.tip-chevron::before, .cn-chevron::before, .incon-toggle-icon::before, .fsref-toggle .fsref-toggle-label::before, .explain-steps-toggle > summary::before,
+.about-toggle > summary::before, .explain-wwc > summary::before, details.card-optional > summary .card-title::before {
+  content: "" !important; flex: none; display: inline-block; width: 6px; height: 6px; margin: 0 10px 2px 2px;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform .15s ease-out;
+}
+.exam-tip-header.open .tip-chevron::before, .clinical-notes-header.open .cn-chevron::before, .incon-banner:not(:has(#incon-list-wrap[hidden])) .incon-toggle-icon::before,
+.fsref-toggle.open .fsref-toggle-label::before, .explain-steps-toggle[open] > summary::before, .about-toggle[open] > summary::before, .explain-wwc[open] > summary::before,
+details.card-optional[open] > summary .card-title::before { transform: rotate(45deg); }
+/* ---- Touch targets: 24px minimum everywhere; 44px on phones for answer options and primary buttons ---- */
+.about-toggle > summary, .explain-wwc > summary, .explain-steps-toggle > summary, details.card-optional > summary { min-height: 32px; align-items: center; }
+.about-toggle > summary { display: flex; }
+.site-foot a, .app-footer a, .disc-foot a { display: inline-block; min-width: 24px; padding: 4px 2px; text-align: center; }
+#fsc-allnormal { flex: none; float: right; min-height: 32px; padding: 4px 12px; font-size: var(--fs-13); }
+.fsc-change { min-height: 24px; }
+@media (max-width: 600px) {
+  .score-option, .clinical-opt, .fsc-opts .clinical-opt, .qc-option, .train-chip { min-height: 44px; }
+  .about-toggle > summary, details.card-optional > summary, .exam-tip-header, .clinical-notes-header { min-height: 44px; }
+  .score-option, .score-option .opt-label, .clinical-opt-title, .qc-option-title { font-size: max(13px, 1em); }
+}
+html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
+/* ---- Narrow phones ---- */
+@media (max-width: 600px) {
+  /* Visual tab: cells carry an inline two-column span, which forced extra columns and a sideways scroll. */
+  .visual-paired-grid > * { grid-column: 1 / -1 !important; min-width: 0; }
+}
+@media (max-width: 380px) {
+  #landing .app-header { padding: 10px 12px; }
+  #landing .header-grid.landing { gap: 8px !important; }
+  #landing .brand-link img { width: 32px; height: 34px; }
+  #landing .brand-link .ms-brand-name { font-size: 20px !important; }
+  #landing-start-btn { padding: 8px 10px; }
+  .btn-cta { max-width: 100%; }
+}
 </style>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -9287,7 +9325,7 @@ function fscRender() {
   }
   h += `<label class="fsc-check"><input type="checkbox" id="fsc-relapse" ${S.during_relapse ? "checked" : ""}> Exam during a relapse (optional; recorded, does not change the score)</label>`;
   h += `</div>`;
-  h += `<div class="fsc-group">Functional systems <button type="button" class="clinical-btn" id="fsc-allnormal" style="float:right;padding:3px 10px;font-size:12px;text-transform:none;letter-spacing:0">Set the rest to normal (0)</button></div>`;
+  h += `<div class="fsc-group">Functional systems <button type="button" class="clinical-btn" id="fsc-allnormal">Set the rest to normal (0)</button></div>`;
   FSC_KEYS.forEach(k => {
     const ref = FS_SCORE_REF[k] || [];
     const v = S[k];
