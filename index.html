@@ -3273,33 +3273,68 @@ html[data-theme="dark"] .sec-div img { filter: brightness(1.35); }
 #landing.picking .sec-div { display: none; }
 @media print { #landing.active::before, .sec-div { display: none !important; } }
 @media print { #hero-canvas, #landing .app-header::after { display: none !important; } }
-/* the four tools as one band; each lane carries its own hue from the spectrum */
-#explore-home .ways-grid { gap: 0; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
-@media (min-width: 1025px) { #explore-home .ways-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-#explore-home .way-card { --lane: var(--accent); position: relative; isolation: isolate; border: 0; border-radius: 0; box-shadow: none; background: transparent; padding: 34px 22px 24px; min-height: 340px; }
-#explore-home .way-card + .way-card { border-left: 1px solid var(--rule); }
+/* the tools as one band, on the home page and in the AutoEDSSguide mode picker; each lane carries its own hue */
+:is(#explore-home, #edss-modes) .ways-grid { gap: 0; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
+@media (min-width: 1025px) { #explore-home .ways-grid, #edss-modes .ways-grid-2 { grid-template-columns: repeat(4, minmax(0, 1fr)); } #edss-modes .ways-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+:is(#explore-home, #edss-modes) .way-card { --lane: var(--accent); position: relative; isolation: isolate; border: 0; border-radius: 0; box-shadow: -1px 0 0 var(--rule), 0 -1px 0 var(--rule); background: transparent; padding: 34px 22px 24px; min-height: 340px; }
+#edss-modes .way-card { min-height: 290px; }
 #explore-home .way-card.hub-card { --lane: #1e756b; }
-#explore-home .way-card.checker-card { --lane: #7b3fa0; }
-#explore-home .way-card.patient-card { --lane: var(--hl); }
+#explore-home .way-card.checker-card, #edss-modes #clinical-way-btn { --lane: #7b3fa0; }
+:is(#explore-home, #edss-modes) .way-card.patient-card { --lane: var(--hl); }
+#edss-modes .way-card.system-card, #edss-modes .way-card.train-card { --lane: #4a6b8a; }
+#edss-modes .way-card.scanner-card { --lane: #3f8a3f; }
+#edss-modes #fscalc-way-btn { --lane: #1e4fa3; }
 html[data-theme="dark"] #explore-home .way-card.hub-card { --lane: #5cc2b4; }
-html[data-theme="dark"] #explore-home .way-card.checker-card { --lane: #c19be0; }
-#explore-home .way-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--lane); transform-origin: left; }
-#explore-home .ways-grid.lane-draw .way-card::before { animation: laneDraw .42s cubic-bezier(.16,1,.3,1) both; }
-#explore-home .ways-grid.lane-draw .way-card:nth-child(2)::before { animation-delay: .14s; }
-#explore-home .ways-grid.lane-draw .way-card:nth-child(3)::before { animation-delay: .28s; }
-#explore-home .ways-grid.lane-draw .way-card:nth-child(4)::before { animation-delay: .42s; }
+html[data-theme="dark"] #explore-home .way-card.checker-card, html[data-theme="dark"] #edss-modes #clinical-way-btn { --lane: #c19be0; }
+html[data-theme="dark"] #edss-modes .way-card.system-card, html[data-theme="dark"] #edss-modes .way-card.train-card { --lane: #9bb8d4; }
+html[data-theme="dark"] #edss-modes .way-card.scanner-card { --lane: #7fc47f; }
+html[data-theme="dark"] #edss-modes #fscalc-way-btn { --lane: #8fb1ee; }
+:is(#explore-home, #edss-modes) .way-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--lane); transform-origin: left; }
+:is(#explore-home, #edss-modes) .ways-grid.lane-draw .way-card::before { animation: laneDraw .42s cubic-bezier(.16,1,.3,1) both; }
+:is(#explore-home, #edss-modes) .ways-grid.lane-draw .way-card:nth-child(2)::before { animation-delay: .14s; }
+:is(#explore-home, #edss-modes) .ways-grid.lane-draw .way-card:nth-child(3)::before { animation-delay: .28s; }
+:is(#explore-home, #edss-modes) .ways-grid.lane-draw .way-card:nth-child(4)::before { animation-delay: .42s; }
 @keyframes laneDraw { from { transform: scaleX(0); } }
-#explore-home .way-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--lane); opacity: 0; transition: opacity .22s ease; }
-#explore-home .way-card:hover::after, #explore-home .way-card:focus-visible::after { opacity: .07; }
-#explore-home .way-card:focus-visible { outline-offset: -3px; }
-#explore-home .way-card .badge { position: static; align-self: flex-start; padding: 0; margin: 0 0 6px; background: none !important; color: var(--lane) !important; font-size: 12px; }
-#explore-home .way-card h3 { color: var(--lane); }
-#explore-home .way-card .way-sub { color: var(--ink-faint); line-height: 1.5; }
-#explore-home .way-card .way-cta, #explore-home .way-card:hover .way-cta { color: var(--lane); display: flex; align-items: center; gap: 10px; }
-#explore-home .way-card .way-cta::after { content: ""; width: 28px; height: 2px; background: var(--lane); transform-origin: left; transform: scaleX(.4); transition: transform .22s cubic-bezier(.16,1,.3,1); }
-#explore-home .way-card:hover .way-cta::after { transform: scaleX(1.6); }
-@media (max-width: 1024px) { #explore-home .way-card { min-height: 0; } #explore-home .way-card + .way-card { border-left: 0; border-top: 1px solid var(--rule); } }
-@media (prefers-reduced-motion: reduce) { .hero h1 .hl-letter, #explore-home .ways-grid.lane-draw .way-card::before { animation: none; } #explore-home .way-card::after, #explore-home .way-card .way-cta::after { transition: none; } }
+:is(#explore-home, #edss-modes) .way-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--lane); opacity: 0; transition: opacity .22s ease; }
+:is(#explore-home, #edss-modes) .way-card:hover::after, :is(#explore-home, #edss-modes) .way-card:focus-visible::after { opacity: .07; }
+:is(#explore-home, #edss-modes) .way-card:focus-visible { outline-offset: -3px; }
+:is(#explore-home, #edss-modes) .way-card .badge { position: static; align-self: flex-start; padding: 0; margin: 0 0 6px; background: none !important; color: var(--lane) !important; font-size: 12px; }
+:is(#explore-home, #edss-modes) .way-card h3 { color: var(--lane); }
+:is(#explore-home, #edss-modes) .way-card .way-sub { color: var(--ink-faint); line-height: 1.5; }
+:is(#explore-home, #edss-modes) .way-card .way-cta, :is(#explore-home, #edss-modes) .way-card:hover .way-cta { color: var(--lane); display: flex; align-items: center; gap: 10px; }
+:is(#explore-home, #edss-modes) .way-card .way-cta::after { content: ""; width: 28px; height: 2px; background: var(--lane); transform-origin: left; transform: scaleX(.4); transition: transform .22s cubic-bezier(.16,1,.3,1); }
+:is(#explore-home, #edss-modes) .way-card:hover .way-cta::after { transform: scaleX(1.6); }
+@media (max-width: 1024px) { :is(#explore-home, #edss-modes) .way-card { min-height: 0; } }
+@media (prefers-reduced-motion: reduce) { .hero h1 .hl-letter, :is(#explore-home, #edss-modes) .ways-grid.lane-draw .way-card::before { animation: none; } :is(#explore-home, #edss-modes) .way-card::after, :is(#explore-home, #edss-modes) .way-card .way-cta::after { transition: none; } }
+/* v40b: page titles inside the tools use the light display cut of the home page; the intro is plain text, not a box */
+.tool-hero { text-align: left; }
+.tool-hero-frame { display: block; padding: 0; border: 0; border-radius: 0; }
+.tool-hero .tool-hero-frame h1, .tool-hero .tool-hero-frame h2, .tool-hero .tool-hero-frame h3 { font-variation-settings: "opsz" 144; font-weight: 500; font-size: clamp(30px, 4vw, 40px); letter-spacing: -.02em; color: var(--ink); }
+.tool-hero .tool-hero-frame::after { content: ""; display: block; width: 60px; height: 1px; background: var(--ink); margin-top: 10px; }
+.tool-hero-desc, html[data-theme="dark"] .tool-hero-desc { margin: 16px 0 0; padding: 0; background: none; border: 0; border-radius: 0; font-size: 16px; line-height: 1.6; max-width: 72ch; }
+/* phones: the header of the mode picker fits (the home button was 14px too wide at 390px) */
+@media (max-width: 480px) { #landing .app-header .btn-cta { padding: 9px 10px; font-size: 13px; white-space: nowrap; } #landing .header-grid.landing { grid-template-columns: minmax(0, 1fr) 0 auto; } #landing .header-grid.landing > :first-child { min-width: 0; } #landing.picking .ms-brand-name { font-size: 20px !important; } #landing.picking .brand-link img { width: 30px !important; height: 32px !important; } }
+:is(#explore-home, #edss-modes) .way-card:not(:has(.badge)) h3 { margin-top: 24px; }
+@media (max-width: 1024px) { :is(#explore-home, #edss-modes) .way-card:not(:has(.badge)) h3 { margin-top: 0; } }
+/* How it works: an index of nine statements instead of nine boxes */
+#landing .feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 36px; }
+#landing .feature-card, #landing .feature-card:hover { --fh: var(--accent); position: relative; background: none; border: 0; border-top: 1px solid var(--rule-strong); border-radius: 0; padding: 18px 0 0; box-shadow: none; transform: none; }
+#landing .feature-card:nth-child(4n+2) { --fh: #1e756b; }
+#landing .feature-card:nth-child(4n+3) { --fh: #7b3fa0; }
+#landing .feature-card:nth-child(4n+4) { --fh: var(--hl); }
+html[data-theme="dark"] #landing .feature-card:nth-child(4n+2) { --fh: #5cc2b4; }
+html[data-theme="dark"] #landing .feature-card:nth-child(4n+3) { --fh: #c19be0; }
+#landing .feature-card::before { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 3px; background: var(--fh); transform: scaleX(.16); transform-origin: left; transition: transform .32s cubic-bezier(.16,1,.3,1); }
+#landing .feature-card:hover::before { transform: scaleX(1); }
+#landing .feature-card h3 { font-size: 20px; }
+@media (max-width: 900px) { #landing .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { #landing .feature-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+/* exam: the progress line under the tabs carries the spectrum and fills smoothly; each view arrives with one short move */
+.tab-progress { height: 4px; }
+.tab-progress b { background: linear-gradient(90deg, var(--accent), #2a9d8f 45%, #7b3fa0 75%, var(--hl)); transition: width .5s cubic-bezier(.16,1,.3,1); border-radius: 0 2px 2px 0; }
+.app-view.active > .app-main { animation: rise .32s cubic-bezier(.16,1,.3,1) both; }
+@media (prefers-reduced-motion: reduce) { #landing .feature-card::before, .tab-progress b { transition: none; } .app-view.active > .app-main, .tool-hero { animation: none; } }
+@media print { .app-view.active > .app-main { animation: none; } }
 
 /* ---- One disclosure marker: a small chevron before the label; it points right when closed and down when open ---- */
 .about-toggle > summary, .explain-steps-toggle > summary, .explain-wwc > summary { list-style: none; }
@@ -8047,10 +8082,11 @@ function backToEdssModes() {
 
 // v40: the spectrum band draws its four hue bars once, when it first comes into view.
 (function laneDraw() {
-  const g = document.querySelector("#explore-home .ways-grid");
-  if (!g || !("IntersectionObserver" in window)) return;
-  const io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { g.classList.add("lane-draw"); io.disconnect(); } }, { threshold: 0.25 });
-  io.observe(g);
+  if (!("IntersectionObserver" in window)) return;
+  document.querySelectorAll("#explore-home .ways-grid, #edss-modes .ways-grid").forEach((g) => {
+    const io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { g.classList.add("lane-draw"); io.disconnect(); } }, { threshold: 0.25 });
+    io.observe(g);
+  });
 })();
 
 // ── END Hero animation ──────────────────────────────────────

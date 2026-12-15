@@ -11,11 +11,12 @@ function ok(name, cond) { cases.push({ name, ok: !!cond }); }
 function fn(src, name) { const i = src.indexOf('function ' + name + '('); if (i < 0) return null; let d = 0, j = src.indexOf('{', i); for (let k = j; k < src.length; k++) { if (src[k] === '{') d++; else if (src[k] === '}') { d--; if (!d) return src.slice(i, k + 1); } } return null; }
 
 // home page
-ok('the four home cards form one band (four columns on wide screens)', /#explore-home \.ways-grid \{ gap: 0;/.test(idx) && /@media \(min-width: 1025px\) \{ #explore-home \.ways-grid \{ grid-template-columns: repeat\(4, minmax\(0, 1fr\)\); \} \}/.test(idx));
-ok('each lane has its own hue', ['hub-card', 'checker-card', 'patient-card'].every(c => new RegExp('#explore-home \\.way-card\\.' + c + ' \\{ --lane:').test(idx)));
+ok('the four home cards form one band (four columns on wide screens)', idx.indexOf(':is(#explore-home, #edss-modes) .ways-grid { gap: 0;') > 0 && idx.indexOf('@media (min-width: 1025px) { #explore-home .ways-grid, #edss-modes .ways-grid-2 { grid-template-columns: repeat(4, minmax(0, 1fr)); }') > 0);
+ok('each lane has its own hue', ['#explore-home .way-card.hub-card { --lane:', '#explore-home .way-card.checker-card, #edss-modes #clinical-way-btn { --lane:', ':is(#explore-home, #edss-modes) .way-card.patient-card { --lane:', '#edss-modes .way-card.scanner-card { --lane:', '#edss-modes #fscalc-way-btn { --lane:'].every(c => idx.indexOf(c) > 0));
+ok('the seven AutoEDSSguide mode cards keep their hooks', ['data-enter-view="roadmap"', 'data-enter-view="system"', 'data-enter-view="scanner"', 'id="clinical-way-btn"', 'id="fscalc-way-btn"', 'data-enter-view="train"', 'data-enter-view="quickcheck"'].every(c => idx.indexOf(c) > 0));
 ok('home cards keep their ids, links and labels', /id="open-edss-hub" aria-label="Open AutoEDSSguide"/.test(idx) && /href="scores\.html" style="text-decoration:none;" aria-label="Open MS Score Hub"/.test(idx) && /href="mcdonald\.html" style="text-decoration:none;" aria-label="Open MS Criteria Checker"/.test(idx) && /href="scores\.html#report" style="text-decoration:none;" aria-label="Open Check my MS"/.test(idx));
 ok('hero has its two actions again, no arrows glued to the labels', /<button class="btn-cta" id="hero-start-btn" aria-label="Get started">Get started<\/button>\s*<a class="btn-cta secondary" href="#features">Learn more<\/a>/.test(idx));
-ok('band, wordmark and lane motion stop with reduced motion', /@media \(prefers-reduced-motion: reduce\) \{ \.hero h1 \.hl-letter, #explore-home \.ways-grid\.lane-draw \.way-card::before \{ animation: none; \}/.test(idx));
+ok('band, wordmark and lane motion stop with reduced motion', idx.indexOf('@media (prefers-reduced-motion: reduce) { .hero h1 .hl-letter, :is(#explore-home, #edss-modes) .ways-grid.lane-draw .way-card::before { animation: none; }') > 0 && idx.indexOf('@media (prefers-reduced-motion: reduce) { #landing .feature-card::before, .tab-progress b { transition: none; } .app-view.active > .app-main, .tool-hero { animation: none; } }') > 0);
 
 // EDSS nerve-fibre scale
 const axSrc = fn(idx, 'edssAxonHTML');
