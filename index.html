@@ -3061,7 +3061,7 @@ details.card-optional .card-optional-body { margin-top: 12px; }
    Rules below restate the page's components on the shared tokens.
 ============================================================ */
 /* Icons: one inline stroke set (16px, 1.5 stroke, currentColor), used only where it helps recognition. */
-.ico { flex: none; vertical-align: -3px; }
+.ico { flex: none; vertical-align: -3px; pointer-events: none; }
 button > .ico:not(:only-child), a > .ico:not(:only-child) { margin-right: 6px; }
 .qc-option-icon:empty, .incon-icon:empty, #install-pill-icons:empty { display: none; }
 
@@ -3657,7 +3657,7 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
               <div class="sc-page-header">
                 <div class="sc-logo-area">
                   <div style="font-family:Georgia,serif;font-size:22px;font-weight:700;letter-spacing:-0.5px;line-height:1;"><span style="color:#1a1a1a;">Auto</span><span style="color:#e07b00;">EDSS</span><span style="color:#1a1a1a;">guide</span></div>
-                  <div class="sc-logo-sub">EDSS Examination Record<br><span style="font-size:12px;color:#555555;font-weight:400;">Kurtzke EDSS with standardized scoring rules from published sources</span></div>
+                  <div class="sc-logo-sub">EDSS Examination Record<br><span style="font-size:9px;color:#555555;font-weight:400;">Kurtzke EDSS with standardized scoring rules from published sources</span></div>
                 </div>
               </div>
 
@@ -7401,7 +7401,7 @@ function buildEdssRecordHTML(r, opts) {
   p1 += '<div class="er-h">Functional systems (Kurtzke order)</div><div class="er-fs">' + ER_KURTZKE_ORDER.map(function (k, i) {
     const n = fsNum[i], pct = Math.max(0, Math.min(100, n / ER_FSMAX[k] * 100));
     return '<div>' + ER_SEC[k] + '</div><div class="er-bar' + (n > 0 && n === fsMax ? " hi" : "") + '"><i style="width:' + pct.toFixed(0) + '%"></i></div><div class="er-val">' + (fsv[k] === "" ? "&ndash;" : E(fsv[k])) + ' <small>/' + ER_FSMAX[k] + conv(k) + '</small></div>';
-  }).join("") + '</div><div style="font-size:12px;color:#5f6573;margin-top:3px">&rarr; = value used for the EDSS step (Visual and Bowel &amp; bladder conversion).</div>';
+  }).join("") + '</div><div style="font-size:9.5px;color:#5f6573;margin-top:3px">&rarr; = value used for the EDSS step (Visual and Bowel &amp; bladder conversion).</div>';
   const normalSecs = [];
   const cards = ER_KURTZKE_ORDER.map(function (k) {
     const ab = rows.filter(function (x) { return x.sec === k && x.abn; });
@@ -9449,7 +9449,7 @@ function fscPrint() {
     body{font-family:'IBM Plex Sans',Arial,sans-serif;color:#1f2a37;margin:28px 34px;font-size:13px}h1{font-size:18px;margin:0}.sub{color:#6b7383;font-size:12px;margin:2px 0 16px}
     .edss{font-size:44px;font-weight:800;color:#1e4fa3;line-height:1}.lab{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#6b7383}
     table{border-collapse:collapse;width:100%;margin:14px 0}td{border-bottom:1px solid #dde3ea;padding:6px 8px;vertical-align:top}td:first-child{width:130px;color:#475569}
-    .box{background:#f4f6f8;border-radius:8px;padding:10px 12px;margin:10px 0}ul{margin:6px 0 0 18px;padding:0}.foot{font-size:12px;color:#6b7383;margin-top:18px}
+    .box{background:#f4f6f8;border-radius:8px;padding:10px 12px;margin:10px 0}ul{margin:6px 0 0 18px;padding:0}.foot{font-size:11px;color:#6b7383;margin-top:18px}
     @page{size:A4;margin:14mm}</style></head><body>
     <h1>AutoEDSSguide &middot; EDSS Calculator</h1><div class="sub">MSpectrum &middot; ${new Date().toLocaleDateString()}</div>
     <div class="lab">${r.range ? "EDSS range" : r.provisional ? "EDSS (FS pattern only)" : "EDSS"}</div><div class="edss">${_fscEdssTxt(r).replace(" to ", "&ndash;")}</div>
@@ -10377,7 +10377,7 @@ function scShowDebug(){
       if(ref && ref.width && c.pw>0 && c.ph>0){ try{ const cw=Math.min(80,c.pw), ch=Math.round(c.ph*cw/c.pw);
         const cc=document.createElement("canvas"); cc.width=cw; cc.height=ch; cc.getContext("2d").drawImage(ref,c.px,c.py,c.pw,c.ph,0,0,cw,ch); cropImg=cc.toDataURL(); }catch(e){} }
       const flag=c.flag||(c.conf<88);
-      const cell=document.createElement("div"); cell.style.cssText="border:1px solid "+(flag?"#f57c00":"#bbb")+";border-radius:5px;padding:3px;width:92px;text-align:center;background:#ffffff;font-size:12px";
+      const cell=document.createElement("div"); cell.style.cssText="border:1px solid "+(flag?"#f57c00":"#bbb")+";border-radius:5px;padding:3px;width:92px;text-align:center;background:#ffffff;font-size:9px";
       cell.innerHTML="<div style='color:#666666;height:22px;overflow:hidden;line-height:1.1'>"+c.id+"</div>"+
         (cropImg?"<img src='"+cropImg+"' style='width:"+Math.min(80,c.pw)+"px;image-rendering:pixelated;border:1px solid #eeeeee'>":"")+
         "<div style='margin-top:2px'>"+(c.crop?"<img src='"+c.crop+"' style='width:30px;height:30px;image-rendering:pixelated;border:1px solid #eeeeee;vertical-align:middle'> ":"")+
@@ -10582,7 +10582,7 @@ function scExportTableImage() {
     <style>
       body{font-family:Arial,sans-serif;padding:24px;max-width:520px;}
       h2{font-size:15px;margin:0 0 4px;color:#1b5e20;}
-      .sub{font-size:12px;color:#666666;margin-bottom:16px;}
+      .sub{font-size:11px;color:#666666;margin-bottom:16px;}
       table{width:100%;border-collapse:collapse;font-size:13px;}
       th{background:#1b5e20;color:white;padding:6px 10px;text-align:left;}
       th:not(:first-child){text-align:center;}
