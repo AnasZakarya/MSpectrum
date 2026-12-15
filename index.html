@@ -2946,6 +2946,8 @@ html[data-theme="dark"] .way-card.checker-card:hover .way-cta{color:#bcd6f0 !imp
 .explain-wwc ul { margin: 6px 0 0 18px; padding: 0; line-height: 1.5; }
 .edss-readout > div:first-child { min-width: 64px; }
 .edss-readout[data-band] .edss-readout-value { color: var(--band); transition: color .35s ease; }
+.edss-readout[data-band="4"] .edss-readout-value { color: color-mix(in srgb, var(--band) 90%, #000); } /* 4.48:1 on the tint at phone sizes without this */
+html[data-theme="dark"] .edss-readout[data-band="4"] .edss-readout-value { color: var(--band); }
 .edss-readout[data-band="0"] { --band: var(--severity-0); }
 .edss-readout[data-band="1"] { --band: var(--severity-1); }
 .edss-readout[data-band="2"] { --band: var(--severity-2); }
@@ -3282,7 +3284,7 @@ html[data-theme="dark"] .sec-div img { filter: brightness(1.35); }
 #explore-home .way-card.checker-card, #edss-modes #clinical-way-btn { --lane: #7b3fa0; }
 :is(#explore-home, #edss-modes) .way-card.patient-card { --lane: var(--hl); }
 #edss-modes .way-card.system-card, #edss-modes .way-card.train-card { --lane: #4a6b8a; }
-#edss-modes .way-card.scanner-card { --lane: #3f8a3f; }
+#edss-modes .way-card.scanner-card { --lane: #2f7a36; }
 #edss-modes #fscalc-way-btn { --lane: #1e4fa3; }
 html[data-theme="dark"] #explore-home .way-card.hub-card { --lane: #5cc2b4; }
 html[data-theme="dark"] #explore-home .way-card.checker-card, html[data-theme="dark"] #edss-modes #clinical-way-btn { --lane: #c19be0; }

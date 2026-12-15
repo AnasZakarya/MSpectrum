@@ -9,8 +9,14 @@ The scoring-rules version stays v3.5: no EDSS rule changed.
 - **EDSS scale as a nerve fibre:** ten myelin segments, one per EDSS point, with the existing severity colours running along the fibre (no new cut-offs). It replaces the thin bar under the header EDSS number and appears in the scoring breakdown, the sEDSS result, the EDSS Calculator result and, as a shaded range, the Quick Check result. A short signal runs to the marked step when a result appears.
 - **Score Hub results:** SDMT, BVMT-R and CVLT-II show the score on the curve of matched healthy people, with z, T and percentile under it (read from the rendered result; no calculation changed). The tint fades toward the low tail without a hard edge; the dashed lines are the Parmenter 2010 limits already used in the text. Wider result panel, larger number, short motion when a result changes; hub cards answer the pointer.
 - **Criteria Checker:** each step and the result arrive with one short move.
+- **One visual language across the pages:** the AutoEDSSguide mode picker uses the same band as the home page; "How it works" is an index of nine statements instead of nine boxes; page titles inside the tools use the light display cut of the home page, with plain intro text; the Score Hub and the Criteria Checker carry a faint version of the home colour wash.
+- **Score Hub, more:** the range bar of the questionnaires uses the same rounded segments and ring marker as the EDSS fibre, and the marker glides from its last position (segment widths unchanged); an empty result shows a ghost of the number and bar; each hub category carries one hue of the spectrum; Check my MS ticks a newly finished questionnaire once and its progress bar grows.
+- **Exam:** the progress line under the tabs carries the spectrum and fills smoothly; each view arrives with one short move.
+- **Criteria Checker, more:** the five steps are shown as one path before the start, built from the step titles.
+- Moving between the three pages cross-fades where the browser supports it.
+- Contrast fixes: Sheet Scanner lane green, EDSS Calculator number in the orange band on phones (4.48:1 before), mode-picker header on 390 px phones (14 px overflow before).
 - All motion stops with the "reduce motion" setting. Spectrum rule back under the page headers.
-- Tests: new suite `v40_design.test.js` (29 checks); `v39_home.test.js` restored from v39 (its version check moved to the v40 suite).
+- Tests: new suite `v40_design.test.js` (38 checks); `v39_home.test.js` restored from v39 (its version check moved to the v40 suite).
 
 **Criteria Checker (checked against Montalban 2025, the NMSS algorithms and Saidha 2025)**
 - **No diagnosis without MRI lesions:** two attacks with objective evidence of two lesions no longer gives "criteria met" without an MRI or with a normal MRI, and exam signs no longer count as dissemination in space. No MRI now gives "Incomplete". The Quick Calculate shortcut is removed.
