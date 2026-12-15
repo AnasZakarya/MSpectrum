@@ -50,7 +50,8 @@ if (bellGeo && bellSrc) {
   ok('no z: no chart; no T or percentile: no cells', ctx.f(null) === '' && ctx.f(NaN) === '' && !/bell-stats/.test(ctx.f(0.3, {})));
   ok('still removable by the bar placer and keeps the z-scale note', /^<div class="scorebar scorebar-z bell">/.test(h) && /z-scale: 0 = average of matched healthy people; below -1\.5 = impaired range\./.test(h));
 }
-ok('curve used only where a published z exists (SDMT, BVMT-R, CVLT-II)', /sdmt_out:\{z:true\}, bvmt_out:\{z:true\}, cvlt_out:\{z:true\}/.test(sc) && /if\(spec\.z\)\{ const tx=out\.innerText, m=tx\.match\(\/z = \(-\?\\d\+\\\.\\d\+\)\/\); if\(!m\) return;/.test(sc));
+ok('curve used only where a published z exists (SDMT, BVMT-R, CVLT-II)', /sdmt_out:\{z:true\}, bvmt_out:\{z:true\}, cvlt_out:\{z:true\}/.test(sc) && sc.indexOf('if(spec.z){ const tx=out.innerText, m=tx.match(/z = (-?\\d+\\.\\d+)/); if(!m) return;') > 0);
+ok('T and percentile are taken only from the sentence that holds the z', sc.indexOf("const seg=tx.slice(m.index,m.index+110), tm=seg.match(/^z = -?\\d+\\.\\d+\\s*·\\s*T = (-?\\d+)/), pm=tm?seg.match(") > 0);
 ok('Score Hub motion stops with reduced motion', /@media\(prefers-reduced-motion:reduce\)\{\.sb-marker,\.card::after,\.card \.card-name,\.chk-bar-fill\{transition:none\}\.result \.bigscore\{animation:none\}\}/.test(sc) && /window\.matchMedia\("\(prefers-reduced-motion: reduce\)"\)\.matches\)&&you\.dataset\.from!==you\.dataset\.to\) you\.animate/.test(sc));
 ok('Criteria Checker step motion stops with reduced motion and in print', /@media \(prefers-reduced-motion: reduce\) \{ \.wizard-step, #result-screen, #result-screen \.result-badge \{ animation: none; \}/.test(mc) && /@media print \{ \.wizard-step, #result-screen, #result-screen \.result-badge \{ animation: none; \} \}/.test(mc));
 ok('version v40 in page and service worker', /tool_version: "MSpectrum-v40"/.test(idx) && /const CACHE = "mspectrum-v40";/.test(sw));

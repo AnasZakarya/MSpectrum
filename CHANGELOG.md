@@ -10,7 +10,7 @@ The scoring-rules version stays v3.5: no EDSS rule changed.
 - **Score Hub results:** SDMT, BVMT-R and CVLT-II show the score on the curve of matched healthy people, with z, T and percentile under it (read from the rendered result; no calculation changed). The tint fades toward the low tail without a hard edge; the dashed lines are the Parmenter 2010 limits already used in the text. Wider result panel, larger number, short motion when a result changes; hub cards answer the pointer.
 - **Criteria Checker:** each step and the result arrive with one short move.
 - All motion stops with the "reduce motion" setting. Spectrum rule back under the page headers.
-- Tests: new suite `v40_design.test.js` (28 checks); `v39_home.test.js` restored from v39 (its version check moved to the v40 suite).
+- Tests: new suite `v40_design.test.js` (29 checks); `v39_home.test.js` restored from v39 (its version check moved to the v40 suite).
 
 **Criteria Checker (checked against Montalban 2025, the NMSS algorithms and Saidha 2025)**
 - **No diagnosis without MRI lesions:** two attacks with objective evidence of two lesions no longer gives "criteria met" without an MRI or with a normal MRI, and exam signs no longer count as dissemination in space. No MRI now gives "Incomplete". The Quick Calculate shortcut is removed.
