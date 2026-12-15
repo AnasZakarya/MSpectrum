@@ -22,7 +22,7 @@ ok('never shown once installed', /display-mode: standalone/.test(idx) && /naviga
 ok('Safari hint texts', /'Share › Add to Home Screen'/.test(idx) && /'File › Add to Dock'/.test(idx) && /ver >= 17/.test(idx));
 ok('Safari hint uses text nodes, not innerHTML', /txt\.textContent = hint\.pre;/.test(idx) && !/install-pill-text'\)\.innerHTML/.test(idx));
 ok('axon pulses kept; still with reduced motion; paused off screen', /function tick\(\) \{ draw\(\); raf = requestAnimationFrame\(tick\); \}/.test(idx) && /prefers-reduced-motion: reduce\)"\)\.matches/.test(idx) && /if \(still\) \{ resize\(\); draw\(\); return; \}/.test(idx) && /new IntersectionObserver\(\(entries\) => \{\s*onScreen = entries\[0\]\.isIntersecting;/.test(idx));
-ok('version v39 in page and service worker', /tool_version: "MSpectrum-v39"/.test(idx) && /const CACHE = "mspectrum-v39";/.test(sw));
+// the version check moved to v40_design.test.js when v40 was cut
 
 const f = cases.filter(c => !c.ok);
 f.forEach(c => console.log('FAIL: ' + c.name));

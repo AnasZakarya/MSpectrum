@@ -1,0 +1,61 @@
+// v40 design: spectrum band on the home page, EDSS nerve-fibre scale, z-score curve in the Score Hub.
+// Static checks on the page source plus the two pure helpers; the visual result is checked in a browser before deploy.
+const fs = require('fs'); const path = require('path'); const vm = require('vm');
+const root = path.join(__dirname, '..');
+const idx = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const sc = fs.readFileSync(path.join(root, 'scores.html'), 'utf8');
+const mc = fs.readFileSync(path.join(root, 'mcdonald.html'), 'utf8');
+const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+const cases = [];
+function ok(name, cond) { cases.push({ name, ok: !!cond }); }
+function fn(src, name) { const i = src.indexOf('function ' + name + '('); if (i < 0) return null; let d = 0, j = src.indexOf('{', i); for (let k = j; k < src.length; k++) { if (src[k] === '{') d++; else if (src[k] === '}') { d--; if (!d) return src.slice(i, k + 1); } } return null; }
+
+// home page
+ok('the four home cards form one band (four columns on wide screens)', /#explore-home \.ways-grid \{ gap: 0;/.test(idx) && /@media \(min-width: 1025px\) \{ #explore-home \.ways-grid \{ grid-template-columns: repeat\(4, minmax\(0, 1fr\)\); \} \}/.test(idx));
+ok('each lane has its own hue', ['hub-card', 'checker-card', 'patient-card'].every(c => new RegExp('#explore-home \\.way-card\\.' + c + ' \\{ --lane:').test(idx)));
+ok('home cards keep their ids, links and labels', /id="open-edss-hub" aria-label="Open AutoEDSSguide"/.test(idx) && /href="scores\.html" style="text-decoration:none;" aria-label="Open MS Score Hub"/.test(idx) && /href="mcdonald\.html" style="text-decoration:none;" aria-label="Open MS Criteria Checker"/.test(idx) && /href="scores\.html#report" style="text-decoration:none;" aria-label="Open Check my MS"/.test(idx));
+ok('hero has its two actions again, no arrows glued to the labels', /<button class="btn-cta" id="hero-start-btn" aria-label="Get started">Get started<\/button>\s*<a class="btn-cta secondary" href="#features">Learn more<\/a>/.test(idx));
+ok('band, wordmark and lane motion stop with reduced motion', /@media \(prefers-reduced-motion: reduce\) \{ \.hero h1 \.hl-letter, #explore-home \.ways-grid\.lane-draw \.way-card::before \{ animation: none; \}/.test(idx));
+
+// EDSS nerve-fibre scale
+const axSrc = fn(idx, 'edssAxonHTML');
+ok('edssAxonHTML exists', !!axSrc);
+if (axSrc) {
+  const ctx = {}; vm.createContext(ctx); vm.runInContext(axSrc + '; this.f = edssAxonHTML;', ctx);
+  const one = ctx.f(4.5), rng = ctx.f(null, { lo: 4, hi: 6.5 }), none = ctx.f(null);
+  ok('a step is marked at step x 10 percent', /style="--pos:45%"/.test(one) && /data-pos="4\.5"/.test(one) && /<span class="axon-flag">4\.5<\/span>/.test(one));
+  ok('ten myelin segments per row, ticks 0 to 10', (one.match(/class="axon-ramp"/g) || []).length === 20 && /<span>0<\/span>/.test(one) && /<span>10<\/span><\/div><\/div>$/.test(one));
+  ok('a range is shaded, with no single marker', /class="axon is-range"/.test(rng) && /--lo:40%;--hi:65%/.test(rng) && !/axon-mark/.test(rng));
+  ok('the scale has a text label for screen readers', /aria-label="EDSS 4\.5 on the 0 to 10 scale"/.test(one) && /aria-label="EDSS 4\.0 to 6\.5 on the 0 to 10 scale"/.test(rng));
+  ok('no value: empty scale, no marker', /--pos:0%/.test(none) && !/axon-mark/.test(none) && /data-pos=""/.test(none));
+  ok('EDSS 0 and 10 stay on the scale', /--pos:0%/.test(ctx.f(0)) && /--pos:100%/.test(ctx.f(10)) && /--pos:100%/.test(ctx.f(12)));
+}
+ok('colour runs along the fibre from the existing severity tokens, no new cut-offs', /\.axon-ramp \{ background-image: linear-gradient\(90deg, var\(--severity-0\) 0%, var\(--severity-1\) 22%, var\(--severity-2\) 42%, var\(--severity-3\) 56%, var\(--severity-4\) 70%, var\(--severity-5\) 84%, var\(--severity-6\) 100%\);/.test(idx));
+ok('scale shown in the breakdown, sEDSS, calculator and Quick Check results', /_ax\.innerHTML = r\.edss_step == null \? "" : edssAxonHTML\(r\.edss_step\)/.test(idx) && /\$\{edssAxonHTML\(edss\)\}/.test(idx) && /\$\{r\.range \? "" : edssAxonHTML\(r\.edss\)\}/.test(idx) && /edssAxonHTML\(null, \{ lo: r\.srdss\.lo, hi: r\.srdss\.hi \}\)/.test(idx));
+ok('Quick Check range uses the SRDSS limits already in the code', /return \{ cat: "≥7\.0", lo: 7, hi: 9\.5 \}/.test(idx) && /\{ cat: "4\.0–6\.5", lo: 4, hi: 6\.5 \}/.test(idx) && /\{ cat: "≤3\.5", lo: 0, hi: 3\.5 \}/.test(idx));
+ok('the signal does not run with reduced motion', /function edssAxonPulse\(root\) \{\s*const reduce = window\.matchMedia && window\.matchMedia\("\(prefers-reduced-motion: reduce\)"\)\.matches;/.test(idx) && /if \(reduce \|\| !p \|\|/.test(idx));
+
+// Score Hub curve
+const bellGeo = (sc.match(/const _BELL=\(function\(\)\{[\s\S]*?\}\)\(\);/) || [])[0], bellSrc = fn(sc, '_bellHTML');
+ok('_bellHTML exists', !!bellGeo && !!bellSrc);
+if (bellGeo && bellSrc) {
+  const ctx = {}; vm.createContext(ctx);
+  vm.runInContext('const Z_BANDS=[[-1.5,"Impaired","b"],[-0.5,"Borderline","w"],[3,"Normal","g"]];' + bellGeo + bellSrc + '; this.f=_bellHTML; this.g=_BELL;', ctx);
+  const X = ctx.g.X, h = ctx.f(-1.74, { id: 'sdmt_out', t: '33', pct: '4th' });
+  ok('marker sits at the z position (and the markup already holds the final position)', h.indexOf('data-to="' + X(-1.74).toFixed(1) + '" style="transform:translateX(' + X(-1.74).toFixed(1) + 'px)"') > 0);
+  ok('z, T and percentile cells repeat the rendered values', /<dt>z-score<\/dt><dd>-1\.74<\/dd>/.test(h) && /<dt>T-score<\/dt><dd>33<\/dd>/.test(h) && /<dt>Percentile<\/dt><dd>about 4th<\/dd>/.test(h));
+  ok('dashed lines only at the Parmenter limits already in the text', (h.match(/class="bell-cut"/g) || []).length === 2 && h.indexOf('x1="' + X(-1.5).toFixed(1) + '"') > 0 && h.indexOf('x1="' + X(-0.5).toFixed(1) + '"') > 0);
+  ok('band names come from Z_BANDS', />Impaired<\/text>/.test(h) && />Borderline<\/text>/.test(h) && />Normal<\/text>/.test(h));
+  ok('z far outside the axis stays on the chart; the label keeps the true value', ctx.f(-5.2, {}).indexOf('data-to="' + X(-3.4).toFixed(1) + '"') > 0 && />z = -5\.20<\/text>/.test(ctx.f(-5.2, {})));
+  ok('no z: no chart; no T or percentile: no cells', ctx.f(null) === '' && ctx.f(NaN) === '' && !/bell-stats/.test(ctx.f(0.3, {})));
+  ok('still removable by the bar placer and keeps the z-scale note', /^<div class="scorebar scorebar-z bell">/.test(h) && /z-scale: 0 = average of matched healthy people; below -1\.5 = impaired range\./.test(h));
+}
+ok('curve used only where a published z exists (SDMT, BVMT-R, CVLT-II)', /sdmt_out:\{z:true\}, bvmt_out:\{z:true\}, cvlt_out:\{z:true\}/.test(sc) && /if\(spec\.z\)\{ const tx=out\.innerText, m=tx\.match\(\/z = \(-\?\\d\+\\\.\\d\+\)\/\); if\(!m\) return;/.test(sc));
+ok('Score Hub motion stops with reduced motion', /@media\(prefers-reduced-motion:reduce\)\{\.sb-marker,\.card::after,\.card \.card-name,\.chk-bar-fill\{transition:none\}\.result \.bigscore\{animation:none\}\}/.test(sc) && /window\.matchMedia\("\(prefers-reduced-motion: reduce\)"\)\.matches\)&&you\.dataset\.from!==you\.dataset\.to\) you\.animate/.test(sc));
+ok('Criteria Checker step motion stops with reduced motion and in print', /@media \(prefers-reduced-motion: reduce\) \{ \.wizard-step, #result-screen, #result-screen \.result-badge \{ animation: none; \}/.test(mc) && /@media print \{ \.wizard-step, #result-screen, #result-screen \.result-badge \{ animation: none; \} \}/.test(mc));
+ok('version v40 in page and service worker', /tool_version: "MSpectrum-v40"/.test(idx) && /const CACHE = "mspectrum-v40";/.test(sw));
+
+const f = cases.filter(c => !c.ok);
+f.forEach(c => console.log('FAIL: ' + c.name));
+console.log(`v40 design: ${cases.length - f.length}/${cases.length} passed`);
+if (f.length) process.exit(1);

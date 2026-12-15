@@ -1,8 +1,16 @@
 # Changelog
 
-## Unreleased (2026-12-14): end-to-end review branch `review/v39-end-to-end`
+## v40 (2026-12-15): end-to-end review and design pass
 
-Not released. Version strings, the service-worker cache name and the scoring-rules version are unchanged; set them when this is released.
+The scoring-rules version stays v3.5: no EDSS rule changed.
+
+**Design, second pass (2026-12-15; owner-approved mockups)**
+- **Home page:** the v39 hero is back (wordmark, colour wash, axon pulses, section dividers, two actions). The four tools now sit in one band, each lane with its own hue from the spectrum; the hue bars draw once when the band comes into view.
+- **EDSS scale as a nerve fibre:** ten myelin segments, one per EDSS point, with the existing severity colours running along the fibre (no new cut-offs). It replaces the thin bar under the header EDSS number and appears in the scoring breakdown, the sEDSS result, the EDSS Calculator result and, as a shaded range, the Quick Check result. A short signal runs to the marked step when a result appears.
+- **Score Hub results:** SDMT, BVMT-R and CVLT-II show the score on the curve of matched healthy people, with z, T and percentile under it (read from the rendered result; no calculation changed). The tint fades toward the low tail without a hard edge; the dashed lines are the Parmenter 2010 limits already used in the text. Wider result panel, larger number, short motion when a result changes; hub cards answer the pointer.
+- **Criteria Checker:** each step and the result arrive with one short move.
+- All motion stops with the "reduce motion" setting. Spectrum rule back under the page headers.
+- Tests: new suite `v40_design.test.js` (28 checks); `v39_home.test.js` restored from v39 (its version check moved to the v40 suite).
 
 **Criteria Checker (checked against Montalban 2025, the NMSS algorithms and Saidha 2025)**
 - **No diagnosis without MRI lesions:** two attacks with objective evidence of two lesions no longer gives "criteria met" without an MRI or with a normal MRI, and exam signs no longer count as dissemination in space. No MRI now gives "Incomplete". The Quick Calculate shortcut is removed.
@@ -27,7 +35,7 @@ Not released. Version strings, the service-worker cache name and the scoring-rul
 - CSV exports neutralise cells that start with = + - @; sample header CSPs no longer list unused CDN hosts.
 
 **Design (all three pages and the 404 page; palette, fonts and logo unchanged)**
-- Flat paper background and a hairline under the header; scroll-reveal, the animated lines and the section dividers on the home page are removed; home page heading left-aligned with the entry points below it.
+- First pass (2026-12-14): scroll-reveal removed; shared surfaces and spacing. Its flat home page (no wash, no pulses, no dividers) was reverted in the second pass above.
 - No emoji icons; one button system; radius, type scale (12 px floor) and tabular numerals on shared tokens; full borders instead of one-sided colour bars.
 - Dark theme from tokens: no white surfaces, native controls follow the theme, primary buttons readable.
 - Theme toggle in the header; nothing floats over the form.
