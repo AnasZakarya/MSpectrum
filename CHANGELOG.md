@@ -1,5 +1,43 @@
 # Changelog
 
+## Unreleased (2026-12-14): end-to-end review branch `review/v39-end-to-end`
+
+Not released. Version strings, the service-worker cache name and the scoring-rules version are unchanged; set them when this is released.
+
+**Criteria Checker (checked against Montalban 2025, the NMSS algorithms and Saidha 2025)**
+- **No diagnosis without MRI lesions:** two attacks with objective evidence of two lesions no longer gives "criteria met" without an MRI or with a normal MRI, and exam signs no longer count as dissemination in space. No MRI now gives "Incomplete". The Quick Calculate shortcut is removed.
+- **RIS:** an earlier clinical relapse no longer counts as dissemination in time; the older-onset and vascular-risk caution now also shows for RIS.
+- **Under 18:** the optic nerve needs an MRI lesion (OCT or VEP alone is not counted); MOG-IgG advice shows on every result; the CVS label states the paediatric rule.
+- **Wording:** vascular caution applies at age 50 or with any risk factor (new "Known macrovascular disease" box); DIT lines name the evidence entered; progressive disease with two cord lesions is reported as DIS met; no empty "Consider: ." line.
+
+**AutoEDSSguide**
+- **Exports score the same input as the screen:** the CSV, REDCap record and EMR note scored raw form text, so a nearly blank exam exported EDSS 5.0 while the screen showed 0.
+- **Load** clears the current answers first (unanswered groups from the previous patient used to stay selected).
+- **Blank exam:** header, Final Sheet record and EMR note show a dash, not 0.0.
+- **Patient code** keeps leading zeros; a quote or backslash in a text field no longer stops view switching; dates and file names use the local day; the guided Final Sheet no longer shows a scan left open in the Sheet Scanner.
+- **Text:** step 8.5 and 3.5 descriptions, urgency grade 2 label, Train cases 9, 13 and 19 corrected to their sources (answer keys unchanged).
+
+**Score Hub**
+- **No result while a value is out of range** (single tools, BICAMS and MSFC components, cognitive norm functions).
+- **PIRA / CDP:** exactly 20% slower is no longer "more than 20%"; the relapse-window text matches the rule; pasted rows are escaped.
+- **Clinician summary** recalculates BICAMS and MSFC before compiling; Check my MS marks partial MFIS, FSS and SymptoMScreen as incomplete; MSFC walk z has the manual floor of -13.7.
+- **Text:** oral SDMT norms are 663 adults, stratified; MAGNIMS cohort description.
+
+**Security**
+- CSV exports neutralise cells that start with = + - @; sample header CSPs no longer list unused CDN hosts.
+
+**Design (all three pages and the 404 page; palette, fonts and logo unchanged)**
+- Flat paper background and a hairline under the header; scroll-reveal, the animated lines and the section dividers on the home page are removed; home page heading left-aligned with the entry points below it.
+- No emoji icons; one button system; radius, type scale (12 px floor) and tabular numerals on shared tokens; full borders instead of one-sided colour bars.
+- Dark theme from tokens: no white surfaces, native controls follow the theme, primary buttons readable.
+- Theme toggle in the header; nothing floats over the form.
+- Phones: answer scales are full-width rows; the result sheet starts as a 56 px bar; Train case fits the screen; hub cards are real buttons.
+- 404 page: site fonts, dark theme, links work at any path depth.
+
+**Code**
+- 223 unused CSS rules removed (22 kB); `tests/batch.test.js` retired with its valid checks moved to `convert.test.js`; `.gitkeep` removed.
+- Tests: new suite `review_v39.test.js`; Criteria Checker 2 to 80 checks.
+
 ## v39 (2026-12-03): home page look and install hint
 
 No score or wording changes in any tool.
