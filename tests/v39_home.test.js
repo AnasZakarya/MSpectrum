@@ -1,4 +1,4 @@
-// v39 home page: continuous colour wash, full-screen hero, section dividers, Safari install hint.
+// v39 home page: flat paper background, hairline section breaks, Safari install hint.
 // Static checks on index.html; the visual result is checked in a browser before deploy.
 const fs = require('fs'); const path = require('path');
 const root = path.join(__dirname, '..');
@@ -8,20 +8,15 @@ const cases = [];
 function ok(name, cond) { cases.push({ name, ok: !!cond }); }
 
 ok('moving hero aura removed', !/heroAura/.test(idx) && !/\.hero-wrap::before/.test(idx) && !/\.hero-wrap::after/.test(idx));
-ok('one fixed wash behind the landing page (light)', /#landing\.active::before \{\s*content: ""; position: fixed; inset: 0; z-index: -1;/.test(idx));
-ok('dark-mode wash present', /html\[data-theme="dark"\] #landing\.active::before \{ background:/.test(idx));
-ok('hero fills the first screen', /\.hero-wrap \{ min-height: calc\(100vh - 76px\); min-height: calc\(100svh - 76px\);/.test(idx));
-ok('axon canvas fades at the bottom', /#hero-canvas \{ -webkit-mask-image: linear-gradient\(to bottom, #000 65%, transparent\); mask-image:/.test(idx));
-const divs = idx.match(/<div class="sec-div" aria-hidden="true"><i><\/i><img src="mspectrum-logo\.svg" alt="" width="30" height="32"><i><\/i><\/div>/g) || [];
-ok('three section dividers, hidden from screen readers', divs.length === 3);
-ok('dividers sit before Explore, How it works and About', ['explore', 'features', 'about-mspectrum'].every(id => new RegExp('<i></i></div>\\n  <div class="section-block[^"]*" id="' + id + '">').test(idx)));
-ok('wash and dividers hidden in print', /@media print \{ #landing\.active::before, \.sec-div \{ display: none !important; \} \}/.test(idx));
+ok('no colour wash, dotted grid or animated canvas behind the landing page', !/#landing\.active::before/.test(idx) && !/hero-canvas/.test(idx) && !/radial-gradient\(rgba\(30,74,110/.test(idx.slice(0, idx.indexOf('</style>', idx.indexOf('design tokens')))));
+ok('hero is left-aligned and the entry points follow it (no full-screen hero, no scroll hint)', /\.hero \{\s*padding: 56px 24px 8px;\s*text-align: left;/.test(idx) && !/hero-scroll-hint/.test(idx) && !/\.hero-wrap \{ min-height/.test(idx));
+ok('landing sections separated by a hairline, no logo dividers', !/class="sec-div"/.test(idx) && /#landing \.section-block \{ border-top: 1px solid var\(--rule\); \}/.test(idx));
+ok('landing content is not hidden behind a scroll reveal', !/reveal-on-scroll/.test(idx));
 ok('install hint text 12 px', /font-size:12px;color:var\(--ink-soft\);\n\}\n\.install-pill \.icons\{font-size:13px/.test(idx));
 ok('install dismissal lasts 30 days', /DAYS30 = 30\*24\*60\*60\*1000/.test(idx) && /\(Date\.now\(\) - t\) < DAYS30/.test(idx));
 ok('never shown once installed', /display-mode: standalone/.test(idx) && /navigator\.standalone === true/.test(idx));
 ok('Safari hint texts', /'Share › Add to Home Screen'/.test(idx) && /'File › Add to Dock'/.test(idx) && /ver >= 17/.test(idx));
 ok('Safari hint uses text nodes, not innerHTML', /txt\.textContent = hint\.pre;/.test(idx) && !/install-pill-text'\)\.innerHTML/.test(idx));
-ok('axon pulses kept; still with reduced motion; paused off screen', /function tick\(\) \{ draw\(\); raf = requestAnimationFrame\(tick\); \}/.test(idx) && /prefers-reduced-motion: reduce\)"\)\.matches/.test(idx) && /if \(still\) \{ resize\(\); draw\(\); return; \}/.test(idx) && /new IntersectionObserver\(\(entries\) => \{\s*onScreen = entries\[0\]\.isIntersecting;/.test(idx));
 ok('version v39 in page and service worker', /tool_version: "MSpectrum-v39"/.test(idx) && /const CACHE = "mspectrum-v39";/.test(sw));
 
 const f = cases.filter(c => !c.ok);
