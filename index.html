@@ -3306,6 +3306,9 @@ html[data-theme="dark"] #edss-modes #fscalc-way-btn { --lane: #8fb1ee; }
 :is(#explore-home, #edss-modes) .way-card:hover .way-cta::after { transform: scaleX(1.6); }
 @media (max-width: 1024px) { :is(#explore-home, #edss-modes) .way-card { min-height: 0; } }
 @media (prefers-reduced-motion: reduce) { .hero h1 .hl-letter, :is(#explore-home, #edss-modes) .ways-grid.lane-draw .way-card::before { animation: none; } :is(#explore-home, #edss-modes) .way-card::after, :is(#explore-home, #edss-modes) .way-card .way-cta::after { transition: none; } }
+/* moving between the three pages cross-fades where the browser supports it */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 /* v40b: page titles inside the tools use the light display cut of the home page; the intro is plain text, not a box */
 .tool-hero { text-align: left; }
 .tool-hero-frame { display: block; padding: 0; border: 0; border-radius: 0; }

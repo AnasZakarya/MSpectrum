@@ -142,6 +142,30 @@
     #step-progress-fill { transition: width .5s cubic-bezier(.16,1,.3,1); }
     @media (prefers-reduced-motion: reduce) { .wizard-step, #result-screen, #result-screen .result-badge { animation: none; } #step-progress-fill { transition: none; } }
     @media print { .wizard-step, #result-screen, #result-screen .result-badge { animation: none; } }
+/* moving between the three pages cross-fades where the browser supports it */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+    /* v40b: same light title and faint wash as the other pages; the five steps shown as one path before the start */
+    body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background:
+      radial-gradient(60vmax 50vmax at 8% 12%, rgba(42,120,170,.11), rgba(42,120,170,0) 70%),
+      radial-gradient(55vmax 45vmax at 95% 90%, rgba(200,110,40,.08), rgba(200,110,40,0) 70%), var(--bg); }
+    html[data-theme="dark"] body::before { background:
+      radial-gradient(60vmax 50vmax at 8% 12%, rgba(90,160,220,.08), rgba(90,160,220,0) 70%),
+      radial-gradient(55vmax 45vmax at 95% 90%, rgba(235,150,80,.06), rgba(235,150,80,0) 70%), var(--bg); }
+    .tool-hero h1 { font-variation-settings: "opsz" 144; font-weight: 500; font-size: clamp(30px, 4vw, 40px); letter-spacing: -.02em; color: var(--ink); }
+    .tool-hero h1::after { content: ""; display: block; width: 60px; height: 1px; background: var(--ink); margin-top: 10px; }
+    .steps-path { --n: 5; position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0 14px; margin: 26px 0 22px; padding: 0; list-style: none; max-width: 760px; }
+    .steps-path::before { content: ""; position: absolute; left: 13px; right: calc(100% / var(--n) - 13px); top: 13px; height: 1.5px; background: var(--rule-strong); transform-origin: left; animation: pathDraw .7s cubic-bezier(.16,1,.3,1) both; }
+    .steps-path li { --sh: var(--accent); position: relative; padding-top: 36px; font-size: 13px; line-height: 1.35; color: var(--ink-soft); animation: pathNode .4s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(var(--i) * 110ms + 120ms); }
+    .steps-path li:nth-child(4n+2) { --sh: #1e756b; } .steps-path li:nth-child(4n+3) { --sh: #7b3fa0; } .steps-path li:nth-child(4n+4) { --sh: var(--hl); }
+    html[data-theme="dark"] .steps-path li:nth-child(4n+2) { --sh: #5cc2b4; } html[data-theme="dark"] .steps-path li:nth-child(4n+3) { --sh: #c19be0; }
+    .steps-path li b { position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); border: 2px solid var(--sh); color: var(--ink); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    @keyframes pathDraw { from { transform: scaleX(0); } }
+    @keyframes pathNode { from { opacity: 0; transform: translateY(6px); } }
+    @media (max-width: 600px) { .steps-path { grid-template-columns: minmax(0, 1fr); gap: 12px; } .steps-path::before { left: 12.5px; right: auto; top: 13px; bottom: 13px; width: 1.5px; height: auto; transform-origin: top; animation-name: pathDrawY; } .steps-path li { padding: 4px 0 4px 38px; min-height: 26px; } }
+    @keyframes pathDrawY { from { transform: scaleY(0); } }
+    @media (prefers-reduced-motion: reduce) { .steps-path::before, .steps-path li { animation: none; } }
+    @media print { body::before, .steps-path { display: none !important; } }
     .top-inner {
       max-width: 920px;
       margin: 0 auto;
@@ -743,6 +767,7 @@
       </section>
 
       <div class="hero-cta">
+        <ol class="steps-path" id="steps-path" aria-label="Steps of the assessment" hidden></ol>
         <button class="btn-cta" id="btn-start" type="button">Start assessment</button>
       </div>
 
@@ -1325,6 +1350,15 @@
       showStep(activeSteps[currentStepIndex]);
     });
 
+    // v40b: the landing shows the steps as one path, built from the step titles so the two never drift apart
+    (function () {
+      var host = document.getElementById("steps-path"); if (!host) return;
+      var titles = Array.prototype.map.call(document.querySelectorAll(".wizard-step .step-title"), function (h) { return h.textContent.trim(); });
+      if (!titles.length) return;
+      host.style.setProperty("--n", titles.length);
+      titles.forEach(function (t, i) { var li = document.createElement("li"); li.style.setProperty("--i", i); var b = document.createElement("b"); b.textContent = i + 1; li.appendChild(b); li.appendChild(document.createTextNode(t)); host.appendChild(li); });
+      host.hidden = false;
+    })();
     // Header "Start assessment" button mirrors the landing button
     document.getElementById('btn-start-top').addEventListener('click', () => {
       document.getElementById('btn-start').click();

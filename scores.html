@@ -488,6 +488,9 @@ footer{max-width:860px;margin:32px auto 0;padding:16px 22px 8px;border-top:1px s
 .chk-bar-fill{transition:width .6s cubic-bezier(.16,1,.3,1)}
 @media(prefers-reduced-motion:reduce){.sb-marker,.card::after,.card .card-name,.chk-bar-fill{transition:none}.result .bigscore{animation:none}}
 @media print{.card::after{display:none}}
+/* moving between the three pages cross-fades where the browser supports it */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 /* v40b: one visual language inside the Score Hub (fibre-style range bar, ghost result, category hues, lighter titles, faint wash) */
 :root{--hue-1:#1e4a6e;--hue-2:#1e756b;--hue-3:#7b3fa0;--hue-4:#b85c1a}
 html[data-theme="dark"]{--hue-1:#6aa6dd;--hue-2:#5cc2b4;--hue-3:#c19be0;--hue-4:#e6975a}
