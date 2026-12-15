@@ -459,6 +459,35 @@ footer{max-width:860px;margin:32px auto 0;padding:16px 22px 8px;border-top:1px s
   body.printing #printcard .no-print{ display:none !important; }
   body.printing #printcard .pc-card{ max-width:100% !important; width:auto !important; margin:0 !important; padding:0 !important; box-shadow:none !important; border-radius:0 !important; height:auto !important; max-height:none !important; overflow:visible !important; }
 }
+/* v40 result panels: the number leads, the curve under it, motion on change; hub cards answer the pointer */
+.bell{margin:14px 0 8px;padding-top:0}
+.bell-svg{display:block;width:100%;height:auto;overflow:visible}
+.bell-line{fill:none;stroke:var(--accent);stroke-width:1.75}
+.bell-base{stroke:var(--rule-strong);stroke-width:1}
+.bell-cut{stroke:var(--rule-strong);stroke-width:1;stroke-dasharray:3 4}
+.bell-svg text{font-family:var(--sans);font-size:12px;fill:var(--ink-faint);text-anchor:middle}
+.bell-svg .bell-ax{font-size:11px}
+.bell-s1{stop-color:var(--bad);stop-opacity:.55}.bell-s2{stop-color:var(--bad);stop-opacity:.30}.bell-s3{stop-color:var(--warn);stop-opacity:.12}.bell-s4{stop-color:var(--accent);stop-opacity:.05}
+.bell-you line{stroke:var(--ink);stroke-width:2}
+.bell-you circle{fill:var(--ink)}
+.bell-svg .bell-you text{fill:var(--ink);font-weight:600;font-size:13px}
+.bell-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;margin:10px 0 0;border-top:1px solid var(--rule-strong)}
+.bell-stats div{padding:10px 0 6px}
+.bell-stats div+div{border-left:1px solid var(--rule);padding-left:14px}
+.bell-stats dt{font-size:var(--fs-13);color:var(--ink-faint)}
+.bell-stats dd{margin:2px 0 0;white-space:nowrap;font-family:var(--serif);font-size:var(--fs-20,20px);font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums lining-nums}
+@media(min-width:1000px){.panel.split.active{grid-template-columns:minmax(0,1fr) minmax(330px,40%)}.panel.split > .panel-side{padding:20px 22px}.panel.split > .panel-side .scoreline:has(> .bigscore:only-child) .bigscore{font-size:64px;line-height:.95}}
+@keyframes scoreIn{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
+.result .bigscore{animation:scoreIn .28s cubic-bezier(.16,1,.3,1)}
+.sb-marker{transition:left .5s cubic-bezier(.16,1,.3,1)}
+.card{position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .22s cubic-bezier(.16,1,.3,1)}
+.card:hover::after,.card:focus-visible::after{transform:scaleX(1)}
+.card .card-name{transition:transform .22s cubic-bezier(.16,1,.3,1)}
+.card:hover .card-name{transform:translateX(3px)}
+.chk-bar-fill{transition:width .6s cubic-bezier(.16,1,.3,1)}
+@media(prefers-reduced-motion:reduce){.sb-marker,.card::after,.card .card-name,.chk-bar-fill{transition:none}.result .bigscore{animation:none}}
+@media print{.card::after{display:none}}
 /* ── UI Animations ── */
 @keyframes panelFadeOut{to{opacity:0;transform:translateY(-4px)}}
 .panel.panel-exit{animation:panelFadeOut .13s ease forwards;pointer-events:none}
@@ -1591,10 +1620,25 @@ function _placeBar(out){
   out.querySelectorAll(".scorebar").forEach(x=>x.remove());
   if(!out.innerHTML.trim()) return;
   let html="";
-  if(spec.z){ const m=out.innerText.match(/z = (-?\d+\.\d+)/); if(!m) return; html=_bandBarHTML(parseFloat(m[1]),-3,3,Z_BANDS,{z:true}); }
+  if(spec.z){ const tx=out.innerText, m=tx.match(/z = (-?\d+\.\d+)/); if(!m) return; const tm=tx.match(/T = (-?\d+)/), pm=tx.match(/~(\d+(?:st|nd|rd|th)) percentile/); html=_bellHTML(parseFloat(m[1]),{id:out.id,from:out._bellZ,t:tm?tm[1]:null,pct:pm?pm[1]:null}); out._bellZ=parseFloat(m[1]); }
   else { let big=[...out.querySelectorAll(".bigscore")]; if(spec.pick) big=big.filter(b=>b.textContent.indexOf(spec.pick)>=0).concat(big); const t=big.length?big[0].firstChild&&big[0].firstChild.textContent:""; const v=parseFloat(t); if(isNaN(v)) return; html=_bandBarHTML(v,spec.min,spec.max,spec.bands,spec); }
-  if(!html) return; const anchor=out.querySelector(".scoreline")||out.firstElementChild; const d=document.createElement("div"); d.innerHTML=html; if(anchor) anchor.insertAdjacentElement("afterend",d.firstElementChild); else out.appendChild(d.firstElementChild);
+  if(!html) return; const anchor=out.querySelector(".scoreline")||out.firstElementChild; const d=document.createElement("div"); d.innerHTML=html; const node=d.firstElementChild; if(anchor) anchor.insertAdjacentElement("afterend",node); else out.appendChild(node);
+  const you=node.querySelector(".bell-you[data-from]"); if(you&&you.animate&&!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)&&you.dataset.from!==you.dataset.to) you.animate([{transform:"translateX("+you.dataset.from+"px)"},{transform:"translateX("+you.dataset.to+"px)"}],{duration:900,easing:"cubic-bezier(.16,1,.3,1)"});
 }
+/* v40: z-score tools show the score on the curve of matched healthy people. One curve for every test;
+   the warm tint fades in toward the low tail with no hard edge, and the two dashed lines are the
+   Parmenter 2010 limits already used in the text (-1.5 and -0.5). */
+const _BELL=(function(){ const W=420,B=118,X=z=>14+(z+3.5)/7*(W-28),Y=z=>B-Math.exp(-z*z/2)*92; let line="",i; for(i=0;i<=140;i++){ const z=-3.5+i*0.05; line+=(i?" L":"M")+X(z).toFixed(1)+","+Y(z).toFixed(1); } return {W,B,X,line,area:line+" L"+X(3.5).toFixed(1)+","+B+" L"+X(-3.5).toFixed(1)+","+B+" Z"}; })();
+function _bellHTML(z,o){ o=o||{}; if(z==null||isNaN(z)) return ""; const g=_BELL, zc=Math.max(-3.4,Math.min(3.4,z)), to=g.X(zc).toFixed(1), from=(o.from!=null&&!isNaN(o.from))?g.X(Math.max(-3.4,Math.min(3.4,o.from))).toFixed(1):g.X(0).toFixed(1), gid="bellg_"+(o.id||"x");
+  const pc=v=>((g.X(v)-g.X(-3.5))/(g.X(3.5)-g.X(-3.5))*100).toFixed(1)+"%";
+  let h='<div class="scorebar scorebar-z bell"><svg class="bell-svg" viewBox="0 0 '+g.W+' 160" role="img" aria-label="z = '+z.toFixed(2)+' on the curve of matched healthy people"><defs><linearGradient id="'+gid+'" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" class="bell-s1"/><stop offset="'+pc(-1.5)+'" class="bell-s2"/><stop offset="'+pc(-0.5)+'" class="bell-s3"/><stop offset="'+pc(0.2)+'" class="bell-s4"/></linearGradient></defs>'+
+    '<path d="'+g.area+'" fill="url(#'+gid+')"/><path class="bell-line" d="'+g.line+'"/><line class="bell-base" x1="14" x2="'+(g.W-14)+'" y1="'+g.B+'" y2="'+g.B+'"/>'+
+    '<line class="bell-cut" x1="'+g.X(-1.5).toFixed(1)+'" x2="'+g.X(-1.5).toFixed(1)+'" y1="30" y2="'+g.B+'"/><line class="bell-cut" x1="'+g.X(-0.5).toFixed(1)+'" x2="'+g.X(-0.5).toFixed(1)+'" y1="30" y2="'+g.B+'"/>'+
+    '<text x="'+g.X(-2.5).toFixed(1)+'" y="'+(g.B+17)+'">'+Z_BANDS[0][1]+'</text><text x="'+g.X(-1).toFixed(1)+'" y="'+(g.B+17)+'">'+Z_BANDS[1][1]+'</text><text x="'+g.X(1.5).toFixed(1)+'" y="'+(g.B+17)+'">'+Z_BANDS[2][1]+'</text>'+
+    '<text class="bell-ax" x="'+g.X(-3).toFixed(1)+'" y="'+(g.B+34)+'">-3</text><text class="bell-ax" x="'+g.X(0).toFixed(1)+'" y="'+(g.B+34)+'">0</text><text class="bell-ax" x="'+g.X(3).toFixed(1)+'" y="'+(g.B+34)+'">+3</text>'+
+    '<g class="bell-you" data-from="'+from+'" data-to="'+to+'" style="transform:translateX('+to+'px)"><line x1="0" x2="0" y1="20" y2="'+g.B+'"/><circle r="4.5" cy="'+g.B+'"/><text x="0" y="13">z = '+z.toFixed(2)+'</text></g></svg>';
+  if(o.t!=null||o.pct!=null) h+='<dl class="bell-stats"><div><dt>z-score</dt><dd>'+z.toFixed(2)+'</dd></div>'+(o.t!=null?'<div><dt>T-score</dt><dd>'+o.t+'</dd></div>':'')+(o.pct!=null?'<div><dt>Percentile</dt><dd>about '+o.pct+'</dd></div>':'')+'</dl>';
+  return h+'<div class="sb-note">z-scale: 0 = average of matched healthy people; below -1.5 = impaired range.</div></div>'; }
 (function(){ if(typeof MutationObserver==="undefined") return; function arm(){ Object.keys(BAR_SPECS).forEach(id=>{ const out=document.getElementById(id); if(!out||out._barArmed) return; out._barArmed=true; new MutationObserver(recs=>{ const own=recs.every(r=>[...r.addedNodes,...r.removedNodes].every(n=>n.nodeType===1&&n.classList&&n.classList.contains("scorebar"))); if(own) return; _placeBar(out); }).observe(out,{childList:true}); }); } if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",arm); else arm(); })();
 
 /* ENGINE_START */
