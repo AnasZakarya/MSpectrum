@@ -52,6 +52,8 @@ a{color:var(--accent)}
 .wrap{max-width:920px;margin:0 auto;padding:0 18px 24px}
 @media(max-width:700px){.wrap{padding-bottom:72px}}
 header.top{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--rule-strong)}
+header.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;pointer-events:none;z-index:2;background:linear-gradient(90deg,var(--accent) 0%,#2a9d8f 38%,#7b3fa0 68%,var(--hl) 100%)}
+@media print{header.top::after{display:none!important}}
 .top-inner{max-width:920px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:14px 18px}
 .brand{font-family:var(--serif);font-size:var(--fs-22);font-weight:600;color:var(--accent-ink);display:flex;align-items:center;font-variation-settings:"opsz" 60;letter-spacing:-0.02em}
 .logo{margin-right:8px;flex-shrink:0}

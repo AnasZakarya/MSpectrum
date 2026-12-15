@@ -3198,6 +3198,79 @@ table, .er-doc, .fsc-card, .system-group-num, input[type="number"] { font-varian
 .hero-cta[hidden] { display: none; }
 #landing .install-pill-wrap { text-align: left; margin: 0 0 12px; }
 
+/* v40 home: the v39 hero is back (wordmark, colour wash, axon pulses, dividers); the four tools sit in one spectrum band. */
+#landing.active { position: relative; isolation: isolate; }
+#landing.active::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(60vmax 50vmax at 8% 12%, rgba(42,120,170,.20), rgba(42,120,170,0) 70%),
+    radial-gradient(55vmax 45vmax at 95% 90%, rgba(200,110,40,.16), rgba(200,110,40,0) 70%),
+    radial-gradient(45vmax 40vmax at 55% 55%, rgba(123,63,160,.07), rgba(123,63,160,0) 70%),
+    radial-gradient(rgba(30,74,110,0.09) 1px, transparent 1px) 0 0/22px 22px,
+    var(--bg);
+}
+html[data-theme="dark"] #landing.active::before { background:
+    radial-gradient(60vmax 50vmax at 8% 12%, rgba(90,160,220,.13), rgba(90,160,220,0) 70%),
+    radial-gradient(55vmax 45vmax at 95% 90%, rgba(235,150,80,.11), rgba(235,150,80,0) 70%),
+    radial-gradient(rgba(106,166,221,0.05) 1px, transparent 1px) 0 0/22px 22px,
+    var(--bg); }
+#landing .app-header { position: relative; }
+#landing .app-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; pointer-events: none; background: linear-gradient(90deg, var(--accent) 0%, #2a9d8f 38%, #7b3fa0 68%, var(--hl) 100%); }
+.hero-wrap { min-height: calc(100vh - 76px); min-height: calc(100svh - 76px); display: flex; align-items: center; justify-content: center; }
+.hero-wrap { position: relative; overflow: hidden; }
+#hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.38; z-index: 0; }
+#hero-canvas { -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent); mask-image: linear-gradient(to bottom, #000 65%, transparent); }
+.hero-wrap .hero { position: relative; z-index: 1; padding: 48px 24px; text-align: center; max-width: 880px; }
+.hero-wrap .hero h1 { font-size: clamp(48px, 8vw, 84px); margin: 0 0 24px; }
+.hero h1 .hl-letter { animation: hl-float 3.6s ease-in-out infinite; }
+.hero h1 .hl-letter:nth-child(2) { animation-delay: 0.18s; }
+@keyframes hl-float { 0%,100% { transform: translateY(0); opacity: 1; } 40% { transform: translateY(-5px); opacity: 0.75; } 55% { transform: translateY(-3px); opacity: 0.9; } }
+.hero-wrap .hero p.tagline { font-style: italic; font-size: clamp(18px, 2.4vw, 24px); color: var(--ink-soft); max-width: 640px; margin: 0 auto 36px; }
+.hero-wrap .hero-cta .btn-cta { padding: 14px 28px; font-size: 15px; }
+.btn-cta.secondary { background: var(--paper); color: var(--accent-ink); border-color: var(--rule-strong); }
+.btn-cta.secondary:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
+#landing .install-pill-wrap { text-align: center; }
+.hero-wrap .privacy-tag { display: inline-block; max-width: 100%; color: var(--ink-soft); background: var(--hl-soft); border: 1px solid color-mix(in srgb, var(--hl) 30%, var(--rule)); border-radius: 8px; padding: 9px 14px; line-height: 1.4; }
+.sec-div { display: flex; align-items: center; justify-content: center; gap: 16px; max-width: 1100px; margin: 12px auto; padding: 0 24px; }
+.sec-div i { display: block; width: 200px; height: 2px; border-radius: 2px; opacity: .85; }
+.sec-div i:first-child { background: linear-gradient(90deg, transparent, var(--accent) 40%, #2a9d8f); }
+.sec-div i:last-child { background: linear-gradient(90deg, #7b3fa0, var(--hl) 60%, transparent); }
+.sec-div img { width: 30px; height: 32px; display: block; }
+html[data-theme="dark"] .sec-div i { opacity: 1; }
+html[data-theme="dark"] .sec-div img { filter: brightness(1.35); }
+@media (max-width: 560px) { .sec-div i { width: 110px; } .sec-div img { width: 24px; height: 26px; } }
+#landing .section-block, #landing #explore { border-top: 0; padding-top: 48px; }
+#landing.picking .sec-div { display: none; }
+@media print { #landing.active::before, .sec-div { display: none !important; } }
+@media print { #hero-canvas, #landing .app-header::after { display: none !important; } }
+/* the four tools as one band; each lane carries its own hue from the spectrum */
+#explore-home .ways-grid { gap: 0; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
+@media (min-width: 1025px) { #explore-home .ways-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+#explore-home .way-card { --lane: var(--accent); position: relative; isolation: isolate; border: 0; border-radius: 0; box-shadow: none; background: transparent; padding: 34px 22px 24px; min-height: 340px; }
+#explore-home .way-card + .way-card { border-left: 1px solid var(--rule); }
+#explore-home .way-card.hub-card { --lane: #1e756b; }
+#explore-home .way-card.checker-card { --lane: #7b3fa0; }
+#explore-home .way-card.patient-card { --lane: var(--hl); }
+html[data-theme="dark"] #explore-home .way-card.hub-card { --lane: #5cc2b4; }
+html[data-theme="dark"] #explore-home .way-card.checker-card { --lane: #c19be0; }
+#explore-home .way-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--lane); transform-origin: left; }
+#explore-home .ways-grid.lane-draw .way-card::before { animation: laneDraw .42s cubic-bezier(.16,1,.3,1) both; }
+#explore-home .ways-grid.lane-draw .way-card:nth-child(2)::before { animation-delay: .14s; }
+#explore-home .ways-grid.lane-draw .way-card:nth-child(3)::before { animation-delay: .28s; }
+#explore-home .ways-grid.lane-draw .way-card:nth-child(4)::before { animation-delay: .42s; }
+@keyframes laneDraw { from { transform: scaleX(0); } }
+#explore-home .way-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--lane); opacity: 0; transition: opacity .22s ease; }
+#explore-home .way-card:hover::after, #explore-home .way-card:focus-visible::after { opacity: .07; }
+#explore-home .way-card:focus-visible { outline-offset: -3px; }
+#explore-home .way-card .badge { position: static; align-self: flex-start; padding: 0; margin: 0 0 6px; background: none !important; color: var(--lane) !important; font-size: 12px; }
+#explore-home .way-card h3 { color: var(--lane); }
+#explore-home .way-card .way-sub { color: var(--ink-faint); line-height: 1.5; }
+#explore-home .way-card .way-cta, #explore-home .way-card:hover .way-cta { color: var(--lane); display: flex; align-items: center; gap: 10px; }
+#explore-home .way-card .way-cta::after { content: ""; width: 28px; height: 2px; background: var(--lane); transform-origin: left; transform: scaleX(.4); transition: transform .22s cubic-bezier(.16,1,.3,1); }
+#explore-home .way-card:hover .way-cta::after { transform: scaleX(1.6); }
+@media (max-width: 1024px) { #explore-home .way-card { min-height: 0; } #explore-home .way-card + .way-card { border-left: 0; border-top: 1px solid var(--rule); } }
+@media (prefers-reduced-motion: reduce) { .hero h1 .hl-letter, #explore-home .ways-grid.lane-draw .way-card::before { animation: none; } #explore-home .way-card::after, #explore-home .way-card .way-cta::after { transition: none; } }
+
 /* ---- One disclosure marker: a small chevron before the label; it points right when closed and down when open ---- */
 .about-toggle > summary, .explain-steps-toggle > summary, .explain-wwc > summary { list-style: none; }
 .about-toggle > summary::-webkit-details-marker, .explain-steps-toggle > summary::-webkit-details-marker, .explain-wwc > summary::-webkit-details-marker { display: none; }
@@ -3269,11 +3342,13 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
   </header>
 
   <div class="hero-wrap">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
   <div class="hero">
     <h1><span class="hl" id="hero-edss-hl">MS</span>pectrum</h1>
     <p class="tagline">One place for the numbers that describe MS: the full EDSS, the scores around it, a patient-friendly report, and the 2024 McDonald criteria. Free, in your browser, nothing uploaded.</p>
-    <div class="hero-cta" hidden>
-      <button class="btn-cta" id="hero-start-btn" aria-label="Get started" hidden>Get started</button>
+    <div class="hero-cta">
+      <button class="btn-cta" id="hero-start-btn" aria-label="Get started">Get started</button>
+      <a class="btn-cta secondary" href="#features">Learn more</a>
     </div>
     <div class="install-pill-wrap no-print" id="install-pill-wrap" style="display:none">
       <div class="install-pill">
@@ -3287,6 +3362,7 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
   </div>
   </div><!-- /hero-wrap -->
 
+  <div class="sec-div" aria-hidden="true"><i></i><img src="mspectrum-logo.svg" alt="" width="30" height="32"><i></i></div>
   <div class="section-block" id="explore">
     <h2>Explore MSpectrum</h2>
     <div class="section-rule"></div>
@@ -3404,6 +3480,7 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
     </div><!-- /edss-modes -->
   </div>
 
+  <div class="sec-div" aria-hidden="true"><i></i><img src="mspectrum-logo.svg" alt="" width="30" height="32"><i></i></div>
   <div class="section-block" id="features">
     <h2>How it works</h2>
     <div class="section-rule"></div>
@@ -3447,6 +3524,7 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
     </div>
   </div>
 
+  <div class="sec-div" aria-hidden="true"><i></i><img src="mspectrum-logo.svg" alt="" width="30" height="32"><i></i></div>
   <div class="section-block about-block" id="about-mspectrum">
     <h2>About MSpectrum</h2>
     <div class="section-rule"></div>
@@ -7773,6 +7851,140 @@ function backToEdssModes() {
   el.innerHTML = [...el.textContent].map(ch =>
     `<span class="hl-letter">${ch}</span>`
   ).join("");
+})();
+
+(function initHeroCanvas() {
+  const canvas = document.getElementById("hero-canvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  let W, H, raf, t = 0;
+
+  // Axons: horizontal nerve fibres with travelling signal pulses
+  // (MS motif: myelinated axons, demyelination patches, signal pulses)
+  const AXONS = [];
+  const N_AXONS = 11;
+
+  function resize() {
+    const wrap = canvas.parentElement;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = wrap.offsetWidth; H = wrap.offsetHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    canvas.style.width = W + "px"; canvas.style.height = H + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    buildAxons();
+  }
+
+  function buildAxons() {
+    AXONS.length = 0;
+    for (let i = 0; i < N_AXONS; i++) {
+      const y = H * (0.07 + i * (0.86 / (N_AXONS - 1)));
+      // demyelination patches: 1–3 gaps per axon
+      const nGaps = 1 + Math.floor(Math.random() * 2);
+      const gaps = Array.from({length: nGaps}, () => ({
+        x: W * (0.15 + Math.random() * 0.7),
+        w: 18 + Math.random() * 28,
+      }));
+      AXONS.push({
+        y,
+        gaps,
+        pulseX: Math.random() * W,       // current position of signal pulse
+        speed: 0.8 + Math.random() * 0.7, // px per frame
+        alpha: 0.18 + Math.random() * 0.22,
+      });
+    }
+  }
+
+  function isInGap(axon, x) {
+    return axon.gaps.some(g => x >= g.x && x <= g.x + g.w);
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    for (const ax of AXONS) {
+      const y = ax.y;
+
+      // Draw axon line in segments (skip gap areas = demyelination)
+      ctx.lineWidth = 1.2;
+      let inSeg = false;
+      for (let x = 0; x <= W; x += 2) {
+        const gap = isInGap(ax, x);
+        if (!gap) {
+          if (!inSeg) { ctx.beginPath(); ctx.moveTo(x, y); inSeg = true; }
+          else ctx.lineTo(x, y);
+        } else {
+          if (inSeg) {
+            ctx.strokeStyle = `rgba(26,86,50,${ax.alpha * 1.4})`;
+            ctx.stroke(); inSeg = false;
+          }
+        }
+      }
+      if (inSeg) { ctx.strokeStyle = `rgba(26,86,50,${ax.alpha * 1.4})`; ctx.stroke(); }
+
+      // Draw myelin sheath nodes (Nodes of Ranvier) - small dots along axon
+      for (let x = 30; x < W; x += 38) {
+        if (!isInGap(ax, x)) {
+          ctx.beginPath();
+          ctx.arc(x, y, 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(26,86,50,${ax.alpha * 1.8})`;
+          ctx.fill();
+        }
+      }
+
+      // Draw travelling signal pulse (small bright dot)
+      const px = ax.pulseX;
+      if (!isInGap(ax, px)) {
+        const grd = ctx.createRadialGradient(px, y, 0, px, y, 7);
+        grd.addColorStop(0,   `rgba(80,180,80,${ax.alpha * 4})`);
+        grd.addColorStop(0.4, `rgba(40,140,40,${ax.alpha * 2})`);
+        grd.addColorStop(1,   `rgba(26,86,50,0)`);
+        ctx.beginPath();
+        ctx.arc(px, y, 7, 0, Math.PI * 2);
+        ctx.fillStyle = grd;
+        ctx.fill();
+      }
+
+      // Advance pulse
+      ax.pulseX += ax.speed;
+      if (ax.pulseX > W + 10) ax.pulseX = -10;
+    }
+    t++;
+  }
+
+  // Pulses run only while the hero is on screen. With "reduce motion" set in the
+  // operating system, the axons are drawn once and stay still.
+  const still = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  let onScreen = true;
+  function tick() { draw(); raf = requestAnimationFrame(tick); }
+  function start() {
+    if (still) { resize(); draw(); return; }
+    if (!raf && onScreen) { resize(); tick(); }
+  }
+  function stop()  { if (raf)  { cancelAnimationFrame(raf); raf = null; } }
+
+  const landing = document.getElementById("landing");
+  new MutationObserver(() => landing.classList.contains("active") ? start() : stop())
+    .observe(landing, { attributes: true, attributeFilter: ["class"] });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => {
+      onScreen = entries[0].isIntersecting;
+      if (onScreen && landing.classList.contains("active")) start(); else stop();
+    }).observe(canvas.parentElement);
+  }
+  if (landing.classList.contains("active")) start();
+  window.addEventListener("resize", () => {
+    if (raf) resize();
+    else if (still && landing.classList.contains("active")) { resize(); draw(); }
+  });
+})();
+
+
+// v40: the spectrum band draws its four hue bars once, when it first comes into view.
+(function laneDraw() {
+  const g = document.querySelector("#explore-home .ways-grid");
+  if (!g || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { g.classList.add("lane-draw"); io.disconnect(); } }, { threshold: 0.25 });
+  io.observe(g);
 })();
 
 // ── END Hero animation ──────────────────────────────────────

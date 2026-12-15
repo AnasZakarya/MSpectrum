@@ -130,6 +130,8 @@
       background: var(--paper);
       border-bottom: 1px solid var(--rule);
     }
+    header.top::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; pointer-events: none; z-index: 2; background: linear-gradient(90deg, var(--accent) 0%, #2a9d8f 38%, #7b3fa0 68%, var(--hl) 100%); }
+    @media print { header.top::after { display: none !important; } }
     .top-inner {
       max-width: 920px;
       margin: 0 auto;
