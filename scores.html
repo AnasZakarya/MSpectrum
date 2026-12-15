@@ -488,6 +488,48 @@ footer{max-width:860px;margin:32px auto 0;padding:16px 22px 8px;border-top:1px s
 .chk-bar-fill{transition:width .6s cubic-bezier(.16,1,.3,1)}
 @media(prefers-reduced-motion:reduce){.sb-marker,.card::after,.card .card-name,.chk-bar-fill{transition:none}.result .bigscore{animation:none}}
 @media print{.card::after{display:none}}
+/* v40b: one visual language inside the Score Hub (fibre-style range bar, ghost result, category hues, lighter titles, faint wash) */
+:root{--hue-1:#1e4a6e;--hue-2:#1e756b;--hue-3:#7b3fa0;--hue-4:#b85c1a}
+html[data-theme="dark"]{--hue-1:#6aa6dd;--hue-2:#5cc2b4;--hue-3:#c19be0;--hue-4:#e6975a}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(60vmax 50vmax at 8% 12%,rgba(42,120,170,.11),rgba(42,120,170,0) 70%),
+  radial-gradient(55vmax 45vmax at 95% 90%,rgba(200,110,40,.08),rgba(200,110,40,0) 70%),var(--bg)}
+html[data-theme="dark"] body::before{background:
+  radial-gradient(60vmax 50vmax at 8% 12%,rgba(90,160,220,.08),rgba(90,160,220,0) 70%),
+  radial-gradient(55vmax 45vmax at 95% 90%,rgba(235,150,80,.06),rgba(235,150,80,0) 70%),var(--bg)}
+@media print{body::before{display:none!important}}
+.tool-hero .tool-hero-frame h1,.tool-hero .tool-hero-frame h2,.tool-hero .tool-hero-frame h3{font-variation-settings:"opsz" 144;font-weight:500;font-size:clamp(30px,4vw,40px);letter-spacing:-.02em;color:var(--ink)}
+.tool-hero .tool-hero-frame::after{content:"";display:block;width:60px;height:1px;background:var(--ink);margin-top:10px}
+.panel h2{font-variation-settings:"opsz" 144;font-weight:550;font-size:var(--fs-28);letter-spacing:-.015em}
+/* range bar: the same rounded segments and ring marker as the EDSS fibre */
+.sb-track{height:12px;background:none;overflow:visible}
+.sb-track::before{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:1px;background:var(--rule-strong)}
+.sb-seg{position:relative;border:solid transparent;border-width:0 1.5px;background-clip:padding-box;border-radius:7.5px/6px}
+.sb-seg:first-child,.sb-seg:last-child{border-radius:7.5px/6px}
+.sb-marker{top:50%;width:0;height:0;background:none;transform:none}
+.sb-marker::before{content:"";position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:3px solid var(--ink);box-sizing:border-box}
+.sb-marker b{top:-31px;padding:1px 9px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:600}
+html[data-theme="dark"] .sb-track{background:none}html[data-theme="dark"] .sb-marker b{background:var(--ink)}
+.scorebar{padding-top:26px}.scorebar.bell{padding-top:0}
+/* empty result: a ghost of what will appear */
+.panel-side .result:empty + .side-placeholder{display:block;padding:4px 0 10px}
+.panel-side .result:empty + .side-placeholder::before{content:"\2013";display:block;font-family:var(--serif);font-size:56px;line-height:1;font-weight:500;color:var(--rule-strong);margin-bottom:12px}
+.panel-side .result:empty + .side-placeholder::after{content:"";display:block;height:12px;margin-top:14px;border-radius:6px;background:repeating-linear-gradient(90deg,var(--rule) 0 calc(10% - 3px),transparent calc(10% - 3px) 10%)}
+@media(max-width:999px){.panel.split > .panel-side .side-placeholder::before,.panel.split > .panel-side .side-placeholder::after{display:none!important}}
+/* each hub category carries one hue of the spectrum */
+.grid-head{position:relative;border-bottom-color:var(--rule)}
+.grid-head::after{content:"";position:absolute;left:0;bottom:-2px;width:44px;height:2px;background:var(--gh,var(--accent))}
+.card::after{background:var(--gh,var(--accent))}
+.card:hover,.card:focus-visible{border-color:var(--gh,var(--accent))}
+@keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel.active{animation:panelIn .32s cubic-bezier(.16,1,.3,1) both}
+/* Check my MS: a finished questionnaire ticks itself once */
+@keyframes chkPop{0%{transform:scale(.5)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+@keyframes chkRow{from{background:#fff}}
+.chk-row.chk-new .chk-mark{animation:chkPop .45s cubic-bezier(.16,1,.3,1)}
+.chk-row.chk-new{animation:chkRow .6s ease}
+@media(prefers-reduced-motion:reduce){.panel.active,.chk-row.chk-new,.chk-row.chk-new .chk-mark{animation:none}}
+@media print{.sb-track::before{display:none}}
 /* ── UI Animations ── */
 @keyframes panelFadeOut{to{opacity:0;transform:translateY(-4px)}}
 .panel.panel-exit{animation:panelFadeOut .13s ease forwards;pointer-events:none}
@@ -1623,6 +1665,8 @@ function _placeBar(out){
   if(spec.z){ const tx=out.innerText, m=tx.match(/z = (-?\d+\.\d+)/); if(!m) return; const seg=tx.slice(m.index,m.index+110), tm=seg.match(/^z = -?\d+\.\d+\s*·\s*T = (-?\d+)/), pm=tm?seg.match(/~(\d+(?:st|nd|rd|th)) percentile/):null; /* T and percentile only from the sentence that holds this z */ html=_bellHTML(parseFloat(m[1]),{id:out.id,from:out._bellZ,t:tm?tm[1]:null,pct:pm?pm[1]:null}); out._bellZ=parseFloat(m[1]); }
   else { let big=[...out.querySelectorAll(".bigscore")]; if(spec.pick) big=big.filter(b=>b.textContent.indexOf(spec.pick)>=0).concat(big); const t=big.length?big[0].firstChild&&big[0].firstChild.textContent:""; const v=parseFloat(t); if(isNaN(v)) return; html=_bandBarHTML(v,spec.min,spec.max,spec.bands,spec); }
   if(!html) return; const anchor=out.querySelector(".scoreline")||out.firstElementChild; const d=document.createElement("div"); d.innerHTML=html; const node=d.firstElementChild; if(anchor) anchor.insertAdjacentElement("afterend",node); else out.appendChild(node);
+  const mk=node.querySelector(".sb-marker"), _still=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(mk){ const to=mk.style.left; if(out._sbPos&&out._sbPos!==to&&mk.animate&&!_still) mk.animate([{left:out._sbPos},{left:to}],{duration:500,easing:"cubic-bezier(.16,1,.3,1)"}); out._sbPos=to; }
   const you=node.querySelector(".bell-you[data-from]"); if(you&&you.animate&&!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)&&you.dataset.from!==you.dataset.to) you.animate([{transform:"translateX("+you.dataset.from+"px)"},{transform:"translateX("+you.dataset.to+"px)"}],{duration:900,easing:"cubic-bezier(.16,1,.3,1)"});
 }
 /* v40: z-score tools show the score on the curve of matched healthy people. One curve for every test;
@@ -1880,6 +1924,7 @@ const GROUPS=[
 ];
 let _ci=0;
 el("toolgrid").innerHTML = GROUPS.map(g=> _ghead(g.name,g.sub) + g.ids.map(id=>_TMAP[id]?_card(_TMAP[id],_ci++):"").join("")).join("");
+try{ let gi=-1; Array.prototype.forEach.call(el("toolgrid").children||[],function(n){ if(n.classList.contains("grid-head")) gi++; if(gi>=0) n.style.setProperty("--gh","var(--hue-"+(gi%4+1)+")"); }); }catch(e){}
 
 // ===== v33: MSQLI symptom scales (National MS Society, 1997) + TUG + 2MWT =====
 // Item wording, response options and scoring copied from: Ritvo PG, Fischer JS, Miller DM, Andrews H,
@@ -2918,13 +2963,16 @@ const GFLOW_META={
 function _msqliVals(id){ const S=(typeof MSQLI_SCALES!=="undefined")?MSQLI_SCALES[id]:null; if(!S) return []; return S.items.map((_,k)=>{ const e=el(id+"_"+(k+1)); return e?_num(e.value):null; }); }
 function _gflowDone(id){ const m=GFLOW_META[id]; try{ return !!(m&&m.done()); }catch(e){ return false; } }
 function _startGuidedAt(i){ GUIDED=true; GSTEP=i; _gstep(); }
+let _chkSeen=null, _chkPct=null;
 function renderChecklist(){
   const _host=el("report_checklist"); if(!_host) return;
+  if(!_chkSeen){ _chkSeen=new Set(GFLOW.filter(f=>_gflowDone(f[0])).map(f=>f[0])); }
   const total=GFLOW.reduce((a,f)=>a+((GFLOW_META[f[0]]||{}).min||1),0);
   const doneN=GFLOW.filter(f=>_gflowDone(f[0])).length;
   const firstTodo=GFLOW.findIndex(f=>!_gflowDone(f[0]));
   const rows=GFLOW.map((f,i)=>{ const m=GFLOW_META[f[0]]||{}; const ok=_gflowDone(f[0]);
-    return '<button type="button" class="chk-row '+(ok?"chk-done":"chk-todo")+'" onclick="_openChk(\''+f[0]+'\')">'
+    const fresh=ok&&_chkSeen&&!_chkSeen.has(f[0]); if(ok&&_chkSeen) _chkSeen.add(f[0]);
+    return '<button type="button" class="chk-row '+(ok?"chk-done":"chk-todo")+(fresh?" chk-new":"")+'" onclick="_openChk(\''+f[0]+'\')">'
       +'<span class="chk-mark">'+(ok?"\u2713":(i+1))+'</span>'
       +'<span class="chk-body"><span class="chk-name">'+f[1]+'</span><span class="chk-sub">'+(m.sub||"")+'</span></span>'
       +'<span class="chk-min">'+(m.min||1)+' min</span></button>'; }).join("");
@@ -2939,6 +2987,9 @@ function renderChecklist(){
     +'<div class="chk-list">'+rows+'</div>'
     +'<div class="actions" style="margin-top:12px"><button class="btn btn-primary-lg" id="btn-build-report" onclick="buildReport()"'+(doneN===0?' disabled title="Answer at least one questionnaire first"':'')+'>Generate my report</button>'
     +(doneN===0?'<span class="note" style="margin:0 0 0 10px;align-self:center">Available after the first questionnaire.</span>':'')+'</div>';
+  const _fill=_host.querySelector(".chk-bar-fill"), _pct=Math.round(100*doneN/GFLOW.length)+"%";
+  if(_fill&&_chkPct!=null&&_chkPct!==_pct&&_fill.animate&&!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)) _fill.animate([{width:_chkPct},{width:_pct}],{duration:600,easing:"cubic-bezier(.16,1,.3,1)"});
+  _chkPct=_pct;
 }
 function buildReport(){
   const rows=[], flags=[]; let urgent="";
