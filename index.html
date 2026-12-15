@@ -7690,6 +7690,8 @@ document.addEventListener("click", (ev) => {
   if (tabBtn) {
     const target = tabBtn.dataset.tab;
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === tabBtn));
+    // On phones the tab strip scrolls sideways: keep the chosen tab in view.
+    { const nav = tabBtn.parentElement; if (nav && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, tabBtn.offsetLeft - 12); }
     document.querySelectorAll(".tab-panel").forEach(p => {
       p.classList.toggle("active", p.id === `tab-${target}`);
     });
