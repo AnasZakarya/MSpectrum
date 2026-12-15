@@ -3227,6 +3227,11 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
   /* Visual tab: cells carry an inline two-column span, which forced extra columns and a sideways scroll. */
   .visual-paired-grid > * { grid-column: 1 / -1 !important; min-width: 0; }
 }
+@media (max-width: 340px) {
+  #landing .app-header { padding: 10px 8px !important; }
+  #landing .btn-cta { padding-left: 10px; padding-right: 10px; }
+  #landing .header-grid.landing { gap: 6px !important; }
+}
 @media (max-width: 380px) {
   #landing .app-header { padding: 10px 12px; }
   #landing .header-grid.landing { gap: 8px !important; }
