@@ -29,7 +29,7 @@ The scoring-rules version stays v3.5: no EDSS rule changed.
 - **Score Hub "New patient" button** (in the "This patient" bar): asks once, then clears every value on the page. Before, the values of the last patient stayed until a reload.
 - **Screen readers:** the home cards, the mode cards and the exam tabs are named by their visible text (WCAG 2.5.3); the home page has a main landmark; the PIRA "remove" column has a header. axe now reports no serious or critical finding in any view.
 - **T25FW:** the tool shows the mean with two decimals, like the converter.
-- **Bundled libraries:** `npm audit` on the pinned versions (jsPDF 4.2.1, html2canvas 1.4.1, tesseract.js 5.1.0, onnxruntime-web 1.19.2) reports 0 known vulnerabilities on 2026-12-16. OpenCV.js is not an npm package and was not covered.
+- **Bundled libraries:** `npm audit` on the pinned versions on 2026-12-16: no known vulnerability in jsPDF 4.2.1, html2canvas 1.4.1, tesseract.js 5.1.0 or onnxruntime-web 1.19.2. pdf.js 3.11.174 carries the known advisory GHSA-wgrm-67xf-hhpq (CVE-2024-4367, fixed in 4.2.67); the scanner already opens PDFs with `isEvalSupported: false`, which is the published workaround. An upgrade of pdf.js is a major version step and is left as a decision. OpenCV.js is not an npm package and was not covered.
 - **Checked, no change needed:** Sleep Condition Indicator (16 or less; 89% against ISI of 15 or more), PHQ-9 (88% / 88%), GAD-7 (89% / 82%), MSWS-12 change (about 10 points), MSIS-29 physical change (7 and 8 points) against their papers. Sheet Scanner run on the three real sample pairs (same results as v39; both exports work); "Email sheet" builds the 2-page PDF and opens the mail draft.
 
 **Design, second pass (2026-12-15; owner-approved mockups)**
