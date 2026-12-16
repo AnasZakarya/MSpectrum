@@ -3317,6 +3317,31 @@ html[data-theme="dark"] #edss-modes #fscalc-way-btn { --lane: #8fb1ee; }
 .tool-hero .tool-hero-frame h1, .tool-hero .tool-hero-frame h2, .tool-hero .tool-hero-frame h3 { font-variation-settings: "opsz" 144; font-weight: 500; font-size: clamp(30px, 4vw, 40px); letter-spacing: -.02em; color: var(--ink); }
 .tool-hero .tool-hero-frame::after { content: ""; display: block; width: 60px; height: 1px; background: var(--ink); margin-top: 10px; }
 .tool-hero-desc, html[data-theme="dark"] .tool-hero-desc { margin: 16px 0 0; padding: 0; background: none; border: 0; border-radius: 0; font-size: 16px; line-height: 1.6; max-width: 72ch; }
+/* v40c: icons are back (owner's choice), with a little life; small labels are sentence case, not tracked capitals */
+.lane-ic{display:block;font-size:30px;line-height:1;margin:2px 0 12px;transform-origin:30% 80%;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.way-card:hover .lane-ic,.way-card:focus-visible .lane-ic{transform:translateY(-4px) rotate(-8deg) scale(1.14)}
+:is(#explore-home, #edss-modes) .way-card:not(:has(.badge)) .lane-ic{margin-top:24px}
+#landing .feature-card .feature-icon{display:block;width:auto;height:auto;background:none;border:0;border-radius:0;font-size:26px;line-height:1;margin:0 0 12px;transform-origin:30% 80%;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+#landing .feature-card:hover .feature-icon{transform:translateY(-3px) rotate(-8deg) scale(1.15)}
+.tool-hero-icon{display:inline-block;margin-right:12px;font-size:.82em;animation:heroIco 3.6s ease-in-out infinite}
+@keyframes heroIco{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.ways-group-label{text-transform:none!important;letter-spacing:0!important;font-size:15px!important;font-weight:600!important;color:var(--ink-soft)!important}
+.bilateral-table th,.vp-col-head,.train-table th,.train-case td::before,.lab{text-transform:none;letter-spacing:0}
+@media(prefers-reduced-motion:reduce){.lane-ic,#landing .feature-card .feature-icon{transition:none}.tool-hero-icon{animation:none}}
+@media print{.lane-ic,.tool-hero-icon{display:none}}
+/* small life: the logo tilts when its link is pointed at, buttons give under the finger, the theme icon turns */
+img[src$="mspectrum-logo.svg"]{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+a:hover > img[src$="mspectrum-logo.svg"],a:hover img[src$="mspectrum-logo.svg"]{transform:rotate(-6deg) scale(1.06)}
+.btn:active,.btn-cta:active,.clinical-btn:active,.home-btn:active,.tool-back:active,.qc-btn:active{transform:translateY(1px)}
+[data-theme-toggle] svg{transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+[data-theme-toggle]:hover svg{transform:rotate(-20deg)}
+@media(prefers-reduced-motion:reduce){img[src$="mspectrum-logo.svg"],[data-theme-toggle] svg{transition:none}a:hover img[src$="mspectrum-logo.svg"],[data-theme-toggle]:hover svg{transform:none}}
+/* navigation arrows are drawn, not typed */
+.nav-ic{display:inline-block;width:.46em;height:.46em;border:solid currentColor;border-width:0 0 1.6px 1.6px;transform:rotate(45deg);margin:0 .55em .12em .15em;transition:transform .2s cubic-bezier(.16,1,.3,1)}
+.nav-ic.fwd{border-width:1.6px 1.6px 0 0;margin:0 .15em .12em .55em}
+button:hover > .nav-ic,a:hover > .nav-ic,a:hover > span > .nav-ic{transform:translateX(-3px) rotate(45deg)}
+button:hover > .nav-ic.fwd,a:hover > .nav-ic.fwd{transform:translateX(3px) rotate(45deg)}
+@media(prefers-reduced-motion:reduce){.nav-ic{transition:none}}
 /* phones: the header of the mode picker fits (the home button was 14px too wide at 390px) */
 @media (max-width: 480px) { #landing .app-header .btn-cta { padding: 9px 10px; font-size: 13px; white-space: nowrap; } #landing .header-grid.landing { grid-template-columns: minmax(0, 1fr) 0 auto; } #landing .header-grid.landing > :first-child { min-width: 0; } #landing.picking .ms-brand-name { font-size: 20px !important; } #landing.picking .brand-link img { width: 30px !important; height: 32px !important; } }
 :is(#explore-home, #edss-modes) .way-card:not(:has(.badge)) h3 { margin-top: 24px; }
@@ -3407,7 +3432,7 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
         <div class="brand-mark" style="display:flex;flex-direction:row;align-items:center;gap:8px;"><img src="mspectrum-logo.svg" alt="MSpectrum logo" width="44" height="46" style="flex-shrink:0;object-fit:contain"><div style="display:flex;flex-direction:column;gap:1px;line-height:1.15;"><span class="ms-brand-name" style="font-size:26px"><em>MS</em>pectrum</span><span class="sub">AutoEDSSguide</span></div></div>
       </a>
       <div></div>
-      <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn-cta" id="landing-start-btn" aria-label="Get started">Get started</button><button class="btn-cta" id="landing-back-btn" style="display:none;" aria-label="MSpectrum home">← MSpectrum home</button><button type="button" class="theme-btn no-print" id="theme-toggle" data-theme-toggle onclick="toggleTheme()" aria-label="Switch to dark theme"></button></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn-cta" id="landing-start-btn" aria-label="Get started">Get started</button><button class="btn-cta" id="landing-back-btn" style="display:none;" aria-label="MSpectrum home"><i class="nav-ic" aria-hidden="true"></i>MSpectrum home</button><button type="button" class="theme-btn no-print" id="theme-toggle" data-theme-toggle onclick="toggleTheme()" aria-label="Switch to dark theme"></button></div>
     </div>
   </header>
 
@@ -3428,7 +3453,7 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
         <button class="install-x" id="install-pill-x" type="button" aria-label="Dismiss">×</button>
       </div>
     </div>
-    <div class="privacy-tag">Private &amp; browser-based - your data never leaves your device. Any identifiers you enter stay on this device only; prefer a non-identifying code where you can.</div>
+    <div class="privacy-tag"><span aria-hidden="true">🔒 </span>Private &amp; browser-based - your data never leaves your device. Any identifiers you enter stay on this device only; prefer a non-identifying code where you can.</div>
   </div>
   </div><!-- /hero-wrap -->
 
@@ -3441,27 +3466,31 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
       <div class="ways-grid ways-grid-2">
         <button type="button" class="way-card recommended" id="open-edss-hub" aria-label="Open AutoEDSSguide">
           <span class="badge">EDSS</span>
+          <span class="lane-ic" aria-hidden="true">🧠</span>
           <h3>AutoEDSSguide</h3>
-          <div class="way-sub">EDSS assessment · 7 modes</div>
+          <div class="way-sub">EDSS assessment, 7 modes</div>
           <p>Full EDSS exam scored in real time with Kurtzke&rsquo;s EDSS and the standardized rules published in the literature, a print-ready EDSS record and OCR scanner, plus a fast Clinical mode (sEDSS), an EDSS Calculator for FS grades you already have, a patient Quick Check (SRDSS + PDDS) and a Train mode for raters.</p>
           <span class="way-cta">Open AutoEDSSguide</span>
         </button>
         <a class="way-card hub-card" href="scores.html" style="text-decoration:none;" aria-label="Open MS Score Hub">
           <span class="badge" style="background:#1e756b;color:white;">46 tools</span>
+          <span class="lane-ic" aria-hidden="true">📊</span>
           <h3>MS Score Hub</h3>
-          <div class="way-sub">SDMT · BICAMS · PDDS · MFIS · PHQ-9 · GAD-7 · MSWS-12 · MSIS-29 · MSQOL-54 · PROMIS-29 · T25FW · 9-HPT · TUG · 2MWT · SymptoMScreen · MSQLI scales · RAND-36 · SCI · MS severity · and more</div>
+          <div class="way-sub">SDMT, BICAMS, PDDS, MFIS, PHQ-9, GAD-7, MSWS-12, MSIS-29, MSQOL-54, PROMIS-29, T25FW, 9-HPT, TUG, 2MWT, SymptoMScreen, MSQLI scales, RAND-36, SCI, MS severity, and more</div>
           <p>Calculators and questionnaires for cognition, fatigue, mood, symptoms, vision, walking, quality of life and disease activity - each with plain-language interpretation and published norms or cut-offs where they exist.</p>
           <span class="way-cta">Open Score Hub</span>
         </a>
         <a class="way-card checker-card" href="mcdonald.html" style="text-decoration:none;" aria-label="Open MS Criteria Checker">
           <span class="badge" style="background:#7b3fa0;color:white;">McDonald 2024</span>
+          <span class="lane-ic" aria-hidden="true">🔎</span>
           <h3>MS Criteria Checker</h3>
-          <div class="way-sub">MS diagnosis · relapsing · progressive · RIS</div>
+          <div class="way-sub">MS diagnosis, relapsing, progressive, RIS</div>
           <p>Applies the 2024 McDonald criteria step by step - DIS across five regions, DIT, CSF (OCB / k-FLC) and susceptibility markers (CVS, PRL) - with older-onset and mimic safeguards, and a printable summary.</p>
           <span class="way-cta">Open Criteria Checker</span>
         </a>
         <a class="way-card patient-card" href="scores.html#report" style="text-decoration:none;" aria-label="Open Check my MS">
           <span class="badge badge-patient">For patients</span>
+          <span class="lane-ic" aria-hidden="true">📝</span>
           <h3>Check my MS</h3>
           <div class="way-sub">Guided self-report, one report</div>
           <p>Answer a few short questionnaires (disability, walking, fatigue, mood, quality of life) and get one plain-language summary of how MS affects you - with what to discuss with your care team.</p>
@@ -3470,9 +3499,9 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
       </div>
     </div>
     <div id="edss-modes" style="display:none;">
-    <button type="button" class="back-to-explore" id="back-to-explore">← Back to MSpectrum</button>
+    <button type="button" class="back-to-explore" id="back-to-explore"><i class="nav-ic" aria-hidden="true"></i>Back to MSpectrum</button>
     <div class="tool-hero">
-      <div class="tool-hero-frame"><h3>AutoEDSSguide</h3></div>
+      <div class="tool-hero-frame"><h3><span class="tool-hero-icon" aria-hidden="true">🧠</span>AutoEDSSguide</h3></div>
       <div class="tool-hero-desc">AutoEDSSguide scores the EDSS in real time from a full standardized neurological exam, with a print-ready sheet, OCR scanner and inconsistency flags. Choose how you want to work below: a guided exam, the classic system layout, a paper-sheet scanner, a fast clinical mode, a calculator for FS grades you already have, or a plain-language self-check for people with MS.</div>
     </div>
     <div class="info-cards" role="note">
@@ -3484,7 +3513,7 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
       <button type="button" class="way-card recommended" data-enter-view="roadmap" aria-label="Start with Roadmap view">
         <span class="badge">Recommended</span>
         <h3>Roadmap</h3>
-        <div class="way-sub">Step-by-step · optimized exam order</div>
+        <div class="way-sub">Step-by-step, optimized exam order</div>
         <p>Guided exam flow designed around how you actually examine - history first, then cranial nerves, then body. Includes bedside prompts and structured questions.</p>
         <span class="way-cta">Start Roadmap</span>
       </button>
@@ -3507,28 +3536,28 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
       <button type="button" class="way-card clinical-waycard" id="clinical-way-btn" aria-label="Start Clinical EDSS">
         <span class="badge" style="background:#7b3fa0;color:white;">For neurologists</span>
         <h3>Clinical EDSS</h3>
-        <div class="way-sub">sEDSS · Routine follow-up</div>
+        <div class="way-sub">sEDSS, Routine follow-up</div>
         <p>The streamlined EDSS (sEDSS, Baldassari 2018) for clinic visits: fewer maneuvers, each functional system scored as its highest subscore, walking by patient report. Ambulation comes first; if the patient uses a wheelchair, scoring ends in under a minute.</p>
         <span class="way-cta">Start Clinical</span>
       </button>
       <button type="button" class="way-card clinical-waycard" id="fscalc-way-btn" aria-label="Open EDSS Calculator">
         <span class="badge" style="background:#1e4fa3;color:white;">For clinicians</span>
         <h3>EDSS Calculator</h3>
-        <div class="way-sub">Known FS grades + walking &middot; About 1 minute</div>
+        <div class="way-sub">Known FS grades + walking, About 1 minute</div>
         <p>Already graded the seven Functional Systems? Choose walking and each grade from its short description; the EDSS updates as you go, with the rule behind it, what would change the step, a range when a system is not assessed, and flags for results that need a second look.</p>
         <span class="way-cta">Open Calculator</span>
       </button>
       <button type="button" class="way-card train-card" data-enter-view="train" aria-label="Start Train mode">
         <span class="badge" style="background:#4a6b8a;color:white;">Learn</span>
         <h3>Train mode</h3>
-        <div class="way-sub">20 reference cases · FS to EDSS</div>
+        <div class="way-sub">20 reference cases, FS to EDSS</div>
         <p>Read the seven FS grades and the Ambulation Score, pick the EDSS, and compare with the engine step and the rule behind it. A self-audit for raters, not a certification.</p>
         <span class="way-cta">Start Train mode</span>
       </button>
       <button type="button" class="way-card patient-card" data-enter-view="quickcheck" aria-label="Start Quick Check">
         <span class="badge badge-patient">For patients</span>
         <h3>Quick Check</h3>
-        <div class="way-sub">4 questions · SRDSS + PDDS · About 1 minute</div>
+        <div class="way-sub">4 questions, SRDSS + PDDS, About 1 minute</div>
         <p>Four published self-report questions for <strong>people with MS</strong>: the 3-question SRDSS gives an estimated EDSS range (3.5 or lower, 4.0 to 6.5, or 7.0 or higher), and the PDDS adds your disease step. An estimate, not a clinical examination.</p>
         <span class="way-cta">Start Quick Check</span>
       </button>
@@ -3556,38 +3585,47 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
     <div class="section-rule"></div>
     <div class="feature-grid">
       <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">🧩</div>
         <h3>Comprehensive MS measures</h3>
         <p>The EDSS plus the scores that go with it - cognition (SDMT, BVMT-R, CVLT-II), fatigue (MFIS, FSS), mood (PHQ-9, GAD-7), symptoms and sleep (SymptoMScreen, SCI), walking (MSWS-12, T25FW, 6MWT), quality of life (MSQOL-54, RAND-36, PROMIS-29, MSIS-29), disability and severity (PDDS, ARMSS, MSSS) and disease activity (ARR, PIRA / RAW, NEDA) - all in one place.</p>
       </div>
       <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">⚡</div>
         <h3>Automatic scoring</h3>
         <p>Totals, subscales, composites and the final score compute live as you enter findings - no manual conversion tables, recodes or weighting by hand.</p>
       </div>
       <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">🗣️</div>
         <h3>Results in plain language</h3>
         <p>Every score is explained in everyday words and, where published norms exist, shows where the person sits versus others - so a patient understands their own result, not just a number.</p>
       </div>
       <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">👥</div>
         <h3>For clinicians and patients</h3>
         <p>Self-report questionnaires can be completed by the patient: freely available ones show the full question text, and copyrighted ones take the answers from the official form. The full EDSS exam and performance tests are driven by the clinician.</p>
       </div>
       <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">📤</div>
         <h3>Built for research</h3>
         <p>Export structured data - every item plus the computed score - as REDCap-ready CSV or JSON, so results drop straight into trials and registries.</p>
       </div>
       <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">📄</div>
         <h3>Guided report &amp; summaries</h3>
         <p>A guided <strong>Check my MS</strong> pathway turns a patient’s answers into one plain-language report - flagging what to discuss with their team - to print or save as PDF, alongside a print-ready EDSS sheet.</p>
       </div>
       <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">🔎</div>
         <h3>Diagnosis by the 2024 criteria</h3>
         <p>The MS Criteria Checker applies the 2024 McDonald criteria step by step - across relapsing, progressive and RIS onset - covering the five DIS regions, DIT, CSF and susceptibility biomarkers (CVS, PRL), with built-in mimic and older-onset safeguards.</p>
       </div>
       <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">🔒</div>
         <h3>Private, browser-based &amp; installable</h3>
         <p>Everything runs in your browser - no account, no tracking, nothing uploaded, and no patient identifiers needed. Install it as an app on any device or operating system, and it works with or without internet after first load.</p>
       </div>
       <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">📊</div>
         <h3>Published rules, norms &amp; checks</h3>
         <p>Every score implements a published rule, standardised into z-scores, T-scores and percentiles where norms exist (Strober, Fellows, Parmenter, ARMSS/MSSS) with each source cited. EDSS mismatches and cross-system conflicts are flagged, and missing items handled transparently.</p>
       </div>
@@ -3700,7 +3738,7 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
 <section class="scanner-view" id="scanner">
   <header class="app-header">
     <div class="header-grid landing">
-      <button class="home-btn" id="sc-home-btn" aria-label="Home">← Home</button>
+      <button class="home-btn" id="sc-home-btn" aria-label="Home"><i class="nav-ic" aria-hidden="true"></i>Home</button>
       <div style="display:flex;align-items:center;gap:10px">
         <div style="display:flex;flex-direction:column;line-height:1.12"><span class="brand-mark" style="font-size:21px;"><em>MS</em>pectrum</span><span style="font-size:12px;color:var(--ink-faint);letter-spacing:.06em;text-transform:uppercase;">Sheet Scanner</span></div>
       </div>
@@ -3754,7 +3792,7 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
       </div>
 
       <div class="sc-process-row" id="sc-process-row" style="display:none;">
-        <button class="sc-btn sc-btn-primary" id="sc-process-btn" aria-label="Align &amp; read sheet">Align &amp; read sheet &rarr;</button>
+        <button class="sc-btn sc-btn-primary" id="sc-process-btn" aria-label="Align &amp; read sheet">Align &amp; read sheet<i class="nav-ic fwd" aria-hidden="true"></i></button>
         <span class="sc-process-hint" id="sc-process-hint"></span>
       </div>
     </div>
@@ -3775,7 +3813,7 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
           <button class="sc-btn sc-btn-secondary" id="sc-align-auto">Auto-detect</button>
           <button class="sc-btn sc-btn-secondary" id="sc-align-rotate">Rotate 90&deg;</button>
           <button class="sc-btn sc-btn-secondary" id="sc-align-full">Whole image</button>
-          <button class="sc-btn sc-btn-primary" id="sc-align-confirm">Use this &rarr;</button>
+          <button class="sc-btn sc-btn-primary" id="sc-align-confirm">Use this<i class="nav-ic fwd" aria-hidden="true"></i></button>
         </div>
       </div>
     </div>
@@ -4177,7 +4215,7 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
 <!-- CLINICAL EDSS MODE -->
 <section class="clinical-view" id="clinical">
   <header class="clinical-header">
-    <button class="home-btn" id="clin-home-btn" aria-label="Home">← Home</button>
+    <button class="home-btn" id="clin-home-btn" aria-label="Home"><i class="nav-ic" aria-hidden="true"></i>Home</button>
     <div class="clinical-brand view-brand"><img src="mspectrum-logo.svg" alt="" width="38" height="40"><div class="view-brand-text"><span class="brand-mark"><em>MS</em>pectrum</span><span class="view-brand-sub">AutoEDSSguide &middot; Clinical (sEDSS)</span></div></div>
     <div class="clinical-progress-wrap">
       <div class="clinical-progress-bar"><div class="clinical-progress-fill" id="clin-progress-fill"></div></div>
@@ -4194,7 +4232,7 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
 <!-- EDSS CALCULATOR (known FS grades + walking) -->
 <section class="clinical-view" id="fscalc">
   <header class="clinical-header">
-    <button class="home-btn" id="fsc-home-btn" aria-label="Home">&larr; Home</button>
+    <button class="home-btn" id="fsc-home-btn" aria-label="Home"><i class="nav-ic" aria-hidden="true"></i>Home</button>
     <div class="clinical-brand view-brand"><img src="mspectrum-logo.svg" alt="" width="38" height="40"><div class="view-brand-text"><span class="brand-mark"><em>MS</em>pectrum</span><span class="view-brand-sub">AutoEDSSguide &middot; EDSS Calculator</span></div></div>
     <div style="display:flex;gap:8px;align-items:center">
       <div class="edss-readout" id="fsc-readout">
@@ -4221,7 +4259,7 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
 <!-- ========================================================== -->
 <section class="quick-check-view train-view" id="train">
   <header class="qc-header">
-    <button class="home-btn" id="train-home-btn" aria-label="Home">← Home</button>
+    <button class="home-btn" id="train-home-btn" aria-label="Home"><i class="nav-ic" aria-hidden="true"></i>Home</button>
     <div class="qc-brand view-brand"><img src="mspectrum-logo.svg" alt="" width="38" height="40"><div class="view-brand-text"><span class="brand-mark"><em>MS</em>pectrum</span><span class="view-brand-sub">AutoEDSSguide &middot; Train mode</span></div></div>
     <div class="qc-progress">
       <div class="qc-progress-bar"><div class="qc-progress-fill" id="train-progress-fill"></div></div>
@@ -4236,7 +4274,7 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
 
 <section class="quick-check-view" id="quickcheck">
   <header class="qc-header">
-    <button class="home-btn" id="qc-home-btn" aria-label="Home">← Home</button>
+    <button class="home-btn" id="qc-home-btn" aria-label="Home"><i class="nav-ic" aria-hidden="true"></i>Home</button>
     <div class="qc-brand view-brand"><img src="mspectrum-logo.svg" alt="" width="38" height="40"><div class="view-brand-text"><span class="brand-mark"><em>MS</em>pectrum</span><span class="view-brand-sub">AutoEDSSguide &middot; Quick Check</span></div></div>
     <div class="qc-progress">
       <div class="qc-progress-bar"><div class="qc-progress-fill" id="qc-progress-fill"></div></div>
@@ -4256,7 +4294,7 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
   <header class="app-header">
     <div class="header-grid">
       <div style="display:flex;align-items:center;gap:12px;min-width:0">
-        <button class="home-btn" id="home-btn" aria-label="Home">← Home</button>
+        <button class="home-btn" id="home-btn" aria-label="Home"><i class="nav-ic" aria-hidden="true"></i>Home</button>
         <div style="display:flex;align-items:center;gap:10px;min-width:0"><img src="mspectrum-logo.svg" alt="MSpectrum logo" width="44" height="46" style="flex-shrink:0;object-fit:contain"><div style="display:flex;flex-direction:column;gap:1px;line-height:1.15;">
             <div class="brand-mark" style="font-size:20px;font-variation-settings:'opsz' 60;letter-spacing:-0.02em;white-space:nowrap;"><span><em>MS</em>pectrum</span></div>
             <span style="font-size:12px;letter-spacing:.01em;color:var(--ink-faint);font-weight:600;">AutoEDSSguide</span>
@@ -6406,7 +6444,7 @@ function renderSection(s) {
   const navBar = s.id !== "finalsheet" ? `
     <div class="tab-nav-bar" data-for-section="${s.id}">
       <button class="tab-nav-btn" onclick="navToAdjacentTab('${s.id}', -1)">
-        ← <span>Previous</span>
+        <i class="nav-ic" aria-hidden="true"></i><span>Previous</span>
       </button>
       <button class="tab-nav-btn primary" onclick="navToAdjacentTab('${s.id}', 1)">
         <span>Next</span> →
@@ -8603,9 +8641,9 @@ function qcRender() {
           </button>`).join("")}
       </div>
       <div class="qc-nav">
-        <button type="button" class="qc-btn" id="qc-back" ${QC_INDEX === 0 ? "disabled" : ""}>← Back</button>
+        <button type="button" class="qc-btn" id="qc-back" ${QC_INDEX === 0 ? "disabled" : ""}><i class="nav-ic" aria-hidden="true"></i>Back</button>
         <button type="button" class="qc-btn qc-btn-primary" id="qc-next" ${QC_ANSWERS[q.id] === undefined ? "disabled" : ""}>
-          ${QC_INDEX === visible.length - 1 ? "See my result" : "Next →"}
+          ${QC_INDEX === visible.length - 1 ? "See my result" : `Next<i class="nav-ic fwd" aria-hidden="true"></i>`}
         </button>
       </div>
     </div>`;
@@ -9375,16 +9413,16 @@ function clinRender() {
           <p class="clinical-earlyexit-desc">Ambulation score is known. You can get the EDSS result immediately, or continue to score all Functional Systems for a complete record.</p>
           <div class="clinical-earlyexit-btns">
             <button class="clinical-btn" style="background:#7b3fa0;color:white;border-color:#7b3fa0;" onclick="clinSkipToResult()">Get EDSS now (FS = N/C)</button>
-            <button class="clinical-btn primary" onclick="clinContinueFS()">Continue &amp; score all FS →</button>
+            <button class="clinical-btn primary" onclick="clinContinueFS()">Continue &amp; score all FS<i class="nav-ic fwd" aria-hidden="true"></i></button>
           </div>
         </div>
         <div class="clinical-nav">
-          <button class="clinical-btn" onclick="clinBack()" ${CLIN_STEP === 0 ? "disabled" : ""}>← Back</button>
+          <button class="clinical-btn" onclick="clinBack()" ${CLIN_STEP === 0 ? "disabled" : ""}><i class="nav-ic" aria-hidden="true"></i>Back</button>
         </div>` : `
       <div class="clinical-nav">
-        <button class="clinical-btn" onclick="clinBack()" ${CLIN_STEP === 0 ? "disabled" : ""}>← Back</button>
+        <button class="clinical-btn" onclick="clinBack()" ${CLIN_STEP === 0 ? "disabled" : ""}><i class="nav-ic" aria-hidden="true"></i>Back</button>
         <button class="clinical-btn primary" onclick="clinNext()" ${canNext ? "" : "disabled"}>
-          ${CLIN_STEP >= CLIN_STEPS.length - 1 ? "Calculate EDSS" : "Next →"}
+          ${CLIN_STEP >= CLIN_STEPS.length - 1 ? "Calculate EDSS" : `Next<i class="nav-ic fwd" aria-hidden="true"></i>`}
         </button>
       </div>`}
     </div>`;
@@ -9425,7 +9463,7 @@ function clinShowResult(stage) {
         <div class="clinical-result-actions">
           <button class="clinical-btn primary" onclick="clinRestart()">New Assessment</button>
           <button class="clinical-btn" id="clin-export-btn">Save as image</button>
-          <button class="clinical-btn" onclick="clinGoHome()">← Home</button>
+          <button class="clinical-btn" onclick="clinGoHome()"><i class="nav-ic" aria-hidden="true"></i>Home</button>
         </div>
         <div class="clinical-disclaimer">
           sEDSS from a streamlined exam. For research or trial use, the full standardized EDSS exam (Roadmap or System view) is recommended. Clinical judgment always takes precedence.

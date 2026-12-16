@@ -145,6 +145,24 @@
 /* moving between the three pages cross-fades where the browser supports it */
 @view-transition { navigation: auto; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+    .tool-hero-icon { display: inline-block; margin-right: 12px; font-size: .82em; animation: heroIco 3.6s ease-in-out infinite; }
+    @keyframes heroIco { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    .print-badge { text-transform: none; letter-spacing: 0; }
+    @media (prefers-reduced-motion: reduce) { .tool-hero-icon { animation: none; } }
+    @media print { .tool-hero-icon { display: none; } }
+    /* small life: the logo tilts when its link is pointed at, buttons give under the finger, the theme icon turns */
+    img[src$="mspectrum-logo.svg"]{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+    a:hover > img[src$="mspectrum-logo.svg"],a:hover img[src$="mspectrum-logo.svg"]{transform:rotate(-6deg) scale(1.06)}
+    .btn:active,.btn-cta:active,.clinical-btn:active,.home-btn:active,.tool-back:active,.qc-btn:active{transform:translateY(1px)}
+    [data-theme-toggle] svg{transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+    [data-theme-toggle]:hover svg{transform:rotate(-20deg)}
+    @media(prefers-reduced-motion:reduce){img[src$="mspectrum-logo.svg"],[data-theme-toggle] svg{transition:none}a:hover img[src$="mspectrum-logo.svg"],[data-theme-toggle]:hover svg{transform:none}}
+    /* navigation arrows are drawn, not typed */
+    .nav-ic{display:inline-block;width:.46em;height:.46em;border:solid currentColor;border-width:0 0 1.6px 1.6px;transform:rotate(45deg);margin:0 .55em .12em .15em;transition:transform .2s cubic-bezier(.16,1,.3,1)}
+    .nav-ic.fwd{border-width:1.6px 1.6px 0 0;margin:0 .15em .12em .55em}
+    button:hover > .nav-ic,a:hover > .nav-ic,a:hover > span > .nav-ic{transform:translateX(-3px) rotate(45deg)}
+    button:hover > .nav-ic.fwd,a:hover > .nav-ic.fwd{transform:translateX(3px) rotate(45deg)}
+    @media(prefers-reduced-motion:reduce){.nav-ic{transition:none}}
     /* v40b: same light title and faint wash as the other pages; the five steps shown as one path before the start */
     body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background:
       radial-gradient(60vmax 50vmax at 8% 12%, rgba(42,120,170,.11), rgba(42,120,170,0) 70%),
@@ -748,7 +766,7 @@
         </span>
       </a>
       <div class="top-actions">
-        <a class="back" href="index.html"><span aria-hidden="true">←</span><span><span class="bk-pre">MSpectrum </span>home</span></a>
+        <a class="back" href="index.html"><i class="nav-ic" aria-hidden="true"></i><span><span class="bk-pre">MSpectrum </span>home</span></a>
         <button class="back" id="btn-start-top" type="button" style="display:none">Start assessment</button>
         <button class="icon-btn no-print" id="theme-toggle" type="button" aria-label="Switch to dark theme" onclick="toggleTheme()"></button>
       </div>
@@ -761,7 +779,7 @@
     <!-- Hero / Landing View -->
     <div id="landing-view">
       <section class="tool-hero">
-          <h1>MS Criteria Checker</h1>
+          <h1><span class="tool-hero-icon" aria-hidden="true">🔎</span>MS Criteria Checker</h1>
           <p class="tool-hero-desc">Enter the onset course, MRI regions, CSF and susceptibility findings, and the checker tells you which 2024 McDonald category they fulfil and what is still missing, with built-in mimic and older-onset checks.</p>
           <p class="tool-hero-who"><b>Who it is for.</b> Clinicians assessing a suspected first demyelinating event, a progressive course, or incidental MRI findings, with the MRI, CSF and clinical findings at hand. It applies the criteria; the diagnosis stays with the treating neurologist.</p>
       </section>
@@ -1127,8 +1145,8 @@
 
         <!-- Wizard Navigation -->
         <div class="clinical-nav">
-          <button type="button" class="clinical-btn" id="btn-prev" disabled>← Back</button>
-          <button type="button" class="clinical-btn primary" id="btn-next">Next step →</button>
+          <button type="button" class="clinical-btn" id="btn-prev" disabled><i class="nav-ic" aria-hidden="true"></i>Back</button>
+          <button type="button" class="clinical-btn primary" id="btn-next">Next step<i class="nav-ic fwd" aria-hidden="true"></i></button>
         </div>
 
       </div><!-- /wizard-panel -->
@@ -1637,7 +1655,7 @@
         nextBtn.innerText = 'Calculate diagnostic result';
         nextBtn.classList.add('primary');
       } else {
-        nextBtn.innerText = 'Next step →';
+        nextBtn.innerHTML = 'Next step<i class="nav-ic fwd" aria-hidden="true"></i>';
         nextBtn.classList.add('primary');
       }
 

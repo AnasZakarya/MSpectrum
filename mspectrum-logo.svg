@@ -14,7 +14,8 @@
 </defs>
 <g clip-path="url(#ribbonClip)">
 <g>
-<animateMotion dur="3.4s" repeatCount="indefinite" path="M505,573 L462,491 Q420,410 410,375 Q400,340 425,297 Q450,255 464,215 Q478,175 473,143 Q468,112 414,99 Q360,86 311,104 Q262,122 239,186 Q216,250 222,302 Q228,355 258,385 Q288,415 264,450 Q240,485 212,520 L185,556"/>
+<animateMotion dur="3.4s" repeatCount="indefinite" path="M505,573 L462,491 Q420,410 410,375 Q400,340 425,297 Q450,255 464,215 Q478,175 473,143 Q466,108 420,92 Q380,80 340,94 Q296,112 278,158 Q264,200 272,240 Q280,284 307,322 Q322,345 318,380 Q314,420 298,470 Q282,520 262,558 L242,604"/>
+<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.06;0.9;1" dur="3.4s" repeatCount="indefinite"/>
 <circle r="52" fill="url(#msPulse)"/>
 <circle r="12" fill="#fffdf0"/>
 </g>

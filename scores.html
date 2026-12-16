@@ -533,6 +533,26 @@ html[data-theme="dark"] .sb-track{background:none}html[data-theme="dark"] .sb-ma
 .chk-row.chk-new{animation:chkRow .6s ease}
 @media(prefers-reduced-motion:reduce){.panel.active,.chk-row.chk-new,.chk-row.chk-new .chk-mark{animation:none}}
 @media print{.sb-track::before{display:none}}
+/* v40c: the tool icons are back (owner's choice); each one lifts a little when its card is pointed at */
+.card-ic{display:block;font-size:24px;line-height:1;margin:0 0 10px;transform-origin:30% 80%;transition:transform .28s cubic-bezier(.34,1.56,.64,1)}
+.card:hover .card-ic,.card:focus-visible .card-ic{transform:translateY(-3px) rotate(-8deg) scale(1.15)}
+.tool-hero-icon{display:inline-block;margin-right:12px;font-size:.82em;animation:heroIco 3.6s ease-in-out infinite}
+@keyframes heroIco{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.card-ic{transition:none}.tool-hero-icon{animation:none}}
+@media print{.card-ic,.tool-hero-icon{display:none}}
+/* small life: the logo tilts when its link is pointed at, buttons give under the finger, the theme icon turns */
+img[src$="mspectrum-logo.svg"]{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+a:hover > img[src$="mspectrum-logo.svg"],a:hover img[src$="mspectrum-logo.svg"]{transform:rotate(-6deg) scale(1.06)}
+.btn:active,.btn-cta:active,.clinical-btn:active,.home-btn:active,.tool-back:active,.qc-btn:active{transform:translateY(1px)}
+[data-theme-toggle] svg{transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+[data-theme-toggle]:hover svg{transform:rotate(-20deg)}
+@media(prefers-reduced-motion:reduce){img[src$="mspectrum-logo.svg"],[data-theme-toggle] svg{transition:none}a:hover img[src$="mspectrum-logo.svg"],[data-theme-toggle]:hover svg{transform:none}}
+/* navigation arrows are drawn, not typed */
+.nav-ic{display:inline-block;width:.46em;height:.46em;border:solid currentColor;border-width:0 0 1.6px 1.6px;transform:rotate(45deg);margin:0 .55em .12em .15em;transition:transform .2s cubic-bezier(.16,1,.3,1)}
+.nav-ic.fwd{border-width:1.6px 1.6px 0 0;margin:0 .15em .12em .55em}
+button:hover > .nav-ic,a:hover > .nav-ic,a:hover > span > .nav-ic{transform:translateX(-3px) rotate(45deg)}
+button:hover > .nav-ic.fwd,a:hover > .nav-ic.fwd{transform:translateX(3px) rotate(45deg)}
+@media(prefers-reduced-motion:reduce){.nav-ic{transition:none}}
 /* ── UI Animations ── */
 @keyframes panelFadeOut{to{opacity:0;transform:translateY(-4px)}}
 .panel.panel-exit{animation:panelFadeOut .13s ease forwards;pointer-events:none}
@@ -659,14 +679,14 @@ label:has(>input[type=checkbox]){display:inline-flex;align-items:center;min-heig
 </defs></svg>
 <header class="top"><div class="top-inner">
   <div style="display:flex;align-items:center;gap:10px"><img src="mspectrum-logo.svg" alt="MSpectrum logo" width="44" height="46" style="flex-shrink:0;object-fit:contain"><div style="display:flex;flex-direction:column;gap:1px;line-height:1.15"><span class="brand"><em>MS</em>pectrum</span><span class="sub" id="brandSub">MS Score Hub</span></div></div>
-  <a class="back" href="index.html">&larr; <span class="bk-w">MSpectrum </span>home</a>
+  <a class="back" href="index.html"><i class="nav-ic" aria-hidden="true"></i><span class="bk-w">MSpectrum </span>home</a>
 </div></header>
 
 <div class="wrap">
   <div id="home">
   <section class="hero">
     <div class="tool-hero">
-      <div class="tool-hero-frame"><h1>MS Score Hub</h1></div>
+      <div class="tool-hero-frame"><h1><span class="tool-hero-icon" aria-hidden="true">📊</span>MS Score Hub</h1></div>
       <div class="tool-hero-desc">Stateless calculators and questionnaires for the measures used alongside the EDSS: cognition, fatigue, mood, walking, quality of life and disease severity. Pick a tool, enter the data, and get the result with its plain-language meaning.</div>
     </div>
     <details class="howto intro-more"><summary>How it works and who can use each tool</summary><div><p><b>Who can use each tool.</b> Self-report questionnaires can be filled by the <b>patient</b> directly. For the free instruments (PDDS, MFIS, PHQ-9, GAD-7, FES-I, SymptoMScreen, the MSQLI scales, RAND-36 and the Sleep Condition Indicator) the full question text and answer options are shown. For copyrighted questionnaires (MSQOL-54, PROMIS-29, FSS, MSWS-12, MSIS-29, ABC, FSMC) only short topic labels are shown: enter the answers from your own copy of the official form. Every result is explained in plain language. Performance tests (SDMT, BVMT-R, CVLT-II, T25FW, 9-HPT, PASAT, 6MWT, LCVA) and the composites (BICAMS, MSFC) are <b>administered by a clinician</b>, who enters the raw results here.</p><p><b>How it works.</b> Every result updates <b>automatically</b> as you fill the boxes; there is no Calculate button (except the composites BICAMS and MSFC, which pull from other tools). Once you start a questionnaire, any <b>unanswered items are highlighted in amber</b> so you can see exactly what is missing. Age, sex and education entered once in "This patient" feed every norm-based tool. Nothing is stored or uploaded.</p></div></details>
@@ -701,7 +721,7 @@ label:has(>input[type=checkbox]){display:inline-flex;align-items:center;min-heig
   </div>
 
   <section class="panel" id="p_sdmt">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>SDMT</h2><p class="lead">Symbol Digit Modalities Test - processing speed. Enter the number of correct substitutions in 90 seconds.</p>
     <div class="row"><div class="fld"><label for="sdmt_raw">Correct substitutions (90 s) <span class="hint">0&ndash;110</span></label><input type="number" id="sdmt_raw" min="0" max="110" oninput="calcSDMT()"></div></div>
     <div class="subhead">Automatic norm (US)</div>
@@ -729,7 +749,7 @@ label:has(>input[type=checkbox]){display:inline-flex;align-items:center;min-heig
   </section>
 
   <section class="panel" id="p_pdds">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>PDDS</h2><p class="lead">Patient Determined Disease Steps - the patient-reported analogue of the EDSS.</p>
     <input type="hidden" id="pdds_v">
     <div class="usenote" style="margin:4px 0 8px">Tap the step that best describes you:</div>
@@ -745,7 +765,7 @@ label:has(>input[type=checkbox]){display:inline-flex;align-items:center;min-heig
   </section>
 
   <section class="panel" id="p_bvmt">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>BVMT-R</h2><p class="lead">Brief Visuospatial Memory Test&ndash;Revised - three immediate-recall trials (each 0&ndash;12).</p>
     <div class="row">
       <div class="fld"><label for="bv1">Trial 1 <span class="hint">0&ndash;12</span></label><input type="number" id="bv1" min="0" max="12" oninput="calcBVMT()"></div>
@@ -774,7 +794,7 @@ label:has(>input[type=checkbox]){display:inline-flex;align-items:center;min-heig
   </section>
 
   <section class="panel" id="p_cvlt">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>CVLT-II</h2><p class="lead">California Verbal Learning Test&ndash;II - five immediate-recall trials of List A (each 0&ndash;16).</p>
     <div class="row">
       <div class="fld"><label for="cv1">Trial 1 <span class="hint">0&ndash;16</span></label><input type="number" id="cv1" min="0" max="16" oninput="calcCVLT()"></div>
@@ -820,7 +840,7 @@ label:has(>input[type=checkbox]){display:inline-flex;align-items:center;min-heig
   </section>
 
   <section class="panel" id="p_mfis">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>MFIS</h2><p class="lead">Modified Fatigue Impact Scale - 21 items, "Because of my fatigue during the past 4 weeks&hellip;" (0 = never &hellip; 4 = almost always).</p>
     <div class="actions fill-row"><button class="btn" onclick="fillMFIS(0)">All 0</button><button class="btn" onclick="fillMFIS(4)">All 4</button><button class="btn" onclick="clearMFIS()">Clear</button></div>
     <div class="items" id="mfis_items"></div>
@@ -835,7 +855,7 @@ label:has(>input[type=checkbox]){display:inline-flex;align-items:center;min-heig
   </section>
 
   <section class="panel" id="p_msqol">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>MSQOL-54</h2><p class="lead">Multiple Sclerosis Quality of Life-54. Enter each item's raw response (the number circled on the form). Grouped by subscale; numbers are the MSQOL-54 item order. All scores 0&ndash;100 (higher = better). Subscales use the dynamic-denominator rule (averaged over answered items only).</p>
     <div id="msqol_items"></div>
     <div class="actions fill-row"><button class="btn" onclick="clearMSQOL()">Clear all</button></div>
@@ -852,7 +872,7 @@ label:has(>input[type=checkbox]){display:inline-flex;align-items:center;min-heig
   </section>
 
   <section class="panel" id="p_promis">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>PROMIS-29</h2><p class="lead">7 domains (4 items each, 1&ndash;5) + pain intensity (0&ndash;10). Shows raw domain sums.</p>
     <div id="promis_items"></div>
     <div class="actions fill-row"><button class="btn" onclick="clearPROMIS()">Clear all</button></div>
@@ -866,7 +886,7 @@ label:has(>input[type=checkbox]){display:inline-flex;align-items:center;min-heig
   </section>
 
   <section class="panel" id="p_fss">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>FSS</h2><p class="lead">Fatigue Severity Scale - 9 items about the past week (1 = strongly disagree &hellip; 7 = strongly agree). FSS is copyrighted (Krupp LB et al. 1989); item wording is not reproduced, so enter each answer from your copy of the official form.</p>
     <div class="actions fill-row"><button class="btn" onclick="fillFSS(1)">All 1</button><button class="btn" onclick="fillFSS(7)">All 7</button><button class="btn" onclick="clearFSS()">Clear</button></div>
     <div class="items" id="fss_items"></div>
@@ -881,7 +901,7 @@ label:has(>input[type=checkbox]){display:inline-flex;align-items:center;min-heig
   </section>
 
   <section class="panel" id="p_phq9">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>PHQ-9</h2><p class="lead">Patient Health Questionnaire-9 - depression screen. &ldquo;Over the last 2 weeks, how often have you been bothered by the following?&rdquo;</p>
     <div class="actions fill-row"><button class="btn" onclick="fillPHQ(0)">All 0</button><button class="btn" onclick="fillPHQ(3)">All 3</button><button class="btn" onclick="clearPHQ()">Clear</button></div>
     <div class="items" id="phq_items"></div>
@@ -898,7 +918,7 @@ label:has(>input[type=checkbox]){display:inline-flex;align-items:center;min-heig
   </section>
 
   <section class="panel" id="p_gad7">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>GAD-7</h2><p class="lead">Generalized Anxiety Disorder-7 - anxiety screen. &ldquo;Over the last 2 weeks, how often have you been bothered by the following?&rdquo;</p>
     <div class="actions fill-row"><button class="btn" onclick="fillGAD(0)">All 0</button><button class="btn" onclick="fillGAD(3)">All 3</button><button class="btn" onclick="clearGAD()">Clear</button></div>
     <div class="items" id="gad_items"></div>
@@ -914,7 +934,7 @@ label:has(>input[type=checkbox]){display:inline-flex;align-items:center;min-heig
   </section>
 
   <section class="panel" id="p_msws">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>MSWS-12</h2><p class="lead">MS Walking Scale-12 - how MS has affected walking in the past 2 weeks (1 = not at all &hellip; 5 = extremely). Score 0&ndash;100, higher = greater walking limitation.</p>
     <div class="actions fill-row"><button class="btn" onclick="fillMSWS(1)">All 1</button><button class="btn" onclick="fillMSWS(5)">All 5</button><button class="btn" onclick="clearMSWS()">Clear</button></div>
     <div class="items" id="msws_items"></div>
@@ -930,7 +950,7 @@ label:has(>input[type=checkbox]){display:inline-flex;align-items:center;min-heig
   </section>
 
   <section class="panel" id="p_msis">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>MSIS-29</h2><p class="lead">MS Impact Scale-29 (v1) - the impact of MS over the past 2 weeks. Physical (items 1&ndash;20) and Psychological (items 21&ndash;29) subscales, each transformed to 0&ndash;100 (higher = greater impact).</p>
     <div class="actions fill-row"><button class="btn" onclick="fillMSIS(1)">All 1</button><button class="btn" onclick="fillMSIS(5)">All 5</button><button class="btn" onclick="clearMSIS()">Clear</button></div>
     <div class="items" id="msis_items"></div>
@@ -948,7 +968,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
   </section>
 
   <section class="panel" id="p_edss">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>MS severity (ARMSS / MSSS)</h2>
     <p class="lead">EDSS is your overall neurological disability level (0&ndash;9.5). Most people don&rsquo;t know it off-hand - that&rsquo;s normal. Your neurologist can tell you your EDSS. The short <b>Quick Check</b> gives only an estimated range (not an exact number). The severity scores below need an exact EDSS, so if you only have a range, skip this step; the other questionnaires work without it.</p>
     <a class="btn primary qc-link" href="index.html#quickcheck" target="_blank" rel="noopener">Answer the Quick Check to estimate your EDSS range <span style="font-weight:400;font-size:12px">(opens in a new tab - come back here to continue)</span></a>
@@ -969,7 +989,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
   </section>
 
   <section class="panel" id="p_smscreen">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>SymptoMScreen</h2><p class="lead">A 12-domain self-report of how much MS symptoms have affected everyday life activities (0 = not affected at all &hellip; 6 = total limitation). Total 0&ndash;72; higher = greater symptom burden.</p>
     <div class="actions fill-row"><button class="btn" onclick="fillSMS(0)">All 0</button><button class="btn" onclick="fillSMS(6)">All 6</button><button class="btn" onclick="clearSMS()">Clear</button></div>
     <div class="items" id="sms_items"></div>
@@ -983,7 +1003,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
   </section>
 
   <section class="panel" id="p_mas">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>Modified Ashworth Scale</h2><p class="lead">Clinician-rated muscle tone (spasticity) on the Modified Ashworth Scale (Bohannon &amp; Smith 1987). Move each limb passively and grade the resistance 0&ndash;4 per muscle group. A documentation aid, not a normed score.</p>
     <div class="actions fill-row"><button class="btn" onclick="fillMAS('0')">All 0</button><button class="btn" onclick="clearMAS()">Clear</button></div>
     <div class="items" id="mas_items"></div>
@@ -997,7 +1017,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
   </section>
 
   <section class="panel" id="p_sixmwt">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>6MWT</h2><p class="lead">Six-Minute Walk Test &ndash; total distance walked in 6 minutes (metres). Higher = better walking endurance. Optionally add age, sex, height and weight for an estimated % of predicted.</p>
     <div class="row"><div class="fld ms-time-wrap-fld"><label for="sixmwt_dist">Distance walked (metres) <span class="hint">&gt; 0</span></label><input type="number" id="sixmwt_dist" min="0" step="1" oninput="calc6MWT()"><button type="button" class="ms-countdown no-print" data-mins="6" title="6-minute countdown for the walk" aria-label="6 minute countdown">&#9201; 6:00</button></div></div>
     <div class="row">
@@ -1020,7 +1040,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
   </section>
 
   <section class="panel" id="p_fsmc">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>FSMC</h2><p class="lead">Fatigue Scale for Motor and Cognitive Functions &ndash; 20 items rated 1 (does not apply at all) to 5 (applies completely); gives a Motor score, a Cognitive score and a total.</p>
     <div class="usenote" style="background:#fff6df;border:1px solid #ffe2a8;color:#7a5300">
       <b>Scoring aid only.</b> This tool does not reproduce the FSMC questionnaire (a licensed instrument). Use the official FSMC form for the item wording, then enter each item's response (1&ndash;5) below &ndash; it computes the Motor, Cognitive and total scores.
@@ -1038,7 +1058,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
 
   <section class="panel" id="p_report" style="background:transparent;border:none;padding:0;box-shadow:none">
     <div class="tool-hero">
-      <div class="tool-hero-frame"><h2>Check my MS</h2></div>
+      <div class="tool-hero-frame"><h2><span class="tool-hero-icon" aria-hidden="true">🩺</span>Check my MS</h2></div>
       <div class="tool-hero-desc">A plain-language read on how MS is affecting you, built from published questionnaires and your own answers. Work through them and you get one summary to understand your situation and discuss it with your care team.</div>
     </div>
     <details class="howto intro-more"><summary>How it works and what this covers</summary><div><p><b>How it works.</b> Answer the questionnaires in order: press <b>Start</b> and you are guided from one to the next, or open any of them from the list below in any order. Stop and come back any time. At the end you get a single plain-language summary. Everything runs in your browser and <b>nothing is stored</b>.</p><p><b>What this covers.</b> Thirteen short questionnaires you can answer yourself: your EDSS and age (if you know your EDSS from your neurologist), disability (PDDS), falls concern (FES-I), fatigue (MFIS), everyday thinking (PDQ), symptoms (SymptoMScreen), bladder (BLCS), bowel (BWCS), sleep (SCI), mood (PHQ-9, GAD-7), pain (0&ndash;10) and quality of life (RAND-36). Skip any you prefer. It does <b>not</b> include an examined EDSS or the clinician cognitive tests (SDMT, BVMT-R, CVLT-II), so a normal report does not rule out cognitive change.</p></div></details>
@@ -1061,7 +1081,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
   </section>
 
   <section class="panel" id="p_t25fw">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>T25FW</h2><p class="lead">Timed 25-Foot Walk - the patient walks 25 feet (7.62 m) as fast as safely possible. Enter two trials; score = average time (seconds). Lower = faster = better. Clinician-timed.</p>
     <div class="row">
       <div class="fld"><label>Trial 1 (sec) <span class="hint">&gt; 0</span></label><span class="ms-time-wrap"><input type="number" id="t25fw_1" min="0" step="0.1" oninput="calcT25FW()"><button type="button" class="ms-timer no-print" data-target="t25fw_1" title="Stopwatch: tap to start, tap again to stop and fill this time" aria-label="Stopwatch">&#9201;</button></span></div>
@@ -1078,7 +1098,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
   </section>
 
   <section class="panel" id="p_nhpt">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>9-HPT</h2><p class="lead">Nine-Hole Peg Test - place and remove 9 pegs as fast as possible; time each hand twice. Score = average time (seconds); lower = better dexterity. Clinician-timed.</p>
     <div class="row">
       <div class="fld"><label>Dominant - Trial 1 (sec) <span class="hint">&gt; 0</span></label><span class="ms-time-wrap"><input type="number" id="nhpt_d1" min="0" step="0.1" oninput="calcNHPT()"><button type="button" class="ms-timer no-print" data-target="nhpt_d1" title="Stopwatch: tap to start, tap again to stop and fill this time" aria-label="Stopwatch">&#9201;</button></span></div>
@@ -1100,7 +1120,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
   </section>
 
   <section class="panel" id="p_bicams">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>BICAMS</h2><p class="lead">Brief International Cognitive Assessment for MS - SDMT (processing speed), CVLT-II (verbal memory) and BVMT-R (visual memory). Enter the patient demographics <b>once</b> below, fill each test (buttons), and z-scores + impairment (z &le; -1.5) compute automatically for all three.</p>
     <div class="subhead">Patient demographics (used for all three z-scores)</div>
     <div class="row">
@@ -1121,7 +1141,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
   </section>
 
   <section class="panel" id="p_msfc">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>MSFC</h2><p class="lead">Multiple Sclerosis Functional Composite - the average of three z-scores: arm (9-HPT), leg (T25FW) and cognition (PASAT-3). Standardised <b>automatically</b> against the NMSS Task Force reference - no reference numbers needed. Enter T25FW, 9-HPT and PASAT-3 in their tools (buttons below).</p>
     <div class="report-chk"><button class="btn" id="msfcbtn_t25fw" onclick="openSub('t25fw','msfc')">T25FW</button><button class="btn" id="msfcbtn_nhpt" onclick="openSub('nhpt','msfc')">9-HPT</button><button class="btn" id="msfcbtn_pasat" onclick="openSub('pasat','msfc')">PASAT-3</button></div>
     <div class="actions"><button class="btn primary" onclick="calcMSFC()">Calculate MSFC</button></div>
@@ -1138,7 +1158,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
   </section>
 
   <section class="panel" id="p_pasat">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>PASAT-3</h2><p class="lead">Paced Auditory Serial Addition Test (3-second version) - working memory &amp; processing speed. Enter the number of correct responses (0-60). Clinician-administered.</p>
     <div class="row"><div class="fld"><label for="pasat_raw">Correct responses <span class="hint">0-60</span></label><input type="number" id="pasat_raw" min="0" max="60" oninput="calcPASAT()"></div></div>
     <div class="result" id="pasat_out"></div>
@@ -1152,7 +1172,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
   </section>
 
   <section class="panel" id="p_clinreport">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>Clinician summary</h2><p class="lead">A consolidated, printable summary of every tool you have filled in this session (raw scores + z/T + interpretation). For clinical records and research; not a diagnosis.</p>
     <div class="actions"><button class="btn primary" onclick="buildClinReport()">Compile / refresh</button></div>
     <div class="result" id="clin_out"></div>
@@ -1160,7 +1180,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
   </section>
 
   <div id="gnav" class="gnav" style="display:none">
-    <button class="btn" id="gnav_prev" onclick="guidedPrev()">&larr; Previous</button>
+    <button class="btn" id="gnav_prev" onclick="guidedPrev()"><i class="nav-ic" aria-hidden="true"></i>Previous</button>
     <span id="gnav_step"></span>
     <button class="btn primary" id="gnav_next" onclick="guidedNext()">Next</button>
   </div>
@@ -1179,7 +1199,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
 
 <!-- ===== Supplementary measures (panels) ===== -->
 <section class="panel" id="p_promiscog">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>PROMIS Cognitive Abilities (4a)</h2>
     <p class="lead">PROMIS Short Form v2.0 - Cognitive Function - Abilities 4a. Enter the 4 responses (past 7 days) from your copy of the official form; item wording is not reproduced.</p>
     <div class="actions fill-row">
@@ -1199,7 +1219,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
 
   <!-- PANEL: PROMIS Pain Intensity -->
   <section class="panel" id="p_promispain">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>PROMIS Pain Intensity (Global07)</h2>
     <p class="lead">PROMIS Pain Intensity 1a / Global Health Item 7 (0&ndash;10). Enter the answer from your copy of the official form; item wording is not reproduced.</p>
     <div class="items">
@@ -1239,7 +1259,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
 
   <!-- PANEL: ABC Scale -->
   <section class="panel" id="p_abc">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>Activities-specific Balance Confidence (ABC) Scale</h2>
     <p class="lead">16-item self-report questionnaire assessing confidence in maintaining balance during common daily activities. ABC Scale &copy; 1995 Anita M. Myers; item wording is not reproduced.</p>
     <div class="actions fill-row">
@@ -1266,7 +1286,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
 
   <!-- PANEL: FES-I -->
   <section class="panel" id="p_fesi">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>Falls Efficacy Scale-International (FES-I)</h2>
     <p class="lead">16-item scale measuring level of concern about falling during everyday social and physical activities.</p>
     <p class="lead" style="font-style:italic">Now we would like to ask some questions about how concerned you are about the possibility of falling. Please reply thinking about how you usually do the activity. If you currently don&rsquo;t do the activity (e.g. if someone does your shopping for you), please answer to show whether you think you would be concerned about falling IF you did the activity. For each of the following activities, please tick the box which is closest to your own opinion to show how concerned you are that you might fall if you did this activity.</p>
@@ -1292,7 +1312,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
 
   <!-- PANEL: Low-Contrast Visual Acuity (LCVA) -->
   <section class="panel" id="p_lcva">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>Low-Contrast Visual Acuity (LCVA)</h2>
     <p class="lead">Measures low-contrast letter vision using Sloan letter charts at 2.5% and 1.25% contrast levels (0 to 70 letters correct per eye).</p>
     <div class="row">
@@ -1326,7 +1346,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
 
   <!-- PANEL: ARR -->
   <section class="panel" id="p_arr">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>Annualized Relapse Rate (ARR)</h2>
     <p class="lead">The average number of MS relapses per year over an observation period - a core efficacy measure in every MS disease-modifying therapy trial.</p>
     <div class="row">
@@ -1344,7 +1364,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
 
   <!-- PANEL: CDP -->
   <section class="panel" id="p_cdp">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>Confirmed Disability Progression (CDP)</h2>
     <p class="lead">Whether the change between a baseline and a follow-up EDSS meets the standard trial threshold for disability progression, and whether it was confirmed over time. Add T25FW and 9-HPT times for the composite version used in recent trials.</p>
     <div class="row">
@@ -1371,7 +1391,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
 
   <!-- PANEL: PIRA / RAW across visits (v36) -->
   <section class="panel" id="p_pira">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>Disability worsening across visits (PIRA / RAW)</h2>
     <p class="lead">Enter each visit and each relapse onset. MSpectrum applies the harmonized PIRA definition (M&uuml;ller 2023): roving reference, EDSS thresholds by reference score, confirmation at least 3 months later, and relapse windows. Each confirmed worsening is classed as PIRA or RAW.</p>
     <div class="subhead">1. Visits</div>
@@ -1393,7 +1413,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
   </section>
   <!-- PANEL: NEDA -->
   <section class="panel" id="p_neda">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>NEDA-3 / NEDA-4</h2>
     <p class="lead">No Evidence of Disease Activity - a composite target combining relapses, MRI activity and disability progression (NEDA-3), optionally plus brain volume loss (NEDA-4), over a defined period (usually 1&ndash;2 years).</p>
     <div class="row">
@@ -1413,7 +1433,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
 
   <!-- PANEL: MAGNIMS score (v38) -->
   <section class="panel" id="p_magnims">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>MAGNIMS score</h2>
     <p class="lead">A simple score of response to a disease-modifying therapy (DMT) in relapsing-remitting MS, from relapses and new T2 lesions on brain MRI over about 12 months on treatment. Higher scores were linked to a higher risk of later disability worsening.</p>
     <div class="row">
@@ -1432,7 +1452,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
 
   <!-- PANEL: sNfL Z-score band (v38) -->
   <section class="panel" id="p_snfl">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>Serum neurofilament light chain (sNfL): Z-score band</h2>
     <p class="lead">Where a measured sNfL value falls compared with people without neurological disease of similar age and body-mass index (BMI), using the published reference table of Benkert 2022. The result is a band (for example between Z 1 and 1.5), not an exact Z-score.</p>
     <div class="row">
@@ -1453,7 +1473,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
 
   <!-- PANEL: Hauser Ambulation Index (v38) -->
   <section class="panel" id="p_hauserai">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>Hauser Ambulation Index (AI)</h2>
     <p class="lead">A 0&ndash;9 grade of walking ability, based on the time to walk 25 feet (7.6 m) and the support needed. Answer the questions; the grade appears below.</p>
     <div class="row">
@@ -1473,7 +1493,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
 
 
   <section class="panel" id="p_batch">
-    <button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button>
+    <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>Score &amp; norm converter</h2>
     <p class="lead">Convert a <b>whole list of patients at once</b>. Pick a questionnaire or test, paste one patient per line, and get every patient's score back - including the norm-based <b>T&nbsp;/&nbsp;z</b> scores where the tool has norms - as a table you can download.</p>
     <div class="note" style="background:#eef4f8;border:1px solid var(--rule);border-radius:4px;padding:8px 10px;margin:0 0 10px"><b>This tool is for many patients at once.</b> For a <b>single</b> patient - with the full breakdown, severity bands and what the result means - open that tool's own page in the Score Hub.</div>
@@ -1778,53 +1798,53 @@ function _z(v,m,sd,higher){ if(v==null||m==null||sd==null||sd<=0) return null; l
 if (typeof module !== "undefined") { module.exports = { scoreSDMT, scoreBVMT, scoreCVLT, scoreMFIS, scoreMSQOL, scorePROMIS, PROMIS_DOMAINS, MSQOL_RECODE, MSQOL_SUBS, scoreFSS, scorePHQ, scoreGAD, scoreMSWS, scoreMSIS, scoreT25, scoreNHPT, scoreSymptoMScreen, score6MWT, scoreFSMC, _z }; }
 
 const TOOLS=[
-  {id:"sdmt", name:"SDMT", tag:"Cognition, processing speed", desc:"Symbol Digit Modalities Test (raw count)."},
-  {id:"pdds", name:"PDDS", tag:"Patient-reported disability", desc:"Patient Determined Disease Steps (0–8)."},
-  {id:"bvmt", name:"BVMT-R", tag:"Cognition, visual memory", desc:"Brief Visuospatial Memory Test–Revised."},
-  {id:"cvlt", name:"CVLT-II", tag:"Cognition, verbal memory", desc:"California Verbal Learning Test–II."},
-  {id:"mfis", name:"MFIS", tag:"Fatigue impact", desc:"Modified Fatigue Impact Scale (21 items)."},
-  {id:"msqol", name:"MSQOL-54", tag:"Quality of life", desc:"MS Quality of Life-54: 12 subscales + 2 composites."},
-  {id:"promis", name:"PROMIS-29", tag:"Symptoms, QoL profile", desc:"7 domains (raw sums) + pain intensity (0-10)."},
-  {id:"fss", name:"FSS", tag:"Fatigue severity", desc:"Fatigue Severity Scale (9 items, mean 1–7)."},
-  {id:"phq9", name:"PHQ-9", tag:"Depression screen", desc:"Patient Health Questionnaire-9 (0–27)."},
-  {id:"gad7", name:"GAD-7", tag:"Anxiety screen", desc:"Generalized Anxiety Disorder-7 (0–21)."},
-  {id:"msws", name:"MSWS-12", tag:"Walking impact", desc:"MS Walking Scale-12 (0–100, patient-reported)."},
-  {id:"msis", name:"MSIS-29", tag:"Overall MS impact", desc:"MS Impact Scale-29: physical + psychological (0–100)."},
-  {id:"edss", name:"MS severity (ARMSS/MSSS)", tag:"Disability vs peers", desc:"ARMSS by age and MSSS by disease duration, from EDSS."},
-  {id:"t25fw", name:"T25FW", tag:"Walking speed", desc:"Timed 25-Foot Walk (clinician-timed)."},
-  {id:"nhpt", name:"9-HPT", tag:"Hand dexterity", desc:"Nine-Hole Peg Test (clinician-timed)."},
-  {id:"bicams", name:"BICAMS", tag:"Cognition battery", desc:"SDMT + CVLT-II + BVMT-R: z-scores & impairment."},
-  {id:"msfc", name:"MSFC", tag:"Functional composite", desc:"Arm + leg + cognition into one z-score."},
-  {id:"pasat", name:"PASAT-3", tag:"Working memory / speed", desc:"Paced Auditory Serial Addition Test (z vs Task Force)."},
-  {id:"smscreen", name:"SymptoMScreen", tag:"Symptom burden", desc:"12-domain MS symptom self-report (0–72)."},
-  {id:"sixmwt", name:"6MWT", tag:"Walking endurance", desc:"Six-Minute Walk Test (distance ± % predicted)."},
-  {id:"fsmc", name:"FSMC", tag:"Fatigue, motor + cognitive", desc:"Fatigue Scale for Motor & Cognitive Functions (scoring aid)."},
-  {id:"promiscog", name:"PROMIS Cog Abilities 4a", tag:"Subjective cognition", desc:"PROMIS-4a: mental sharpness, memory, attention, thinking speed."},
-  {id:"promispain", name:"PROMIS Pain Intensity", tag:"Pain severity", desc:"PROMIS Global07 single-item 0-10 pain intensity scale."},
-  {id:"abc", name:"ABC Scale", tag:"Balance confidence", desc:"Activities-specific Balance Confidence Scale (16 items, 0-100%)."},
-  {id:"fesi", name:"FES-I", tag:"Fear of falls", desc:"Falls Efficacy Scale-International: concern of falling (16-64)."},
-  {id:"tug", name:"TUG", tag:"Timed Up and Go", desc:"Stand, walk 3 m, turn, return and sit (seconds)."},
-  {id:"hauserai", name:"Ambulation Index", tag:"Walking ability, Hauser", desc:"Hauser Ambulation Index, grades 0 to 9 (Hauser 1983)."},
-  {id:"twomwt", name:"2MWT", tag:"2-Minute Walk Test", desc:"Distance walked in 2 minutes (m)."},
-  {id:"pes", name:"PES", tag:"Pain effects (MSQLI)", desc:"MOS Pain Effects Scale: 6 items, 6-30."},
-  {id:"blcs", name:"BLCS", tag:"Bladder control (MSQLI)", desc:"Bladder Control Scale: 4 items, 0-22."},
-  {id:"bwcs", name:"BWCS", tag:"Bowel control (MSQLI)", desc:"Bowel Control Scale: 5 items, 0-26."},
-  {id:"ivis", name:"IVIS", tag:"Visual impact (MSQLI)", desc:"Impact of Visual Impairment Scale: 5 items, 0-15."},
-  {id:"sss", name:"SSS", tag:"Sexual satisfaction (MSQLI)", desc:"Sexual Satisfaction Scale: 4 items after a partner question, 4-24."},
-  {id:"pdq", name:"PDQ", tag:"Perceived cognition (MSQLI)", desc:"Perceived Deficits Questionnaire: 20 items, 0-80, with 4 subscales and PDQ-5."},
-  {id:"mhi", name:"MHI-18", tag:"Mental health (MSQLI)", desc:"Mental Health Inventory: 18 items, total and 4 subscales, 0-100."},
-  {id:"mosss", name:"MOS-SSS", tag:"Social support (MSQLI)", desc:"MOS Modified Social Support Survey (called MSSS in the MSQLI manual): 18 items, 4 subscales, 0-100."},
-  {id:"rand36", name:"RAND-36", tag:"Health-related quality of life", desc:"RAND 36-Item Health Survey 1.0: 8 scales, each 0-100."},
-  {id:"sci", name:"SCI", tag:"Sleep / insomnia screen", desc:"Sleep Condition Indicator: 8 items, 0-32; 16 or less = probable insomnia disorder."},
-  {id:"lcva", name:"LCVA Sloan Letters", tag:"Visual function", desc:"Low-Contrast Visual Acuity (0 to 70 letters correct for Sloan 2.5% and 1.25%)."},
-  {id:"mas", name:"Modified Ashworth", tag:"Spasticity, muscle tone", desc:"Modified Ashworth Scale: clinician-rated muscle tone (0-4) for key muscle groups."},
-  {id:"arr", name:"ARR", tag:"Relapse rate", desc:"Annualized Relapse Rate (relapses per year)."},
-  {id:"cdp", name:"CDP", tag:"Disability progression", desc:"Confirmed Disability Progression: EDSS alone, or composite with T25FW and 9&#8209;HPT."},
-  {id:"pira", name:"PIRA / RAW", tag:"Worsening across visits", desc:"Classify confirmed worsening over many visits as PIRA or RAW (Müller 2023)."},
-  {id:"magnims", name:"MAGNIMS score", tag:"Treatment response", desc:"Score 0 to 2 from relapses and new T2 lesions over 12 months on a DMT."},
-  {id:"snfl", name:"sNfL Z-score band", tag:"Blood biomarker", desc:"Serum neurofilament light chain vs age- and BMI-matched controls."},
-  {id:"neda", name:"NEDA-3 / NEDA-4", tag:"Disease activity", desc:"No Evidence of Disease Activity status."},
-  {id:"batch", name:"Score &amp; norm converter", tag:"Raw answers → scores, in bulk", desc:"Convert a spreadsheet of raw questionnaire answers into finished scores - totals, subscales and norm-based scores - for every patient at once."}
+  {id:"sdmt", ic:"⚡", name:"SDMT", tag:"Cognition, processing speed", desc:"Symbol Digit Modalities Test (raw count)."},
+  {id:"pdds", ic:"🚶", name:"PDDS", tag:"Patient-reported disability", desc:"Patient Determined Disease Steps (0–8)."},
+  {id:"bvmt", ic:"🧩", name:"BVMT-R", tag:"Cognition, visual memory", desc:"Brief Visuospatial Memory Test–Revised."},
+  {id:"cvlt", ic:"🗣️", name:"CVLT-II", tag:"Cognition, verbal memory", desc:"California Verbal Learning Test–II."},
+  {id:"mfis", ic:"🔋", name:"MFIS", tag:"Fatigue impact", desc:"Modified Fatigue Impact Scale (21 items)."},
+  {id:"msqol", ic:"💗", name:"MSQOL-54", tag:"Quality of life", desc:"MS Quality of Life-54: 12 subscales + 2 composites."},
+  {id:"promis", ic:"📊", name:"PROMIS-29", tag:"Symptoms, QoL profile", desc:"7 domains (raw sums) + pain intensity (0-10)."},
+  {id:"fss", ic:"🪫", name:"FSS", tag:"Fatigue severity", desc:"Fatigue Severity Scale (9 items, mean 1–7)."},
+  {id:"phq9", ic:"🌧️", name:"PHQ-9", tag:"Depression screen", desc:"Patient Health Questionnaire-9 (0–27)."},
+  {id:"gad7", ic:"💭", name:"GAD-7", tag:"Anxiety screen", desc:"Generalized Anxiety Disorder-7 (0–21)."},
+  {id:"msws", ic:"🚶‍♂️", name:"MSWS-12", tag:"Walking impact", desc:"MS Walking Scale-12 (0–100, patient-reported)."},
+  {id:"msis", ic:"📋", name:"MSIS-29", tag:"Overall MS impact", desc:"MS Impact Scale-29: physical + psychological (0–100)."},
+  {id:"edss", ic:"📈", name:"MS severity (ARMSS/MSSS)", tag:"Disability vs peers", desc:"ARMSS by age and MSSS by disease duration, from EDSS."},
+  {id:"t25fw", ic:"⏱️", name:"T25FW", tag:"Walking speed", desc:"Timed 25-Foot Walk (clinician-timed)."},
+  {id:"nhpt", ic:"✋", name:"9-HPT", tag:"Hand dexterity", desc:"Nine-Hole Peg Test (clinician-timed)."},
+  {id:"bicams", ic:"🧠", name:"BICAMS", tag:"Cognition battery", desc:"SDMT + CVLT-II + BVMT-R: z-scores & impairment."},
+  {id:"msfc", ic:"🧮", name:"MSFC", tag:"Functional composite", desc:"Arm + leg + cognition into one z-score."},
+  {id:"pasat", ic:"🔢", name:"PASAT-3", tag:"Working memory / speed", desc:"Paced Auditory Serial Addition Test (z vs Task Force)."},
+  {id:"smscreen", ic:"🩹", name:"SymptoMScreen", tag:"Symptom burden", desc:"12-domain MS symptom self-report (0–72)."},
+  {id:"sixmwt", ic:"🏃", name:"6MWT", tag:"Walking endurance", desc:"Six-Minute Walk Test (distance ± % predicted)."},
+  {id:"fsmc", ic:"💤", name:"FSMC", tag:"Fatigue, motor + cognitive", desc:"Fatigue Scale for Motor & Cognitive Functions (scoring aid)."},
+  {id:"promiscog", ic:"🧠", name:"PROMIS Cog Abilities 4a", tag:"Subjective cognition", desc:"PROMIS-4a: mental sharpness, memory, attention, thinking speed."},
+  {id:"promispain", ic:"⚡", name:"PROMIS Pain Intensity", tag:"Pain severity", desc:"PROMIS Global07 single-item 0-10 pain intensity scale."},
+  {id:"abc", ic:"⚖️", name:"ABC Scale", tag:"Balance confidence", desc:"Activities-specific Balance Confidence Scale (16 items, 0-100%)."},
+  {id:"fesi", ic:"🚶", name:"FES-I", tag:"Fear of falls", desc:"Falls Efficacy Scale-International: concern of falling (16-64)."},
+  {id:"tug", ic:"🪑", name:"TUG", tag:"Timed Up and Go", desc:"Stand, walk 3 m, turn, return and sit (seconds)."},
+  {id:"hauserai", ic:"🦯", name:"Ambulation Index", tag:"Walking ability, Hauser", desc:"Hauser Ambulation Index, grades 0 to 9 (Hauser 1983)."},
+  {id:"twomwt", ic:"⏱️", name:"2MWT", tag:"2-Minute Walk Test", desc:"Distance walked in 2 minutes (m)."},
+  {id:"pes", ic:"🩹", name:"PES", tag:"Pain effects (MSQLI)", desc:"MOS Pain Effects Scale: 6 items, 6-30."},
+  {id:"blcs", ic:"🚻", name:"BLCS", tag:"Bladder control (MSQLI)", desc:"Bladder Control Scale: 4 items, 0-22."},
+  {id:"bwcs", ic:"🚻", name:"BWCS", tag:"Bowel control (MSQLI)", desc:"Bowel Control Scale: 5 items, 0-26."},
+  {id:"ivis", ic:"👁️", name:"IVIS", tag:"Visual impact (MSQLI)", desc:"Impact of Visual Impairment Scale: 5 items, 0-15."},
+  {id:"sss", ic:"💞", name:"SSS", tag:"Sexual satisfaction (MSQLI)", desc:"Sexual Satisfaction Scale: 4 items after a partner question, 4-24."},
+  {id:"pdq", ic:"🧠", name:"PDQ", tag:"Perceived cognition (MSQLI)", desc:"Perceived Deficits Questionnaire: 20 items, 0-80, with 4 subscales and PDQ-5."},
+  {id:"mhi", ic:"🌤️", name:"MHI-18", tag:"Mental health (MSQLI)", desc:"Mental Health Inventory: 18 items, total and 4 subscales, 0-100."},
+  {id:"mosss", ic:"🤝", name:"MOS-SSS", tag:"Social support (MSQLI)", desc:"MOS Modified Social Support Survey (called MSSS in the MSQLI manual): 18 items, 4 subscales, 0-100."},
+  {id:"rand36", ic:"📋", name:"RAND-36", tag:"Health-related quality of life", desc:"RAND 36-Item Health Survey 1.0: 8 scales, each 0-100."},
+  {id:"sci", ic:"🌙", name:"SCI", tag:"Sleep / insomnia screen", desc:"Sleep Condition Indicator: 8 items, 0-32; 16 or less = probable insomnia disorder."},
+  {id:"lcva", ic:"👁️", name:"LCVA Sloan Letters", tag:"Visual function", desc:"Low-Contrast Visual Acuity (0 to 70 letters correct for Sloan 2.5% and 1.25%)."},
+  {id:"mas", ic:"💪", name:"Modified Ashworth", tag:"Spasticity, muscle tone", desc:"Modified Ashworth Scale: clinician-rated muscle tone (0-4) for key muscle groups."},
+  {id:"arr", ic:"🔁", name:"ARR", tag:"Relapse rate", desc:"Annualized Relapse Rate (relapses per year)."},
+  {id:"cdp", ic:"📈", name:"CDP", tag:"Disability progression", desc:"Confirmed Disability Progression: EDSS alone, or composite with T25FW and 9&#8209;HPT."},
+  {id:"pira", ic:"📉", name:"PIRA / RAW", tag:"Worsening across visits", desc:"Classify confirmed worsening over many visits as PIRA or RAW (Müller 2023)."},
+  {id:"magnims", ic:"🧲", name:"MAGNIMS score", tag:"Treatment response", desc:"Score 0 to 2 from relapses and new T2 lesions over 12 months on a DMT."},
+  {id:"snfl", ic:"🩸", name:"sNfL Z-score band", tag:"Blood biomarker", desc:"Serum neurofilament light chain vs age- and BMI-matched controls."},
+  {id:"neda", ic:"🎯", name:"NEDA-3 / NEDA-4", tag:"Disease activity", desc:"No Evidence of Disease Activity status."},
+  {id:"batch", ic:"📥", name:"Score &amp; norm converter", tag:"Raw answers → scores, in bulk", desc:"Convert a spreadsheet of raw questionnaire answers into finished scores - totals, subscales and norm-based scores - for every patient at once."}
 ];
 const MFIS_TEXT={
 1:"I have been less alert.",2:"I have had difficulty paying attention for long periods of time.",
@@ -1861,7 +1881,7 @@ function _a11yLabels(root){ root=root||document; if(!root.querySelectorAll) retu
   root.querySelectorAll(".item").forEach(function(it){ var q=it.firstElementChild; if(!q||q.matches("select,input")) return; var t=(q.textContent||"").replace(/\s+/g," ").trim().slice(0,200); if(!t) return;
     it.querySelectorAll("select,input:not([type=hidden]),textarea").forEach(function(c){ if(!c.getAttribute("aria-label")&&!(c.labels&&c.labels.length)) c.setAttribute("aria-label",t); }); }); }
 document.addEventListener("DOMContentLoaded",function(){ try{_a11yLabels(document);}catch(e){} });
-function showTool(id){try{document.body.classList.toggle("patient-flow", !!(GUIDED||RETURN_TO==="report"));}catch(e){} if(el("home").style.display!=="none"){window._hubSY=window.scrollY;}var cur=document.querySelector(".panel.active");function _sw(){el("home").style.display="none";document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active","panel-exit"));el("p_"+id).classList.add("active");try{_a11yLabels(el("p_"+id));}catch(e){}var _bs=document.getElementById('brandSub');if(_bs)_bs.textContent=(id==='report'?'Check my MS':((_TMAP[id]&&_TMAP[id].name)||'MS Score Hub'));if(id!=="report"){var bk=document.querySelector("#p_"+id+" .tool-back");if(bk){var nm={bicams:"BICAMS",msfc:"MSFC",report:"Check my MS"};bk.textContent=(RETURN_TO&&nm[RETURN_TO])?("← Back to "+nm[RETURN_TO]):"← Back to Score Hub";}}try{if(id==="bicams")calcBICAMS();else if(id==="msfc")calcMSFC();else if(id==="report")renderChecklist();}catch(e){}window.scrollTo({top:0,behavior:"smooth"});}if(cur){cur.classList.add("panel-exit");setTimeout(_sw,130);}else{_sw();}}
+function showTool(id){try{document.body.classList.toggle("patient-flow", !!(GUIDED||RETURN_TO==="report"));}catch(e){} if(el("home").style.display!=="none"){window._hubSY=window.scrollY;}var cur=document.querySelector(".panel.active");function _sw(){el("home").style.display="none";document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active","panel-exit"));el("p_"+id).classList.add("active");try{_a11yLabels(el("p_"+id));}catch(e){}var _bs=document.getElementById('brandSub');if(_bs)_bs.textContent=(id==='report'?'Check my MS':((_TMAP[id]&&_TMAP[id].name)||'MS Score Hub'));if(id!=="report"){var bk=document.querySelector("#p_"+id+" .tool-back");if(bk){var nm={bicams:"BICAMS",msfc:"MSFC",report:"Check my MS"};bk.innerHTML='<i class="nav-ic" aria-hidden="true"></i>'+((RETURN_TO&&nm[RETURN_TO])?("Back to "+nm[RETURN_TO]):"Back to Score Hub");}}try{if(id==="bicams")calcBICAMS();else if(id==="msfc")calcMSFC();else if(id==="report")renderChecklist();}catch(e){}window.scrollTo({top:0,behavior:"smooth"});}if(cur){cur.classList.add("panel-exit");setTimeout(_sw,130);}else{_sw();}}
 (function(){if(typeof document==="undefined")return;var mk=function(){if(document.getElementById("scroll-top-btn"))return;var btn=document.createElement("button");btn.id="scroll-top-btn";btn.className="no-print";btn.textContent="Top";btn.setAttribute("aria-label","Scroll to top");btn.style.display="none";btn.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};document.body.appendChild(btn);window.addEventListener("scroll",function(){btn.style.display=window.scrollY>300?"block":"none";},{passive:true});};if(document.body)mk();else document.addEventListener("DOMContentLoaded",mk);})();
 function _ord(n){ const v=Math.round(+n), t=v%100; return v+((t>=11&&t<=13)?"th":(["th","st","nd","rd"][v%10]||"th")); }
 function interp(cls,txt){ return '<div class="interp '+cls+'">'+txt+'</div>'; }
@@ -1876,7 +1896,7 @@ function _fillScale(prefix,a,b,v){ for(var i=a;i<=b;i++) setScale(prefix,i,v,nul
 function _clearScale(prefix,a,b){ for(var i=a;i<=b;i++){ var e=el(prefix+i); if(e){ e.value=""; if(e.parentNode){ e.parentNode.classList.remove("blank"); e.parentNode.querySelectorAll("button").forEach(function(x){x.classList.remove("on");}); } } } }
 function _flagScale(prefix,a,b,on){ for(var i=a;i<=b;i++){ var e=el(prefix+i); if(e&&e.parentNode) e.parentNode.classList.toggle("blank", on && e.value===""); } }
 
-const _card=(t,i)=>'<button type="button" class="card" onclick="showTool(\''+t.id+'\')"><span class="card-name">'+t.name+'</span><span class="tag">'+t.tag+'</span><span class="desc">'+t.desc+'</span></button>';
+const _card=(t,i)=>'<button type="button" class="card" onclick="showTool(\''+t.id+'\')">'+(t.ic?'<span class="card-ic" aria-hidden="true">'+t.ic+'</span>':'')+'<span class="card-name">'+t.name+'</span><span class="tag">'+t.tag+'</span><span class="desc">'+t.desc+'</span></button>';
 const _ghead=(title,sub)=>'<div class="grid-head" style="grid-column:1/-1"><span>'+title+'</span><small>'+sub+'</small></div>';
 
 // Score Hub search: filter tool cards live by name/tag/desc/id
@@ -2083,10 +2103,10 @@ function clearMSQLI(id){ if(!MSQLI_SCALES[id]) return; const n=MSQLI_SCALES[id].
 (function(){ if(typeof document==="undefined"||!el("p_promiscog")) return; let html="";
   for(const id of Object.keys(MSQLI_SCALES)){ const S=MSQLI_SCALES[id];
     const rows=S.items.map((t,k)=>{ const i=k+1, opts=(S.itemOpts&&S.itemOpts[i])||S.opts; const lab=(S.itemOpts&&S.itemOpts[i])||!S.stem?t:(S.stem+" "+t); return _scaleRow(id+"_",i,lab,opts,"function(){calcMSQLI('"+id+"')}"); }).join("");
-    html+='<section class="panel" id="p_'+id+'"><button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button><h2>'+S.name+'</h2><p class="lead" style="font-style:italic">'+S.instr+'</p>'+(S.note?'<div class="note">'+S.note+'</div>':'')+'<div class="actions"><button class="btn" onclick="clearMSQLI(\''+id+'\')">Clear</button></div><div class="items" id="'+id+'_items">'+rows+'</div><div class="result" id="'+id+'_out"></div><details class="howto-read" open><summary>Scoring and sources</summary><div><b>Scoring:</b> '+(S.scoring||('sum of the raw item scores (range '+S.min+'&ndash;'+S.max+'); higher scores indicate '+S.hi+'.'))+'<br><b>Reference:</b> '+(S.ref||MSQLI_REF)+'</div></details><div class="actions no-print"><button class="btn" onclick="patientSummary(\''+id+'\',\''+S.short+'\')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV(\''+id+'\',\''+S.short+'\')">Researcher: CSV</button></div></section>'; }
+    html+='<section class="panel" id="p_'+id+'"><button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button><h2>'+S.name+'</h2><p class="lead" style="font-style:italic">'+S.instr+'</p>'+(S.note?'<div class="note">'+S.note+'</div>':'')+'<div class="actions"><button class="btn" onclick="clearMSQLI(\''+id+'\')">Clear</button></div><div class="items" id="'+id+'_items">'+rows+'</div><div class="result" id="'+id+'_out"></div><details class="howto-read" open><summary>Scoring and sources</summary><div><b>Scoring:</b> '+(S.scoring||('sum of the raw item scores (range '+S.min+'&ndash;'+S.max+'); higher scores indicate '+S.hi+'.'))+'<br><b>Reference:</b> '+(S.ref||MSQLI_REF)+'</div></details><div class="actions no-print"><button class="btn" onclick="patientSummary(\''+id+'\',\''+S.short+'\')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV(\''+id+'\',\''+S.short+'\')">Researcher: CSV</button></div></section>'; }
   // Timed Up and Go and 2-Minute Walk Test
-  html+='<section class="panel" id="p_tug"><button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button><h2>Timed Up and Go (TUG)</h2><p class="lead">From sitting in a chair with arms: stand up, walk 3 m (10 feet) to a mark, turn, walk back and sit down. Usual walking aid and footwear; no physical help. Time in seconds; record one or two trials.</p><div class="row"><div class="fld"><label for="tug_1">Trial 1 (s)</label><input type="number" id="tug_1" min="0" step="0.1" oninput="calcTUG()"></div><div class="fld"><label for="tug_2">Trial 2 (s) <span class="hint">optional</span></label><input type="number" id="tug_2" min="0" step="0.1" oninput="calcTUG()"></div></div><div class="result" id="tug_out"></div><details class="howto-read" open><summary>Scoring and sources</summary><div><b>Score:</b> time in seconds (mean of the trials entered); lower = better. In 285 people with MS the mean TUG was 9.3 s (SD 5.1) (Kalron A et al. <em>Eur J Phys Rehabil Med</em> 2017;53(6):841&ndash;7). In moderate MS one trial is enough, and a real change needs about &minus;23% or +31% (smallest real difference; Nilsag&aring;rd Y et al. <em>Physiother Res Int</em> 2007;12(2):105&ndash;14). A cut-off of 9 s or more did not predict falls well in MS (Quinn G et al. <em>Clin Rehabil</em> 2019;33(2):317&ndash;26).<br><b>Reference:</b> Podsiadlo D, Richardson S. <em>J Am Geriatr Soc</em> 1991;39(2):142&ndash;8.</div></details><div class="actions no-print"><button class="btn" onclick="patientSummary(\'tug\',\'TUG\')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV(\'tug\',\'TUG\')">Researcher: CSV</button></div></section>';
-  html+='<section class="panel" id="p_twomwt"><button class="tool-back" onclick="goBack()">&larr; Back to Score Hub</button><h2>2-Minute Walk Test (2MWT)</h2><p class="lead">Distance walked in 2 minutes at a fast, safe speed on a flat course, with the usual walking aid.</p><div class="row"><div class="fld"><label for="twomwt_m">Distance (m)</label><input type="number" id="twomwt_m" min="0" oninput="calcTwoMWT()"></div></div><div class="result" id="twomwt_out"></div><details class="howto-read" open><summary>Scoring and sources</summary><div><b>Score:</b> metres walked in 2 minutes; higher = better. In MS the 2MWT correlates closely with the 6MWT (r = 0.947) and explains 89% of its variance (Scalzitti DA et al. <em>Int J MS Care</em> 2018;20(4):158&ndash;63).<br><b>Meaningful change in MS:</b> about 10 m from the patient&rsquo;s view and 7 m from the therapist&rsquo;s view, after rehabilitation (Baert I et al. <em>Neurorehabil Neural Repair</em> 2014;28(7):621&ndash;31).</div></details><div class="actions no-print"><button class="btn" onclick="patientSummary(\'twomwt\',\'2MWT\')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV(\'twomwt\',\'2MWT\')">Researcher: CSV</button></div></section>';
+  html+='<section class="panel" id="p_tug"><button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button><h2>Timed Up and Go (TUG)</h2><p class="lead">From sitting in a chair with arms: stand up, walk 3 m (10 feet) to a mark, turn, walk back and sit down. Usual walking aid and footwear; no physical help. Time in seconds; record one or two trials.</p><div class="row"><div class="fld"><label for="tug_1">Trial 1 (s)</label><input type="number" id="tug_1" min="0" step="0.1" oninput="calcTUG()"></div><div class="fld"><label for="tug_2">Trial 2 (s) <span class="hint">optional</span></label><input type="number" id="tug_2" min="0" step="0.1" oninput="calcTUG()"></div></div><div class="result" id="tug_out"></div><details class="howto-read" open><summary>Scoring and sources</summary><div><b>Score:</b> time in seconds (mean of the trials entered); lower = better. In 285 people with MS the mean TUG was 9.3 s (SD 5.1) (Kalron A et al. <em>Eur J Phys Rehabil Med</em> 2017;53(6):841&ndash;7). In moderate MS one trial is enough, and a real change needs about &minus;23% or +31% (smallest real difference; Nilsag&aring;rd Y et al. <em>Physiother Res Int</em> 2007;12(2):105&ndash;14). A cut-off of 9 s or more did not predict falls well in MS (Quinn G et al. <em>Clin Rehabil</em> 2019;33(2):317&ndash;26).<br><b>Reference:</b> Podsiadlo D, Richardson S. <em>J Am Geriatr Soc</em> 1991;39(2):142&ndash;8.</div></details><div class="actions no-print"><button class="btn" onclick="patientSummary(\'tug\',\'TUG\')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV(\'tug\',\'TUG\')">Researcher: CSV</button></div></section>';
+  html+='<section class="panel" id="p_twomwt"><button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button><h2>2-Minute Walk Test (2MWT)</h2><p class="lead">Distance walked in 2 minutes at a fast, safe speed on a flat course, with the usual walking aid.</p><div class="row"><div class="fld"><label for="twomwt_m">Distance (m)</label><input type="number" id="twomwt_m" min="0" oninput="calcTwoMWT()"></div></div><div class="result" id="twomwt_out"></div><details class="howto-read" open><summary>Scoring and sources</summary><div><b>Score:</b> metres walked in 2 minutes; higher = better. In MS the 2MWT correlates closely with the 6MWT (r = 0.947) and explains 89% of its variance (Scalzitti DA et al. <em>Int J MS Care</em> 2018;20(4):158&ndash;63).<br><b>Meaningful change in MS:</b> about 10 m from the patient&rsquo;s view and 7 m from the therapist&rsquo;s view, after rehabilitation (Baert I et al. <em>Neurorehabil Neural Repair</em> 2014;28(7):621&ndash;31).</div></details><div class="actions no-print"><button class="btn" onclick="patientSummary(\'twomwt\',\'2MWT\')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV(\'twomwt\',\'2MWT\')">Researcher: CSV</button></div></section>';
   el("p_promiscog").insertAdjacentHTML("beforebegin", html); })();
 function calcTUG(){ const a=_num(el("tug_1").value), b=_num(el("tug_2").value); const v=[a,b].filter(x=>x!=null&&x>0); if(!v.length){ el("tug_out").innerHTML=""; return; }
   const m=v.reduce((x,y)=>x+y,0)/v.length;
@@ -4156,7 +4176,7 @@ function clearMAS(){ MAS_MUSCLES.forEach(function(m){ ["R","L"].forEach(function
 .ms-timer,.ms-countdown{flex:none;cursor:pointer;font-family:var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-weight:600;font-size:12px;line-height:1;padding:8px 9px;border:1px solid var(--line,#cbd5e1);border-radius:4px;background:var(--paper,#fff);color:var(--ink,#1f2933);min-width:54px;text-align:center;transition:background .15s,color .15s,border-color .15s}
 .ms-timer:hover,.ms-countdown:hover{border-color:var(--accent,#1e4a6e)}
 .ms-timer.running{background:var(--accent,#1e4a6e);color:#fff;border-color:var(--accent,#1e4a6e)}
-.ms-countdown.running{background:#f57c00;color:#fff;border-color:#f57c00}
+.ms-countdown.running{background:#f57c00;color:#1a1205;border-color:#f57c00}
 .ms-countdown.done{background:#c62828;color:#fff;border-color:#c62828}
 </style>
 <script>
