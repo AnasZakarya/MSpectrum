@@ -3425,7 +3425,7 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
 <!-- ========================================================== -->
 <!-- LANDING PAGE                                                -->
 <!-- ========================================================== -->
-<section class="landing-page active" id="landing">
+<section class="landing-page active" id="landing" role="main">
   <header class="app-header">
     <div class="header-grid landing">
       <a class="brand-link" href="#landing" id="landing-brand-link">
@@ -3464,7 +3464,7 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
     <div id="explore-home">
       <p style="color:var(--ink-soft);margin:0 0 16px;">Pick what you need.</p>
       <div class="ways-grid ways-grid-2">
-        <button type="button" class="way-card recommended" id="open-edss-hub" aria-label="Open AutoEDSSguide">
+        <button type="button" class="way-card recommended" id="open-edss-hub">
           <span class="badge">EDSS</span>
           <span class="lane-ic" aria-hidden="true">🧠</span>
           <h3>AutoEDSSguide</h3>
@@ -3472,7 +3472,7 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
           <p>Full EDSS exam scored in real time with Kurtzke&rsquo;s EDSS and the standardized rules published in the literature, a print-ready EDSS record and OCR scanner, plus a fast Clinical mode (sEDSS), an EDSS Calculator for FS grades you already have, a patient Quick Check (SRDSS + PDDS) and a Train mode for raters.</p>
           <span class="way-cta">Open AutoEDSSguide</span>
         </button>
-        <a class="way-card hub-card" href="scores.html" style="text-decoration:none;" aria-label="Open MS Score Hub">
+        <a class="way-card hub-card" href="scores.html" style="text-decoration:none;">
           <span class="badge" style="background:#1e756b;color:white;">46 tools</span>
           <span class="lane-ic" aria-hidden="true">📊</span>
           <h3>MS Score Hub</h3>
@@ -3480,7 +3480,7 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
           <p>Calculators and questionnaires for cognition, fatigue, mood, symptoms, vision, walking, quality of life and disease activity - each with plain-language interpretation and published norms or cut-offs where they exist.</p>
           <span class="way-cta">Open Score Hub</span>
         </a>
-        <a class="way-card checker-card" href="mcdonald.html" style="text-decoration:none;" aria-label="Open MS Criteria Checker">
+        <a class="way-card checker-card" href="mcdonald.html" style="text-decoration:none;">
           <span class="badge" style="background:#7b3fa0;color:white;">McDonald 2024</span>
           <span class="lane-ic" aria-hidden="true">🔎</span>
           <h3>MS Criteria Checker</h3>
@@ -3488,7 +3488,7 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
           <p>Applies the 2024 McDonald criteria step by step - DIS across five regions, DIT, CSF (OCB / k-FLC) and susceptibility markers (CVS, PRL) - with older-onset and mimic safeguards, and a printable summary.</p>
           <span class="way-cta">Open Criteria Checker</span>
         </a>
-        <a class="way-card patient-card" href="scores.html#report" style="text-decoration:none;" aria-label="Open Check my MS">
+        <a class="way-card patient-card" href="scores.html#report" style="text-decoration:none;">
           <span class="badge badge-patient">For patients</span>
           <span class="lane-ic" aria-hidden="true">📝</span>
           <h3>Check my MS</h3>
@@ -3510,20 +3510,20 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
     </div>
     <p class="ways-group-label" style="font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-ink);margin:20px 0 12px;border-bottom:2px solid var(--rule);padding-bottom:6px;display:block;">Full EDSS - detailed assessment</p>
     <div class="ways-grid ways-grid-3" style="margin-bottom:28px;">
-      <button type="button" class="way-card recommended" data-enter-view="roadmap" aria-label="Start with Roadmap view">
+      <button type="button" class="way-card recommended" data-enter-view="roadmap">
         <span class="badge">Recommended</span>
         <h3>Roadmap</h3>
         <div class="way-sub">Step-by-step, optimized exam order</div>
         <p>Guided exam flow designed around how you actually examine - history first, then cranial nerves, then body. Includes bedside prompts and structured questions.</p>
         <span class="way-cta">Start Roadmap</span>
       </button>
-      <button type="button" class="way-card system-card" data-enter-view="system" aria-label="Start with System view">
+      <button type="button" class="way-card system-card" data-enter-view="system">
         <h3>System view</h3>
         <div class="way-sub">Classic FS layout</div>
         <p>Seven Functional Systems in the standard order used on research and clinical-trial EDSS forms. Best for raters who prefer the traditional form or focused follow-up visits.</p>
         <span class="way-cta">Start System</span>
       </button>
-      <button type="button" class="way-card scanner-card" data-enter-view="scanner" aria-label="Scan paper sheet">
+      <button type="button" class="way-card scanner-card" data-enter-view="scanner">
         <span class="badge" style="background:#4a9a4a;color:white;">OCR</span>
         <h3>Sheet Scanner</h3>
         <div class="way-sub">Upload or photograph a paper form</div>
@@ -3533,28 +3533,28 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
     </div>
     <p class="ways-group-label" style="font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-ink);margin:20px 0 12px;border-bottom:2px solid var(--rule);padding-bottom:6px;display:block;">Quick &amp; tailored</p>
     <div class="ways-grid ways-grid-2">
-      <button type="button" class="way-card clinical-waycard" id="clinical-way-btn" aria-label="Start Clinical EDSS">
+      <button type="button" class="way-card clinical-waycard" id="clinical-way-btn">
         <span class="badge" style="background:#7b3fa0;color:white;">For neurologists</span>
         <h3>Clinical EDSS</h3>
         <div class="way-sub">sEDSS, Routine follow-up</div>
         <p>The streamlined EDSS (sEDSS, Baldassari 2018) for clinic visits: fewer maneuvers, each functional system scored as its highest subscore, walking by patient report. Ambulation comes first; if the patient uses a wheelchair, scoring ends in under a minute.</p>
         <span class="way-cta">Start Clinical</span>
       </button>
-      <button type="button" class="way-card clinical-waycard" id="fscalc-way-btn" aria-label="Open EDSS Calculator">
+      <button type="button" class="way-card clinical-waycard" id="fscalc-way-btn">
         <span class="badge" style="background:#1e4fa3;color:white;">For clinicians</span>
         <h3>EDSS Calculator</h3>
         <div class="way-sub">Known FS grades + walking, About 1 minute</div>
         <p>Already graded the seven Functional Systems? Choose walking and each grade from its short description; the EDSS updates as you go, with the rule behind it, what would change the step, a range when a system is not assessed, and flags for results that need a second look.</p>
         <span class="way-cta">Open Calculator</span>
       </button>
-      <button type="button" class="way-card train-card" data-enter-view="train" aria-label="Start Train mode">
+      <button type="button" class="way-card train-card" data-enter-view="train">
         <span class="badge" style="background:#4a6b8a;color:white;">Learn</span>
         <h3>Train mode</h3>
         <div class="way-sub">20 reference cases, FS to EDSS</div>
         <p>Read the seven FS grades and the Ambulation Score, pick the EDSS, and compare with the engine step and the rule behind it. A self-audit for raters, not a certification.</p>
         <span class="way-cta">Start Train mode</span>
       </button>
-      <button type="button" class="way-card patient-card" data-enter-view="quickcheck" aria-label="Start Quick Check">
+      <button type="button" class="way-card patient-card" data-enter-view="quickcheck">
         <span class="badge badge-patient">For patients</span>
         <h3>Quick Check</h3>
         <div class="way-sub">4 questions, SRDSS + PDDS, About 1 minute</div>
@@ -6473,7 +6473,7 @@ function renderTabs(view) {
     const fsPill = s.fsKey
       ? `<span class="fs-pill empty" data-fs-tab="${s.id}">-</span>`
       : "";
-    return `<button class="tab-btn${i===0?' active':''}" data-tab="${s.id}" aria-label="${s.title}">
+    return `<button class="tab-btn${i===0?' active':''}" data-tab="${s.id}">
       <span class="tab-num">${s.num}</span>${s.title}${fsPill}
     </button>`;
   }).join("");

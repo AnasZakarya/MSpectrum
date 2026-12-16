@@ -423,6 +423,7 @@ footer{max-width:860px;margin:32px auto 0;padding:16px 22px 8px;border-top:1px s
 .rep-flags{margin:8px 0 0;padding-left:20px} .rep-flags li{margin:6px 0;font-size:var(--fs-14)}
 .rep-urgent{background:var(--bad-bg);color:var(--bad);border-radius:var(--radius-sm);padding:12px 14px;font-size:var(--fs-14);margin:10px 0;font-weight:600}
 @media(max-width:560px){.rep-row{grid-template-columns:1fr}}
+.patient-bar .pb-new{margin-left:auto;white-space:nowrap}
 /* Summary card is narrower than the page: give the explanation column the room. */
 .pc-card .rep-row{grid-template-columns:140px 110px minmax(0,1fr)}
 .gnav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;justify-content:center;gap:14px;background:#ffffff;border-top:1px solid var(--rule-strong);padding:10px 16px}
@@ -700,6 +701,7 @@ label:has(>input[type=checkbox]){display:inline-flex;align-items:center;min-heig
       <label>Education <input type="number" id="pb_edu" min="0" max="25" placeholder="y" oninput="pbApply()"></label>
       <label>MS duration <input type="number" id="pb_dur" min="0" max="60" placeholder="y" oninput="pbApply()"></label>
       <span class="pb-hint">Optional. Feeds the norms in SDMT, BVMT-R, CVLT-II, BICAMS, 6MWT and ARMSS/MSSS so you enter them once. Nothing is stored.</span>
+      <button type="button" class="btn pb-new" onclick="newPatient()">New patient</button>
     </div>
     <div class="tool-search no-print">
       <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
@@ -1397,7 +1399,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     <h2>Disability worsening across visits (PIRA / RAW)</h2>
     <p class="lead">Enter each visit and each relapse onset. MSpectrum applies the harmonized PIRA definition (M&uuml;ller 2023): roving reference, EDSS thresholds by reference score, confirmation at least 3 months later, and relapse windows. Each confirmed worsening is classed as PIRA or RAW.</p>
     <div class="subhead">1. Visits</div>
-    <div style="overflow-x:auto"><table class="ptab" style="border-collapse:collapse;width:100%;font-size:13px"><thead><tr><th>#</th><th>Date</th><th>EDSS</th><th>T25FW (s) <small>optional</small></th><th>9-HPT (s) <small>optional, mean of hands</small></th><th>SDMT <small>optional</small></th><th></th></tr></thead><tbody id="pira_rows"></tbody></table></div>
+    <div style="overflow-x:auto"><table class="ptab" style="border-collapse:collapse;width:100%;font-size:13px"><thead><tr><th>#</th><th>Date</th><th>EDSS</th><th>T25FW (s) <small>optional</small></th><th>9-HPT (s) <small>optional, mean of hands</small></th><th>SDMT <small>optional</small></th><th><span class="sr-only">Remove row</span></th></tr></thead><tbody id="pira_rows"></tbody></table></div>
     <div class="actions"><button class="btn" onclick="piraAddVisit()">+ Add visit</button><button class="btn" onclick="var d=el('pira_paste_box');d.style.display=d.style.display==='none'?'block':'none'">Paste from spreadsheet</button><button class="btn" onclick="piraClear()">Clear</button></div>
     <div id="pira_paste_box" style="display:none"><div class="note">One visit per line: date (YYYY-MM-DD or MM/DD/YYYY), EDSS, T25FW, 9-HPT, SDMT (comma or tab separated; leave optional values empty).</div><textarea id="pira_paste" rows="4" style="width:100%"></textarea><button class="btn" onclick="piraPaste()">Use these visits</button></div>
     <div class="subhead">2. Relapse onsets</div>
@@ -1623,6 +1625,12 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", run); else run();
 })();
 function _pbSet(id,v){ var e=document.getElementById(id); if(!e) return; if(v===""||v==null){ return; } e.value=v; }
+// Clears every value on the page between patients: nothing is stored, so emptying the fields and reloading is enough.
+function newPatient(){
+  if(!confirm("Start a new patient? Every value entered on this page will be cleared.")) return;
+  document.querySelectorAll("input,select,textarea").forEach(function(e){ if(e.type==="checkbox"||e.type==="radio") e.checked=false; else if(e.tagName==="SELECT") e.selectedIndex=0; else e.value=""; });
+  location.replace(location.pathname);
+}
 function pbApply(){
   var age=(document.getElementById("pb_age")||{}).value||"", sex=(document.getElementById("pb_sex")||{}).value||"", edu=(document.getElementById("pb_edu")||{}).value||"", dur=(document.getElementById("pb_dur")||{}).value||"";
   _pbSet("sdmt_age",age); _pbSet("sdmt_sex",sex); if(edu!=="") _pbSet("sdmt_edu",edu);
@@ -1647,7 +1655,7 @@ const BAR_SPECS = {
   fss_out:{min:1,max:7,bands:[[4,"Below cut-off","g"],[7,"4 or more: significant fatigue","o"]]},
   fsmc_out:{min:20,max:100,bands:[[43,"None","g"],[53,"Mild","w"],[63,"Moderate","o"],[100,"Severe","b"]]},
   fesi_out:{min:16,max:64,bands:[[20,"Low concern","g"],[28,"Moderate","w"],[64,"High","b"]]},
-  t25fw_out:{min:0,max:15,bands:[[6,"Typical","g"],[8,"Reduced","w"],[15,"8 s or more","b"]],unit:"s"},
+  t25fw_out:{min:0,max:15,bands:[[6,"Typical","g"],[8,"Reduced","w"],[15,"8 s or more","b"]],unit:"s",dp:2},
   sdmt_out:{z:true}, bvmt_out:{z:true}, cvlt_out:{z:true}   // PASAT: MS reference cohort, no z bar
 };
 const Z_BANDS=[[-1.5,"Impaired","b"],[-0.5,"Borderline","w"],[3,"Normal","g"]];  // Cut-offs from Parmenter 2010 (impaired > 1.5 SD below; borderline 0.5 to 1.5 SD below). The paper uses the three groups for MRR3 and 9-HPT and intact / impaired for cognition; "Borderline" here is a descriptive label.
@@ -1656,7 +1664,7 @@ function _bandBarHTML(val,min,max,bands,opts){
   const v=Math.max(min,Math.min(max,val)); let prev=min, segs="", labels="";
   bands.forEach(b=>{ const w=(b[0]-prev)/span*100; segs+='<span class="sb-seg sb-'+b[2]+'" style="width:'+w.toFixed(2)+'%"></span>'; labels+='<span class="sb-lbl" style="width:'+w.toFixed(2)+'%">'+b[1]+'</span>'; prev=b[0]; });
   const pos=((v-min)/span*100).toFixed(2);
-  const shown=opts.z?("z = "+val.toFixed(2)):(Number.isInteger(val)?val:val.toFixed(1))+(opts.unit?" "+opts.unit:"");
+  const shown=opts.z?("z = "+val.toFixed(2)):(Number.isInteger(val)?val:val.toFixed(opts.dp||1))+(opts.unit?" "+opts.unit:"");
   return '<div class="scorebar'+(opts.z?' scorebar-z':'')+'"><div class="sb-track">'+segs+'<span class="sb-marker" style="left:'+pos+'%"><b>'+shown+'</b></span></div><div class="sb-labels">'+labels+'</div>'+(opts.note?'<div class="sb-note">Descriptive ranges used by this site, not published cut-offs.</div>':'')+(opts.z?'<div class="sb-note">z-scale: 0 = average of matched healthy people; below -1.5 = impaired range.</div>':'')+'</div>';
 }
 /* ===== Result charts (neutral colours; lines only where a published cut-off exists) ===== */
@@ -3225,7 +3233,7 @@ function calcT25FW(){ const _t1=_num(el("t25fw_1").value),_t2=_num(el("t25fw_2")
   if(avg<=0){el("t25fw_out").innerHTML=interp("neutral","Enter the timed walk in seconds (more than 0).");return;}
   const cls=avg<6?"good":avg<8?"warn":"bad";   // Goldman 2013 benchmarks: 6 s and 8 s
   const zw=zWalk(avg);
-  el("t25fw_out").innerHTML='<div class="scoreline"><div class="bigscore">'+avg.toFixed(1)+'<small> s (avg)</small></div></div>'+interp(cls,"Average walk time "+avg.toFixed(1)+" s. Lower = faster. Benchmarks (Goldman 2013): under 6 s typical; 6 to 8 s reduced; 8 s or more marks a level of walking disability associated with loss of independence in daily activities. A change of about 20% between visits is generally considered clinically meaningful.")+(zw!=null?interp("neutral","Standardised: z = "+zw.toFixed(2)+" vs the NMSS Task Force MS reference cohort (not healthy norms; lower = slower than the reference)."):"")+'<div class="note">Clinician-timed walking speed; a component of the MSFC. z uses the Task Force reference (mean 9.54 s, SD 11.41).</div>'; }
+  el("t25fw_out").innerHTML='<div class="scoreline"><div class="bigscore">'+avg.toFixed(2)+'<small> s (avg)</small></div></div>'+interp(cls,"Average walk time "+avg.toFixed(2)+" s. Lower = faster. Benchmarks (Goldman 2013): under 6 s typical; 6 to 8 s reduced; 8 s or more marks a level of walking disability associated with loss of independence in daily activities. A change of about 20% between visits is generally considered clinically meaningful.")+(zw!=null?interp("neutral","Standardised: z = "+zw.toFixed(2)+" vs the NMSS Task Force MS reference cohort (not healthy norms; lower = slower than the reference)."):"")+'<div class="note">Clinician-timed walking speed; a component of the MSFC. z uses the Task Force reference (mean 9.54 s, SD 11.41).</div>'; }
 function calcNHPT(){ var _nv=["nhpt_d1","nhpt_d2","nhpt_n1","nhpt_n2"].map(function(id){return _num(el(id).value);}); var _ne=_nv.filter(function(x){return x!==null;}).length; _flagIds(["nhpt_d1","nhpt_d2","nhpt_n1","nhpt_n2"], _ne>0&&_ne<4); const o=scoreNHPT(_nv[0],_nv[1],_nv[2],_nv[3]);
   if(o.mean==null){el("nhpt_out").innerHTML="";return;}
   if(o.mean<=0){el("nhpt_out").innerHTML=interp("neutral","Enter each trial in seconds (more than 0).");return;}
