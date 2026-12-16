@@ -14,6 +14,17 @@ The scoring-rules version stays v3.5: no EDSS rule changed.
 - **Licences:** full licence texts for every bundled library and a separate `THIRD_PARTY_NOTICES.md`; the instruments table is at version 40, holds instruments only, and has a BICAMS row; the 404 page carries the not-official sentence.
 - **Exports checked in a browser:** every "Researcher: CSV", patient summary (print and image), the 35 converter downloads, the PIRA and HealthMeasures files, the EDSS record (JSON, REDCap CSV, data dictionary, batch), the calculator, Quick Check and Clinical images, and the Criteria Checker print and copy.
 
+**Content pass (2026-12-16; open points from the review, closed)**
+- **Clinical mode walking:** one aid 50 m or more = 6.0, less than 50 m = 6.5; two aids 120 m or more = 6.0, about 5 to 119 m = 6.5. Same cut-offs as the full exam and the Calculator (it used "about 100 m" and always 6.5 with two aids).
+- **Export of an exam that was not started:** EDSS, FS grades, ambulation, ARMSS, MSSS and change are empty in CSV, REDCap and JSON (they were 0.0, 0.33 and 0.21).
+- **Criteria Checker wording:** result label "2024 McDonald criteria not yet met" instead of "Possible MS" (not a term of the 2024 paper); "no scenario is missed" removed; the DIT option reads "one or more gadolinium-enhancing lesions together with non-enhancing lesions"; the k-FLC 6.1 cut-off is credited to the Hegen 2023 meta-analysis, not called a consensus value. No rule changed.
+- **ABC:** the result note says all 16 items are needed (it said 12); the converter range check says the same.
+- **FES-I converter:** accepts up to 4 items written as NA and prorates them, like the single tool.
+- **FSS:** the sources box names the 4.6 cut-off of Flachenecker 2002 beside the 4.0 used here.
+- **Cognitive z-scores:** the result box turns amber at z -0.5, where the text and the curve say borderline (it stayed green to -1).
+- **BICAMS panel:** shows the extrapolation note when age or education is outside the Parmenter control range, and a clear message when the oral SDMT norms do not cover the age.
+- **MSQOL-54 item 54:** label and end anchors describe the item, not a ladder.
+
 **Design, second pass (2026-12-15; owner-approved mockups)**
 - **Home page:** the v39 hero is back (wordmark, colour wash, axon pulses, section dividers, two actions). The four tools now sit in one band, each lane with its own hue from the spectrum; the hue bars draw once when the band comes into view.
 - **EDSS scale as a nerve fibre:** ten myelin segments, one per EDSS point, with the existing severity colours running along the fibre (no new cut-offs). It replaces the thin bar under the header EDSS number and appears in the scoring breakdown, the sEDSS result, the EDSS Calculator result and, as a shaded range, the Quick Check result. A short signal runs to the marked step when a result appears.

@@ -78,6 +78,14 @@ ok('running countdown button is readable', sc.indexOf('.ms-countdown.running{bac
   const li = fs.readFileSync(path.join(root, 'LICENSES-INSTRUMENTS.md'), 'utf8');
   ok('instruments table lists BICAMS and holds no library rows', /BICAMS/.test(li) && !/jsPDF|html2canvas|Tesseract/i.test(li.split('THIRD_PARTY_NOTICES')[0]));
 }
+// content pass (2026-12-16)
+ok('Clinical mode uses the full-exam walking cut-offs (one aid 50 m, two aids 120 m)', idx.indexOf('{ key: "A", title: "50 m or more", desc: "EDSS 6.0."') > 0 && idx.indexOf('{ key: "A", title: "120 m or more", desc: "EDSS 6.0.", badge: "mod", score: 7 }') > 0 && idx.indexOf('else if (amb === 2) AS = amb_dist === 7 ? 7 : 9;') > 0);
+ok('export of an exam that was not started leaves the scores empty', idx.indexOf('const _st = examStarted(calcIn);') > 0 && idx.indexOf('edss_final:          (_st && r.edss_step != null) ? r.edss_step.toFixed(1) : "",') > 0 && /fs_pyramidal:\s*_sc\(r\.pyramidal_fs\),/.test(idx));
+ok('Criteria Checker: no "Possible MS" result label and no "no scenario is missed"', !/"Possible MS: criteria not yet met"/.test(mc) && !/no scenario is missed/.test(mc) && (mc.match(/": "2024 McDonald criteria not yet met",/g) || []).length === 4);
+ok('ABC note and converter agree on 16 items; FES-I converter takes up to 4 NA', sc.indexOf('All 16 items are needed.') > 0 && !/Min 12 completed required/.test(sc) && sc.indexOf('fesi:[1,4,12],abc:[0,100,16]') > 0);
+ok('FSS names the 4.6 cut-off of Flachenecker 2002', /different cut-offs, for example 4\.6 \(Flachenecker P et al\./.test(sc));
+ok('cognitive result box is amber from z -0.5, like the text', (sc.match(/z<=-0\.5\?"warn":"good"\)/g) || []).length === 3 && !/z<=-1\?"warn"/.test(sc));
+ok('BICAMS panel warns outside the Parmenter control range', sc.indexOf('((cvz!=null||bvz!=null)?_parNote(age,edu):"")') > 0 && sc.indexOf('the oral norms cover ages 18 to 74: no z-score at this age') > 0);
 
 const f = cases.filter(c => !c.ok);
 f.forEach(c => console.log('FAIL: ' + c.name));
