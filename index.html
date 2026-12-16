@@ -9967,7 +9967,10 @@ function buildFlatRecord() {
   const calcIn = readForm();
   _ptOn.forEach(k => { delete calcIn[k]; });
   const r = calculateFullEDSS(calcIn);
-  const _sev = v31Severity(inp, r.edss_step), _ch = v31Change(inp, r.edss_step);
+  // Exam not started (same test as the header and the record): scores are exported empty, not as 0.
+  const _st = examStarted(calcIn);
+  const _sc = v => _st ? v : "";
+  const _sev = _st ? v31Severity(inp, r.edss_step) : {}, _ch = _st ? v31Change(inp, r.edss_step) : null;
   const g = k => inp[k] !== undefined && inp[k] !== "" ? inp[k] : "";
   const today = todayLocalISO();
 
@@ -9981,25 +9984,25 @@ function buildFlatRecord() {
     ms_type:             g("pt_ms_type") || "",
     disease_duration_yr: g("pt_dd")      || "",
     // FS scores (calculated)
-    fs_visual_raw:       r.visual_fs,
-    fs_visual_conv:      r.visual_fs_conv,
-    fs_brainstem:        r.brainstem_fs,
-    fs_pyramidal:        r.pyramidal_fs,
-    fs_cerebellar:       r.cerebellar_fs,
+    fs_visual_raw:       _sc(r.visual_fs),
+    fs_visual_conv:      _sc(r.visual_fs_conv),
+    fs_brainstem:        _sc(r.brainstem_fs),
+    fs_pyramidal:        _sc(r.pyramidal_fs),
+    fs_cerebellar:       _sc(r.cerebellar_fs),
     fs_cerebellar_x:     r.cerebellar_x ? 1 : 0,
-    fs_sensory:          r.sensory_fs,
-    fs_bowelbladder_raw: r.bb_fs,
-    fs_bowelbladder_conv:r.bb_fs_conv,
-    fs_cerebral:         r.cerebral_fs,
+    fs_sensory:          _sc(r.sensory_fs),
+    fs_bowelbladder_raw: _sc(r.bb_fs),
+    fs_bowelbladder_conv:_sc(r.bb_fs_conv),
+    fs_cerebral:         _sc(r.cerebral_fs),
     fs_cerebral_mood_only: r.cerebral_mood_only ? 1 : 0,
     // Ambulation
-    ambulation_score:    r.ambulation_score,
-    ambulation_source:   r.ambulation_source,
+    ambulation_score:    _sc(r.ambulation_score),
+    ambulation_source:   _sc(r.ambulation_source),
     amb_assistance_type: g("amb_assistance"),
     amb_distance_reported: g("amb_distance_reported"),
     amb_distance_measured: g("amb_distance_measured"),
     // Final EDSS
-    edss_final:          r.edss_step != null ? r.edss_step.toFixed(1) : "",
+    edss_final:          (_st && r.edss_step != null) ? r.edss_step.toFixed(1) : "",
     // Visual subscores
     v_va_od: g("v_va_od"), v_va_os: g("v_va_os"),
     v_vf_od: g("v_vf_od"), v_vf_os: g("v_vf_os"),
