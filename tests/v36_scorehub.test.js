@@ -67,8 +67,9 @@ rec('SymptoMScreen anchors', html.includes('moderate limitation/ I reduced my da
 // Gemini round-4 fixes: converter range checks, full MSQOL-54 output, written SDMT example, no promisBand.
 const cre = G('_convRangeErr');
 rec('Converter PHQ-9 value 99 rejected', cre && /outside 0-3/.test(cre('phq9', ['1','2','3','99','0','0','0','0','0'])));
-rec('Converter FES-I blank item rejected (every item needed)', cre && /every item/.test(cre('fesi', Array(15).fill('2').concat(['NA']))));
-rec('Converter ABC with 12 answers accepted, 11 rejected', cre && cre('abc', Array(12).fill('50').concat(Array(4).fill('NA'))) === null && /at least 12/.test(cre('abc', Array(11).fill('50').concat(Array(5).fill('NA')))));
+// v40: the converter follows the later decisions (v37.1 FES-I: up to 4 blank items are prorated, as in the tool; v37.2 ABC: all 16 items).
+rec('Converter FES-I: up to 4 NA accepted, 5 rejected', cre && cre('fesi', Array(15).fill('2').concat(['NA'])) === null && cre('fesi', Array(12).fill('2').concat(Array(4).fill('NA'))) === null && /at least 12/.test(cre('fesi', Array(11).fill('2').concat(Array(5).fill('NA')))));
+rec('Converter ABC: all 16 answers needed', cre && cre('abc', Array(16).fill('50')) === null && /every item/.test(cre('abc', Array(15).fill('50').concat(['NA']))));
 const mq = conv.msqol && conv.msqol.score(V.CONV_EG.msqol.split(/[\s,]+/));
 rec('Converter MSQOL-54 returns 12 subscales + 2 composites', mq && Object.keys(mq).length === 14 && 'Sexual function' in mq);
 rec('Written SDMT converter example has 4 values', V.CONV_EG && V.CONV_EG.sdmt_w.split(',').length === 4);
