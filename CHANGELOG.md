@@ -4,6 +4,16 @@
 
 The scoring-rules version stays v3.5: no EDSS rule changed.
 
+**Third pass (2026-12-16; owner feedback)**
+- **Icons are back:** the tool cards, the four home lanes, the "How it works" list and the page titles carry their icons again (hidden from screen readers), with a small move on hover.
+- **Navigation arrows are drawn** instead of typed; labels are in sentence case; card sub-lines use commas.
+- **Logo:** the moving signal stays on the ribbon to its end and fades out, so it no longer leaves the mark.
+- **Timed-test countdown button** is readable while it runs (was 2.7:1).
+- **MSQOL-54 topic labels** at items 34, 40, 41, 43, 44 and 45 now describe the item at that number (43 and 44 were swapped). No score changed.
+- **Patient summary card:** the explanation column has room in the saved image and the PDF.
+- **Licences:** full licence texts for every bundled library and a separate `THIRD_PARTY_NOTICES.md`; the instruments table is at version 40, holds instruments only, and has a BICAMS row; the 404 page carries the not-official sentence.
+- **Exports checked in a browser:** every "Researcher: CSV", patient summary (print and image), the 35 converter downloads, the PIRA and HealthMeasures files, the EDSS record (JSON, REDCap CSV, data dictionary, batch), the calculator, Quick Check and Clinical images, and the Criteria Checker print and copy.
+
 **Design, second pass (2026-12-15; owner-approved mockups)**
 - **Home page:** the v39 hero is back (wordmark, colour wash, axon pulses, section dividers, two actions). The four tools now sit in one band, each lane with its own hue from the spectrum; the hue bars draw once when the band comes into view.
 - **EDSS scale as a nerve fibre:** ten myelin segments, one per EDSS point, with the existing severity colours running along the fibre (no new cut-offs). It replaces the thin bar under the header EDSS number and appears in the scoring breakdown, the sEDSS result, the EDSS Calculator result and, as a shaded range, the Quick Check result. A short signal runs to the marked step when a result appears.
@@ -42,7 +52,7 @@ The scoring-rules version stays v3.5: no EDSS rule changed.
 
 **Design (all three pages and the 404 page; palette, fonts and logo unchanged)**
 - First pass (2026-12-14): scroll-reveal removed; shared surfaces and spacing. Its flat home page (no wash, no pulses, no dividers) was reverted in the second pass above.
-- No emoji icons; one button system; radius, type scale (12 px floor) and tabular numerals on shared tokens; full borders instead of one-sided colour bars.
+- One button system; radius, type scale (12 px floor) and tabular numerals on shared tokens; full borders instead of one-sided colour bars.
 - Dark theme from tokens: no white surfaces, native controls follow the theme, primary buttons readable.
 - Theme toggle in the header; nothing floats over the form.
 - Phones: answer scales are full-width rows; the result sheet starts as a 56 px bar; Train case fits the screen; hub cards are real buttons.

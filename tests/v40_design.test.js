@@ -65,6 +65,19 @@ ok('Criteria Checker path is built from the step titles', mc.indexOf('document.q
 ok('page cross-fade is off with reduced motion on all three pages', [idx, sc, mc].every(s => s.indexOf('@view-transition { navigation: auto; }\n@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }') > 0));
 ok('new motion in the Score Hub and the checker stops with reduced motion', sc.indexOf('@media(prefers-reduced-motion:reduce){.panel.active,.chk-row.chk-new,.chk-row.chk-new .chk-mark{animation:none}}') > 0 && mc.indexOf('@media (prefers-reduced-motion: reduce) { .steps-path::before, .steps-path li { animation: none; } }') > 0);
 ok('version v40 in page and service worker', /tool_version: "MSpectrum-v40"/.test(idx) && /const CACHE = "mspectrum-v40";/.test(sw));
+// third pass (2026-12-16)
+ok('hub cards carry their icon again, hidden from screen readers', /<span class="card-ic" aria-hidden="true">/.test(sc) && (sc.match(/\bic:"/g) || []).length >= 46);
+ok('navigation arrows are drawn, not typed', [idx, sc, mc].every(s => /class="nav-ic/.test(s)) && !/Next \u2192|\u2190 Back/.test(idx + sc + mc));
+ok('MSQOL-54 labels: 43 is attention, 44 is memory', /43:"Keeping attention",44:"Memory difficulty"/.test(sc));
+ok('summary card gives the explanation column room', sc.indexOf('.pc-card .rep-row{grid-template-columns:140px 110px minmax(0,1fr)}') > 0);
+ok('running countdown button is readable', sc.indexOf('.ms-countdown.running{background:#f57c00;color:#1a1205;border-color:#f57c00}') > 0);
+{
+  const lg = fs.readFileSync(path.join(root, 'mspectrum-logo.svg'), 'utf8'), fv = fs.readFileSync(path.join(root, 'favicon.svg'), 'utf8');
+  ok('logo signal follows the ribbon to its end and fades out', [lg, fv].every(s => /L242,604/.test(s) && /attributeName="opacity" values="0;1;1;0"/.test(s)));
+  ok('library licence texts and notices are in the repo', ['THIRD_PARTY_NOTICES.md', 'vendor/LICENSE-jspdf.txt', 'vendor/LICENSE-html2canvas.txt', 'vendor/ocr/tesseract/LICENSE.md', 'vendor/ocr/opencv/LICENSE', 'vendor/ocr/ort/LICENSE', 'vendor/ocr/tessdata/LICENSE'].every(f => fs.existsSync(path.join(root, f))));
+  const li = fs.readFileSync(path.join(root, 'LICENSES-INSTRUMENTS.md'), 'utf8');
+  ok('instruments table lists BICAMS and holds no library rows', /BICAMS/.test(li) && !/jsPDF|html2canvas|Tesseract/i.test(li.split('THIRD_PARTY_NOTICES')[0]));
+}
 
 const f = cases.filter(c => !c.ok);
 f.forEach(c => console.log('FAIL: ' + c.name));
