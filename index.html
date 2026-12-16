@@ -9009,11 +9009,12 @@ function clinBuildSteps() {
           { key: "E", title: "Less than 100 m", desc: "Cannot walk about 100 m without aid: EDSS 6.0.", badge: "severe", score: 5 },
         ];
         if (assist === 1) return [
-          { key: "A", title: "About 100 m (with or without resting)", desc: "EDSS 6.0.", badge: "mod",    score: 6 },
-          { key: "B", title: "Cannot walk about 100 m even with the aid", desc: "EDSS 6.5.", badge: "severe", score: 8 },
+          { key: "A", title: "50 m or more", desc: "EDSS 6.0.", badge: "mod",    score: 6 },
+          { key: "B", title: "Less than 50 m", desc: "EDSS 6.5.", badge: "severe", score: 8 },
         ];
         if (assist === 2) return [
-          { key: "A", title: "About 20 m without resting", desc: "Constant bilateral assistance: EDSS 6.5. If the patient cannot walk beyond about 5 m even with aid, choose Wheelchair instead.", badge: "severe", score: 9 },
+          { key: "A", title: "120 m or more", desc: "EDSS 6.0.", badge: "mod", score: 7 },
+          { key: "B", title: "About 5 to 119 m", desc: "EDSS 6.5. If the patient cannot walk beyond about 5 m even with aid, choose Wheelchair instead.", badge: "severe", score: 9 },
         ];
         return [];
       },
@@ -9235,8 +9236,8 @@ function clinBuildSteps() {
 // 10/11 = wheelchair (7.0/7.5), 12-15 = bed or chair (8.0-9.5).
 const CLIN_AMB_TEXT = {
   0: "walks 500 m or more without aid", 2: "walks 300 to 499 m without aid", 3: "walks 200 to 299 m without aid",
-  4: "walks 100 to 199 m without aid", 5: "walks less than 100 m without aid", 6: "unilateral aid, about 100 m",
-  8: "unilateral aid, less than about 100 m", 9: "constant bilateral aid, about 20 m", 10: "wheelchair, wheels self and transfers alone",
+  4: "walks 100 to 199 m without aid", 5: "walks less than 100 m without aid", 6: "unilateral aid, 50 m or more", 7: "bilateral aid, 120 m or more",
+  8: "unilateral aid, less than 50 m", 9: "bilateral aid, about 5 to 119 m", 10: "wheelchair, wheels self and transfers alone",
   11: "wheelchair, cannot carry on a full day", 12: "out of bed much of the day, effective arm use", 13: "in bed much of the day, some arm use",
   14: "helpless in bed, can communicate and eat", 15: "totally helpless, cannot communicate or eat",
 };
@@ -9262,7 +9263,7 @@ function clinCalcEDSS() {
   let AS;
   if (amb === 4)      AS = 12 + (CLIN_STATE.bed_detail ?? 0);
   else if (amb === 3) AS = 10 + (CLIN_STATE.wc_detail ?? 0);
-  else if (amb === 2) AS = 9;
+  else if (amb === 2) AS = amb_dist === 7 ? 7 : 9;
   else if (amb === 1) AS = amb_dist === 8 ? 8 : 6;
   else                AS = amb_dist !== null ? amb_dist : 0;
 
@@ -9613,7 +9614,9 @@ function clinAmbHelper() {
   if (!isFinite(min) || min < 0) { if (out) out.textContent = ""; return; }
   const m = Math.round(min * pace);
   if (out) out.textContent = "≈ " + m + " m";
-  const band = m >= 500 ? 0 : m >= 300 ? 2 : m >= 200 ? 3 : m >= 100 ? 4 : 5;
+  // Same distance cut-offs as the full exam: one aid 50 m, two aids 120 m.
+  const assist = CLIN_STATE.amb ?? 0;
+  const band = assist === 1 ? (m >= 50 ? 6 : 8) : assist === 2 ? (m >= 120 ? 7 : 9) : m >= 500 ? 0 : m >= 300 ? 2 : m >= 200 ? 3 : m >= 100 ? 4 : 5;
   CLIN_STATE.amb_dist = band;
   const keep = { min: document.getElementById("clin-amb-min").value, pace: document.getElementById("clin-amb-pace").value };
   clinRender();
