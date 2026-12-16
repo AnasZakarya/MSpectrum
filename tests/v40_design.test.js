@@ -90,7 +90,7 @@ ok('MHI-18 shows computable subscales when the total cannot be computed', sc.ind
 ok('RAND-36 health change is also given on the 0-100 scale', sc.indexOf('((5-v[1])*25)+" on the 0&ndash;100 scale; RAND Table 1)') > 0 && sc.indexOf('o["Health change (item 2, 0-100)"]=x[1]==null?"":(5-x[1])*25;') > 0);
 ok('Score Hub has a "New patient" button that clears the page', /<button type="button" class="btn pb-new" onclick="newPatient\(\)">New patient<\/button>/.test(sc) && /function newPatient\(\)\{\s*if\(!confirm\(/.test(sc) && sc.indexOf('location.replace(location.pathname);') > 0);
 ok('T25FW tool shows two decimals like the converter', sc.indexOf('avg.toFixed(2)+\'<small> s (avg)</small>') > 0 && sc.indexOf('"Mean (s)":_fx(avg,2)') > 0);
-ok('PIRA table: the remove column has a header for screen readers', sc.indexOf('<th><span class="sr-only">Remove row</span></th>') > 0);
+ok('PIRA table: the remove column has a header for screen readers', sc.indexOf('<th style="position:relative"><span class="sr-only">Remove row</span></th>') > 0);
 
 const f = cases.filter(c => !c.ok);
 f.forEach(c => console.log('FAIL: ' + c.name));
