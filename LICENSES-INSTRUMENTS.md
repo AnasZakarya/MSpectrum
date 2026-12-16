@@ -1,6 +1,6 @@
 # Instruments: owners, status and how MSpectrum uses them
 
-The AGPL-3.0 licence covers MSpectrum's own code and interface only. Each instrument below stays the property of its authors or publisher. This table is MSpectrum's own reading of the published terms (version 38.1, December 2026). It is not legal advice. If you reuse MSpectrum, you are responsible for each instrument's own terms, licences and rater certification.
+The AGPL-3.0 licence covers MSpectrum's own code and interface only. Each instrument below stays the property of its authors or publisher. This table is MSpectrum's own reading of the published terms (version 40, December 2026). It is not legal advice. If you reuse MSpectrum, you are responsible for each instrument's own terms, licences and rater certification.
 
 How to read the "Use in MSpectrum" column:
 
@@ -35,6 +35,7 @@ How to read the "Use in MSpectrum" column:
 | SDMT written norms | Fellows RP, Schmitter-Edgecombe M. Arch Clin Neuropsychol 2020;35(1):105-15 | Published regression equations | Method only | Citation |
 | BVMT-R | Benedict RHB; PAR | Copyrighted test | Numbers only; norms from peer-reviewed papers, not the manual | PAR non-affiliation line |
 | CVLT-II | Delis DC et al.; Pearson | Copyrighted test | Numbers only; norms from peer-reviewed papers, not the manual | Pearson non-affiliation line |
+| BICAMS | Langdon DW et al. Mult Scler 2012;18(6):891-8 | Published recommendation for a three-test battery (SDMT, CVLT-II, BVMT-R) | Method only; combines the three tests above, each as number entry | Citation |
 | BVMT-R / CVLT-II norms | Parmenter BA et al. J Int Neuropsychol Soc 2010;16(1):6-16 (US MACFIMS regression) | Published articles | Method only | Citation |
 | PASAT-3, T25FW, 9-HPT, MSFC | Fischer JS et al. 1999 / 2001; NMSS Task Force | Published method | Method only | Citation and NMSS non-affiliation line |
 | RAND-36 | RAND Health Care; items in Hays RD et al. Health Econ 1993 (Appendix); RAND scoring instructions | Free for non-commercial use (RAND); RAND: "No further written permission is needed for use of this Health Survey"; credit line required; changes must be identified | Full text, scored with RAND Tables 1-2 | RAND credit line; electronic format noted; not affiliated with RAND |
@@ -77,3 +78,5 @@ All norms and reference values come from peer-reviewed articles or from the free
 - MSNQ (Benedict 2003/2004): the form is copyrighted by its author; not added without permission.
 - sGFAP Z-scores: no published reference table (only the authors' online calculator), so no values to use.
 - Patient-reported EDSS questionnaires other than the SRDSS: their full items or scoring are not openly published under terms that allow reuse.
+
+Software libraries and fonts bundled with the site are not instruments; they are listed in `THIRD_PARTY_NOTICES.md`.

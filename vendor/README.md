@@ -38,3 +38,5 @@ Note: docs.opencv.org serves no 4.10.0 build (404), so the 4.x build the scanner
 npm pack html2canvas@1.4.1 jspdf@4.2.1
 # then copy dist/html2canvas.min.js and dist/jspdf.umd.min.js here
 ```
+
+Licence texts: `LICENSE-jspdf.txt` and `LICENSE-html2canvas.txt` in this folder, and a `LICENSE` file in each `ocr/` subfolder. The full list is in `THIRD_PARTY_NOTICES.md` at the repository root.

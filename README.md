@@ -126,7 +126,7 @@ In short: you are free to use, study, share and modify MSpectrum, but any distri
 
 ### Instrument use & attribution
 
-The AGPL-3.0 licence covers MSpectrum's own code, algorithms and interface - **not** the third-party clinical instruments it scores. Each instrument remains the property of its authors/publishers and is used here for research and educational purposes:
+The AGPL-3.0 licence covers MSpectrum's own code, algorithms and interface - **not** the third-party clinical instruments it scores. Bundled software libraries and fonts keep their own licences; see `THIRD_PARTY_NOTICES.md`. Each instrument remains the property of its authors/publishers and is used here for research and educational purposes:
 
 - **Item wording shown in full, with citation** (free to use): PHQ-9, GAD-7 (copyright Pfizer Inc.; no permission required to reproduce, translate, display or distribute), MFIS (free; distributed in the National MS Society MSQLI manual, 1997), PDDS (free to use; NARCOMS credit line), SymptoMScreen (free to use, symptomscreen.org, with attribution), FES-I (free when referenced), the MSQLI scales (NMSS 1997 manual, provided for photocopying and use), the RAND-36 (RAND: no written permission needed; credit line given), the Sleep Condition Indicator (Sleepio, CC BY-NC 4.0) and the 0-10 pain rating. See [LICENSES-INSTRUMENTS.md](LICENSES-INSTRUMENTS.md) for one row per instrument.
 - **Number-entry only, item wording not reproduced** (copyrighted; short topic labels only): FSS, MSQOL-54, ABC, MSWS-12, MSIS-29, PROMIS-29 and PROMIS Cognitive Function 4a, plus the licensed performance tests SDMT, BVMT-R, CVLT-II, LCVA/Sloan and FSMC. Enter answers from your own copy of the official form.
