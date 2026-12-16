@@ -86,6 +86,8 @@ ok('ABC note and converter agree on 16 items; FES-I converter takes up to 4 NA',
 ok('FSS names the 4.6 cut-off of Flachenecker 2002', /different cut-offs, for example 4\.6 \(Flachenecker P et al\./.test(sc));
 ok('cognitive result box is amber from z -0.5, like the text', (sc.match(/z<=-0\.5\?"warn":"good"\)/g) || []).length === 3 && !/z<=-1\?"warn"/.test(sc));
 ok('BICAMS panel warns outside the Parmenter control range', sc.indexOf('((cvz!=null||bvz!=null)?_parNote(age,edu):"")') > 0 && sc.indexOf('the oral norms cover ages 18 to 74: no z-score at this age') > 0);
+ok('MHI-18 shows computable subscales when the total cannot be computed', sc.indexOf('The total needs at least 9 items"+(miss<18&&sub.some(x=>sc(x[1],2)!=null)?"; subscales with no more than 2 skipped items are shown (n/c = not computed).":"."))') > 0);
+ok('RAND-36 health change is also given on the 0-100 scale', sc.indexOf('((5-v[1])*25)+" on the 0&ndash;100 scale; RAND Table 1)') > 0 && sc.indexOf('o["Health change (item 2, 0-100)"]=x[1]==null?"":(5-x[1])*25;') > 0);
 
 const f = cases.filter(c => !c.ok);
 f.forEach(c => console.log('FAIL: ' + c.name));

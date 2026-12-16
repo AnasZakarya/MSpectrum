@@ -24,6 +24,9 @@ The scoring-rules version stays v3.5: no EDSS rule changed.
 - **Cognitive z-scores:** the result box turns amber at z -0.5, where the text and the curve say borderline (it stayed green to -1).
 - **BICAMS panel:** shows the extrapolation note when age or education is outside the Parmenter control range, and a clear message when the oral SDMT norms do not cover the age.
 - **MSQOL-54 item 54:** label and end anchors describe the item, not a ladder.
+- **MHI-18:** when fewer than 9 items are answered the total is not computed (as before), but the subscales that can be computed are shown.
+- **RAND-36:** the health change item is also given on the 0 to 100 scale of RAND Table 1 (tool and converter).
+- **Checked, no change needed:** Sleep Condition Indicator (16 or less; 89% against ISI of 15 or more), PHQ-9 (88% / 88%), GAD-7 (89% / 82%), MSWS-12 change (about 10 points), MSIS-29 physical change (7 and 8 points) against their papers. Sheet Scanner run on a real sample sheet (same result as v39; both exports work); "Email sheet" builds the 2-page PDF and opens the mail draft.
 
 **Design, second pass (2026-12-15; owner-approved mockups)**
 - **Home page:** the v39 hero is back (wordmark, colour wash, axon pulses, section dividers, two actions). The four tools now sit in one band, each lane with its own hue from the spectrum; the hue bars draw once when the band comes into view.
