@@ -114,7 +114,7 @@ load with no page errors is the real check).
   ("Possible Multiple Sclerosis (Single Location)", "... (RIS-onset)", etc.);
   `RESULT_LABELS` in `updateUI()` maps them to the seven displayed categories
   ("2024 McDonald criteria met", "... (pending exclusion of alternatives)",
-  "Possible MS: criteria not yet met", "Radiologically Isolated Syndrome (RIS)",
+  "2024 McDonald criteria not yet met", "Radiologically Isolated Syndrome (RIS)",
   "Criteria not met: clinically isolated syndrome", "Criteria not met:
   non-specific incidental lesions", "Incomplete: brain MRI required"). Badge and
   print logic key on the substrings "pending exclusion", "criteria met",

@@ -799,7 +799,7 @@
           <summary>Features</summary>
           <ul class="more-body">
               <li>Built on the latest 2024 McDonald criteria.</li>
-              <li>Checks every diagnostic route, so no scenario is missed.</li>
+              <li>Checks each diagnostic route of the 2024 criteria in turn.</li>
               <li>Asks only the questions that fit the tests you have.</li>
               <li>Gives a clear result: the diagnosis, the reasons behind it, cautions, and next steps.</li>
               <li>Works fully in your browser and exports to PDF.</li>
@@ -1076,7 +1076,7 @@
 
               <div class="x-checkbox-row">
                 <input type="checkbox" id="dit_simul">
-                <label for="dit_simul">Enhancing and non-enhancing lesions together on the same scan (a single enhancing lesion alone does not satisfy DIT)</label>
+                <label for="dit_simul">One or more gadolinium-enhancing lesions together with non-enhancing lesions on the same scan</label>
               </div>
 
               <div class="x-checkbox-row" id="dit-historical-row">
@@ -1101,7 +1101,7 @@
               </div>
               <div class="x-checkbox-row">
                 <input type="checkbox" id="bio_kflc">
-                <label for="bio_kflc">Elevated CSF kappa free light chain (k-FLC) index <span class="help-icon" data-tooltip="Index above your local laboratory cut-off (consensus cut-off 6.1; Hegen H et al. 2023). Interchangeable with OCB in the 2024 criteria.">?</span></label>
+                <label for="bio_kflc">Elevated CSF kappa free light chain (k-FLC) index <span class="help-icon" data-tooltip="Index above your local laboratory cut-off (cut-off 6.1; Hegen H et al. 2023 meta-analysis). Interchangeable with OCB in the 2024 criteria.">?</span></label>
               </div>
               <details class="kflc-calc">
                 <summary>k-FLC index calculator (optional)</summary>
@@ -2341,10 +2341,10 @@
     const RESULT_LABELS = {
       "2024 McDonald criteria met (RIS-onset)": "2024 McDonald criteria met",
       "2024 McDonald criteria met (RIS-onset; pending exclusion of alternatives)": "2024 McDonald criteria met (pending exclusion of alternatives)",
-      "Possible Multiple Sclerosis": "Possible MS: criteria not yet met",
-      "Possible Multiple Sclerosis (Single Location)": "Possible MS: criteria not yet met",
-      "Possible MS (Under Evaluation)": "Possible MS: criteria not yet met",
-      "Possible MS (ADEM Onset)": "Possible MS: criteria not yet met",
+      "Possible Multiple Sclerosis": "2024 McDonald criteria not yet met",
+      "Possible Multiple Sclerosis (Single Location)": "2024 McDonald criteria not yet met",
+      "Possible MS (Under Evaluation)": "2024 McDonald criteria not yet met",
+      "Possible MS (ADEM Onset)": "2024 McDonald criteria not yet met",
       "Criteria not met (clinically isolated syndrome)": "Criteria not met: clinically isolated syndrome",
       "Criteria not met (non-specific incidental lesions)": "Criteria not met: non-specific incidental lesions",
       "Incomplete - brain MRI required": "Incomplete: brain MRI required"
