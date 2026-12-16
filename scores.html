@@ -1650,7 +1650,7 @@ const BAR_SPECS = {
   t25fw_out:{min:0,max:15,bands:[[6,"Typical","g"],[8,"Reduced","w"],[15,"8 s or more","b"]],unit:"s"},
   sdmt_out:{z:true}, bvmt_out:{z:true}, cvlt_out:{z:true}   // PASAT: MS reference cohort, no z bar
 };
-const Z_BANDS=[[-1.5,"Impaired","b"],[-0.5,"Borderline","w"],[3,"Normal","g"]];  // Parmenter 2010: impaired > 1.5 SD below, borderline 0.5 to 1.5 SD below
+const Z_BANDS=[[-1.5,"Impaired","b"],[-0.5,"Borderline","w"],[3,"Normal","g"]];  // Cut-offs from Parmenter 2010 (impaired > 1.5 SD below; borderline 0.5 to 1.5 SD below). The paper uses the three groups for MRR3 and 9-HPT and intact / impaired for cognition; "Borderline" here is a descriptive label.
 function _bandBarHTML(val,min,max,bands,opts){
   opts=opts||{}; const span=max-min; if(!(span>0)||val==null||isNaN(val)) return "";
   const v=Math.max(min,Math.min(max,val)); let prev=min, segs="", labels="";
@@ -2172,7 +2172,7 @@ function calcSDMT(){ const r=_num(el("sdmt_raw").value);
   let out='<div class="scoreline"><div class="bigscore">'+r+'<small> correct</small></div></div>'+(msg?interp(cls,msg):"");
   _flagIds(["sdmt_age","sdmt_sex","sdmt_edu"], (r!==null && nm===null));
   if(nm&&nm.oor){ out+='<div class="note">Norms cover ages '+(nm.range||"18-78")+'; enter an age in range for an automatic z-score.</div>'; }
-  else if(nm){ const icls=nm.z<=-1.5?"bad":(nm.z<=-1?"warn":"good");
+  else if(nm){ const icls=nm.z<=-1.5?"bad":(nm.z<=-0.5?"warn":"good");
     out+=interp(icls,"Norm-based: <b>z = "+nm.z.toFixed(2)+"</b> &middot; <b>T = "+(50+10*nm.z).toFixed(0)+"</b> &middot; ~"+_ord(nm.pct)+" percentile vs the normative reference"+(nm.z<=-1.5?" - impaired range":"")+".")
        +'<div class="note"><b>Norms:</b> '+(nm.src||"Peer-reviewed published norms")+'. Norms from this published paper, not from the test manual. T = 50 + 10&times;z (mean=50, SD=10; T&le;35 ~ impaired). '+_zPlain(nm.z)+'</div>'; }
   else { out+='<div class="note">Higher is better. '+(ver==="written"?"Enter age, sex &amp; education above for an automatic z-score &amp; percentile (Fellows 2020 US regression-based norms for the written SDMT, ages 18-91).":"Enter age, sex &amp; education above for an automatic z-score &amp; percentile (Strober 2020 US norms stratified by age × sex × education, ages 18-74).")+' A 4-point change is often cited, but a reliable change needs about 7 to 10 points at 6 months and 8 to 12 at 1 year, at 70% to 90% confidence (Strober 2022). For research use only; verify clinically.</div>'; }
@@ -2279,7 +2279,7 @@ function calcBVMT(){ const a=_num(el("bv1").value),b=_num(el("bv2").value),c=_nu
   _flagIds(["bvmt_age","bvmt_sex","bvmt_edu"], nmP===null);
   let zhtml="";
   if(nmP){
-    const pri=nmP, cls=pri.z<=-1.5?"bad":(pri.z<=-1?"warn":"good");
+    const pri=nmP, cls=pri.z<=-1.5?"bad":(pri.z<=-0.5?"warn":"good");
     zhtml=interp(cls,"Parmenter 2010 MACFIMS (MS-validated; published paper, not the test manual): <b>z = "+pri.z.toFixed(2)+"</b> &middot; T = "+_zT(pri.z).toFixed(0)+" (scaled "+pri.scaled+")"+(pri.z<=-1.5?" - impaired range":"")+".");
     zhtml+='<div class="note"><b>Norms:</b> Primary = Parmenter BA et al. <em>J Int Neuropsychol Soc</em> 2010;16:6-16 (MACFIMS regression, N=100 healthy controls, MS-validated in N=395). Norms from this published paper, not from the test manual. T = 50 + 10&times;z.</div>';
     zhtml+=_parNote(age,edu)+'<div class="note">'+_zPlain(pri.z)+'</div>';
@@ -2310,7 +2310,7 @@ function calcCVLT(){ const ts=["cv1","cv2","cv3","cv4","cv5"].map(id=>_num(el(id
   _flagIds(["cvlt_age","cvlt_sex","cvlt_edu"], nmP===null);
   let zhtml="";
   if(nmP){
-    const pri=nmP, cls=pri.z<=-1.5?"bad":(pri.z<=-1?"warn":"good");
+    const pri=nmP, cls=pri.z<=-1.5?"bad":(pri.z<=-0.5?"warn":"good");
     zhtml=interp(cls,"Parmenter 2010 MACFIMS (MS-validated; published paper, not the test manual): <b>z = "+pri.z.toFixed(2)+"</b> &middot; T = "+_zT(pri.z).toFixed(0)+" (scaled "+pri.scaled+")"+(pri.z<=-1.5?" - impaired range":"")+".");
     zhtml+='<div class="note"><b>Norms:</b> Primary = Parmenter BA et al. <em>J Int Neuropsychol Soc</em> 2010;16:6-16 (MACFIMS regression, N=100 healthy controls, MS-validated in N=395). Norms from this published paper, not from the test manual. T = 50 + 10&times;z (mean=50, SD=10; T&le;35 ~ impaired).</div>';
     zhtml+=_parNote(age,edu)+'<div class="note">'+_zPlain(pri.z)+'</div>';
