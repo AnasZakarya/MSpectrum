@@ -3247,6 +3247,13 @@ html[data-theme="dark"] #landing.active::before { background:
     radial-gradient(rgba(106,166,221,0.05) 1px, transparent 1px) 0 0/22px 22px,
     var(--bg); }
 #landing .app-header { position: sticky; } /* sticky also anchors the ::after rule; the header stays in view while the home page scrolls */
+/* Scroll hint under the hero actions (as in v39); the chevron is drawn, not typed. It fades once the page has scrolled. */
+.hero-scroll-hint{margin:22px auto 0;width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:none;border:none;padding:0;cursor:pointer;opacity:.55;animation:heroBounce 2.2s ease-in-out infinite;transition:opacity .2s ease}
+.hero-scroll-hint::before{content:"";width:11px;height:11px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:translateY(-3px) rotate(45deg)}
+.hero-scroll-hint:hover{opacity:1}
+@keyframes heroBounce{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(6px);opacity:.85}}
+html.is-scrolled .hero-scroll-hint{opacity:0;pointer-events:none;animation:none}
+@media(prefers-reduced-motion:reduce){.hero-scroll-hint{animation:none}}
 
 /* Scroll reveal (as in v39): items rise in as they enter the view. Uses the "translate" property so hover transforms are untouched;
    the classes are removed once the item has arrived. Nothing is hidden without JavaScript or with "reduce motion". */
@@ -3465,6 +3472,7 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
       </div>
     </div>
     <div class="privacy-tag"><span aria-hidden="true">🔒 </span>Private &amp; browser-based - your data never leaves your device. Any identifiers you enter stay on this device only; prefer a non-identifying code where you can.</div>
+    <button type="button" class="hero-scroll-hint no-print" aria-label="Scroll to see the tools" onclick="var t=document.getElementById('explore');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});"></button>
   </div>
   </div><!-- /hero-wrap -->
 

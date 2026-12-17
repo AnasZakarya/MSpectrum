@@ -8,6 +8,7 @@ The scoring-rules version stays v3.5: no EDSS rule changed.
 - **Number boxes accept Arabic-Indic and Persian digits.** Browsers reject those digits in number fields, so on an Arabic or Persian keyboard nothing could be typed in any number box. They are now converted to 0-9 as they are typed or pasted (all three pages). This was also the case in v39.
 - **Header stays in view** while the page scrolls on every page and view. On the home page and the mode picker it scrolled away (a `position: relative` added in the v40 design pass had switched the sticky header off); Clinical mode, the Calculator, Quick Check and Train now have it too. The header gets a soft shadow once the page has scrolled.
 - **Scroll reveal is back** (it was in v39 and was removed in the first v40 design pass): Score Hub cards, and the home page sections and cards, rise in as they enter the view. Nothing is hidden without JavaScript or with "reduce motion".
+- **Hero scroll hint is back** (v39): a small drawn chevron under the privacy line that bounces gently, scrolls to the tools when pressed and fades once the page has scrolled.
 - **Moving background removed.** A drifting wash with sliding fibre lines was live for a few hours on 2026-12-16; the owner found it got in the way of the content. The static colour wash stays.
 - **Justified text** in the longer paragraphs (home lanes, "How it works", tool introductions, notes, result explanations) with automatic hyphenation. Not in the narrow hub cards on desktop, where it opens gaps between words.
 
