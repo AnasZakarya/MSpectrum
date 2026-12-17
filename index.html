@@ -3246,7 +3246,30 @@ html[data-theme="dark"] #landing.active::before { background:
     radial-gradient(55vmax 45vmax at 95% 90%, rgba(235,150,80,.11), rgba(235,150,80,0) 70%),
     radial-gradient(rgba(106,166,221,0.05) 1px, transparent 1px) 0 0/22px 22px,
     var(--bg); }
-#landing .app-header { position: relative; }
+#landing .app-header { position: sticky; } /* sticky also anchors the ::after rule; the header stays in view while the home page scrolls */
+
+/* v40c: the same living background as the other pages, behind the AutoEDSSguide views. The landing page keeps its own wash and pulses. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(60vmax 50vmax at 8% 12%,rgba(42,120,170,.11),rgba(42,120,170,0) 70%),
+  radial-gradient(55vmax 45vmax at 95% 90%,rgba(200,110,40,.08),rgba(200,110,40,0) 70%),var(--bg)}
+html[data-theme="dark"] body::before{background:
+  radial-gradient(60vmax 50vmax at 8% 12%,rgba(90,160,220,.08),rgba(90,160,220,0) 70%),
+  radial-gradient(55vmax 45vmax at 95% 90%,rgba(235,150,80,.06),rgba(235,150,80,0) 70%),var(--bg)}
+@media print{body::before{display:none!important}}
+/* v40c: a background with some life. The colour wash drifts slowly and three faint nerve-fibre lines slide across.
+   Both run on the compositor (transform only), stop with "reduce motion" and are hidden in print. */
+body::before{inset:-6vmax;animation:washDrift 48s ease-in-out infinite alternate}
+@keyframes washDrift{from{transform:translate3d(-2.5vmax,-1.5vmax,0)}to{transform:translate3d(2.5vmax,2vmax,0)}}
+body::after{content:"";position:fixed;top:0;left:-1200px;width:calc(100% + 1200px);height:100%;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800' preserveAspectRatio='none' fill='none' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M0 170C300 110 300 230 600 170S900 230 1200 170' stroke='rgba(42,120,170,.16)'/%3E%3Cpath d='M0 430C300 500 300 360 600 430S900 360 1200 430' stroke='rgba(200,110,40,.13)'/%3E%3Cpath d='M0 660C300 620 300 700 600 660S900 700 1200 660' stroke='rgba(42,120,170,.12)'/%3E%3C/svg%3E") repeat-x 0 0/1200px 100%;animation:fibreSlide 80s linear infinite}
+@keyframes fibreSlide{to{transform:translate3d(1200px,0,0)}}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+@media print{body::after{display:none!important}}
+body:has(#landing.active)::before,body:has(#landing.active)::after{display:none}
+/* Header lifts off the page once the page has scrolled (class set by a passive scroll listener). */
+.app-header, .clinical-header, .qc-header{transition:box-shadow .25s ease}
+html.is-scrolled .app-header, .clinical-header, .qc-header{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
+@media(prefers-reduced-motion:reduce){.app-header, .clinical-header, .qc-header{transition:none}}
+.clinical-header, .qc-header{position:sticky;top:0;z-index:100;background:var(--paper)}
 #landing .app-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; pointer-events: none; background: linear-gradient(90deg, var(--accent) 0%, #2a9d8f 38%, #7b3fa0 68%, var(--hl) 100%); }
 .hero-wrap { min-height: calc(100vh - 76px); min-height: calc(100svh - 76px); display: flex; align-items: center; justify-content: center; }
 .hero-wrap { position: relative; overflow: hidden; }
@@ -11969,6 +11992,10 @@ try{document.addEventListener("beforeinput",function(e){
   var ok=false; try{ok=document.execCommand("insertText",false,s)}catch(_){}
   if(!ok){t.value=t.value+s;t.dispatchEvent(new Event("input",{bubbles:true}))}
 },true)}catch(_){}
+</script>
+<script>
+// Adds html.is-scrolled once the page has moved, so the sticky header can lift off the page.
+try{(function(){var on=false;function f(){var s=(window.scrollY||0)>8;if(s!==on){on=s;document.documentElement.classList.toggle("is-scrolled",s)}}window.addEventListener("scroll",f,{passive:true});f()})()}catch(_){}
 </script>
 </body>
 </html>

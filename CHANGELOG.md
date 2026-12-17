@@ -8,6 +8,8 @@ The scoring-rules version stays v3.5: no EDSS rule changed.
 - **Number boxes accept Arabic-Indic and Persian digits.** Browsers reject those digits in number fields, so on an Arabic or Persian keyboard nothing could be typed in any number box. They are now converted to 0-9 as they are typed or pasted (all three pages). This was also the case in v39.
 - **Background with some life** on the Score Hub and the Criteria Checker: the colour wash drifts slowly and three faint nerve-fibre lines slide across. Stops with "reduce motion"; hidden in print.
 - **Score Hub cards** arrive in a short cascade on the first load.
+- **Header stays in view** while the page scrolls on every page and view. On the home page and the mode picker it scrolled away (a `position: relative` added in the v40 design pass had switched the sticky header off); Clinical mode, the Calculator, Quick Check and Train now have it too. The header gets a soft shadow once the page has scrolled.
+- **AutoEDSSguide views** carry the same living background as the other pages (the landing page keeps its own wash and pulses).
 
 **Third pass (2026-12-16; owner feedback)**
 - **Icons are back:** the tool cards, the four home lanes, the "How it works" list and the page titles carry their icons again (hidden from screen readers), with a small move on hover.

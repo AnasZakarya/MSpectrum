@@ -512,6 +512,10 @@ body::after{content:"";position:fixed;top:0;left:-1200px;width:calc(100% + 1200p
 @keyframes fibreSlide{to{transform:translate3d(1200px,0,0)}}
 @media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
 @media print{body::after{display:none!important}}
+/* Header lifts off the page once the page has scrolled (class set by a passive scroll listener). */
+header.top{transition:box-shadow .25s ease}
+html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
+@media(prefers-reduced-motion:reduce){header.top{transition:none}}
 /* Hub cards arrive in a short cascade on the first load only (the class is removed, so filtering does not replay it). */
 #toolgrid.first-load .card{animation:cardIn .46s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(min(var(--ci,0),12)*28ms)}
 @keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -4304,6 +4308,10 @@ try{document.addEventListener("beforeinput",function(e){
   var ok=false; try{ok=document.execCommand("insertText",false,s)}catch(_){}
   if(!ok){t.value=t.value+s;t.dispatchEvent(new Event("input",{bubbles:true}))}
 },true)}catch(_){}
+</script>
+<script>
+// Adds html.is-scrolled once the page has moved, so the sticky header can lift off the page.
+try{(function(){var on=false;function f(){var s=(window.scrollY||0)>8;if(s!==on){on=s;document.documentElement.classList.toggle("is-scrolled",s)}}window.addEventListener("scroll",f,{passive:true});f()})()}catch(_){}
 </script>
 </body>
 </html>

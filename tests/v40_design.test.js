@@ -94,6 +94,8 @@ ok('PIRA table: the remove column has a header for screen readers', sc.indexOf('
 ok('number boxes accept Arabic-Indic and Persian digits on all three pages', [idx, sc, mc].every(s => s.indexOf('document.addEventListener("beforeinput",function(e){') > 0 && s.indexOf('[\\u0660-\\u0669\\u06F0-\\u06F9\\u066B]') > 0));
 ok('living background on the Score Hub and the Criteria Checker stops with reduce motion', [sc, mc].every(s => /@keyframes washDrift/.test(s) && /@keyframes fibreSlide/.test(s) && s.indexOf('@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}') > 0 && s.indexOf('@media print{body::after{display:none!important}}') > 0));
 ok('hub card cascade runs on first load only', sc.indexOf('tg.classList.add("first-load"); setTimeout(function(){ tg.classList.remove("first-load"); },1400);') > 0 && sc.indexOf('@media(prefers-reduced-motion:reduce){#toolgrid.first-load .card{animation:none}}') > 0);
+ok('headers stay in view on every page and lift off once the page scrolls', /#landing \.app-header \{ position: sticky; \}/.test(idx) && idx.indexOf('.clinical-header, .qc-header{position:sticky;top:0;z-index:100;background:var(--paper)}') > 0 && [idx, sc, mc].every(s => s.indexOf('document.documentElement.classList.toggle("is-scrolled",s)') > 0 && /html\.is-scrolled [^{]*\{box-shadow:/.test(s)));
+ok('AutoEDSSguide views carry the living background; the landing page keeps its own', /@keyframes fibreSlide/.test(idx) && idx.indexOf('body:has(#landing.active)::before,body:has(#landing.active)::after{display:none}') > 0);
 
 const f = cases.filter(c => !c.ok);
 f.forEach(c => console.log('FAIL: ' + c.name));

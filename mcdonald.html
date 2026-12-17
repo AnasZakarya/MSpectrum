@@ -184,6 +184,11 @@
     @keyframes pathDrawY { from { transform: scaleY(0); } }
     @media (prefers-reduced-motion: reduce) { .steps-path::before, .steps-path li { animation: none; } }
     @media print { body::before, .steps-path { display: none !important; } }
+/* Header lifts off the page once the page has scrolled (class set by a passive scroll listener). */
+header.top{transition:box-shadow .25s ease}
+html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
+@media(prefers-reduced-motion:reduce){header.top{transition:none}}
+
 /* v40c: a background with some life. The colour wash drifts slowly and three faint nerve-fibre lines slide across.
    Both run on the compositor (transform only), stop with "reduce motion" and are hidden in print. */
 body::before{inset:-6vmax;animation:washDrift 48s ease-in-out infinite alternate}
@@ -2674,6 +2679,10 @@ try{document.addEventListener("beforeinput",function(e){
   var ok=false; try{ok=document.execCommand("insertText",false,s)}catch(_){}
   if(!ok){t.value=t.value+s;t.dispatchEvent(new Event("input",{bubbles:true}))}
 },true)}catch(_){}
+</script>
+<script>
+// Adds html.is-scrolled once the page has moved, so the sticky header can lift off the page.
+try{(function(){var on=false;function f(){var s=(window.scrollY||0)>8;if(s!==on){on=s;document.documentElement.classList.toggle("is-scrolled",s)}}window.addEventListener("scroll",f,{passive:true});f()})()}catch(_){}
 </script>
 </body>
 </html>
