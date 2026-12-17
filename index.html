@@ -11957,5 +11957,18 @@ window.scExtractAllZones = async function(){
   document.addEventListener("click",function(ev){ var a=ev.target.closest&&ev.target.closest('a[href^="#"]'); if(a&&a.getAttribute("href")===location.hash) setTimeout(go,0); });
 })();
 </script>
+<script>
+// Number boxes reject Arabic-Indic and Persian digits in every browser, so a visitor on an Arabic or Persian keyboard cannot type a value.
+// Convert those digits (and the Arabic decimal mark) to 0-9 as they are typed or pasted.
+try{document.addEventListener("beforeinput",function(e){
+  var t=e.target; if(!t||t.tagName!=="INPUT"||t.type!=="number") return;
+  var d=e.data; if(d==null&&e.dataTransfer){try{d=e.dataTransfer.getData("text/plain")}catch(_){}}
+  if(!d||!/[\u0660-\u0669\u06F0-\u06F9\u066B]/.test(d)) return;
+  var s=d.replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-0x660}).replace(/[\u06F0-\u06F9]/g,function(c){return c.charCodeAt(0)-0x6F0}).replace(/\u066B/g,".");
+  e.preventDefault();
+  var ok=false; try{ok=document.execCommand("insertText",false,s)}catch(_){}
+  if(!ok){t.value=t.value+s;t.dispatchEvent(new Event("input",{bubbles:true}))}
+},true)}catch(_){}
+</script>
 </body>
 </html>
