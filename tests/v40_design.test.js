@@ -92,10 +92,10 @@ ok('Score Hub has a "New patient" button that clears the page', /<button type="b
 ok('T25FW tool shows two decimals like the converter', sc.indexOf('avg.toFixed(2)+\'<small> s (avg)</small>') > 0 && sc.indexOf('"Mean (s)":_fx(avg,2)') > 0);
 ok('PIRA table: the remove column has a header for screen readers', sc.indexOf('<th style="position:relative"><span class="sr-only">Remove row</span></th>') > 0);
 ok('number boxes accept Arabic-Indic and Persian digits on all three pages', [idx, sc, mc].every(s => s.indexOf('document.addEventListener("beforeinput",function(e){') > 0 && s.indexOf('[\\u0660-\\u0669\\u06F0-\\u06F9\\u066B]') > 0));
-ok('living background on the Score Hub and the Criteria Checker stops with reduce motion', [sc, mc].every(s => /@keyframes washDrift/.test(s) && /@keyframes fibreSlide/.test(s) && s.indexOf('@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}') > 0 && s.indexOf('@media print{body::after{display:none!important}}') > 0));
-ok('hub card cascade runs on first load only', sc.indexOf('tg.classList.add("first-load"); setTimeout(function(){ tg.classList.remove("first-load"); },1400);') > 0 && sc.indexOf('@media(prefers-reduced-motion:reduce){#toolgrid.first-load .card{animation:none}}') > 0);
+ok('no moving background layers (owner: they got in the way of the content)', [idx, sc, mc].every(s => !/fibreSlide|washDrift/.test(s)));
+ok('scroll reveal is back (v39 behaviour) and hides nothing without JS or with reduce motion', [idx, sc].every(s => s.indexOf('.reveal-on-scroll{opacity:0;translate:0 22px;') > 0 && s.indexOf('matchMedia("(prefers-reduced-motion: reduce)").matches)) return;') > 0 && s.indexOf('e.classList.remove("reveal-on-scroll","in")') > 0) && sc.indexOf("var SEL='#toolgrid > *';") > 0);
+ok('justified text only on long lines', sc.indexOf('.lead,.note,.interp,.tool-hero-desc{text-align:justify;') > 0 && sc.indexOf('@media(max-width:560px){.card .desc{text-align:justify;') > 0 && idx.indexOf('.way-card p,.feature-card p{text-align:justify;') > 0);
 ok('headers stay in view on every page and lift off once the page scrolls', /#landing \.app-header \{ position: sticky; \}/.test(idx) && idx.indexOf('.clinical-header, .qc-header{position:sticky;top:0;z-index:100;background:var(--paper)}') > 0 && [idx, sc, mc].every(s => s.indexOf('document.documentElement.classList.toggle("is-scrolled",s)') > 0 && /html\.is-scrolled [^{]*\{box-shadow:/.test(s)));
-ok('AutoEDSSguide views carry the living background; the landing page keeps its own', /@keyframes fibreSlide/.test(idx) && idx.indexOf('body:has(#landing.active)::before,body:has(#landing.active)::after{display:none}') > 0);
 
 const f = cases.filter(c => !c.ok);
 f.forEach(c => console.log('FAIL: ' + c.name));

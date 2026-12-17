@@ -184,20 +184,11 @@
     @keyframes pathDrawY { from { transform: scaleY(0); } }
     @media (prefers-reduced-motion: reduce) { .steps-path::before, .steps-path li { animation: none; } }
     @media print { body::before, .steps-path { display: none !important; } }
+.hint,.tool-hero-desc,.tool-hero-who,.basis-list li,.next-steps-list li{text-align:justify;-webkit-hyphens:auto;hyphens:auto;text-wrap:pretty}
 /* Header lifts off the page once the page has scrolled (class set by a passive scroll listener). */
 header.top{transition:box-shadow .25s ease}
 html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
 @media(prefers-reduced-motion:reduce){header.top{transition:none}}
-
-/* v40c: a background with some life. The colour wash drifts slowly and three faint nerve-fibre lines slide across.
-   Both run on the compositor (transform only), stop with "reduce motion" and are hidden in print. */
-body::before{inset:-6vmax;animation:washDrift 48s ease-in-out infinite alternate}
-@keyframes washDrift{from{transform:translate3d(-2.5vmax,-1.5vmax,0)}to{transform:translate3d(2.5vmax,2vmax,0)}}
-body::after{content:"";position:fixed;top:0;left:-1200px;width:calc(100% + 1200px);height:100%;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800' preserveAspectRatio='none' fill='none' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M0 170C300 110 300 230 600 170S900 230 1200 170' stroke='rgba(42,120,170,.16)'/%3E%3Cpath d='M0 430C300 500 300 360 600 430S900 360 1200 430' stroke='rgba(200,110,40,.13)'/%3E%3Cpath d='M0 660C300 620 300 700 600 660S900 700 1200 660' stroke='rgba(42,120,170,.12)'/%3E%3C/svg%3E") repeat-x 0 0/1200px 100%;animation:fibreSlide 80s linear infinite}
-@keyframes fibreSlide{to{transform:translate3d(1200px,0,0)}}
-@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
-@media print{body::after{display:none!important}}
-
     .top-inner {
       max-width: 920px;
       margin: 0 auto;

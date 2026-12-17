@@ -6,10 +6,10 @@ The scoring-rules version stays v3.5: no EDSS rule changed.
 
 **After the v40 deploy (2026-12-16, evening; owner feedback on the live site)**
 - **Number boxes accept Arabic-Indic and Persian digits.** Browsers reject those digits in number fields, so on an Arabic or Persian keyboard nothing could be typed in any number box. They are now converted to 0-9 as they are typed or pasted (all three pages). This was also the case in v39.
-- **Background with some life** on the Score Hub and the Criteria Checker: the colour wash drifts slowly and three faint nerve-fibre lines slide across. Stops with "reduce motion"; hidden in print.
-- **Score Hub cards** arrive in a short cascade on the first load.
 - **Header stays in view** while the page scrolls on every page and view. On the home page and the mode picker it scrolled away (a `position: relative` added in the v40 design pass had switched the sticky header off); Clinical mode, the Calculator, Quick Check and Train now have it too. The header gets a soft shadow once the page has scrolled.
-- **AutoEDSSguide views** carry the same living background as the other pages (the landing page keeps its own wash and pulses).
+- **Scroll reveal is back** (it was in v39 and was removed in the first v40 design pass): Score Hub cards, and the home page sections and cards, rise in as they enter the view. Nothing is hidden without JavaScript or with "reduce motion".
+- **Moving background removed.** A drifting wash with sliding fibre lines was live for a few hours on 2026-12-16; the owner found it got in the way of the content. The static colour wash stays.
+- **Justified text** in the longer paragraphs (home lanes, "How it works", tool introductions, notes, result explanations) with automatic hyphenation. Not in the narrow hub cards on desktop, where it opens gaps between words.
 
 **Third pass (2026-12-16; owner feedback)**
 - **Icons are back:** the tool cards, the four home lanes, the "How it works" list and the page titles carry their icons again (hidden from screen readers), with a small move on hover.

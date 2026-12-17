@@ -3248,23 +3248,11 @@ html[data-theme="dark"] #landing.active::before { background:
     var(--bg); }
 #landing .app-header { position: sticky; } /* sticky also anchors the ::after rule; the header stays in view while the home page scrolls */
 
-/* v40c: the same living background as the other pages, behind the AutoEDSSguide views. The landing page keeps its own wash and pulses. */
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
-  radial-gradient(60vmax 50vmax at 8% 12%,rgba(42,120,170,.11),rgba(42,120,170,0) 70%),
-  radial-gradient(55vmax 45vmax at 95% 90%,rgba(200,110,40,.08),rgba(200,110,40,0) 70%),var(--bg)}
-html[data-theme="dark"] body::before{background:
-  radial-gradient(60vmax 50vmax at 8% 12%,rgba(90,160,220,.08),rgba(90,160,220,0) 70%),
-  radial-gradient(55vmax 45vmax at 95% 90%,rgba(235,150,80,.06),rgba(235,150,80,0) 70%),var(--bg)}
-@media print{body::before{display:none!important}}
-/* v40c: a background with some life. The colour wash drifts slowly and three faint nerve-fibre lines slide across.
-   Both run on the compositor (transform only), stop with "reduce motion" and are hidden in print. */
-body::before{inset:-6vmax;animation:washDrift 48s ease-in-out infinite alternate}
-@keyframes washDrift{from{transform:translate3d(-2.5vmax,-1.5vmax,0)}to{transform:translate3d(2.5vmax,2vmax,0)}}
-body::after{content:"";position:fixed;top:0;left:-1200px;width:calc(100% + 1200px);height:100%;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800' preserveAspectRatio='none' fill='none' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M0 170C300 110 300 230 600 170S900 230 1200 170' stroke='rgba(42,120,170,.16)'/%3E%3Cpath d='M0 430C300 500 300 360 600 430S900 360 1200 430' stroke='rgba(200,110,40,.13)'/%3E%3Cpath d='M0 660C300 620 300 700 600 660S900 700 1200 660' stroke='rgba(42,120,170,.12)'/%3E%3C/svg%3E") repeat-x 0 0/1200px 100%;animation:fibreSlide 80s linear infinite}
-@keyframes fibreSlide{to{transform:translate3d(1200px,0,0)}}
-@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
-@media print{body::after{display:none!important}}
-body:has(#landing.active)::before,body:has(#landing.active)::after{display:none}
+/* Scroll reveal (as in v39): items rise in as they enter the view. Uses the "translate" property so hover transforms are untouched;
+   the classes are removed once the item has arrived. Nothing is hidden without JavaScript or with "reduce motion". */
+.reveal-on-scroll{opacity:0;translate:0 22px;transition:opacity .6s ease,translate .6s cubic-bezier(.2,.7,.2,1)!important;will-change:opacity,translate}
+.reveal-on-scroll.in{opacity:1;translate:none}
+.way-card p,.feature-card p{text-align:justify;-webkit-hyphens:auto;hyphens:auto;text-wrap:pretty}
 /* Header lifts off the page once the page has scrolled (class set by a passive scroll listener). */
 .app-header, .clinical-header, .qc-header{transition:box-shadow .25s ease}
 html.is-scrolled .app-header, .clinical-header, .qc-header{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
@@ -11996,6 +11984,23 @@ try{document.addEventListener("beforeinput",function(e){
 <script>
 // Adds html.is-scrolled once the page has moved, so the sticky header can lift off the page.
 try{(function(){var on=false;function f(){var s=(window.scrollY||0)>8;if(s!==on){on=s;document.documentElement.classList.toggle("is-scrolled",s)}}window.addEventListener("scroll",f,{passive:true});f()})()}catch(_){}
+</script>
+<script>
+/* Scroll reveal (as in v39). Degrades safely: without IntersectionObserver, or with "reduce motion", nothing is hidden. */
+try{(function(){
+  var SEL='#landing .section-title, #landing .feature-card, #explore-home .way-card, #edss-modes .way-card';
+  if(!("IntersectionObserver" in window)||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+  function show(e){ if(e.classList.contains("in")) return; e.classList.add("in"); setTimeout(function(){ e.classList.remove("reveal-on-scroll","in"); e.style.transitionDelay=""; },1100); }
+  function init(){
+    var els=[].slice.call(document.querySelectorAll(SEL)); if(!els.length) return;
+    var io=new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ show(x.target); io.unobserve(x.target); } }); },{threshold:.08,rootMargin:"0px 0px -5% 0px"});
+    els.forEach(function(e,i){ e.classList.add("reveal-on-scroll"); e.style.transitionDelay=Math.min((i%4)*60,240)+"ms"; io.observe(e); });
+    /* Safety: anything visible that the observer missed is shown after a moment (views that open later, restored scroll). */
+    function sweep(){ els.forEach(function(e){ if(e.classList.contains("reveal-on-scroll")&&!e.classList.contains("in")&&e.offsetParent!==null){ var r=e.getBoundingClientRect(); if(r.top<(window.innerHeight||0)+60&&r.bottom>-60){ show(e); io.unobserve(e); } } }); }
+    setTimeout(sweep,1500); window.addEventListener("hashchange",function(){ setTimeout(sweep,80); }); document.addEventListener("click",function(){ setTimeout(sweep,140); },true);
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
+})()}catch(_){}
 </script>
 </body>
 </html>
