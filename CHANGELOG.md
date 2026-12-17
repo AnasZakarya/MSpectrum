@@ -4,6 +4,11 @@
 
 The scoring-rules version stays v3.5: no EDSS rule changed.
 
+**After the v40 deploy (2026-12-16, evening; owner feedback on the live site)**
+- **Number boxes accept Arabic-Indic and Persian digits.** Browsers reject those digits in number fields, so on an Arabic or Persian keyboard nothing could be typed in any number box. They are now converted to 0-9 as they are typed or pasted (all three pages). This was also the case in v39.
+- **Background with some life** on the Score Hub and the Criteria Checker: the colour wash drifts slowly and three faint nerve-fibre lines slide across. Stops with "reduce motion"; hidden in print.
+- **Score Hub cards** arrive in a short cascade on the first load.
+
 **Third pass (2026-12-16; owner feedback)**
 - **Icons are back:** the tool cards, the four home lanes, the "How it works" list and the page titles carry their icons again (hidden from screen readers), with a small move on hover.
 - **Navigation arrows are drawn** instead of typed; labels are in sentence case; card sub-lines use commas.

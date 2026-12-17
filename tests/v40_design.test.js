@@ -91,6 +91,9 @@ ok('RAND-36 health change is also given on the 0-100 scale', sc.indexOf('((5-v[1
 ok('Score Hub has a "New patient" button that clears the page', /<button type="button" class="btn pb-new" onclick="newPatient\(\)">New patient<\/button>/.test(sc) && /function newPatient\(\)\{\s*if\(!confirm\(/.test(sc) && sc.indexOf('location.replace(location.pathname);') > 0);
 ok('T25FW tool shows two decimals like the converter', sc.indexOf('avg.toFixed(2)+\'<small> s (avg)</small>') > 0 && sc.indexOf('"Mean (s)":_fx(avg,2)') > 0);
 ok('PIRA table: the remove column has a header for screen readers', sc.indexOf('<th style="position:relative"><span class="sr-only">Remove row</span></th>') > 0);
+ok('number boxes accept Arabic-Indic and Persian digits on all three pages', [idx, sc, mc].every(s => s.indexOf('document.addEventListener("beforeinput",function(e){') > 0 && s.indexOf('[\\u0660-\\u0669\\u06F0-\\u06F9\\u066B]') > 0));
+ok('living background on the Score Hub and the Criteria Checker stops with reduce motion', [sc, mc].every(s => /@keyframes washDrift/.test(s) && /@keyframes fibreSlide/.test(s) && s.indexOf('@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}') > 0 && s.indexOf('@media print{body::after{display:none!important}}') > 0));
+ok('hub card cascade runs on first load only', sc.indexOf('tg.classList.add("first-load"); setTimeout(function(){ tg.classList.remove("first-load"); },1400);') > 0 && sc.indexOf('@media(prefers-reduced-motion:reduce){#toolgrid.first-load .card{animation:none}}') > 0);
 
 const f = cases.filter(c => !c.ok);
 f.forEach(c => console.log('FAIL: ' + c.name));
