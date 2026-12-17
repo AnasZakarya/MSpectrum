@@ -10,7 +10,7 @@ The scoring-rules version stays v3.5: no EDSS rule changed.
 - **Scroll reveal is back** (it was in v39 and was removed in the first v40 design pass): Score Hub cards, and the home page sections and cards, rise in as they enter the view. Nothing is hidden without JavaScript or with "reduce motion".
 - **Hero scroll hint is back** (v39): a small drawn chevron under the privacy line that bounces gently, scrolls to the tools when pressed and fades once the page has scrolled.
 - **Moving background removed.** A drifting wash with sliding fibre lines was live for a few hours on 2026-12-16; the owner found it got in the way of the content. The static colour wash stays.
-- **Justified text** in the longer paragraphs (home lanes, "How it works", tool introductions, notes, result explanations) with automatic hyphenation. Not in the narrow hub cards on desktop, where it opens gaps between words.
+- **Justified text** in the longer paragraphs ("How it works", tool introductions, notes, result explanations) with automatic hyphenation. Not in the narrow hub cards or the four home lanes on desktop, where it opens gaps between words; those are justified on phones, where they are full width.
 
 **Third pass (2026-12-16; owner feedback)**
 - **Icons are back:** the tool cards, the four home lanes, the "How it works" list and the page titles carry their icons again (hidden from screen readers), with a small move on hover.

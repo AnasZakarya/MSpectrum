@@ -3259,7 +3259,9 @@ html.is-scrolled .hero-scroll-hint{opacity:0;pointer-events:none;animation:none}
    the classes are removed once the item has arrived. Nothing is hidden without JavaScript or with "reduce motion". */
 .reveal-on-scroll{opacity:0;translate:0 22px;transition:opacity .6s ease,translate .6s cubic-bezier(.2,.7,.2,1)!important;will-change:opacity,translate}
 .reveal-on-scroll.in{opacity:1;translate:none}
-.way-card p,.feature-card p{text-align:justify;-webkit-hyphens:auto;hyphens:auto;text-wrap:pretty}
+.feature-card p{text-align:justify;-webkit-hyphens:auto;hyphens:auto;text-wrap:pretty}
+/* The four lanes are narrow side by side: justify them only once they stack, or the words spread apart. */
+@media(max-width:560px){.way-card p{text-align:justify;-webkit-hyphens:auto;hyphens:auto;text-wrap:pretty}}
 /* Header lifts off the page once the page has scrolled (class set by a passive scroll listener). */
 .app-header, .clinical-header, .qc-header{transition:box-shadow .25s ease}
 html.is-scrolled .app-header, .clinical-header, .qc-header{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
