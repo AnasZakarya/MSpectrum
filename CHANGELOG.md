@@ -4,6 +4,13 @@
 
 The scoring-rules version stays v3.5: no EDSS rule changed.
 
+**Home button, About, Questions, tool list (2026-12-20, fourth round, Nour's review of the live site)**
+- One Home button on every page and view: the word "Home", chevron, white with the field border, 40 px (44 px on phones). The mode picker had a blue "MSpectrum home" and the Score Hub, Criteria Checker and 404 said "MSpectrum home", which crowded the page name on phones.
+- About opens straight on its toggles (the summary paragraph repeated the hero and How it works).
+- Divider between Your data and Questions, so every home section is separated the same way.
+- Questions fade in on scroll; an opened answer slides in; the question turns blue on hover. Off with reduce motion.
+- Moving tool list: built right after its markup (it was filled at the end of the page, so it appeared late) and moves twice as fast (60 s and 70 s per loop).
+
 **Same size for every control, new home sections (2026-12-20, third round, from the owner's mockup review)**
 - Fields are 16 px text and 44 px tall in the Score Hub, AutoEDSSguide patient details and the Criteria Checker (16 px also stops iPhones zooming in). AutoEDSSguide exam grids keep their compact selects.
 - Date fields and text boxes (PIRA dates, paste boxes, the converter) take the same border, corner and colour as the other fields; the converter box stays monospace so columns line up.

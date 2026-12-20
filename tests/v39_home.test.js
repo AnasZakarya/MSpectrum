@@ -13,7 +13,8 @@ ok('dark-mode wash present', /html\[data-theme="dark"\] #landing\.active::before
 ok('hero fills the first screen', /\.hero-wrap \{ min-height: calc\(100vh - 76px\); min-height: calc\(100svh - 76px\);/.test(idx));
 ok('axon canvas fades at the bottom', /#hero-canvas \{ -webkit-mask-image: linear-gradient\(to bottom, #000 65%, transparent\); mask-image:/.test(idx));
 const divs = idx.match(/<div class="sec-div" aria-hidden="true"><i><\/i><img src="mspectrum-logo\.svg" alt="" width="30" height="32"><i><\/i><\/div>/g) || [];
-ok('three section dividers, hidden from screen readers', divs.length === 3);
+// Nour 2026-12-20: a divider between every home section, so a fourth one sits before Questions.
+ok('four section dividers, hidden from screen readers', divs.length === 4);
 ok('dividers sit before Explore, How it works and About', ['explore', 'features', 'about-mspectrum'].every(id => new RegExp('<i></i></div>\\n  <div class="section-block[^"]*" id="' + id + '">').test(idx)));
 ok('wash and dividers hidden in print', /@media print \{ #landing\.active::before, \.sec-div \{ display: none !important; \} \}/.test(idx));
 ok('install hint text 12 px', /font-size:12px;color:var\(--ink-soft\);\n\}\n\.install-pill \.icons\{font-size:13px/.test(idx));

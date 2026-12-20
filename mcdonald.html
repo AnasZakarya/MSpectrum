@@ -767,6 +767,8 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
     textarea{padding:10px 12px;font-size:16px}
     details>summary{font-size:14px}
     .icon-btn{border-color:var(--rule-strong)}
+    a.back{border-color:var(--rule-strong)}
+    @media (pointer:coarse),(max-width:600px){a.back{min-height:44px}}
 </style>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -786,7 +788,7 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
         </span>
       </a>
       <div class="top-actions">
-        <a class="back" href="index.html"><i class="nav-ic" aria-hidden="true"></i><span><span class="bk-pre">MSpectrum </span>home</span></a>
+        <a class="back" href="index.html"><i class="nav-ic" aria-hidden="true"></i><span>Home</span></a>
         <button class="back" id="btn-start-top" type="button" style="display:none">Start assessment</button>
         <button class="icon-btn no-print" id="theme-toggle" type="button" aria-label="Switch to dark theme" onclick="toggleTheme()"></button>
       </div>

@@ -134,6 +134,14 @@ ok('Questions: 6 closed items in two columns, before About', (fq.match(/<details
 ok('no closing call-to-action band (owner: Get started already does it)', idx.indexOf('Pick a tool and start') < 0);
 ok('new sections hidden while picking a tool', idx.indexOf('#landing.picking #your-data,#landing.picking #faq{display:none!important}') > 0);
 
+// Home button, About, Questions motion, tool list (2026-12-20, fourth round)
+const mc2 = mc, nf2 = fs.readFileSync(path.join(root, '404.html'), 'utf8');
+ok('one Home button: same word on every page and view', idx.indexOf('<button class="home-btn" id="landing-back-btn" style="display:none;" aria-label="Home"><i class="nav-ic" aria-hidden="true"></i>Home</button>') > 0 && sc.indexOf('<a class="back" href="index.html"><i class="nav-ic" aria-hidden="true"></i>Home</a>') > 0 && mc2.indexOf('<a class="back" href="index.html"><i class="nav-ic" aria-hidden="true"></i><span>Home</span></a>') > 0 && nf2.indexOf('<a class="back" href="index.html"><i class="nav-ic" aria-hidden="true"></i><span>Home</span></a>') > 0 && !/MSpectrum <\/span>home/.test(sc + mc2 + nf2));
+ok('About opens straight on its toggles', /<h2>About MSpectrum<\/h2>\n    <div class="section-rule"><\/div>\n    <details class="about-toggle">/.test(idx));
+ok('divider between Your data and Questions', idx.indexOf('<i></i></div>\n  <div class="section-block" id="faq">') > 0);
+ok('questions reveal on scroll and the answer slides in, still with reduce motion', idx.indexOf(", #faq details';") > 0 && idx.indexOf('#faq details[open] p{animation:faqIn') > 0 && idx.indexOf('#faq details[open] p{animation:none}') > 0);
+ok('tool list built right after its markup and twice as fast', idx.indexOf('<script id="tool-ticker-js">') > 0 && idx.indexOf('<script id="tool-ticker-js">') < idx.indexOf('id="explore"') && idx.indexOf('animation:ttSlide 60s linear infinite') > 0);
+
 const f = cases.filter(c => !c.ok);
 f.forEach(c => console.log('FAIL: ' + c.name));
 console.log(`v40 design: ${cases.length - f.length}/${cases.length} passed`);

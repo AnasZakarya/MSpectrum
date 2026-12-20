@@ -96,6 +96,13 @@ footer a:hover{color:var(--accent)}
 h1{font-family:var(--serif,'Fraunces'),Georgia,serif;font-variation-settings:'opsz' 144;font-weight:500;font-size:clamp(30px,4vw,40px);letter-spacing:-.02em;color:var(--ink)}
 h1::after{content:'';display:block;width:60px;height:1px;background:var(--ink);margin:10px 0 0}
 .icon-btn{border-color:var(--rule-strong)}
+/* v40g: one Home button on every page (chevron, "Home", field border) */
+a.back{border-color:var(--rule-strong);gap:0;padding:8px 16px}
+@media (pointer:coarse),(max-width:600px){a.back{min-height:44px}}
+@media (max-width:600px){a.back{padding:8px 10px}}
+.nav-ic{display:inline-block;width:.46em;height:.46em;border:solid currentColor;border-width:0 0 1.6px 1.6px;transform:rotate(45deg);margin:0 .55em .12em .15em;transition:transform .2s cubic-bezier(.16,1,.3,1)}
+a:hover > .nav-ic{transform:translateX(-3px) rotate(45deg)}
+@media(prefers-reduced-motion:reduce){.nav-ic{transition:none}}
 </style>
 </head>
 <body>
@@ -109,7 +116,7 @@ h1::after{content:'';display:block;width:60px;height:1px;background:var(--ink);m
       </span>
     </a>
     <div class="top-actions">
-      <a class="back" href="index.html"><span aria-hidden="true">←</span><span><span class="bk-pre">MSpectrum </span>home</span></a>
+      <a class="back" href="index.html"><i class="nav-ic" aria-hidden="true"></i><span>Home</span></a>
       <button class="icon-btn no-print" id="theme-toggle" type="button" aria-label="Switch to dark theme" onclick="toggleTheme()"></button>
     </div>
   </div>

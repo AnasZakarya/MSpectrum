@@ -191,7 +191,7 @@ html[data-theme="dark"] .install-pill{border-color:var(--rule)}
 /* Mobile: header Get started button — compact one line */
 @media (max-width:600px){
   #landing-start-btn{padding:8px 14px!important;font-size:13px!important;white-space:nowrap!important;border-radius:8px!important}
-  #landing-back-btn{padding:6px 10px!important;font-size:12px!important;white-space:nowrap!important}
+  #landing-back-btn{padding:8px 10px!important;white-space:nowrap!important}
   .header-grid.landing{gap:10px!important}
 }
 /* Mobile: reduce way-card internal padding to align width with scores.html/mcdonald.html */
@@ -2572,7 +2572,7 @@ html[data-theme="dark"] #sc-fs-table-body td{color:var(--ink)!important;}
 #landing.picking #edss-modes .cta-row{margin-top:auto}
 #landing.picking #edss-modes{display:block!important}
 #landing.picking #landing-start-btn{display:none!important}
-#landing.picking #landing-back-btn{display:inline-block!important}
+#landing.picking #landing-back-btn{display:inline-flex!important}
 #landing.picking #back-to-explore{display:none!important}
 #landing.picking #explore{padding-top:28px;padding-left:48px;padding-right:48px;max-width:980px;}
 .ref-list p{margin:7px 0;font-size:14px;color:var(--ink)}
@@ -3291,8 +3291,8 @@ html[data-theme="dark"] #landing #features{border-image-source:linear-gradient(9
 /* Tool names under the hero: two slow rows in opposite directions; a chip opens that tool. Pauses on hover, with the button, and with "reduce motion". */
 .tool-ticker{position:relative;max-width:1100px;margin:4px auto 0;padding:6px 64px 6px 24px}
 .tt-rows{display:grid;gap:10px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-.tt-track{display:flex;width:max-content;animation:ttSlide 120s linear infinite}
-.tt-rev .tt-track{animation-direction:reverse;animation-duration:140s}
+.tt-track{display:flex;width:max-content;animation:ttSlide 60s linear infinite}
+.tt-rev .tt-track{animation-direction:reverse;animation-duration:70s}
 @keyframes ttSlide{to{transform:translateX(-50%)}}
 .tool-ticker:hover .tt-track,.tool-ticker.is-paused .tt-track{animation-play-state:paused}
 .tt-chip{display:inline-flex;align-items:center;gap:7px;margin-right:10px;padding:7px 14px 7px 11px;border-radius:999px;background:var(--paper);border:1px solid color-mix(in srgb,var(--th) 38%,var(--rule));color:var(--ink);font:600 13.5px/1.2 var(--sans);text-decoration:none;white-space:nowrap;transition:background-color .18s ease,border-color .18s ease,color .18s ease}
@@ -3346,7 +3346,12 @@ input[id^="pt_"],select[id^="pt_"]{font-size:16px;min-height:44px;box-sizing:bor
 #faq details[open] summary::after{transform:rotate(-135deg);margin-top:10px}
 #faq summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #faq details p{margin:8px 0 0;color:var(--ink-soft);font-size:15px;line-height:1.6;text-align:justify;-webkit-hyphens:auto;hyphens:auto}
-@media(prefers-reduced-motion:reduce){#faq summary::after{transition:none}}
+/* v40g: the answer slides in when a question opens */
+#faq details[open] p{animation:faqIn .32s cubic-bezier(.2,.7,.2,1)}
+@keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+#faq summary{transition:color .18s ease}
+#faq summary:hover{color:var(--accent-ink)}
+@media(prefers-reduced-motion:reduce){#faq summary::after{transition:none}#faq details[open] p{animation:none}}
 /* Justified text wherever a paragraph runs over several lines (Nour 2026-12-20). Only full lines stretch; the last line, one-line text, centred text, lists of names and references stay as they are. */
 #landing .about-block>p,#landing .about-toggle p,#landing .feature-card p,#explore-home .way-card p,#edss-modes .way-card p,.tool-hero-desc,.info-card p,.tool-disclaimer p,.tool-disclaimer .disc-list li,.sc-upload-card p,.fsc-intro,.exam-tip-body,.clinical-notes-body,.qc-result-meaning{text-align:justify;-webkit-hyphens:auto;hyphens:auto;text-wrap:pretty}
 
@@ -3548,7 +3553,7 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
         <div class="brand-mark" style="display:flex;flex-direction:row;align-items:center;gap:8px;"><img src="mspectrum-logo.svg" alt="MSpectrum logo" width="44" height="46" style="flex-shrink:0;object-fit:contain"><div style="display:flex;flex-direction:column;gap:1px;line-height:1.15;"><span class="ms-brand-name" style="font-size:26px"><em>MS</em>pectrum</span><span class="sub">AutoEDSSguide</span></div></div>
       </a>
       <div></div>
-      <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn-cta" id="landing-start-btn" aria-label="Get started">Get started</button><button class="btn-cta" id="landing-back-btn" style="display:none;" aria-label="MSpectrum home"><i class="nav-ic" aria-hidden="true"></i>MSpectrum home</button><button type="button" class="theme-btn no-print" id="theme-toggle" data-theme-toggle onclick="toggleTheme()" aria-label="Switch to dark theme"></button></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn-cta" id="landing-start-btn" aria-label="Get started">Get started</button><button class="home-btn" id="landing-back-btn" style="display:none;" aria-label="Home"><i class="nav-ic" aria-hidden="true"></i>Home</button><button type="button" class="theme-btn no-print" id="theme-toggle" data-theme-toggle onclick="toggleTheme()" aria-label="Switch to dark theme"></button></div>
     </div>
   </header>
 
@@ -3577,6 +3582,18 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
     <div class="tt-rows" aria-hidden="true"><div class="tt-row"><div class="tt-track"></div></div><div class="tt-row tt-rev"><div class="tt-track"></div></div></div>
     <button type="button" class="tt-pause" aria-pressed="false" aria-label="Pause the moving list of tools"></button>
   </div>
+  <script id="tool-ticker-js">
+/* v40d (v40g: runs right after its markup, so the list moves from the first paint): moving list of Score Hub tools under the hero. Decorative copy of the Score Hub list (hidden from screen readers; the Score Hub lane is the accessible way in). */
+try{(function(){
+  var T=[["edss", "📈", "ARMSS / MSSS", 1], ["pdds", "🚶", "PDDS", 1], ["arr", "🔁", "ARR", 2], ["cdp", "📈", "CDP", 2], ["pira", "📉", "PIRA / RAW", 2], ["neda", "🎯", "NEDA", 2], ["magnims", "🧲", "MAGNIMS", 2], ["snfl", "🩸", "sNfL", 2], ["bicams", "🧠", "BICAMS", 3], ["sdmt", "⚡", "SDMT", 3], ["cvlt", "🗣️", "CVLT-II", 3], ["bvmt", "🧩", "BVMT-R", 3], ["pasat", "🔢", "PASAT-3", 3], ["promiscog", "🧠", "PROMIS Cog 4a", 3], ["pdq", "🧠", "PDQ", 3], ["mfis", "🔋", "MFIS", 4], ["fss", "🪫", "FSS", 4], ["fsmc", "💤", "FSMC", 4], ["phq9", "🌧️", "PHQ-9", 1], ["gad7", "💭", "GAD-7", 1], ["mhi", "🌤️", "MHI-18", 1], ["smscreen", "🩹", "SymptoMScreen", 2], ["promispain", "⚡", "PROMIS Pain", 2], ["pes", "🩹", "PES", 2], ["blcs", "🚻", "BLCS", 2], ["bwcs", "🚻", "BWCS", 2], ["sss", "💞", "SSS", 2], ["sci", "🌙", "SCI", 2], ["lcva", "👁️", "LCVA", 3], ["ivis", "👁️", "IVIS", 3], ["mas", "💪", "Modified Ashworth", 4], ["msws", "🚶‍♂️", "MSWS-12", 1], ["t25fw", "⏱️", "T25FW", 1], ["nhpt", "✋", "9-HPT", 1], ["sixmwt", "🏃", "6MWT", 1], ["twomwt", "⏱️", "2MWT", 1], ["tug", "🪑", "TUG", 1], ["hauserai", "🦯", "Ambulation Index", 1], ["abc", "⚖️", "ABC", 1], ["fesi", "🚶", "FES-I", 1], ["msqol", "💗", "MSQOL-54", 2], ["rand36", "📋", "RAND-36", 2], ["promis", "📊", "PROMIS-29", 2], ["msis", "📋", "MSIS-29", 2], ["mosss", "🤝", "MOS-SSS", 2], ["msfc", "🧮", "MSFC", 3]], nav=document.getElementById("tool-ticker"); if(!nav) return;
+  var tr=nav.querySelectorAll(".tt-track");
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function chips(l){return l.map(function(t){return '<a class="tt-chip" tabindex="-1" href="scores.html#tool='+t[0]+'" style="--th:var(--hue-'+t[3]+')"><span aria-hidden="true">'+t[1]+'</span>'+esc(t[2])+'</a>'}).join("")}
+  [T.filter(function(_,i){return i%2===0}),T.filter(function(_,i){return i%2===1})].forEach(function(l,i){var h=chips(l); tr[i].innerHTML=h+h;});
+  var b=nav.querySelector(".tt-pause");
+  b.addEventListener("click",function(){var p=nav.classList.toggle("is-paused"); b.setAttribute("aria-pressed",p?"true":"false"); b.setAttribute("aria-label",p?"Play the moving list of tools":"Pause the moving list of tools");});
+})()}catch(_){}
+  </script>
 
   <div class="sec-div" aria-hidden="true"><i></i><img src="mspectrum-logo.svg" alt="" width="30" height="32"><i></i></div>
   <div class="section-block" id="explore">
@@ -3783,6 +3800,7 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
     </div>
   </div>
 
+  <div class="sec-div" aria-hidden="true"><i></i><img src="mspectrum-logo.svg" alt="" width="30" height="32"><i></i></div>
   <div class="section-block" id="faq">
     <h2>Questions</h2>
     <div class="section-rule"></div>
@@ -3800,7 +3818,6 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
   <div class="section-block about-block" id="about-mspectrum">
     <h2>About MSpectrum</h2>
     <div class="section-rule"></div>
-    <p>MSpectrum is a free, browser-based, privacy-first hub for the outcome measures used in multiple sclerosis - the full EDSS plus cognition, fatigue, mood, walking, quality-of-life and disease-severity scores, a guided patient report, and a diagnostic checker for the 2024 McDonald criteria. Everything is computed in your browser; nothing is uploaded. Built for research (reproducible, granular scoring for trials and registries) and useful for routine clinical and educational use.</p>
     <details class="about-toggle"><summary>AutoEDSSguide: EDSS assessment</summary>
       <p>Full EDSS exam, scored with Kurtzke&rsquo;s EDSS and the standardized rules published in the literature, with real-time scoring across the 7 Functional Systems + ambulation, a print-ready EDSS sheet, an OCR sheet scanner, inconsistency flags, and REDCap/CSV export. Includes a fast <strong>Clinical</strong> mode (streamlined sEDSS, for neurologists) and a plain-language <strong>Quick Check</strong> for people with MS. One shared engine, built on these published rules, drives every view.</p>
     </details>
@@ -12141,7 +12158,7 @@ try{(function(){var on=false;function f(){var s=(window.scrollY||0)>8;if(s!==on)
 <script>
 /* Scroll reveal (as in v39). Degrades safely: without IntersectionObserver, or with "reduce motion", nothing is hidden. */
 try{(function(){
-  var SEL='#landing .section-title, #landing .feature-card, #explore-home .way-card, #edss-modes .way-card';
+  var SEL='#landing .section-title, #landing .feature-card, #explore-home .way-card, #edss-modes .way-card, #faq details';
   if(!("IntersectionObserver" in window)||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
   function show(e){ if(e.classList.contains("in")) return; e.classList.add("in"); setTimeout(function(){ e.classList.remove("reveal-on-scroll","in"); e.style.transitionDelay=""; },1100); }
   function init(){
@@ -12156,16 +12173,6 @@ try{(function(){
 })()}catch(_){}
 </script>
 <script>
-/* v40d: moving list of Score Hub tools under the hero. Decorative copy of the Score Hub list (hidden from screen readers; the Score Hub lane is the accessible way in). */
-try{(function(){
-  var T=[["edss", "📈", "ARMSS / MSSS", 1], ["pdds", "🚶", "PDDS", 1], ["arr", "🔁", "ARR", 2], ["cdp", "📈", "CDP", 2], ["pira", "📉", "PIRA / RAW", 2], ["neda", "🎯", "NEDA", 2], ["magnims", "🧲", "MAGNIMS", 2], ["snfl", "🩸", "sNfL", 2], ["bicams", "🧠", "BICAMS", 3], ["sdmt", "⚡", "SDMT", 3], ["cvlt", "🗣️", "CVLT-II", 3], ["bvmt", "🧩", "BVMT-R", 3], ["pasat", "🔢", "PASAT-3", 3], ["promiscog", "🧠", "PROMIS Cog 4a", 3], ["pdq", "🧠", "PDQ", 3], ["mfis", "🔋", "MFIS", 4], ["fss", "🪫", "FSS", 4], ["fsmc", "💤", "FSMC", 4], ["phq9", "🌧️", "PHQ-9", 1], ["gad7", "💭", "GAD-7", 1], ["mhi", "🌤️", "MHI-18", 1], ["smscreen", "🩹", "SymptoMScreen", 2], ["promispain", "⚡", "PROMIS Pain", 2], ["pes", "🩹", "PES", 2], ["blcs", "🚻", "BLCS", 2], ["bwcs", "🚻", "BWCS", 2], ["sss", "💞", "SSS", 2], ["sci", "🌙", "SCI", 2], ["lcva", "👁️", "LCVA", 3], ["ivis", "👁️", "IVIS", 3], ["mas", "💪", "Modified Ashworth", 4], ["msws", "🚶‍♂️", "MSWS-12", 1], ["t25fw", "⏱️", "T25FW", 1], ["nhpt", "✋", "9-HPT", 1], ["sixmwt", "🏃", "6MWT", 1], ["twomwt", "⏱️", "2MWT", 1], ["tug", "🪑", "TUG", 1], ["hauserai", "🦯", "Ambulation Index", 1], ["abc", "⚖️", "ABC", 1], ["fesi", "🚶", "FES-I", 1], ["msqol", "💗", "MSQOL-54", 2], ["rand36", "📋", "RAND-36", 2], ["promis", "📊", "PROMIS-29", 2], ["msis", "📋", "MSIS-29", 2], ["mosss", "🤝", "MOS-SSS", 2], ["msfc", "🧮", "MSFC", 3]], nav=document.getElementById("tool-ticker"); if(!nav) return;
-  var tr=nav.querySelectorAll(".tt-track");
-  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-  function chips(l){return l.map(function(t){return '<a class="tt-chip" tabindex="-1" href="scores.html#tool='+t[0]+'" style="--th:var(--hue-'+t[3]+')"><span aria-hidden="true">'+t[1]+'</span>'+esc(t[2])+'</a>'}).join("")}
-  [T.filter(function(_,i){return i%2===0}),T.filter(function(_,i){return i%2===1})].forEach(function(l,i){var h=chips(l); tr[i].innerHTML=h+h;});
-  var b=nav.querySelector(".tt-pause");
-  b.addEventListener("click",function(){var p=nav.classList.toggle("is-paused"); b.setAttribute("aria-pressed",p?"true":"false"); b.setAttribute("aria-label",p?"Play the moving list of tools":"Pause the moving list of tools");});
-})()}catch(_){}
 /* v40d: section dividers draw outward from the ribbon once in view. Without IntersectionObserver or with "reduce motion" they stay as they are. */
 try{(function(){
   if(!("IntersectionObserver" in window)||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
