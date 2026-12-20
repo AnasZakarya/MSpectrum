@@ -5,12 +5,12 @@
 The scoring-rules version stays v3.5: no EDSS rule changed.
 
 **Design additions (2026-12-20; owner chose them from before/after mockups of 2026-12-19, after looking at other open-source project sites)**
-- **Paper grain** over the static colour wash on the home page, the Score Hub and the Criteria Checker. It is blended with soft-light, so the average tone stays the same (measured: under 1 brightness level of 255) and the page does not get darker. Lighter in dark mode.
+- **Paper grain** over the static colour wash on the home page, the Score Hub and the Criteria Checker. It is blended with soft-light, so the average tone stays the same (measured: under 1 brightness level of 255) and the page does not get darker. Kept light on request (texture spread about 2 to 3 levels of 255); lighter still in dark mode.
 - **Lane pictures**: each of the four home lanes shows a small drawing of what the tool does (EDSS steps, the curve of matched healthy people, the criteria steps, the self-report rows). No example values. On wider screens every lane uses the same rows, so names, pictures, text and links line up across the band.
 - **How it works** sits on a full-width navy band with the spectrum colours along both edges (icons unchanged).
 - **Tool list under the hero**: two slow rows of the Score Hub tools, moving in opposite directions; a chip opens that tool (`scores.html#tool=<id>`). It stops on hover, with its pause button, and with "reduce motion". It is a shortcut only, hidden from screen readers; the Score Hub lane stays the way in.
+- **Justified text** on paragraphs that run over several lines across the site: home lanes and sections, About, tool introductions, How it works / How to read boxes, notes and result explanations, disclaimers, Criteria Checker details. Tool introductions had been meant to justify since the 2026-12-16 evening deploy but a stronger `.panel .lead {text-align:left}` rule kept them left; fixed. Lists of tool names, references, questionnaire items and answer options stay left.
 - **Section dividers** draw outward from the ribbon when they come into view (still with "reduce motion").
-- **Nerve-fibre drawing** in the empty side margins of the Score Hub and the Criteria Checker: still, faint, and only when the window is wide enough that it cannot touch any text, field or result (from 1320 px; 1440 px in the split tool view). It stops above the bottom corner where the Top button sits. Not shown on phones or in print.
 
 **After the v40 deploy (2026-12-16, evening; owner feedback on the live site)**
 - **Number boxes accept Arabic-Indic and Persian digits.** Browsers reject those digits in number fields, so on an Arabic or Persian keyboard nothing could be typed in any number box. They are now converted to 0-9 as they are typed or pasted (all three pages). This was also the case in v39.
