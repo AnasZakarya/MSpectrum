@@ -142,6 +142,7 @@ ok('divider between Your data and Questions', idx.indexOf('<i></i></div>\n  <div
 ok('questions reveal on scroll and the answer slides in, still with reduce motion', idx.indexOf(", #faq details';") > 0 && idx.indexOf('#faq details[open] p{animation:faqIn') > 0 && idx.indexOf('#faq details[open] p{animation:none}') > 0);
 ok('tool list built right after its markup and twice as fast', idx.indexOf('<script id="tool-ticker-js">') > 0 && idx.indexOf('<script id="tool-ticker-js">') < idx.indexOf('id="explore"') && idx.indexOf('animation:ttSlide 60s linear infinite') > 0);
 
+ok('Questions keep the normal section padding, so the space above and below the dividers is equal', idx.indexOf('#landing #faq{padding-bottom:28px}') < 0);
 const f = cases.filter(c => !c.ok);
 f.forEach(c => console.log('FAIL: ' + c.name));
 console.log(`v40 design: ${cases.length - f.length}/${cases.length} passed`);
