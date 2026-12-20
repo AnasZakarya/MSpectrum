@@ -3241,11 +3241,14 @@ table, .er-doc, .fsc-card, .system-group-num, input[type="number"] { font-varian
     radial-gradient(rgba(30,74,110,0.09) 1px, transparent 1px) 0 0/22px 22px,
     var(--bg);
 }
+/* v40d: a fine paper grain over the wash. soft-light keeps the average tone, so the page does not get darker. */
+#landing.active::before { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='g' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncR type='linear' slope='1.9' intercept='-0.450'/> <feFuncG type='linear' slope='1.9' intercept='-0.450'/> <feFuncB type='linear' slope='1.9' intercept='-0.450'/><feFuncA type='linear' slope='0' intercept='1'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>"), radial-gradient(60vmax 50vmax at 8% 12%, rgba(42,120,170,.20), rgba(42,120,170,0) 70%), radial-gradient(55vmax 45vmax at 95% 90%, rgba(200,110,40,.16), rgba(200,110,40,0) 70%), radial-gradient(45vmax 40vmax at 55% 55%, rgba(123,63,160,.07), rgba(123,63,160,0) 70%), radial-gradient(rgba(30,74,110,0.09) 1px, transparent 1px); background-size: 200px 200px, auto, auto, auto, 22px 22px; background-position: 0 0; background-repeat: repeat, no-repeat, no-repeat, no-repeat, repeat; background-blend-mode: soft-light, normal, normal, normal, normal; }
 html[data-theme="dark"] #landing.active::before { background:
     radial-gradient(60vmax 50vmax at 8% 12%, rgba(90,160,220,.13), rgba(90,160,220,0) 70%),
     radial-gradient(55vmax 45vmax at 95% 90%, rgba(235,150,80,.11), rgba(235,150,80,0) 70%),
     radial-gradient(rgba(106,166,221,0.05) 1px, transparent 1px) 0 0/22px 22px,
     var(--bg); }
+html[data-theme="dark"] #landing.active::before { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='g' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncR type='linear' slope='1.0' intercept='0.000'/> <feFuncG type='linear' slope='1.0' intercept='0.000'/> <feFuncB type='linear' slope='1.0' intercept='0.000'/><feFuncA type='linear' slope='0' intercept='1'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>"), radial-gradient(60vmax 50vmax at 8% 12%, rgba(90,160,220,.13), rgba(90,160,220,0) 70%), radial-gradient(55vmax 45vmax at 95% 90%, rgba(235,150,80,.11), rgba(235,150,80,0) 70%), radial-gradient(rgba(106,166,221,0.05) 1px, transparent 1px); background-size: 200px 200px, auto, auto, 22px 22px; background-repeat: repeat, no-repeat, no-repeat, repeat; background-blend-mode: soft-light, normal, normal, normal; }
 #landing .app-header { position: sticky; } /* sticky also anchors the ::after rule; the header stays in view while the home page scrolls */
 /* Scroll hint under the hero actions (as in v39); the chevron is drawn, not typed. It fades once the page has scrolled. */
 .hero-scroll-hint{margin:22px auto 0;width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:none;border:none;padding:0;cursor:pointer;opacity:.55;animation:heroBounce 2.2s ease-in-out infinite;transition:opacity .2s ease}
@@ -3254,6 +3257,62 @@ html[data-theme="dark"] #landing.active::before { background:
 @keyframes heroBounce{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(6px);opacity:.85}}
 html.is-scrolled .hero-scroll-hint{opacity:0;pointer-events:none;animation:none}
 @media(prefers-reduced-motion:reduce){.hero-scroll-hint{animation:none}}
+/* v40d (Nour 2026-12-20, from the 2026-12-19 mockups) */
+:root{--hue-1:#1e4a6e;--hue-2:#1e756b;--hue-3:#7b3fa0;--hue-4:#b85c1a}
+html[data-theme="dark"]{--hue-1:#6aa6dd;--hue-2:#5cc2b4;--hue-3:#c19be0;--hue-4:#e6975a}
+/* Lanes: every card uses the same rows (badge, icon, name, sub line, picture, text, link), so names, pictures and links line up across the band. */
+@supports (grid-template-rows: subgrid){@media (min-width:700px){
+  #explore-home .way-card{display:grid;grid-template-rows:subgrid;grid-row:span 7;align-content:start;min-height:0}
+  #explore-home .way-card>*{min-width:0}
+  #explore-home .way-card .way-cta{align-self:end}
+}}
+.lane-viz{display:block;height:86px;margin:2px 0 16px;border-radius:10px;background:color-mix(in srgb,var(--lane) 5%,transparent);border:1px solid color-mix(in srgb,var(--lane) 18%,var(--rule))}
+.lane-viz svg{display:block;width:100%;height:100%}
+.lane-viz .lv-l{fill:none;stroke:var(--lane)}
+.lane-viz .lv-f{fill:var(--lane)}
+.lane-viz .lv-k{fill:none;stroke:var(--paper)}
+.lane-viz .lv-o{fill:var(--paper);stroke:var(--lane)}
+.lane-viz .lv-t{fill:var(--ink-faint);font:10px var(--sans)}
+.lane-viz .lv-r{fill:none;stroke:var(--rule-strong)}
+.lane-viz .lv-tr{fill:var(--rule)}
+/* How it works: one full-width navy band with the spectrum along both edges */
+#landing #features{--band:#16304a;position:relative;background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);
+  --ink:#f1f3f8;--ink-soft:#c9d4e2;--ink-faint:#a3b2c6;--rule:#2f4a66;--rule-strong:#46627f;--accent:#8fc0ea;--accent-ink:#cfe3f5;--hl:#f0a96b;color:var(--ink)}
+html[data-theme="dark"] #landing #features{--band:#15243b}
+/* the spectrum edges are a border image pushed out to the window edges: like the box-shadow band, it adds no scroll width */
+#landing #features{border-top:4px solid;border-bottom:4px solid;border-image:linear-gradient(90deg,#1e4a6e,#2a9d8f 33%,#7b3fa0 66%,#e07a2c) 1;border-image-width:4px 0;border-image-outset:0 max(0px,calc(50vw - 550px))}
+html[data-theme="dark"] #landing #features{border-image-source:linear-gradient(90deg,#6aa6dd,#5cc2b4 33%,#c19be0 66%,#e6975a)}
+#landing #features .feature-card:nth-child(4n+2){--fh:#5cc2b4}
+#landing #features .feature-card:nth-child(4n+3){--fh:#c19be0}
+#landing #features .feature-card:nth-child(4n+4){--fh:#f0a96b}
+#landing #features + .sec-div{display:none}
+/* Tool names under the hero: two slow rows in opposite directions; a chip opens that tool. Pauses on hover, with the button, and with "reduce motion". */
+.tool-ticker{position:relative;max-width:1100px;margin:4px auto 0;padding:6px 64px 6px 24px}
+.tt-rows{display:grid;gap:10px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.tt-track{display:flex;width:max-content;animation:ttSlide 120s linear infinite}
+.tt-rev .tt-track{animation-direction:reverse;animation-duration:140s}
+@keyframes ttSlide{to{transform:translateX(-50%)}}
+.tool-ticker:hover .tt-track,.tool-ticker.is-paused .tt-track{animation-play-state:paused}
+.tt-chip{display:inline-flex;align-items:center;gap:7px;margin-right:10px;padding:7px 14px 7px 11px;border-radius:999px;background:var(--paper);border:1px solid color-mix(in srgb,var(--th) 38%,var(--rule));color:var(--ink);font:600 13.5px/1.2 var(--sans);text-decoration:none;white-space:nowrap;transition:background-color .18s ease,border-color .18s ease,color .18s ease}
+.tt-chip:hover{background:color-mix(in srgb,var(--th) 10%,var(--paper));border-color:var(--th);color:var(--th)}
+.tt-pause{position:absolute;right:18px;top:50%;width:32px;height:32px;margin-top:-16px;padding:0;border-radius:50%;border:1px solid var(--rule-strong);background:var(--paper);cursor:pointer;display:grid;place-items:center}
+.tt-pause::before{content:"";box-sizing:border-box;width:10px;height:11px;border-left:3px solid var(--ink-soft);border-right:3px solid var(--ink-soft)}
+.tool-ticker.is-paused .tt-pause::before{width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent var(--ink-soft);margin-left:3px}
+.tt-pause:hover{border-color:var(--accent)}
+.tt-pause:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(max-width:560px){.tool-ticker{padding:6px 54px 6px 10px}.tt-chip{font-size:12.5px;padding:6px 12px 6px 10px}.tt-pause{right:12px}}
+@media(prefers-reduced-motion:reduce){.tt-track{animation:none}.tt-pause{display:none}.tool-ticker{padding-right:24px}}
+#landing.picking .tool-ticker{display:none}
+@media print{.tool-ticker{display:none!important}}
+/* Section dividers draw outward from the ribbon when they come into view */
+.sec-div i{transition:transform .9s cubic-bezier(.16,1,.3,1) .2s}
+.sec-div i:first-child{transform-origin:right center}
+.sec-div i:last-child{transform-origin:left center}
+.sec-div img{transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .4s ease}
+.sec-div.sd-wait:not(.sd-go) i{transform:scaleX(0)}
+.sec-div.sd-wait:not(.sd-go) img{opacity:0;transform:scale(.6) rotate(-14deg)}
+@media(prefers-reduced-motion:reduce){.sec-div i,.sec-div img{transition:none}}
+
 
 /* Scroll reveal (as in v39): items rise in as they enter the view. Uses the "translate" property so hover transforms are untouched;
    the classes are removed once the item has arrived. Nothing is hidden without JavaScript or with "reduce motion". */
@@ -3477,6 +3536,10 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
     <button type="button" class="hero-scroll-hint no-print" aria-label="Scroll to see the tools" onclick="var t=document.getElementById('explore');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});"></button>
   </div>
   </div><!-- /hero-wrap -->
+  <div class="tool-ticker no-print" id="tool-ticker">
+    <div class="tt-rows" aria-hidden="true"><div class="tt-row"><div class="tt-track"></div></div><div class="tt-row tt-rev"><div class="tt-track"></div></div></div>
+    <button type="button" class="tt-pause" aria-pressed="false" aria-label="Pause the moving list of tools"></button>
+  </div>
 
   <div class="sec-div" aria-hidden="true"><i></i><img src="mspectrum-logo.svg" alt="" width="30" height="32"><i></i></div>
   <div class="section-block" id="explore">
@@ -3490,6 +3553,7 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
           <span class="lane-ic" aria-hidden="true">🧠</span>
           <h3>AutoEDSSguide</h3>
           <div class="way-sub">EDSS assessment, 7 modes</div>
+          <span class="lane-viz" aria-hidden="true"><svg viewBox="0 0 220 86" preserveAspectRatio="xMidYMid meet" focusable="false"><line x1="14" y1="42" x2="206" y2="42" class="lv-r" stroke-width="1"/><rect x="14.0" y="36" width="16.4" height="12" rx="6" style="fill:var(--severity-0)"/><rect x="33.4" y="36" width="16.4" height="12" rx="6" style="fill:var(--severity-0)"/><rect x="52.8" y="36" width="16.4" height="12" rx="6" style="fill:var(--severity-1)"/><rect x="72.2" y="36" width="16.4" height="12" rx="6" style="fill:var(--severity-1)"/><rect x="91.6" y="36" width="16.4" height="12" rx="6" style="fill:var(--severity-2)"/><rect x="111.0" y="36" width="16.4" height="12" rx="6" style="fill:var(--severity-3)"/><rect x="130.4" y="36" width="16.4" height="12" rx="6" style="fill:var(--severity-3)"/><rect x="149.8" y="36" width="16.4" height="12" rx="6" style="fill:var(--severity-4)"/><rect x="169.2" y="36" width="16.4" height="12" rx="6" style="fill:var(--severity-5)"/><rect x="188.6" y="36" width="16.4" height="12" rx="6" style="fill:var(--severity-6)"/><text x="14" y="66" class="lv-t">0</text><text x="206" y="66" class="lv-t" text-anchor="end">10</text><text x="110" y="24" class="lv-t" text-anchor="middle">Kurtzke EDSS steps</text></svg></span>
           <p>Full EDSS exam scored in real time with Kurtzke&rsquo;s EDSS and the standardized rules published in the literature, a print-ready EDSS record and OCR scanner, plus a fast Clinical mode (sEDSS), an EDSS Calculator for FS grades you already have, a patient Quick Check (SRDSS + PDDS) and a Train mode for raters.</p>
           <span class="way-cta">Open AutoEDSSguide</span>
         </button>
@@ -3498,6 +3562,7 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
           <span class="lane-ic" aria-hidden="true">📊</span>
           <h3>MS Score Hub</h3>
           <div class="way-sub">SDMT, BICAMS, PDDS, MFIS, PHQ-9, GAD-7, MSWS-12, MSIS-29, MSQOL-54, PROMIS-29, T25FW, 9-HPT, TUG, 2MWT, SymptoMScreen, MSQLI scales, RAND-36, SCI, MS severity, and more</div>
+          <span class="lane-viz" aria-hidden="true"><svg viewBox="0 0 220 86" preserveAspectRatio="xMidYMid meet" focusable="false"><path d="M14.0 69.7 L17.0 69.6 L20.0 69.5 L23.0 69.3 L26.0 69.1 L29.0 68.8 L32.0 68.4 L35.0 68.0 L38.0 67.4 L41.0 66.7 L44.0 65.9 L47.0 64.9 L50.0 63.8 L53.0 62.4 L56.0 60.9 L59.0 59.2 L62.0 57.2 L65.0 55.1 L65.0 70 L14.0 70 Z" class="lv-f" opacity=".22"/><path d="M14.0 69.7 L17.0 69.6 L20.0 69.5 L23.0 69.3 L26.0 69.1 L29.0 68.8 L32.0 68.4 L35.0 68.0 L38.0 67.4 L41.0 66.7 L44.0 65.9 L47.0 64.9 L50.0 63.8 L53.0 62.4 L56.0 60.9 L59.0 59.2 L62.0 57.2 L65.0 55.1 L68.0 52.7 L71.0 50.2 L74.0 47.6 L77.0 44.9 L80.0 42.1 L83.0 39.3 L86.0 36.6 L89.0 34.0 L92.0 31.6 L95.0 29.4 L98.0 27.5 L101.0 26.0 L104.0 24.9 L107.0 24.2 L110.0 24.0 L113.0 24.2 L116.0 24.9 L119.0 26.0 L122.0 27.5 L125.0 29.4 L128.0 31.6 L131.0 34.0 L134.0 36.6 L137.0 39.3 L140.0 42.1 L143.0 44.9 L146.0 47.6 L149.0 50.2 L152.0 52.7 L155.0 55.1 L158.0 57.2 L161.0 59.2 L164.0 60.9 L167.0 62.4 L170.0 63.8 L173.0 64.9 L176.0 65.9 L179.0 66.7 L182.0 67.4 L185.0 68.0 L188.0 68.4 L191.0 68.8 L194.0 69.1 L197.0 69.3 L200.0 69.5 L203.0 69.6 L206.0 69.7" class="lv-l" stroke-width="1.8"/><line x1="12" y1="70" x2="208" y2="70" class="lv-r" stroke-width="1"/><line x1="110" y1="24" x2="110" y2="70" class="lv-r" stroke-width="1" stroke-dasharray="3 3"/><text x="110" y="82" class="lv-t" text-anchor="middle">matched healthy people</text></svg></span>
           <p>Calculators and questionnaires for cognition, fatigue, mood, symptoms, vision, walking, quality of life and disease activity - each with plain-language interpretation and published norms or cut-offs where they exist.</p>
           <span class="way-cta">Open Score Hub</span>
         </a>
@@ -3506,6 +3571,7 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
           <span class="lane-ic" aria-hidden="true">🔎</span>
           <h3>MS Criteria Checker</h3>
           <div class="way-sub">MS diagnosis, relapsing, progressive, RIS</div>
+          <span class="lane-viz" aria-hidden="true"><svg viewBox="0 0 220 86" preserveAspectRatio="xMidYMid meet" focusable="false"><line x1="30" y1="36" x2="136" y2="36" class="lv-l" stroke-width="2"/><line x1="136" y1="36" x2="189" y2="36" class="lv-l" stroke-width="2" opacity=".35"/><circle cx="30" cy="36" r="10" class="lv-f"/><path d="M25 36l3.5 3.5 6.5-7" class="lv-k" stroke-width="2"/><circle cx="83" cy="36" r="10" class="lv-f"/><path d="M78 36l3.5 3.5 6.5-7" class="lv-k" stroke-width="2"/><circle cx="136" cy="36" r="10" class="lv-f"/><path d="M131 36l3.5 3.5 6.5-7" class="lv-k" stroke-width="2"/><circle cx="189" cy="36" r="10" class="lv-o" stroke-width="2"/><text x="30" y="66" class="lv-t" text-anchor="middle">DIS</text><text x="83" y="66" class="lv-t" text-anchor="middle">DIT</text><text x="136" y="66" class="lv-t" text-anchor="middle">CSF</text><text x="189" y="66" class="lv-t" text-anchor="middle">Result</text></svg></span>
           <p>Applies the 2024 McDonald criteria step by step - DIS across five regions, DIT, CSF (OCB / k-FLC) and susceptibility markers (CVS, PRL) - with older-onset and mimic safeguards, and a printable summary.</p>
           <span class="way-cta">Open Criteria Checker</span>
         </a>
@@ -3514,6 +3580,7 @@ html[data-theme="dark"] .sc-sheet-wrap > div > table th { color: var(--ink); }
           <span class="lane-ic" aria-hidden="true">📝</span>
           <h3>Check my MS</h3>
           <div class="way-sub">Guided self-report, one report</div>
+          <span class="lane-viz" aria-hidden="true"><svg viewBox="0 0 220 86" preserveAspectRatio="xMidYMid meet" focusable="false"><text x="14" y="20" class="lv-t">Walking</text><rect x="96" y="13" width="110" height="7" rx="3.5" class="lv-tr"/><rect x="96" y="13" width="75" height="7" rx="3.5" class="lv-f"/><text x="14" y="37" class="lv-t">Fatigue</text><rect x="96" y="30" width="110" height="7" rx="3.5" class="lv-tr"/><rect x="96" y="30" width="53" height="7" rx="3.5" class="lv-f"/><text x="14" y="54" class="lv-t">Mood</text><rect x="96" y="47" width="110" height="7" rx="3.5" class="lv-tr"/><rect x="96" y="47" width="35" height="7" rx="3.5" class="lv-f"/><text x="14" y="71" class="lv-t">Quality of life</text><rect x="96" y="64" width="110" height="7" rx="3.5" class="lv-tr"/><rect x="96" y="64" width="64" height="7" rx="3.5" class="lv-f"/></svg></span>
           <p>Answer a few short questionnaires (disability, walking, fatigue, mood, quality of life) and get one plain-language summary of how MS affects you - with what to discuss with your care team.</p>
           <span class="way-cta">Open Check my MS</span>
         </a>
@@ -12010,6 +12077,24 @@ try{(function(){
     setTimeout(sweep,1500); window.addEventListener("hashchange",function(){ setTimeout(sweep,80); }); document.addEventListener("click",function(){ setTimeout(sweep,140); },true);
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
+})()}catch(_){}
+</script>
+<script>
+/* v40d: moving list of Score Hub tools under the hero. Decorative copy of the Score Hub list (hidden from screen readers; the Score Hub lane is the accessible way in). */
+try{(function(){
+  var T=[["edss", "📈", "ARMSS / MSSS", 1], ["pdds", "🚶", "PDDS", 1], ["arr", "🔁", "ARR", 2], ["cdp", "📈", "CDP", 2], ["pira", "📉", "PIRA / RAW", 2], ["neda", "🎯", "NEDA", 2], ["magnims", "🧲", "MAGNIMS", 2], ["snfl", "🩸", "sNfL", 2], ["bicams", "🧠", "BICAMS", 3], ["sdmt", "⚡", "SDMT", 3], ["cvlt", "🗣️", "CVLT-II", 3], ["bvmt", "🧩", "BVMT-R", 3], ["pasat", "🔢", "PASAT-3", 3], ["promiscog", "🧠", "PROMIS Cog 4a", 3], ["pdq", "🧠", "PDQ", 3], ["mfis", "🔋", "MFIS", 4], ["fss", "🪫", "FSS", 4], ["fsmc", "💤", "FSMC", 4], ["phq9", "🌧️", "PHQ-9", 1], ["gad7", "💭", "GAD-7", 1], ["mhi", "🌤️", "MHI-18", 1], ["smscreen", "🩹", "SymptoMScreen", 2], ["promispain", "⚡", "PROMIS Pain", 2], ["pes", "🩹", "PES", 2], ["blcs", "🚻", "BLCS", 2], ["bwcs", "🚻", "BWCS", 2], ["sss", "💞", "SSS", 2], ["sci", "🌙", "SCI", 2], ["lcva", "👁️", "LCVA", 3], ["ivis", "👁️", "IVIS", 3], ["mas", "💪", "Modified Ashworth", 4], ["msws", "🚶‍♂️", "MSWS-12", 1], ["t25fw", "⏱️", "T25FW", 1], ["nhpt", "✋", "9-HPT", 1], ["sixmwt", "🏃", "6MWT", 1], ["twomwt", "⏱️", "2MWT", 1], ["tug", "🪑", "TUG", 1], ["hauserai", "🦯", "Ambulation Index", 1], ["abc", "⚖️", "ABC", 1], ["fesi", "🚶", "FES-I", 1], ["msqol", "💗", "MSQOL-54", 2], ["rand36", "📋", "RAND-36", 2], ["promis", "📊", "PROMIS-29", 2], ["msis", "📋", "MSIS-29", 2], ["mosss", "🤝", "MOS-SSS", 2], ["msfc", "🧮", "MSFC", 3]], nav=document.getElementById("tool-ticker"); if(!nav) return;
+  var tr=nav.querySelectorAll(".tt-track");
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function chips(l){return l.map(function(t){return '<a class="tt-chip" tabindex="-1" href="scores.html#tool='+t[0]+'" style="--th:var(--hue-'+t[3]+')"><span aria-hidden="true">'+t[1]+'</span>'+esc(t[2])+'</a>'}).join("")}
+  [T.filter(function(_,i){return i%2===0}),T.filter(function(_,i){return i%2===1})].forEach(function(l,i){var h=chips(l); tr[i].innerHTML=h+h;});
+  var b=nav.querySelector(".tt-pause");
+  b.addEventListener("click",function(){var p=nav.classList.toggle("is-paused"); b.setAttribute("aria-pressed",p?"true":"false"); b.setAttribute("aria-label",p?"Play the moving list of tools":"Pause the moving list of tools");});
+})()}catch(_){}
+/* v40d: section dividers draw outward from the ribbon once in view. Without IntersectionObserver or with "reduce motion" they stay as they are. */
+try{(function(){
+  if(!("IntersectionObserver" in window)||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("sd-go");io.unobserve(x.target);}})},{threshold:.6});
+  document.querySelectorAll(".sec-div").forEach(function(e){e.classList.add("sd-wait");io.observe(e);});
 })()}catch(_){}
 </script>
 </body>
