@@ -3286,6 +3286,8 @@ html[data-theme="dark"] #landing #features{border-image-source:linear-gradient(9
 #landing #features .feature-card:nth-child(4n+3){--fh:#c19be0}
 #landing #features .feature-card:nth-child(4n+4){--fh:#f0a96b}
 #landing #features + .sec-div{display:none}
+/* printers drop background colours, so the band prints as plain text on paper */
+@media print{#landing #features{--ink:#1a1f2e;--ink-soft:#4a5060;--ink-faint:#5f6573;--rule:#e6e2d6;--rule-strong:#c8c2b0;--accent:#1e4a6e;--accent-ink:#0d2c47;--hl:#b85c1a;background:none;box-shadow:none;clip-path:none;border:0}}
 /* Tool names under the hero: two slow rows in opposite directions; a chip opens that tool. Pauses on hover, with the button, and with "reduce motion". */
 .tool-ticker{position:relative;max-width:1100px;margin:4px auto 0;padding:6px 64px 6px 24px}
 .tt-rows{display:grid;gap:10px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}

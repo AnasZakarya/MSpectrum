@@ -108,6 +108,7 @@ ok('dividers draw only with IntersectionObserver and without reduce motion', idx
 ok('no nerve-fibre drawing in the margins (owner: did not look good)', [sc, mc].every(s => !/nerve-fibre drawing|body::after\{content/.test(s)));
 ok('justified text on long paragraphs, stronger than the old .panel .lead left rule', sc.indexOf('.panel .lead,.panel .interp,.panel .note,.panel .usenote,.viz-note,details.howto>div,details.howto-read>div,.tool-disclaimer p,.tool-disclaimer .disc-list li,.grid-head small{text-align:justify;') > 0 && idx.indexOf('#landing .about-block>p,#landing .about-toggle p,#landing .feature-card p,#explore-home .way-card p,') > 0 && mc.indexOf('.more-body,.tool-disclaimer p,.tool-disclaimer .disc-list li{text-align:justify;') > 0);
 
+ok('How it works band prints as dark text on paper', idx.indexOf('@media print{#landing #features{--ink:#1a1f2e;') > 0);
 const f = cases.filter(c => !c.ok);
 f.forEach(c => console.log('FAIL: ' + c.name));
 console.log(`v40 design: ${cases.length - f.length}/${cases.length} passed`);
