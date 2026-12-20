@@ -92,6 +92,10 @@ footer a:hover{color:var(--accent)}
   *,*::before,*::after{animation-duration:0.001ms!important;transition-duration:0.001ms!important}
 }
 @media print{.no-print{display:none!important}body{background:#ffffff;color:#000000}}
+/* v40f: page title like the other pages */
+h1{font-family:var(--serif,'Fraunces'),Georgia,serif;font-variation-settings:'opsz' 144;font-weight:500;font-size:clamp(30px,4vw,40px);letter-spacing:-.02em;color:var(--ink)}
+h1::after{content:'';display:block;width:60px;height:1px;background:var(--ink);margin:10px 0 0}
+.icon-btn{border-color:var(--rule-strong)}
 </style>
 </head>
 <body>

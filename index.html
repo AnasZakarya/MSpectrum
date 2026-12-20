@@ -3323,6 +3323,14 @@ html[data-theme="dark"] #landing #features{border-image-source:linear-gradient(9
 .tool-disclaimer{background:var(--paper-tint);border-radius:8px}
 html[data-theme="dark"] .tool-disclaimer{background:var(--paper-tint);border-color:var(--rule)}
 .info-card p{font-size:14px}
+/* v40f: one size for fields, small buttons, labels, toggles and notes on every page (Nour 2026-12-20, from the mockups).
+   16 px text in fields also stops iPhones zooming in when a field is tapped. */
+input[type=date],textarea{border:1px solid var(--rule-strong);border-radius:4px;background:var(--paper);color:var(--ink);font-family:var(--sans)}
+textarea{padding:10px 12px;font-size:16px}
+details>summary{font-size:14px}
+input[id^="pt_"],select[id^="pt_"]{font-size:16px;min-height:44px;box-sizing:border-box}
+.field-label{font-weight:600}
+.edss-explain-btn{min-height:32px;font-size:13px;font-weight:600}
 /* Justified text wherever a paragraph runs over several lines (Nour 2026-12-20). Only full lines stretch; the last line, one-line text, centred text, lists of names and references stay as they are. */
 #landing .about-block>p,#landing .about-toggle p,#landing .feature-card p,#explore-home .way-card p,#edss-modes .way-card p,.tool-hero-desc,.info-card p,.tool-disclaimer p,.tool-disclaimer .disc-list li,.sc-upload-card p,.fsc-intro,.exam-tip-body,.clinical-notes-body,.qc-result-meaning{text-align:justify;-webkit-hyphens:auto;hyphens:auto;text-wrap:pretty}
 
