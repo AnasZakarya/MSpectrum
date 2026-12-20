@@ -8,7 +8,7 @@ The scoring-rules version stays v3.5: no EDSS rule changed.
 - One Home button on every page and view: the word "Home", chevron, white with the field border, 40 px (44 px on phones). The mode picker had a blue "MSpectrum home" and the Score Hub, Criteria Checker and 404 said "MSpectrum home", which crowded the page name on phones.
 - About opens straight on its toggles (the summary paragraph repeated the hero and How it works).
 - Divider between Your data and Questions, so every home section is separated the same way; the space above and below each divider is equal (60 px, 36 px on phones).
-- Questions fade in on scroll; an opened answer slides in; the question turns blue on hover. Off with reduce motion.
+- Questions fade in on scroll; an opened answer slides in; one answer open at a time (opening one closes the other); on hover the row gets a light blue tint and the question turns blue (the first version used a navy almost the same as the text, so the change could not be seen; dark mode had filled boxes from the global dark details rule). Off with reduce motion.
 - Moving tool list: built right after its markup (it was filled at the end of the page, so it appeared late) and moves twice as fast (60 s and 70 s per loop).
 
 **Same size for every control, new home sections (2026-12-20, third round, from the owner's mockup review)**

@@ -130,7 +130,7 @@ const yd = idx.slice(idx.indexOf('id="your-data"'), idx.indexOf('id="faq"'));
 ok('Your data: 2 x 2 between 901 and 1024 px, never 3 + 1', idx.indexOf('@media (min-width:901px) and (max-width:1024px){#landing #your-data .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}') > 0);
 ok('Your data has 4 cards in one row on desktop', (yd.match(/class="feature-card"/g) || []).length === 4 && idx.indexOf('#landing #your-data .feature-grid{grid-template-columns:repeat(4,minmax(0,1fr))}') > 0);
 const fq = idx.slice(idx.indexOf('id="faq"'), idx.indexOf('id="about-mspectrum"'));
-ok('Questions: 6 closed items in two columns, before About', (fq.match(/<details>/g) || []).length === 6 && fq.indexOf(' open') < 0 && idx.indexOf('#faq .faq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))') > 0);
+ok('Questions: 6 closed items in two columns, before About', (fq.match(/<details name="faq">/g) || []).length === 6 && fq.indexOf(' open') < 0 && idx.indexOf('#faq .faq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))') > 0);
 ok('no closing call-to-action band (owner: Get started already does it)', idx.indexOf('Pick a tool and start') < 0);
 ok('new sections hidden while picking a tool', idx.indexOf('#landing.picking #your-data,#landing.picking #faq{display:none!important}') > 0);
 
@@ -143,6 +143,7 @@ ok('questions reveal on scroll and the answer slides in, still with reduce motio
 ok('tool list built right after its markup and twice as fast', idx.indexOf('<script id="tool-ticker-js">') > 0 && idx.indexOf('<script id="tool-ticker-js">') < idx.indexOf('id="explore"') && idx.indexOf('animation:ttSlide 60s linear infinite') > 0);
 
 ok('Questions keep the normal section padding, so the space above and below the dividers is equal', idx.indexOf('#landing #faq{padding-bottom:28px}') < 0);
+ok('Questions: one answer open at a time, and the row shows clearly on hover', idx.indexOf('#faq details:hover{background:color-mix(in srgb,var(--accent) 7%,transparent)}') > 0 && idx.indexOf('#faq summary:hover,#faq details[open]>summary{color:var(--accent)}') > 0);
 const f = cases.filter(c => !c.ok);
 f.forEach(c => console.log('FAIL: ' + c.name));
 console.log(`v40 design: ${cases.length - f.length}/${cases.length} passed`);
