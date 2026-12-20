@@ -4,6 +4,17 @@
 
 The scoring-rules version stays v3.5: no EDSS rule changed.
 
+**Same size for every control, new home sections (2026-12-20, third round, from the owner's mockup review)**
+- Fields are 16 px text and 44 px tall in the Score Hub, AutoEDSSguide patient details and the Criteria Checker (16 px also stops iPhones zooming in). AutoEDSSguide exam grids keep their compact selects.
+- Date fields and text boxes (PIRA dates, paste boxes, the converter) take the same border, corner and colour as the other fields; the converter box stays monospace so columns line up.
+- Small buttons (timers, "How was this scored?") are 32 px in the body font; field labels 600 weight; "How it works" and other toggles 14 px; notes 13 px; icon buttons share the field border colour.
+- Fields in one row line up even when one label wraps to two lines (SDMT, MS severity, BICAMS, Hauser, CDP, MAGNIMS, NEDA).
+- PIRA and the converter: "Back to Score Hub" sits on its own line, as in the other tools, instead of floating over the title.
+- 404 page title in the same style as the other page titles.
+- Home: new "Your data stays with you" section (4 cards in one row: no account and nothing uploaded, nothing kept by default, offline and installable, your exports). The How it works privacy card moved there; "Published rules, norms & checks" is now two cards, so the band keeps 9.
+- Home: short "Questions" list (6 items, closed, two columns) before About.
+- Score Hub header showed "Score &amp; norm converter"; it now shows "&".
+
 **One design language (2026-12-20, after the owner looked at the live site)**
 - Text fills its box or column on every page: tool introductions, How it works / Scoring and sources boxes, notes, disclaimers, About and the Criteria Checker details no longer stop at a fixed reading width (68 characters) partway across their box.
 - Every tool page title (SDMT, MFIS and the rest) carries the tool's icon with the same gentle motion as the page titles, in the same title style (size, cut, short rule). The Criteria Checker title now matches the other page titles.

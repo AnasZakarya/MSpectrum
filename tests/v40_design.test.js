@@ -116,6 +116,23 @@ ok('result column has a Results label and a clear empty message on every tool', 
 ok('Criteria Checker title matches the other page titles', mc.indexOf('.tool-hero h1{font-family:var(--serif);font-variation-settings:"opsz" 144;font-weight:500;font-size:clamp(30px,4vw,40px);') > 0);
 ok('one box colour: warm paper tint on the Score Hub too', sc.indexOf(':root{--paper-tint:#fdfbf6}') > 0 && sc.indexOf('#p_report .report-flow{background:var(--paper-tint)!important;') > 0);
 
+// one size for controls, new home sections (2026-12-20, third round)
+const nf = fs.readFileSync(path.join(root, '404.html'), 'utf8');
+ok('fields are 16 px and 44 px tall in the Score Hub and AutoEDSSguide patient details', sc.indexOf('.panel select,#patient-bar input,#patient-bar select{font-size:16px;min-height:44px;') > 0 && idx.indexOf('input[id^="pt_"],select[id^="pt_"]{font-size:16px;min-height:44px;') > 0);
+ok('date fields and text boxes look like the other fields on every page', [idx, sc, mc].every(s => s.indexOf('input[type=date],textarea{border:1px solid var(--rule-strong);border-radius:4px;background:var(--paper);') > 0));
+ok('fields in one row line up when a label wraps', sc.indexOf('.row>.fld{display:flex;flex-direction:column}\n.row>.fld>label{margin-top:auto}') > 0);
+ok('back link on its own line in tools without a result column', sc.indexOf('.panel:not(.split)>.tool-back{float:none;display:flex;margin:0 0 10px auto;width:max-content}') > 0);
+ok('404 title uses the page-title style', nf.indexOf("h1::after{content:'';display:block;width:60px;height:1px;") > 0);
+ok('header shows "&" not "&amp;" for the converter', sc.indexOf("_TMAP[id].name.replace(/&amp;/g,'&')") > 0);
+const feat = idx.slice(idx.indexOf('id="features"'), idx.indexOf('id="your-data"'));
+ok('How it works keeps 9 cards; privacy card moved to Your data', (feat.match(/class="feature-card"/g) || []).length === 9 && feat.indexOf('Private, browser-based') < 0 && feat.indexOf('<h3>Built-in checks</h3>') > 0);
+const yd = idx.slice(idx.indexOf('id="your-data"'), idx.indexOf('id="faq"'));
+ok('Your data has 4 cards in one row on desktop', (yd.match(/class="feature-card"/g) || []).length === 4 && idx.indexOf('#landing #your-data .feature-grid{grid-template-columns:repeat(4,minmax(0,1fr))}') > 0);
+const fq = idx.slice(idx.indexOf('id="faq"'), idx.indexOf('id="about-mspectrum"'));
+ok('Questions: 6 closed items in two columns, before About', (fq.match(/<details>/g) || []).length === 6 && fq.indexOf(' open') < 0 && idx.indexOf('#faq .faq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))') > 0);
+ok('no closing call-to-action band (owner: Get started already does it)', idx.indexOf('Pick a tool and start') < 0);
+ok('new sections hidden while picking a tool', idx.indexOf('#landing.picking #your-data,#landing.picking #faq{display:none!important}') > 0);
+
 const f = cases.filter(c => !c.ok);
 f.forEach(c => console.log('FAIL: ' + c.name));
 console.log(`v40 design: ${cases.length - f.length}/${cases.length} passed`);
