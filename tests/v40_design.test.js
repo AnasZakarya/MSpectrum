@@ -109,6 +109,13 @@ ok('no nerve-fibre drawing in the margins (owner: did not look good)', [sc, mc].
 ok('justified text on long paragraphs, stronger than the old .panel .lead left rule', sc.indexOf('.panel .lead,.panel .interp,.panel .note,.panel .usenote,.viz-note,details.howto>div,details.howto-read>div,.tool-disclaimer p,.tool-disclaimer .disc-list li,.grid-head small{text-align:justify;') > 0 && idx.indexOf('#landing .about-block>p,#landing .about-toggle p,#landing .feature-card p,#explore-home .way-card p,') > 0 && mc.indexOf('.more-body,.tool-disclaimer p,.tool-disclaimer .disc-list li{text-align:justify;') > 0);
 
 ok('How it works band prints as dark text on paper', idx.indexOf('@media print{#landing #features{--ink:#1a1f2e;') > 0);
+// one design language (2026-12-20, second round)
+ok('text fills its box: no fixed reading width on any page', [idx, sc, mc].every(s => /:root\{--measure:none\}/.test(s)) && idx.indexOf('line-height: 1.6; max-width: none; }') > 0);
+ok('every tool title carries its icon and the page-title style', sc.indexOf('var h=document.querySelector("#p_"+t.id+" > h2"); if(h&&!h.querySelector(".tool-hero-icon"))') > 0 && sc.indexOf('.panel>h2{font-variation-settings:"opsz" 144;font-weight:500;font-size:clamp(30px,4vw,40px);') > 0);
+ok('result column has a Results label and a clear empty message on every tool', sc.indexOf('hd.className="side-head"; hd.textContent="Results";') > 0 && sc.indexOf('ph.textContent="Results will appear here as you enter values."') > 0 && sc.indexOf('sideBox.classList.toggle("has-result", !!res.textContent.trim())') > 0);
+ok('Criteria Checker title matches the other page titles', mc.indexOf('.tool-hero h1{font-family:var(--serif);font-variation-settings:"opsz" 144;font-weight:500;font-size:clamp(30px,4vw,40px);') > 0);
+ok('one box colour: warm paper tint on the Score Hub too', sc.indexOf(':root{--paper-tint:#fdfbf6}') > 0 && sc.indexOf('#p_report .report-flow{background:var(--paper-tint)!important;') > 0);
+
 const f = cases.filter(c => !c.ok);
 f.forEach(c => console.log('FAIL: ' + c.name));
 console.log(`v40 design: ${cases.length - f.length}/${cases.length} passed`);

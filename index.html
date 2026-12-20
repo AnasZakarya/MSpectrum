@@ -3314,6 +3314,15 @@ html[data-theme="dark"] #landing #features{border-image-source:linear-gradient(9
 .sec-div.sd-wait:not(.sd-go) i{transform:scaleX(0)}
 .sec-div.sd-wait:not(.sd-go) img{opacity:0;transform:scale(.6) rotate(-14deg)}
 @media(prefers-reduced-motion:reduce){.sec-div i,.sec-div img{transition:none}}
+/* v40e: text fills its box or column instead of stopping at a fixed reading width (Nour 2026-12-20) */
+:root{--measure:none}
+#landing .about-block{max-width:1100px}
+/* the mode picker uses the same column as the header, so the logo and the page title start on one line */
+#landing.picking #explore{max-width:1100px;padding-left:24px;padding-right:24px}
+/* one box colour and corner on all pages (the disclaimer was a cool grey with a 10 px corner) */
+.tool-disclaimer{background:var(--paper-tint);border-radius:8px}
+html[data-theme="dark"] .tool-disclaimer{background:var(--paper-tint);border-color:var(--rule)}
+.info-card p{font-size:14px}
 /* Justified text wherever a paragraph runs over several lines (Nour 2026-12-20). Only full lines stretch; the last line, one-line text, centred text, lists of names and references stay as they are. */
 #landing .about-block>p,#landing .about-toggle p,#landing .feature-card p,#explore-home .way-card p,#edss-modes .way-card p,.tool-hero-desc,.info-card p,.tool-disclaimer p,.tool-disclaimer .disc-list li,.sc-upload-card p,.fsc-intro,.exam-tip-body,.clinical-notes-body,.qc-result-meaning{text-align:justify;-webkit-hyphens:auto;hyphens:auto;text-wrap:pretty}
 
@@ -3399,7 +3408,7 @@ html[data-theme="dark"] #edss-modes #fscalc-way-btn { --lane: #8fb1ee; }
 .tool-hero-frame { display: block; padding: 0; border: 0; border-radius: 0; }
 .tool-hero .tool-hero-frame h1, .tool-hero .tool-hero-frame h2, .tool-hero .tool-hero-frame h3 { font-variation-settings: "opsz" 144; font-weight: 500; font-size: clamp(30px, 4vw, 40px); letter-spacing: -.02em; color: var(--ink); }
 .tool-hero .tool-hero-frame::after { content: ""; display: block; width: 60px; height: 1px; background: var(--ink); margin-top: 10px; }
-.tool-hero-desc, html[data-theme="dark"] .tool-hero-desc { margin: 16px 0 0; padding: 0; background: none; border: 0; border-radius: 0; font-size: 16px; line-height: 1.6; max-width: 72ch; }
+.tool-hero-desc, html[data-theme="dark"] .tool-hero-desc { margin: 16px 0 0; padding: 0; background: none; border: 0; border-radius: 0; font-size: 16px; line-height: 1.6; max-width: none; }
 /* v40c: icons are back (owner's choice), with a little life; small labels are sentence case, not tracked capitals */
 .lane-ic{display:block;font-size:30px;line-height:1;margin:2px 0 12px;transform-origin:30% 80%;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
 .way-card:hover .lane-ic,.way-card:focus-visible .lane-ic{transform:translateY(-4px) rotate(-8deg) scale(1.14)}

@@ -4,6 +4,13 @@
 
 The scoring-rules version stays v3.5: no EDSS rule changed.
 
+**One design language (2026-12-20, after the owner looked at the live site)**
+- Text fills its box or column on every page: tool introductions, How it works / Scoring and sources boxes, notes, disclaimers, About and the Criteria Checker details no longer stop at a fixed reading width (68 characters) partway across their box.
+- Every tool page title (SDMT, MFIS and the rest) carries the tool's icon with the same gentle motion as the page titles, in the same title style (size, cut, short rule). The Criteria Checker title now matches the other page titles.
+- Page titles sit the same distance under the header on every page; the header logo lines up with the page column (mode picker, tool pages).
+- The result column has a "Results" label; before there is a result it shows one dashed box, "Results will appear here as you enter values.", the same on every tool (SDMT and five other tools showed nothing; others showed a dash and grey bars). Once a result appears the label gets a small down arrow.
+- One box colour on all three pages: the warm paper tint (the Score Hub used a cool grey, a light blue and white boxes).
+
 **Design additions (2026-12-20; owner chose them from before/after mockups of 2026-12-19, after looking at other open-source project sites)**
 - **Paper grain** over the static colour wash on the home page, the Score Hub and the Criteria Checker. It is blended with soft-light, so the average tone stays the same (measured: under 1 brightness level of 255) and the page does not get darker. Kept light on request (texture spread about 2 to 3 levels of 255); lighter still in dark mode.
 - **Lane pictures**: each of the four home lanes shows a small drawing of what the tool does (EDSS steps, the curve of matched healthy people, the criteria steps, the self-report rows). No example values. On wider screens every lane uses the same rows, so names, pictures, text and links line up across the band.

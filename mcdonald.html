@@ -756,6 +756,11 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
       .print-grid-item h5 { font-size: 10pt; font-weight: 700; margin-bottom: 3px; }
       .print-grid-item p { font-size: 9.5pt; margin: 0; }
     }
+    /* v40e: one design language (Nour 2026-12-20): same page title as the other pages; text fills its column */
+    :root{--measure:none}
+    .tool-hero h1{font-family:var(--serif);font-variation-settings:"opsz" 144;font-weight:500;font-size:clamp(30px,4vw,40px);letter-spacing:-.02em;color:var(--ink)}
+    .more{max-width:none}
+    .tool-hero{padding-top:8px}
 </style>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">

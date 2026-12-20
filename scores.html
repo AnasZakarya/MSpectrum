@@ -683,6 +683,38 @@ details.qpaste>summary{display:flex;align-items:center;min-height:32px}
 .site-foot a,.disc-foot a{display:inline-block;padding:4px 2px}
 input[type=checkbox]{width:18px;height:18px;margin:0 8px 0 0;vertical-align:-4px}
 label:has(>input[type=checkbox]){display:inline-flex;align-items:center;min-height:32px}
+/* v40e: one design language (Nour 2026-12-20). Text fills its box or column instead of stopping at a fixed reading width. */
+:root{--measure:none}
+.tool-hero-desc{max-width:none}
+/* the header follows the wider tool column, so the logo lines up with the tool card */
+body:has(.panel.split.active) .top-inner{max-width:1180px}
+/* page titles sit the same distance under the header on every page (36 px) */
+#home .tool-hero{padding-top:4px}
+#p_report .tool-hero{padding-top:18px}
+/* each tool page title looks like the page titles (same cut, size, rule) and carries the tool's icon */
+.panel>h2{font-variation-settings:"opsz" 144;font-weight:500;font-size:clamp(30px,4vw,40px);letter-spacing:-.02em;line-height:1.15;color:var(--ink);margin:2px 0 0}
+.panel>h2::after{content:"";display:block;width:60px;height:1px;background:var(--ink);margin-top:10px}
+.panel>p.lead{margin-top:16px;font-size:var(--fs-16);line-height:1.6}
+/* result column: a "Results" label on top; until there is a result it says where the result will appear */
+.panel-side .side-head{display:none}
+@media(min-width:1000px){
+  .panel.split>.panel-side .side-head{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule);font-size:var(--fs-13);font-weight:600;color:var(--ink-soft)}
+  .panel.split>.panel-side.has-result .side-head::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+  .panel.split>.panel-side:not(.has-result) .side-placeholder{display:block}
+  .panel.split>.panel-side.has-result .side-placeholder{display:none}
+}
+@media print{.panel-side .side-head{display:none}}
+/* empty result: one quiet dashed box with the message, the same on every tool (the old dash and bar ghost showed on some tools only) */
+@media(min-width:1000px){
+  .panel.split>.panel-side .side-placeholder::before,.panel.split>.panel-side .side-placeholder::after{display:none!important}
+  .panel.split>.panel-side:not(.has-result) .side-placeholder{padding:22px 16px;margin:0 0 14px;border:1px dashed var(--rule-strong);border-radius:var(--r-card);text-align:center;font-size:var(--fs-14);color:var(--ink-faint)}
+}
+/* one box colour on all three pages: the warm paper tint (the Score Hub had a cool grey, a light blue and a white) */
+:root{--paper-tint:#fdfbf6}
+details.howto>div,.howto-read,.panel.split>.panel-side,.tool-disclaimer{background:var(--paper-tint)}
+html[data-theme="dark"] .howto-read,html[data-theme="dark"] .tool-disclaimer{background:var(--paper-tint);border-color:var(--rule)}
+#p_report .report-flow{background:var(--paper-tint)!important;border-color:var(--rule)!important}
+details.howto>div{font-size:var(--fs-14)}
 </style>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1616,7 +1648,8 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
       var mainBox=document.createElement("div"); mainBox.className="panel-main";
       var sideBox=document.createElement("aside"); sideBox.className="panel-side";
       res.classList.add("result-top");
-      var ph=document.createElement("div"); ph.className="side-placeholder"; ph.textContent="The result appears here as you enter values.";
+      var ph=document.createElement("div"); ph.className="side-placeholder"; ph.textContent="Results will appear here as you enter values.";
+      var hd=document.createElement("div"); hd.className="side-head"; hd.textContent="Results";
       main.forEach(function(k){
         if(k.tagName==="DETAILS" && /howto-read/.test(k.className||"")){ var hr=document.createElement("div"); hr.className="src-divider"; hr.innerHTML='<span>Scoring and sources</span>'; mainBox.appendChild(hr); }
         mainBox.appendChild(k);
@@ -1627,7 +1660,10 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
       tg.onclick=function(){ setMin(!sideBox.classList.contains("side-min")); };
       setMin(true);
       ["focusin","pointerdown"].forEach(function(ev){ mainBox.addEventListener(ev,function(){ if(!sideBox.classList.contains("side-min")) setMin(true); }); });
-      sideBox.appendChild(tg); sideBox.appendChild(res); sideBox.appendChild(ph);
+      sideBox.appendChild(tg); sideBox.appendChild(hd); sideBox.appendChild(res); sideBox.appendChild(ph);
+      // "has-result" drives the Results label and the placeholder; :empty fails once a note sits after the result
+      var mark=function(){ sideBox.classList.toggle("has-result", !!res.textContent.trim()); }; mark();
+      try{ new MutationObserver(mark).observe(res,{childList:true,subtree:true,characterData:true}); }catch(e){}
       side.forEach(function(k){ if(k!==res) sideBox.appendChild(k); });
       pn.appendChild(mainBox); pn.appendChild(sideBox);
       pn.classList.add("split");
@@ -3234,6 +3270,8 @@ function reportPDF(){ const r=el("report_out"); if(!r||!r.textContent.trim())ret
   el("pc_title").textContent="My MS self-report summary";
   el("pc_date").textContent=new Date().toLocaleDateString();
   el("pc_body").innerHTML=r.cloneNode(true).innerHTML; el("printcard").classList.add("show"); }
+/* v40e: every tool page title carries its icon, as on the hub cards */
+try{ TOOLS.forEach(function(t){ var h=document.querySelector("#p_"+t.id+" > h2"); if(h&&!h.querySelector(".tool-hero-icon")){ var s=document.createElement("span"); s.className="tool-hero-icon"; s.setAttribute("aria-hidden","true"); s.textContent=t.ic; h.insertBefore(s,h.firstChild); } }); }catch(e){}
 if(location.hash==="#report"){ setTimeout(openReport,60); }
 /* v40d: the home page tool list links here as #tool=<id> */
 else{ try{ var _ht=(location.hash.match(/^#tool=([a-z0-9]+)$/)||[])[1]; if(_ht&&_TMAP[_ht]) setTimeout(function(){ showTool(_ht); },60); }catch(e){} }
