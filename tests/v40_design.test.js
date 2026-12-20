@@ -127,6 +127,7 @@ ok('header shows "&" not "&amp;" for the converter', sc.indexOf("_TMAP[id].name.
 const feat = idx.slice(idx.indexOf('id="features"'), idx.indexOf('id="your-data"'));
 ok('How it works keeps 9 cards; privacy card moved to Your data', (feat.match(/class="feature-card"/g) || []).length === 9 && feat.indexOf('Private, browser-based') < 0 && feat.indexOf('<h3>Built-in checks</h3>') > 0);
 const yd = idx.slice(idx.indexOf('id="your-data"'), idx.indexOf('id="faq"'));
+ok('Your data: 2 x 2 between 901 and 1024 px, never 3 + 1', idx.indexOf('@media (min-width:901px) and (max-width:1024px){#landing #your-data .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}') > 0);
 ok('Your data has 4 cards in one row on desktop', (yd.match(/class="feature-card"/g) || []).length === 4 && idx.indexOf('#landing #your-data .feature-grid{grid-template-columns:repeat(4,minmax(0,1fr))}') > 0);
 const fq = idx.slice(idx.indexOf('id="faq"'), idx.indexOf('id="about-mspectrum"'));
 ok('Questions: 6 closed items in two columns, before About', (fq.match(/<details>/g) || []).length === 6 && fq.indexOf(' open') < 0 && idx.indexOf('#faq .faq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))') > 0);

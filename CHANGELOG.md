@@ -11,7 +11,7 @@ The scoring-rules version stays v3.5: no EDSS rule changed.
 - Fields in one row line up even when one label wraps to two lines (SDMT, MS severity, BICAMS, Hauser, CDP, MAGNIMS, NEDA).
 - PIRA and the converter: "Back to Score Hub" sits on its own line, as in the other tools, instead of floating over the title.
 - 404 page title in the same style as the other page titles.
-- Home: new "Your data stays with you" section (4 cards in one row: no account and nothing uploaded, nothing kept by default, offline and installable, your exports). The How it works privacy card moved there; "Published rules, norms & checks" is now two cards, so the band keeps 9.
+- Home: new "Your data stays with you" section (4 cards in one row from 1025 px, 2 x 2 on narrower screens, one column on phones: no account and nothing uploaded, nothing kept by default, offline and installable, your exports). The How it works privacy card moved there; "Published rules, norms & checks" is now two cards, so the band keeps 9.
 - Home: short "Questions" list (6 items, closed, two columns) before About.
 - Score Hub header showed "Score &amp; norm converter"; it now shows "&".
 
