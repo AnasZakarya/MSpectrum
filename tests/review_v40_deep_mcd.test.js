@@ -198,6 +198,30 @@ if (load.ok) {
   ok('k-FLC helper note uses the same page ranges as the list', /2023;29\(2\):169&ndash;181, meta-analysis/.test(html) && /2019;497:153&ndash;162\)/.test(html) && /2023;29\(2\):169-181/.test(refs) && /2019;497:153-162/.test(refs));
 }
 
+// ---- Documents (citations.md, copyright.md m4, m5, m7, m8, m11; code-quality.md minor 12) ----
+{
+  const rd = read('README.md'), lic = read('LICENSES-INSTRUMENTS.md'), tp = read('THIRD_PARTY_NOTICES.md');
+  ok('README: the Criteria Checker reports a category, it does not "reach an MS diagnosis"', !/to reach an MS diagnosis/.test(rd) && /reports which criteria category the entered findings fulfil/.test(rd));
+  ok('README: offline sentence matches the service worker (OCR libraries kept only after first use; a file copy has no offline cache)', !/Works fully offline once loaded/.test(rd) && /kept only after the scanner has been used once online/.test(rd) && /served from a local web server/.test(rd));
+  // sw.js precaches the pages and export libraries but none of the OCR files: the README sentence rests on this.
+  const sw = read('sw.js'); const core = (sw.match(/const CORE = \[[\s\S]*?\];/) || [''])[0];
+  ok('sw.js precache list holds the three pages and no OCR file', /mcdonald\.html/.test(core) && /scores\.html/.test(core) && /jspdf/.test(core) && !/vendor\/ocr/.test(core));
+  ok('README: Criteria Checker sources as verified in PubMed', /Lancet Neurol 2025;24\(10\):850-865 \(MS Criteria Checker\)/.test(rd) && /Deisenhammer F et al\. EBioMedicine 2025;120:105905/.test(rd) && /Solomon AJ et al\. Lancet Neurol 2023;22\(8\):750-768/.test(rd) && !/companion consensus papers/.test(rd));
+  ok('README: the pain rating is number entry, as its panel says', !/and the 0-10 pain rating/.test(rd) && /PROMIS pain intensity \(0-10\), plus the licensed/.test(rd) && /item wording is not reproduced/.test(read('scores.html').split('id="p_promispain"')[1].slice(0, 600)));
+  // LICENSE (appendix) and package.json say version 3 or any later version.
+  const spdx = JSON.parse(read('package.json')).license;
+  ok('licence name is the same in LICENSE, package.json, CITATION.cff, the SBOM and the documents', spdx === 'AGPL-3.0-or-later' && /either version 3 of the License, or\s+\(at your option\) any later version/.test(read('LICENSE')) && /license: AGPL-3\.0-or-later/.test(read('CITATION.cff')) && /\(AGPL-3\.0-or-later\)/.test(rd) && !/AGPL-3\.0(?!-or-later)/.test(rd + lic + tp), (rd + lic + tp).match(/.{30}AGPL-3\.0(?!-or-later).{10}/));
+  ok('LICENSES: MSSS row names both embedded matrices and their sources', /\| MSSS \| Original matrix: Roxburgh RH et al\. Neurology 2005;64\(7\):1144-51; updated global matrix: Manouchehrinia A et al\. Mult Scler 2017;23\(14\):1938-46\. Both as distributed in the R package ms\.sev 1\.0\.4/.test(lic) && /GLOBAL_MSSS_ORIG/.test(read('scores.html')));
+  ok('LICENSES: RAND terms claimed only for the two scales RAND lists (MHI, Social Support Survey)', /\| Free NMSS manual; MHI-18 and MOS-SSS also free for non-commercial use \(RAND\)/.test(lic) && !/PES, MHI-18 and MOS-SSS also free/.test(lic));
+  ok('LICENSES: Criteria Checker rows carry the listed sources', /Deisenhammer F et al\. EBioMedicine 2025;120:105905/.test(lic) && /Hegen H et al\. Mult Scler 2023;29\(2\):169-181 \(cut-off 6\.1; CC BY-NC 4\.0\)/.test(lic));
+  // The scanner's embedded model: listed with what is known, and the hash matches the page.
+  const m = (read('index.html').match(/MODEL_B64\s*=\s*["']([A-Za-z0-9+/=]+)["']/) || [])[1] || '';
+  const bytes = Buffer.from(m, 'base64'); const sha = require('crypto').createHash('sha256').update(bytes).digest('hex');
+  const sbom = JSON.parse(read('sbom.cdx.json')); const mc = sbom.components.find(c => c.type === 'machine-learning-model');
+  ok('embedded scanner model is listed in THIRD_PARTY_NOTICES.md with its size and hash', bytes.length > 0 && tp.includes(sha) && tp.includes(bytes.length.toLocaleString('en-US') + ' bytes') && /training data and the training script are not recorded/.test(tp), sha.slice(0, 12) + ' ' + bytes.length);
+  ok('embedded scanner model is an SBOM component with the same hash', mc && mc.hashes[0].content === sha && /not recorded in the repository/.test(mc.description) && sbom.metadata.component.licenses[0].license.id === spdx);
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) console.log(`  ${c.ok ? 'ok  ' : 'FAIL'} ${c.name}${c.ok || !c.info ? '' : '  [' + c.info + ']'}`);

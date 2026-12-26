@@ -1,6 +1,6 @@
 # Instruments: owners, status and how MSpectrum uses them
 
-The AGPL-3.0 licence covers MSpectrum's own code and interface only. Each instrument below stays the property of its authors or publisher. This table is MSpectrum's own reading of the published terms (version 40, December 2026). It is not legal advice. If you reuse MSpectrum, you are responsible for each instrument's own terms, licences and rater certification.
+The AGPL-3.0-or-later licence (see `LICENSE`) covers MSpectrum's own code and interface only. Each instrument below stays the property of its authors or publisher. This table is MSpectrum's own reading of the published terms (version 40, December 2026). It is not legal advice. If you reuse MSpectrum, you are responsible for each instrument's own terms, licences and rater certification.
 
 How to read the "Use in MSpectrum" column:
 
@@ -28,7 +28,7 @@ How to read the "Use in MSpectrum" column:
 | MFIS | Fisk JD et al. 1994; MSQLI (NMSS) | Free; distributed in the National MS Society MSQLI manual (1997) | Full text | Citation |
 | FES-I | Yardley L et al. 2005 | Free when referenced | Full text (official 16 items, order and instructions) | Citation |
 | SymptoMScreen | Green R et al. Appl Neuropsychol Adult 2016/2017 | Free to use (symptomscreen.org), with attribution | Full text as in the article's Figure 1 (domains, descriptors, answer options, instruction) | Citation and licence |
-| MSQLI: PES, BLCS, BWCS, IVIS, SSS, PDQ, MHI-18, MOS-SSS | Ritvo PG et al. MSQLI User's Manual, National MS Society, 1997 ("copies of all the MSQLI scales are included so that the user can photocopy these and use them immediately"). Source instruments: PDQ (Sullivan 1990), MHI (Veit & Ware 1983, RAND), MOS Social Support Survey (Sherbourne & Stewart 1991, RAND) | Free NMSS manual; PES, MHI-18 and MOS-SSS also free for non-commercial use (RAND) | Full text, scored as in the manual | Citation and NMSS non-affiliation line |
+| MSQLI: PES, BLCS, BWCS, IVIS, SSS, PDQ, MHI-18, MOS-SSS | Ritvo PG et al. MSQLI User's Manual, National MS Society, 1997 ("copies of all the MSQLI scales are included so that the user can photocopy these and use them immediately"). Source instruments: PDQ (Sullivan 1990), MHI (Veit & Ware 1983, RAND), MOS Social Support Survey (Sherbourne & Stewart 1991, RAND) | Free NMSS manual; MHI-18 and MOS-SSS also free for non-commercial use (RAND) | Full text, scored as in the manual | Citation and NMSS non-affiliation line |
 | SDMT | Smith A; Western Psychological Services | Copyrighted test | Numbers only | WPS non-affiliation line |
 | SDMT oral norms | Strober LB et al. Mult Scler Relat Disord 2020;43:102154 | Published article | Method only (published tables) | Citation |
 | SDMT reliable change | Strober LB et al. Mult Scler Relat Disord 2022;57:103405 | Published article | Method only (published thresholds) | Citation |
@@ -54,7 +54,7 @@ How to read the "Use in MSpectrum" column:
 | sNfL Z-score band | Benkert P et al. Lancet Neurol 2022;21(3):246-57, Supplementary Table 3 and Supplementary Methods (publisher copyright; green open access copy at UCL Discovery) | Published reference table (factual values), same basis as the P-MSSS and MSSS tables | Values used only to place a result between two Z-scores; the table is not displayed; plasma-to-serum formula from the same paper | Citation |
 | Hauser Ambulation Index | Hauser SL et al. N Engl J Med 1983;308(4):173-80, Appendix 2 | Published scale | Grade definitions summarized in MSpectrum's own words, with citation | Citation |
 | ARMSS | Manouchehrinia A et al. Mult Scler 2017;23(14):1938-46, Supplementary Files 1 and 2 | CC BY-NC 4.0 | Published lookup data | Citation and licence |
-| MSSS | Roxburgh RH et al. Neurology 2005 (original); updated global matrix from Manouchehrinia A et al. Mult Scler 2017 | Published method; updated matrix CC BY-NC 4.0 | Published lookup data | Citation and licence |
+| MSSS | Original matrix: Roxburgh RH et al. Neurology 2005;64(7):1144-51; updated global matrix: Manouchehrinia A et al. Mult Scler 2017;23(14):1938-46. Both as distributed in the R package ms.sev 1.0.4 (Westerlind H, Manouchehrinia A; GPL-2) | Original matrix: published reference table in a subscription journal (no open licence recorded in PubMed); updated matrix CC BY-NC 4.0 | Published lookup data; both matrices are embedded for lookup and are not displayed | Citation and licence |
 
 Note on MSQOL-54: its 54 items are the 36 RAND-36 items plus 18 MS-specific items (Vickrey 1995, UCLA). The RAND-36 part is free to use, but the combined questionnaire is distributed by its authors, so MSpectrum keeps MSQOL-54 as number entry and shows the RAND-36 as its own tool.
 
@@ -62,8 +62,8 @@ Note on MSQOL-54: its 54 items are the 36 RAND-36 items plus 18 MS-specific item
 
 | Instrument | Owner / source | Status | Use in MSpectrum | Notice shown |
 |---|---|---|---|---|
-| 2024 McDonald criteria | Montalban X et al. Lancet Neurol 2025;24(10):850-65 | Published criteria | Method only; wording is MSpectrum's own | Citation |
-| κ-FLC index | Hegen H et al. Mult Scler 2023;29:169-81 (cut-off 6.1); Reiber H et al. Clin Chim Acta 2019;497:153-62 | Published formulas | Method only; the helper informs and does not tick the criterion | Citation |
+| 2024 McDonald criteria | Montalban X et al. Lancet Neurol 2025;24(10):850-865; companion papers: Barkhof F et al. 2025;24(10):866-879, Saidha S et al. 2025;24(10):880-892, Deisenhammer F et al. EBioMedicine 2025;120:105905; attack definition: Thompson AJ et al. Lancet Neurol 2018;17(2):162-173 | Published criteria (publisher copyright) | Method only; wording is MSpectrum's own | Citation |
+| κ-FLC index | Hegen H et al. Mult Scler 2023;29(2):169-181 (cut-off 6.1; CC BY-NC 4.0); Reiber H et al. Clin Chim Acta 2019;497:153-162 | Published formulas | Method only; the helper informs and does not tick the criterion | Citation |
 
 
 ## Norms and reference values
