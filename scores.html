@@ -348,7 +348,7 @@ html[data-theme="dark"] .viz-trk{background:#2a3446}html[data-theme="dark"] .viz
 .sb-track{position:relative;display:flex;height:10px;border-radius:var(--r-pill);overflow:visible;background:#e6edf3}
 .sb-seg{display:block;height:100%}
 .sb-seg:first-child{border-radius:99px 0 0 99px}.sb-seg:last-child{border-radius:0 99px 99px 0}
-.sb-g{background:#8fcf9f}.sb-w{background:#f2d27a}.sb-o{background:#f0a868}.sb-b{background:#e08a8a}
+.sb-g{background:#8fcf9f}.sb-w{background:#f2d27a}.sb-o{background:#f0a868}.sb-b{background:#e08a8a}.sb-n{background:#c3ccd6}html[data-theme="dark"] .sb-n{background:#5d7a9c}
 .sb-marker{position:absolute;top:-5px;width:2px;height:20px;background:var(--ink);transform:translateX(-1px)}
 .sb-marker b{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:var(--fs-12);white-space:nowrap;color:var(--ink);background:var(--paper);padding:0 4px;border-radius:var(--r-ctl)}
 .sb-labels{display:flex;margin-top:4px}
@@ -1167,6 +1167,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
 <b>Scoring:</b> Average of two consecutive 25-foot (7.62 m) timed walks (seconds). Lower = faster = better walking speed.<br>
 <b>MSFC reference values (NMSS Task Force / Fischer 2001 MSFC Manual):</b> Mean = 9.54 sec, SD = 11.41 sec in the MS reference cohort. The z-score formula is: z = &minus;(time &minus; 9.54) / 11.41 (sign flipped so positive z = better than reference).<br>
 <b>Meaningful change:</b> A &ge; 20% increase in time (worsening) is the commonly used clinically meaningful threshold in MS trials (Kragt JJ et al. <em>Mult Scler</em> 2006;12:594&ndash;8).<br>
+<b>Benchmarks:</b> 6 to 7.99 s and 8 s or more, each linked to real-life walking and work limitations in a cross-sectional study (Goldman MD et al. <em>Neurology</em> 2013;81(21):1856&ndash;63). The authors state that benchmarks below 6 s still need study, so MSpectrum gives no label to faster times.<br>
 <b>Reference:</b> Fischer JS, Rudick RA, Cutter GR, Reingold SC. <em>Mult Scler</em> 1999;5(4):244&ndash;50. NMSS Task Force MSFC Scoring Manual (Fischer JS et al., 2001).
 </div></details>
     <div class="actions no-print"><button class="btn" onclick="patientSummary('t25fw','T25FW')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('t25fw','T25FW')">Researcher: CSV</button></div>
@@ -1730,7 +1731,7 @@ const BAR_SPECS = {
   fss_out:{min:1,max:7,bands:[[4,"Below cut-off","g"],[7,"4 or more: significant fatigue","o"]]},
   fsmc_out:{min:20,max:100,bands:[[43,"None","g"],[53,"Mild","w"],[63,"Moderate","o"],[100,"Severe","b"]]},
   fesi_out:{min:16,max:64,bands:[[20,"Low concern","g"],[28,"Moderate","w"],[64,"High","b"]]},
-  t25fw_out:{min:0,max:15,bands:[[6,"Typical","g"],[8,"Reduced","w"],[15,"8 s or more","b"]],unit:"s",dp:2},
+  t25fw_out:{min:0,max:15,bands:[[6,"Below 6 s","n"],[8,"6 to 7.99 s","n"],[15,"8 s or more","n"]],unit:"s",dp:2},   // Goldman 2013 benchmarks; one neutral colour (no grade)
   sdmt_out:{z:true}, bvmt_out:{z:true}, cvlt_out:{z:true}   // PASAT: MS reference cohort, no z bar
 };
 const Z_BANDS=[[-1.5,"Impaired","b"],[-0.5,"Borderline","w"],[3,"Normal","g"]];  // Cut-offs from Parmenter 2010 (impaired > 1.5 SD below; borderline 0.5 to 1.5 SD below). The paper uses the three groups for MRR3 and 9-HPT and intact / impaired for cognition; "Borderline" here is a descriptive label.
@@ -3315,9 +3316,10 @@ function zPasat(p){ return p==null?null:(p-MSFC_REF.pasatM)/MSFC_REF.pasatSD; }
 function calcT25FW(){ const _t1=_num(el("t25fw_1").value),_t2=_num(el("t25fw_2").value); const avg=scoreT25(_t1,_t2); _flagIds(["t25fw_1","t25fw_2"], ((_t1!==null||_t2!==null)&&(_t1===null||_t2===null)));
   if(avg==null){el("t25fw_out").innerHTML="";return;}
   if(avg<=0){el("t25fw_out").innerHTML=interp("neutral","Enter the timed walk in seconds (more than 0).");return;}
-  const cls=avg<6?"good":avg<8?"warn":"bad";   // Goldman 2013 benchmarks: 6 s and 8 s
+  // Goldman 2013 benchmarks: 6 to 7.99 s and 8 s or more. The paper gives no label for times under 6 s, so the result is placed against the two benchmarks without a grade or colour.
+  const bm=avg<6?"below both benchmarks":avg<8?"in the 6 to 7.99 s range":"at 8 s or more";
   const zw=zWalk(avg);
-  el("t25fw_out").innerHTML='<div class="scoreline"><div class="bigscore">'+avg.toFixed(2)+'<small> s (avg)</small></div></div>'+interp(cls,"Average walk time "+avg.toFixed(2)+" s. Lower = faster. Benchmarks (Goldman 2013): under 6 s typical; 6 to 8 s reduced; 8 s or more marks a level of walking disability associated with loss of independence in daily activities. A change of about 20% between visits is generally considered clinically meaningful.")+(zw!=null?interp("neutral","Standardised: z = "+zw.toFixed(2)+" vs the NMSS Task Force MS reference cohort (not healthy norms; lower = slower than the reference)."):"")+'<div class="note">Clinician-timed walking speed; a component of the MSFC. z uses the Task Force reference (mean 9.54 s, SD 11.41).</div>'; }
+  el("t25fw_out").innerHTML='<div class="scoreline"><div class="bigscore">'+avg.toFixed(2)+'<small> s (avg)</small></div></div>'+interp("neutral","Average walk time "+avg.toFixed(2)+" s. Lower = faster. Goldman 2013 identified two clinically meaningful benchmarks: 6 to 7.99 s (associated with walking with a cane and needing some help with instrumental activities of daily living) and 8 s or more (associated with walking with a walker and inability to do instrumental activities of daily living). This time is "+bm+". A change of about 20% between visits is generally considered clinically meaningful.")+(zw!=null?interp("neutral","Standardised: z = "+zw.toFixed(2)+" vs the NMSS Task Force MS reference cohort (not healthy norms; lower = slower than the reference)."):"")+'<div class="note">Clinician-timed walking speed; a component of the MSFC. z uses the Task Force reference (mean 9.54 s, SD 11.41).</div>'; }
 function calcNHPT(){ var _nv=["nhpt_d1","nhpt_d2","nhpt_n1","nhpt_n2"].map(function(id){return _num(el(id).value);}); var _ne=_nv.filter(function(x){return x!==null;}).length; _flagIds(["nhpt_d1","nhpt_d2","nhpt_n1","nhpt_n2"], _ne>0&&_ne<4); const o=scoreNHPT(_nv[0],_nv[1],_nv[2],_nv[3]);
   if(o.mean==null){el("nhpt_out").innerHTML="";return;}
   if(o.mean<=0){el("nhpt_out").innerHTML=interp("neutral","Enter each trial in seconds (more than 0).");return;}

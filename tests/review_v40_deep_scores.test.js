@@ -69,6 +69,20 @@ const text = s => s.replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;|&#\d+;/g, ' ').re
   ok('BVMT-R panel keeps the sentence (true there)', (bv.match(/identify more impairment cases/g) || []).length === 2);
 }
 
+// T25FW: "under 6 s typical; 6 to 8 s reduced" and the green / amber / red result were the site's own labels.
+// Goldman 2013 (PMID 24174581) gives two benchmarks, 6 to 7.99 s and 8 s or more, and none below 6 s.
+{
+  const src = [cut(sc, 'function scoreT25(t1,t2)'), cut(sc, 'function calcT25FW()')].join(';');
+  const run = (a, b) => { const out = { innerHTML: '' }; new Function('el', '_num', 'interp', 'zWalk', '_flagIds', src + '; calcT25FW();')(id => id === 't25fw_out' ? out : { value: id === 't25fw_1' ? String(a) : String(b) }, _num, interp, () => 0.3, () => {}); return out.innerHTML; };
+  const r = [run(5.99, 5.99), run(6, 6), run(7.99, 7.99), run(8, 8)];
+  ok('T25FW result has no good / warn / bad colour at any time', src.length > 400 && r.every(h => /class="bigscore">\d/.test(h) && !/interp (good|warn|bad)/.test(h)), r[3].slice(0, 200));
+  ok('T25FW result has no "typical" or "reduced" label', r.every(h => !/typical|reduced/i.test(h)));
+  ok('T25FW states the two Goldman 2013 benchmarks and where the time sits', r.every(h => /Goldman 2013[^.]*two[^.]*benchmarks: 6 to 7\.99 s[^.]*and 8 s or more/.test(h)) && /This time is below both benchmarks\./.test(r[0]) && /This time is in the 6 to 7\.99 s range\./.test(r[1]) && /This time is in the 6 to 7\.99 s range\./.test(r[2]) && /This time is at 8 s or more\./.test(r[3]), r[1].slice(100, 500));
+  const bar = (sc.match(/t25fw_out:\{[^\n]*?unit:"s",dp:2\}/) || [''])[0];
+  ok('T25FW bar: benchmark labels, one neutral colour', /\[6,"Below 6 s","n"\],\[8,"6 to 7\.99 s","n"\],\[15,"8 s or more","n"\]/.test(bar) && /\.sb-n\{background:/.test(sc), bar);
+  ok('T25FW panel cites Goldman 2013 for the benchmarks', /<b>Benchmarks:<\/b>[^\n]*Goldman MD et al\. <em>Neurology<\/em> 2013;81\(21\):1856&ndash;63/.test(sc));
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));
