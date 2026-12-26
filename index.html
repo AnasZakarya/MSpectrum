@@ -6742,6 +6742,7 @@ function renderFinalSheet() {
             <span class="fs-act-label">Saved data</span>
             <button class="btn" id="btn-save">Save to browser</button>
             <button class="btn" id="btn-load">Load from browser</button>
+            <button class="btn" id="btn-open-json" title="Open an exam saved with the JSON button. The file stays on this device.">Open exam file</button><input type="file" id="open-json-file" accept=".json,application/json" hidden aria-label="Exam file">
           </div>
           <div class="fs-act-group fs-act-danger" role="group" aria-label="Erase">
             <span class="fs-act-label">Erase</span>
@@ -8433,10 +8434,10 @@ async function emailFinalSheet() {
     a.href = url; a.download = fname; document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(url), 5000);
     showToast("PDF saved. Attach \"" + fname + "\" to the email that just opened.");
-    setTimeout(() => { window.location.href = "mailto:?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body + "\n\n(Please attach the downloaded file: " + fname + ")"); }, 700);
+    setTimeout(() => { try { window._unsavedPause(4000); } catch (e) {} window.location.href = "mailto:?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body + "\n\n(Please attach the downloaded file: " + fname + ")"); }, 700);
   } catch (err) {
     showToast("Couldn't build the PDF automatically. Use \"Print / Export to PDF\", then attach it to email.");
-    setTimeout(() => { window.location.href = "mailto:?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body); }, 700);
+    setTimeout(() => { try { window._unsavedPause(4000); } catch (e) {} window.location.href = "mailto:?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body); }, 700);
   }
 }
 // Email sheet button
@@ -8507,6 +8508,44 @@ function showToast(msg) {
   setTimeout(() => t.classList.remove("show"), 2000);
 }
 
+// Time of the first and the last entry in the exam form, for the export (how long the scoring took).
+let EXAM_T0 = null, EXAM_T1 = null;
+["input", "change"].forEach(t => document.addEventListener(t, ev => {
+  if (!ev.isTrusted || !ev.target || !ev.target.closest || !ev.target.closest("#form-root")) return;
+  EXAM_T1 = Date.now(); if (EXAM_T0 === null) EXAM_T0 = EXAM_T1;
+}, true));
+function examEntryTiming() {
+  if (EXAM_T0 === null) return { exam_entry_start: "", exam_entry_minutes: "" };
+  const d = new Date(EXAM_T0), z = n => String(n).padStart(2, "0");
+  return { exam_entry_start: d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()) + " " + z(d.getHours()) + ":" + z(d.getMinutes()),
+           exam_entry_minutes: Math.round((EXAM_T1 - EXAM_T0) / 6000) / 10 };
+}
+// Puts a saved exam { form, pt } on the screen: only real exam fields with valid values are kept.
+function _showSavedExam(saved) {
+  const root = document.getElementById("form-root");
+  const s = _unpackSavedExam({ form: _cleanSavedForm(saved.form, k => { const el = document.getElementById(k); return !!(el && root && root.contains(el)); }), pt: saved.pt });
+  FORM_STATE = s.form;
+  _blankFormFields();
+  if (typeof PT_FLAGS !== "undefined") PT_FLAGS = s.pt;
+  EXAM_T0 = EXAM_T1 = null;
+  applyState();
+  recalc();
+  return Object.keys(s.form).length;
+}
+// Opens a JSON file made by "JSON" (this version, or the older flat list of answers). The file is read here and not uploaded.
+function openExamFile(text) {
+  let o; try { o = JSON.parse(text); } catch (e) { showToast("This file is not an exam exported from AutoEDSSguide."); return false; }
+  const isNew = !!o && typeof o === "object" && !!o.inputs && typeof o.inputs === "object";
+  const saved = isNew ? { form: o.inputs, pt: o.excluded_pt_flags || {} } : _unpackSavedExam(o);
+  const probe = _cleanSavedForm(saved.form, () => false);
+  if (!Object.keys(probe).length) { showToast("No exam answers were found in this file."); return false; }
+  _showSavedExam(saved);
+  const was = isNew && o.result ? Number(o.result.edss_final) : NaN, now = Number(buildFlatRecord().edss_final);
+  if (isNew && o.result && o.result.edss_final !== "" && isFinite(was) && isFinite(now) && was !== now) showToast("Opened. EDSS is now " + now.toFixed(1) + "; the file said " + was.toFixed(1) + " (made with another version).");
+  else showToast("Exam opened from the file");
+  try { window._unsaved(false); } catch (e) {}
+  return true;
+}
 // Empties every field of the exam form. Used by "Clear all entries" and by Load.
 function _blankFormFields() {
   document.querySelectorAll("#form-root input, #form-root select").forEach(el => {
@@ -8516,6 +8555,9 @@ function _blankFormFields() {
 }
 function clearSystemForm() {
   FORM_STATE = {};
+  if (typeof PT_FLAGS !== "undefined") PT_FLAGS = {};   // markers of the last exam would exclude findings of the next one
+  EXAM_T0 = EXAM_T1 = null;
+  try { window._unsaved(false); } catch (e) {}
   _blankFormFields();
   recalc();
 }
@@ -8592,6 +8634,13 @@ function buildExportJSON() {
   };
 }
 
+function examStartedNow() { return Object.keys(FORM_STATE || {}).some(k => !/^pt_/.test(k) && FORM_STATE[k] !== "" && FORM_STATE[k] != null && FORM_STATE[k] !== false); }
+document.addEventListener("change", (ev) => {
+  if (!ev.target || ev.target.id !== "open-json-file") return;
+  const f = ev.target.files && ev.target.files[0]; if (!f) return;
+  if (f.size > 1000000) { showToast("This file is too large to be an exam."); return; }
+  const rd = new FileReader(); rd.onload = () => openExamFile(String(rd.result)); rd.onerror = () => showToast("The file could not be read."); rd.readAsText(f);
+});
 document.addEventListener("click", (ev) => {
   const t = ev.target;
   if (!t.matches("button")) return;
@@ -8600,6 +8649,7 @@ document.addEventListener("click", (ev) => {
       FORM_STATE = { ...FORM_STATE, ...captureState() };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(_packSavedExam(FORM_STATE, (typeof PT_FLAGS !== "undefined") ? PT_FLAGS : {})));
       try { localStorage.setItem(STORAGE_KEY + "_savedAt", String(Date.now())); } catch (e) {}
+      try { window._unsaved(false); } catch (e) {}
       showToast("Saved to this browser only. Use \u2018Clear saved data\u2019 on shared computers.");
     } catch (e) { showToast("Could not save: " + e.message); }
   } else if (t.id === "btn-wipe") {
@@ -8620,13 +8670,18 @@ document.addEventListener("click", (ev) => {
       // Otherwise an answer of the exam on screen stayed selected and was scored into the loaded exam.
       _blankFormFields();
       if (typeof PT_FLAGS !== "undefined") PT_FLAGS = _saved.pt;
+      EXAM_T0 = EXAM_T1 = null;
       applyState();
       recalc();
+      try { window._unsaved(false); } catch (e) {}
       var _ts = null; try { _ts = Number(localStorage.getItem(STORAGE_KEY + "_savedAt")); } catch (e) {}
       var _age = "";
       if (_ts) { var _h = (Date.now() - _ts) / 3.6e6; _age = _h < 1 ? " (saved just now)" : _h < 24 ? " (saved " + Math.round(_h) + "h ago)" : " (saved " + Math.round(_h/24) + "d ago)"; }
       showToast("Loaded" + _age);
     } catch (e) { showToast("Could not load: " + e.message); }
+  } else if (t.id === "btn-open-json") {
+    if (examStartedNow() && window._unsaved && window._unsaved() && !confirm("Replace the exam on the screen with the one in the file?")) return;
+    const f = document.getElementById("open-json-file"); f.value = ""; f.click();
   } else if (t.id === "btn-export-json") {
     FORM_STATE = { ...FORM_STATE, ...captureState() };
     const data = JSON.stringify(buildExportJSON(), null, 2);
@@ -8639,6 +8694,7 @@ document.addEventListener("click", (ev) => {
     a.download = `edss_${ptId}_${date}.json`;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     URL.revokeObjectURL(url);
+    try { window._unsaved(false); } catch (e) {}
   } else if (t.id === "btn-export-redcap") {
     exportREDCapCSV();
   } else if (t.id === "btn-export-dict") {
@@ -10421,6 +10477,8 @@ function buildFlatRecord() {
     p_palmomental: g("p_palmomental"),
     c_rebound_arm_r: g("c_rebound_arm_R"), c_rebound_arm_l: g("c_rebound_arm_L"),
     c_rebound_leg_r: g("c_rebound_leg_R"), c_rebound_leg_l: g("c_rebound_leg_L"),
+    // Timing of the entry, for validation studies: first entry (local time) and minutes from the first to the last entry.
+    ...(typeof examEntryTiming === "function" ? examEntryTiming() : { exam_entry_start: "", exam_entry_minutes: "" }),
   };
 }
 
@@ -10767,6 +10825,8 @@ function exportREDCapDictionary() {
     during_relapse:       ["yesno","Exam done during a relapse (1=yes; recorded only, does not change the score)","","","","","",""],
     edss_source:          ["text","EDSS source (Kurtzke 1983)","","","","","",""],
     amb_is_normal:        ["text","Walks fully normally, no restriction (true/false; true sets Ambulation Score 0)","","","","","",""],
+    exam_entry_start:     ["text","First entry in the exam form (local date and time)","","","","","",""],
+    exam_entry_minutes:   ["text","Minutes from the first to the last entry in the exam form","","number","0","","",""],
     amb_time_reported:    ["text","Time walked, reported (min; recorded only)","","number","0","","",""],
     v_cc:                 ["text","Acuity tested with correction (true/false; recorded only)","","","","","",""],
   };
@@ -12397,6 +12457,39 @@ window.scExtractAllZones = async function(){
     setTimeout(function(){ t.scrollIntoView({block:"start"}); },30); }
   window.addEventListener("hashchange",go); window.addEventListener("load",go);
   document.addEventListener("click",function(ev){ var a=ev.target.closest&&ev.target.closest('a[href^="#"]'); if(a&&a.getAttribute("href")===location.hash) setTimeout(go,0); });
+})();
+</script>
+<script>
+/* Unsaved work: the browser asks before the page is left once something was entered. Nothing is stored or sent.
+   window._unsaved(false) marks the work as kept (saved, exported or cleared on purpose). */
+(function(){
+  var dirty=false, quiet=0;
+  function mark(e){ var t=e.target; if(!e.isTrusted||!t||!t.closest) return;
+    if(e.type==="click"){ if(t.closest('.clinical-opt')) dirty=true; return; }
+    if(t.matches("input,select,textarea")&&t.type!=="file"&&!t.closest("[data-no-guard]")) dirty=true; }
+  document.addEventListener("input",mark,true); document.addEventListener("change",mark,true); document.addEventListener("click",mark,true);
+  window._unsaved=function(v){ if(v!==undefined) dirty=!!v; return dirty; };
+  window._unsavedPause=function(ms){ quiet=Date.now()+ms; };   // opening the mail app is not leaving the page
+  window.addEventListener("beforeunload",function(e){ if(dirty&&Date.now()>quiet){ e.preventDefault(); e.returnValue=""; } });
+})();
+</script>
+<script>
+/* Browser Back inside AutoEDSSguide: each view (picker, guided exam, scanner, ...) is one step in the history, so Back
+   returns to the view before instead of leaving the page. Only the name of the view is kept, never an answer. */
+(function(){
+  var V=["app","scanner","clinical","fscalc","quickcheck","train"], $=function(i){return document.getElementById(i);};
+  function now(){ for(var i=0;i<V.length;i++){ var e=$(V[i]); if(e&&e.classList.contains("active")) return V[i]; } var L=$("landing"); return L&&L.classList.contains("picking")?"picker":"home"; }
+  var cur=now(), seen={home:1,picker:1};
+  try{ history.replaceState({v:cur},""); }catch(e){ return; }
+  function check(){ var n=now(); seen[n]=1; if(n!==cur){ cur=n; try{ history.pushState({v:n},"",location.pathname+location.search); }catch(e){} } }
+  document.addEventListener("click",function(){ setTimeout(check,0); setTimeout(check,350); });
+  window.addEventListener("load",function(){ setTimeout(function(){ cur=now(); seen[cur]=1; try{ history.replaceState({v:cur},""); }catch(e){} },200); });
+  window.addEventListener("popstate",function(e){
+    var v=e.state&&e.state.v; if(!v) return;                 // an address with #about and the like is handled by its own script
+    if(!seen[v]) v="picker";                                  // a view from before a reload has no content yet
+    V.forEach(function(x){ var el=$(x); if(el) el.classList.toggle("active",x===v); });
+    var L=$("landing"), onL=(v==="home"||v==="picker"); L.classList.toggle("active",onL); L.classList.toggle("picking",v==="picker");
+    cur=v; try{ refreshTipsFab(); }catch(_){} window.scrollTo(0,0); });
 })();
 </script>
 <script>

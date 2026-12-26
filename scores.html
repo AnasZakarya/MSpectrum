@@ -1503,7 +1503,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     <details class="howto-read" open><summary>Scoring and sources</summary><div>
       <b>NEDA-3</b> = none of: (1) relapses, (2) MRI activity (new/enlarging T2 or gadolinium-enhancing lesions), (3) confirmed EDSS progression - over the period.<br>
       <b>NEDA-4</b> adds a fourth criterion: annualized brain volume loss &le; 0.4%.<br>
-      Any single item present = evidence of disease activity, and NEDA is not met. A snapshot status, not a diagnosis.<br>
+      Any single item present = evidence of disease activity, and NEDA is not met. A snapshot status, not a diagnosis. For minimal activity (MEDA), see the MAGNIMS score tool.<br>
       <b>Sources:</b> NEDA-3 (disease-activity-free): Havrdov&aacute; E et al. <em>Lancet Neurol</em> 2009;8(3):254&ndash;60. NEDA-4 and the 0.4% annual brain volume loss threshold (thresholds from 0.2% to 1.2% were tested): Kappos L et al. <em>Mult Scler</em> 2016;22(10):1297&ndash;305.
     </div></details>
     <div class="actions no-print"><button class="btn" onclick="patientSummary('neda','NEDA')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('neda','NEDA')">Researcher: CSV</button></div>
@@ -1517,12 +1517,15 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     <div class="row">
       <div class="fld"><label for="magnims_rel">Relapses during the 12 months on treatment</label><select id="magnims_rel" oninput="calcMAGNIMS()"><option value="">- select -</option><option value="0">0</option><option value="1">1</option><option value="2">2 or more</option></select></div>
       <div class="fld"><label for="magnims_t2">New T2 lesions <span class="hint">between two brain MRIs about 12 months apart on the same DMT</span></label><input type="number" id="magnims_t2" min="0" step="1" oninput="calcMAGNIMS()"></div>
+      <div class="fld"><label for="magnims_gd">Contrast-enhancing lesions <span class="hint">for MEDA only, optional</span></label><select id="magnims_gd" oninput="calcMAGNIMS()"><option value="">- not entered -</option><option value="no">None</option><option value="yes">One or more</option></select></div>
     </div>
     <div class="result" id="magnims_out"></div>
     <details class="howto-read" open><summary>Scoring and sources</summary><div>
       <b>Score:</b> 0 = no relapse and fewer than 3 new T2 lesions; 1 = 1 relapse, or 3 or more new T2 lesions; 2 = 1 relapse and 3 or more new T2 lesions, or 2 or more relapses. Relapses and lesions are counted over about 12 months on the same DMT: the first year of treatment in Sormani 2016; in Kunchok 2021, 12 months (&plusmn;6) between two brain MRIs, with the DMT started at least 3 months before the first MRI, counting new or enlarging T2 lesions.<br>
       <b>Original study:</b> 1,280 patients with relapsing-remitting MS on interferon-beta in 9 MAGNIMS centres. At 3 years, treatment failure (EDSS worsening or a switch for lack of effect) was 17%, 27% and 48% for scores 0, 1 and 2; EDSS worsening alone was 15%, 22% and 29% (Sormani MP et al. <em>Neurology</em> 2016;87(2):134&ndash;40).<br>
       <b>Validation:</b> 2,293 patients in MSBase, most of them on interferon-beta, natalizumab, fingolimod or glatiramer acetate (median follow-up 3.0 years after the second MRI). Score 2 was linked to more disability worsening than score 0 (HR 1.72 on all DMTs; 2.00 on interferon-beta); score 1 was not. Adding gadolinium-enhancing lesions did not improve the score (Kunchok A et al. <em>Mult Scler</em> 2021;27(5):695&ndash;705).<br>
+      <b>Modified Rio score (0 to 3)</b>, from the same answers: more than 5 new T2 lesions = 1 point; 1 relapse = 1 point, 2 or more relapses = 2 points, during the first year on interferon-beta. In the validation group (222 patients on interferon-beta) disability progression at 3 years was 24%, 33% and 65% for scores 0, 1 and 2 or more (Sormani MP et al. <em>Mult Scler</em> 2013;19(5):605&ndash;12).<br>
+      <b>MEDA (minimal evidence of disease activity):</b> no relapse, 1 or 2 new T2 lesions and no contrast-enhancing lesion after the first year of treatment. In 1,036 patients starting interferon-beta or glatiramer acetate, EDSS 6.0 or higher was reached by 8.1% of those with no relapse, fewer than 3 new T2 lesions and no enhancing lesion, and by 15.4% when enhancing lesions were present (follow-up up to 10 years; Prosperini L et al. <em>J Neurol Neurosurg Psychiatry</em> 2020;91(3):271&ndash;7). Other definitions of MEDA exist.<br>
       <b>Limits:</b> group-level risk, not a prediction for one patient; very few patients on anti-CD20 or other newer DMTs were in the analysis (5 on rituximab).
     </div></details>
     <div class="actions no-print"><button class="btn" onclick="patientSummary('magnims','MAGNIMS score')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('magnims','MAGNIMS score')">Researcher: CSV</button></div>
@@ -1580,6 +1583,18 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     <div class="fld"><label>2. Paste your patients - one per line</label><textarea id="conv_in" rows="7" style="width:100%" placeholder="Choose a test above, then paste here.&#10;e.g.  A001, 2, 1, 3, 2, 0, 1, 2, 1, 0&#10;      A002  3 3 2 3 2 3 3 2 1"></textarea></div>
     <div class="actions no-print"><button class="btn" onclick="runConvert()">3. Convert</button><button class="btn" onclick="el('conv_in').value='';el('conv_out').innerHTML='';">Clear</button></div>
     <div class="result" id="conv_out"></div>
+    <div class="sec-div-line" style="border-top:1px solid var(--rule);margin:26px 0 18px"></div>
+    <h3 id="agree_h" style="margin:0 0 6px">Compare two EDSS ratings (agreement)</h3>
+    <p class="note" style="margin:0 0 10px">For a validation or reliability study: two EDSS values for each exam, for example the rater's score and the score from AutoEDSSguide.</p>
+    <div class="fld"><label for="agree_in">One exam per line: ID (optional), rating A, rating B</label><textarea id="agree_in" rows="7" style="width:100%" placeholder="A001, 3.5, 3.5&#10;A002, 4.0, 4.5&#10;A003, 6.0, 6.0"></textarea></div>
+    <div class="actions no-print"><button class="btn" onclick="runAgree()">Compare</button><button class="btn" onclick="el('agree_in').value='';el('agree_out').innerHTML='';">Clear</button></div>
+    <div class="result" id="agree_out"></div>
+    <details class="howto-read"><summary>How agreement is calculated</summary><div>
+      <b>Exact, within 0.5, within 1.0:</b> share of exams where A and B differ by no more than that.<br>
+      <b>Weighted kappa:</b> quadratic weights on the EDSS value (Cohen J. <em>Psychol Bull</em> 1968;70(4):213&ndash;20). The 95% interval is a percentile bootstrap over exams (2,000 resamples, fixed seed, so the same data always give the same interval).<br>
+      <b>Mean difference and limits of agreement:</b> mean of B minus A, and that mean plus or minus 1.96 SD of the differences (Bland JM, Altman DG. <em>Lancet</em> 1986;1(8476):307&ndash;10). The EDSS is ordinal, so read these as a description.<br>
+      No label such as "good" or "excellent" is given. Exams of the same patient are not independent; this tool treats every line as one exam.
+    </div></details>
     <div class="note">Nothing is uploaded - everything runs in your browser. Values may be separated by <b>comma, space or tab</b> (paste straight from Excel). An ID at the start of each line is optional. Norm-based T/z use the same validated engines as the individual tools.</div>
   </section>
 
@@ -1596,8 +1611,8 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     <div class="ref-item"><span class="ref-name">SymptoMScreen</span><span class="ref-cite">Green R, Kalina J, Ford R, Pandey K, Kister I. SymptoMScreen: a tool for rapid assessment of symptom severity in MS across multiple domains. <em>Appl Neuropsychol Adult</em> 2017;24(2):183&ndash;9. Free to use (symptomscreen.org), with attribution.</span></div>
     <div class="ref-item"><span class="ref-name">FSMC</span><span class="ref-cite">Penner IK, Raselli C, St&ouml;cklin M, Opwis K, Kappos L, Calabrese P. <em>Mult Scler</em> 2009;15(12):1509&ndash;17.</span></div>
     <div class="ref-cat">Mood</div>
-    <div class="ref-item"><span class="ref-name">PHQ-9</span><span class="ref-cite">Kroenke K, Spitzer RL, Williams JBW. <em>J Gen Intern Med</em> 2001;16(9):606&ndash;13. Cut-point 11 in MS: Patten SB, Burton JM, Fiest KM et al. <em>Mult Scler</em> 2015;21(8):1064&ndash;71. Copyright Pfizer Inc.; no permission required to reproduce, translate, display or distribute.</span></div>
-    <div class="ref-item"><span class="ref-name">GAD-7</span><span class="ref-cite">Spitzer RL, Kroenke K, Williams JBW, L&ouml;we B. <em>Arch Intern Med</em> 2006;166(10):1092&ndash;7. Minimal clinically important difference: Toussaint A, H&uuml;sing P, Gumz A et al. <em>J Affect Disord</em> 2020;265:395&ndash;401. Copyright Pfizer Inc.; no permission required to reproduce, translate, display or distribute.</span></div>
+    <div class="ref-item"><span class="ref-name">PHQ-9</span><span class="ref-cite">Kroenke K, Spitzer RL, Williams JBW. <em>J Gen Intern Med</em> 2001;16(9):606&ndash;13. PHQ-2: Kroenke K, Spitzer RL, Williams JBW. <em>Med Care</em> 2003;41(11):1284&ndash;92. Cut-point 11 in MS: Patten SB, Burton JM, Fiest KM et al. <em>Mult Scler</em> 2015;21(8):1064&ndash;71. Copyright Pfizer Inc.; no permission required to reproduce, translate, display or distribute.</span></div>
+    <div class="ref-item"><span class="ref-name">GAD-7</span><span class="ref-cite">Spitzer RL, Kroenke K, Williams JBW, L&ouml;we B. <em>Arch Intern Med</em> 2006;166(10):1092&ndash;7. GAD-2: Kroenke K, Spitzer RL, Williams JBW et al. <em>Ann Intern Med</em> 2007;146(5):317&ndash;25. Minimal clinically important difference: Toussaint A, H&uuml;sing P, Gumz A et al. <em>J Affect Disord</em> 2020;265:395&ndash;401. Copyright Pfizer Inc.; no permission required to reproduce, translate, display or distribute.</span></div>
     <div class="ref-cat">Supplementary measures (balance, falls, vision, pain, cognition &amp; mood)</div>
     <div class="ref-item"><span class="ref-name">PROMIS Cog 4a</span><span class="ref-cite">Cella D et al. <em>J Clin Epidemiol</em> 2010;63(11):1179&ndash;94. PROMIS Cognitive Function Abilities 4a; raw sum only (T-score tables not included).</span></div>
     <div class="ref-item"><span class="ref-name">PROMIS Pain Intensity</span><span class="ref-cite">Average pain intensity item (0&ndash;10 numeric rating), part of the PROMIS-29 profile: Cella D et al. <em>Value Health</em> 2019;22(5):537&ndash;44. NRS bands (mild 1&ndash;4, moderate 5&ndash;6, severe 7&ndash;10; derived in cancer pain): Serlin RC, Mendoza TR, Nakamura Y, Edwards KR, Cleeland CS. <em>Pain</em> 1995;61(2):277&ndash;84.</span></div>
@@ -1609,6 +1624,9 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     <div class="ref-item"><span class="ref-name">CDP</span><span class="ref-cite">M&uuml;ller J, Cagol A, Lorscheider J et al. Harmonizing definitions for progression independent of relapse activity in multiple sclerosis: a systematic review. <em>JAMA Neurol</em> 2023;80(11):1232&ndash;45 (EDSS increase &ge; 1.5 from 0, &ge; 1.0 from 1.0&ndash;5.0, &ge; 0.5 from 5.5 or more; confirmation &ge; 3 months). Earlier trials used similar cut-offs with slightly different bands.</span></div>
     <div class="ref-item"><span class="ref-name">Composite CDP</span><span class="ref-cite">Components and thresholds: M&uuml;ller 2023 (above; T25FW and 9-HPT more than 20% worse). Trial definitions: Hauser SL, Giovannoni G, Montalban X et al. Efficacy and safety of a bodyweight-adjusted higher dose of ocrelizumab in relapsing (MUSETTE) and primary progressive (GAVOTTE) multiple sclerosis. <em>Lancet</em> 2026;407(10544):2180&ndash;94; ASCEND: Kapoor R, Ho PR, Campbell N et al. <em>Lancet Neurol</em> 2018;17(5):405&ndash;15 (ClinicalTrials.gov NCT01416181).</span></div>
     <div class="ref-item"><span class="ref-name">MAGNIMS score</span><span class="ref-cite">Sormani MP, Gasperini C, Romeo M et al. Assessing response to interferon-&beta; in a multicenter dataset of patients with MS. <em>Neurology</em> 2016;87(2):134&ndash;40. Kunchok A, Lechner-Scott J, Granella F et al. Prediction of on-treatment disability worsening in RRMS with the MAGNIMS score. <em>Mult Scler</em> 2021;27(5):695&ndash;705.</span></div>
+    <div class="ref-item"><span class="ref-name">Modified Rio score</span><span class="ref-cite">Sormani MP, Rio J, Tintor&eacute; M et al. Scoring treatment response in patients with relapsing multiple sclerosis. <em>Mult Scler</em> 2013;19(5):605&ndash;12.</span></div>
+    <div class="ref-item"><span class="ref-name">MEDA</span><span class="ref-cite">Prosperini L, Mancinelli C, Haggiag S et al. Minimal evidence of disease activity (MEDA) in relapsing-remitting multiple sclerosis. <em>J Neurol Neurosurg Psychiatry</em> 2020;91(3):271&ndash;7.</span></div>
+    <div class="ref-item"><span class="ref-name">Agreement of two EDSS ratings</span><span class="ref-cite">Weighted kappa: Cohen J. <em>Psychol Bull</em> 1968;70(4):213&ndash;20. Limits of agreement: Bland JM, Altman DG. <em>Lancet</em> 1986;1(8476):307&ndash;10.</span></div>
     <div class="ref-item"><span class="ref-name">sNfL Z-score</span><span class="ref-cite">Benkert P, Meier S, Schaedelin S et al. Serum neurofilament light chain for individual prognostication of disease activity in people with multiple sclerosis: a retrospective modelling and validation study. <em>Lancet Neurol</em> 2022;21(3):246&ndash;57 (reference values from Supplementary Table 3; plasma-to-serum conversion from the Supplementary Methods).</span></div>
     <div class="ref-item"><span class="ref-name">NEDA-3 / NEDA-4</span><span class="ref-cite">NEDA-3 (disease-activity-free): Havrdov&aacute; E, Galetta S, Hutchinson M et al. <em>Lancet Neurol</em> 2009;8(3):254&ndash;60. NEDA-4 (adds brain volume loss &le; 0.4%/yr): Kappos L et al. <em>Mult Scler</em> 2016;22(10):1297&ndash;1305.</span></div>
     <div class="ref-cat">Performance &amp; composites</div>
@@ -1710,6 +1728,7 @@ function _pbSet(id,v){ var e=document.getElementById(id); if(!e) return; if(v===
 function newPatient(){
   if(!confirm("Start a new patient? Every value entered on this page will be cleared.")) return;
   document.querySelectorAll("input,select,textarea").forEach(function(e){ if(e.type==="checkbox"||e.type==="radio") e.checked=false; else if(e.tagName==="SELECT") e.selectedIndex=0; else e.value=""; });
+  try{ window._unsaved(false); }catch(e){}
   location.replace(location.pathname);
 }
 function pbApply(){
@@ -1932,10 +1951,10 @@ const TOOLS=[
   {id:"arr", ic:"🔁", name:"ARR", tag:"Relapse rate", desc:"Annualized Relapse Rate (relapses per year)."},
   {id:"cdp", ic:"📈", name:"CDP", tag:"Disability progression", desc:"Confirmed Disability Progression: EDSS alone, or composite with T25FW and 9&#8209;HPT."},
   {id:"pira", ic:"📉", name:"PIRA / RAW", tag:"Worsening across visits", desc:"Classify confirmed worsening over many visits as PIRA or RAW (Müller 2023)."},
-  {id:"magnims", ic:"🧲", name:"MAGNIMS score", tag:"Treatment response", desc:"Score 0 to 2 from relapses and new T2 lesions over 12 months on a DMT."},
+  {id:"magnims", ic:"🧲", name:"MAGNIMS score", tag:"Treatment response", desc:"Score 0 to 2 from relapses and new T2 lesions over 12 months on a DMT, with the modified Rio score and MEDA."},
   {id:"snfl", ic:"🩸", name:"sNfL Z-score band", tag:"Blood biomarker", desc:"Serum neurofilament light chain vs age- and BMI-matched controls."},
   {id:"neda", ic:"🎯", name:"NEDA-3 / NEDA-4", tag:"Disease activity", desc:"No Evidence of Disease Activity status."},
-  {id:"batch", ic:"📥", name:"Score &amp; norm converter", tag:"Raw answers → scores, in bulk", desc:"Convert a spreadsheet of raw questionnaire answers into finished scores - totals, subscales and norm-based scores - for every patient at once."}
+  {id:"batch", ic:"📥", name:"Score &amp; norm converter", tag:"Raw answers → scores, in bulk", desc:"Convert a spreadsheet of raw questionnaire answers into finished scores for every patient at once, or compare two EDSS ratings (agreement, weighted kappa)."}
 ];
 const MFIS_TEXT={
 1:"I have been less alert.",2:"I have had difficulty paying attention for long periods of time.",
@@ -1964,7 +1983,16 @@ function openSub(id,parent){ RETURN_TO=parent;
 }
 function _openChk(id){ RETURN_TO="report"; showTool(id); }
 function goBack(){ if(RETURN_TO){ var t=RETURN_TO; RETURN_TO=null; showTool(t); if(t==="report"&&typeof renderChecklist==="function") renderChecklist(); } else { showHome(); } }
-function showHome(){GUIDED=false;RETURN_TO=null;try{document.body.classList.remove("patient-flow");}catch(e){}var g=el("gnav");if(g)g.style.display="none";document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active","panel-exit"));el("home").style.display="block";var _bs=document.getElementById('brandSub');if(_bs)_bs.textContent='MS Score Hub';setTimeout(function(){window.scrollTo({top:window._hubSY||0,behavior:_scrollBeh()});},20);}
+// Browser Back: every tool is one step in the history, so Back returns to the hub instead of leaving the page.
+// The address carries only the tool name (#tool=sdmt), never a value.
+var _navPop=false;
+function _navPush(id){ if(_navPop) return; var h=id?(id==="report"?"#report":"#tool="+id):""; try{ if(location.hash!==h) history.pushState(null,"",location.pathname+location.search+h); }catch(e){} }
+window.addEventListener("popstate",function(){ var m=(location.hash.match(/^#(?:tool=)?([a-z0-9]+)$/)||[])[1], g=el("gnav"); _navPop=true;
+  try{ if(!m||!el("p_"+m)){ showHome(); }
+    else { var gi=GUIDED?GFLOW.findIndex(function(x){return x[0]===m;}):-1;
+      if(gi>=0){ GSTEP=gi; _gstep(); } else { GUIDED=false; if(g) g.style.display="none"; RETURN_TO=null; showTool(m); if(m==="report") renderChecklist(); if(m==="clinreport") buildClinReport(); } } }
+  finally{ _navPop=false; } });
+function showHome(){_navPush("");GUIDED=false;RETURN_TO=null;try{document.body.classList.remove("patient-flow");}catch(e){}var g=el("gnav");if(g)g.style.display="none";document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active","panel-exit"));el("home").style.display="block";var _bs=document.getElementById('brandSub');if(_bs)_bs.textContent='MS Score Hub';setTimeout(function(){window.scrollTo({top:window._hubSY||0,behavior:_scrollBeh()});},20);}
 // Accessibility: give every field a name for screen readers. A .fld label is linked to its control;
 // questionnaire rows (.item) name each control with the question text shown beside it.
 function _a11yLabels(root){ root=root||document; if(!root.querySelectorAll) return;
@@ -1972,7 +2000,7 @@ function _a11yLabels(root){ root=root||document; if(!root.querySelectorAll) retu
   root.querySelectorAll(".item").forEach(function(it){ var q=it.firstElementChild; if(!q||q.matches("select,input")) return; var t=(q.textContent||"").replace(/\s+/g," ").trim().slice(0,200); if(!t) return;
     it.querySelectorAll("select,input:not([type=hidden]),textarea").forEach(function(c){ if(!c.getAttribute("aria-label")&&!(c.labels&&c.labels.length)) c.setAttribute("aria-label",t); }); }); }
 document.addEventListener("DOMContentLoaded",function(){ try{_a11yLabels(document);}catch(e){} });
-function showTool(id){try{document.body.classList.toggle("patient-flow", !!(GUIDED||RETURN_TO==="report"));}catch(e){} if(el("home").style.display!=="none"){window._hubSY=window.scrollY;}var cur=document.querySelector(".panel.active");function _sw(){el("home").style.display="none";document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active","panel-exit"));el("p_"+id).classList.add("active");try{_a11yLabels(el("p_"+id));}catch(e){}var _bs=document.getElementById('brandSub');if(_bs)_bs.textContent=(id==='report'?'Check my MS':((_TMAP[id]&&_TMAP[id].name.replace(/&amp;/g,'&'))||'MS Score Hub'));if(id!=="report"){var bk=document.querySelector("#p_"+id+" .tool-back");if(bk){var nm={bicams:"BICAMS",msfc:"MSFC",report:"Check my MS"};bk.innerHTML='<i class="nav-ic" aria-hidden="true"></i>'+((RETURN_TO&&nm[RETURN_TO])?("Back to "+nm[RETURN_TO]):"Back to Score Hub");}}try{if(id==="bicams")calcBICAMS();else if(id==="msfc")calcMSFC();else if(id==="report")renderChecklist();}catch(e){}window.scrollTo({top:0,behavior:_scrollBeh()});}if(cur){cur.classList.add("panel-exit");setTimeout(_sw,130);}else{_sw();}}
+function showTool(id){_navPush(id);try{document.body.classList.toggle("patient-flow", !!(GUIDED||RETURN_TO==="report"));}catch(e){} if(el("home").style.display!=="none"){window._hubSY=window.scrollY;}var cur=document.querySelector(".panel.active");function _sw(){el("home").style.display="none";document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active","panel-exit"));el("p_"+id).classList.add("active");try{_a11yLabels(el("p_"+id));}catch(e){}var _bs=document.getElementById('brandSub');if(_bs)_bs.textContent=(id==='report'?'Check my MS':((_TMAP[id]&&_TMAP[id].name.replace(/&amp;/g,'&'))||'MS Score Hub'));if(id!=="report"){var bk=document.querySelector("#p_"+id+" .tool-back");if(bk){var nm={bicams:"BICAMS",msfc:"MSFC",report:"Check my MS"};bk.innerHTML='<i class="nav-ic" aria-hidden="true"></i>'+((RETURN_TO&&nm[RETURN_TO])?("Back to "+nm[RETURN_TO]):"Back to Score Hub");}}try{if(id==="bicams")calcBICAMS();else if(id==="msfc")calcMSFC();else if(id==="report")renderChecklist();}catch(e){}window.scrollTo({top:0,behavior:_scrollBeh()});}if(cur){cur.classList.add("panel-exit");setTimeout(_sw,130);}else{_sw();}}
 (function(){if(typeof document==="undefined")return;var mk=function(){if(document.getElementById("scroll-top-btn"))return;var btn=document.createElement("button");btn.id="scroll-top-btn";btn.className="no-print";btn.textContent="Top";btn.setAttribute("aria-label","Scroll to top");btn.style.display="none";btn.onclick=function(){window.scrollTo({top:0,behavior:_scrollBeh()});};document.body.appendChild(btn);window.addEventListener("scroll",function(){btn.style.display=window.scrollY>300?"block":"none";},{passive:true});};if(document.body)mk();else document.addEventListener("DOMContentLoaded",mk);})();
 function _ord(n){ const v=Math.round(+n), t=v%100; return v+((t>=11&&t<=13)?"th":(["th","st","nd","rd"][v%10]||"th")); }
 function interp(cls,txt){ return '<div class="interp '+cls+'">'+txt+'</div>'; }
@@ -2424,12 +2452,47 @@ function _cvltSub(){ var sdfr=_num(el("cvlt_sdfr").value),ldfr=_num(el("cvlt_ldf
   if(ldfr!=null){ var _pn=_parNote(_num(el("cvlt_age").value),_num(el("cvlt_edu").value)); if(_pn) fcflag+=_pn; }
   return '<div class="subhead">Recognition &amp; delayed sub-scores</div><div class="chips">'+c.join("")+'</div>'+fcflag+'<div class="note">Abbreviations - SDFR: Short-Delay Free Recall; LDFR: Long-Delay Free Recall; d&prime; (d-prime): recognition discriminability from hits out of 16 targets and false positives out of 32 distractors (CVLT-II manual, Delis 2000); compare with the manual\'s norms. LDFR T-score: Parmenter 2010 (CVLT-II MS norms; T = 50 &plusmn; 10, &le; 35 ~ impaired). SDFR has no published MS T-norm (raw only).</div>'; }
 function readMFIS(){ const o={}; for(let i=1;i<=21;i++){o[i]=_num(el("mf_"+i).value);} return o; }
+// MFIS-5: sum of items 1, 9, 10, 17 and 19 (MSQLI User's Manual 1997, MFIS section, "Scoring (5-item version)"; 0 to 20).
+function mfis5(o){ var t=0; for(var i of [1,9,10,17,19]){ if(o[i]==null) return null; t+=o[i]; } return t; }
+function _mfis5Chip(o){ var v=mfis5(o); return v==null?"":'<span class="chip">MFIS-5 short form <b>'+v+'</b><small> /20</small></span>'; }
+// ===== Agreement of two EDSS ratings (validation studies) =====
+function _edssOk(v){ return v===0||(v>=1&&v<=10&&(v*2)%1===0); }
+function agreeParse(txt){ var pairs=[], bad=[];
+  String(txt||"").split(/\r?\n/).forEach(function(line,i){ if(!line.trim()) return;
+    var p=line.trim().split(/[,;\t]+|\s+/).filter(function(x){return x!=="";});
+    var b=p.length>=2?_cvNum(p[p.length-1]):null, a=p.length>=2?_cvNum(p[p.length-2]):null;
+    if(a==null||b==null||!_edssOk(a)||!_edssOk(b)){ if(i===0&&a==null&&b==null&&p.length>=2) return; bad.push({line:i+1,text:line.trim().slice(0,60)}); return; }   // a first line of words is a header
+    pairs.push({id:p.slice(0,p.length-2).join(" ")||String(pairs.length+1),a:a,b:b}); });
+  return {pairs:pairs,bad:bad}; }
+// Quadratic weighted kappa on the values: 1 - observed mean squared difference / the one expected by chance.
+function wKappa(P){ var n=P.length,sa=0,sb=0,qa=0,qb=0,o=0; for(var i=0;i<n;i++){ var a=P[i].a,b=P[i].b; sa+=a; sb+=b; qa+=a*a; qb+=b*b; o+=(a-b)*(a-b); }
+  var e=(qa+qb)/n-2*(sa/n)*(sb/n); return e<1e-12?null:1-(o/n)/e; }
+function agreeStats(P){ var n=P.length; if(!n) return null; var d=P.map(function(p){return p.b-p.a;});
+  var share=function(t){ return d.filter(function(x){return Math.abs(x)<=t+1e-9;}).length; };
+  var m=d.reduce(function(x,y){return x+y;},0)/n, sd=n>1?Math.sqrt(d.reduce(function(x,y){return x+(y-m)*(y-m);},0)/(n-1)):null;
+  var k=wKappa(P), lo=null, hi=null;
+  if(n>=10&&k!=null){ var seed=20261226, rnd=function(){ seed=(Math.imul(seed,1664525)+1013904223)>>>0; return seed/4294967296; }, K=[];
+    for(var r=0;r<2000;r++){ var S=new Array(n); for(var i=0;i<n;i++) S[i]=P[Math.floor(rnd()*n)]; var v=wKappa(S); if(v!=null) K.push(v); }
+    K.sort(function(x,y){return x-y;}); if(K.length>=1900){ var q=function(f){ var h=(K.length-1)*f, j=Math.floor(h); return K[j]+(h-j)*((K[j+1]===undefined?K[j]:K[j+1])-K[j]); }; lo=q(.025); hi=q(.975); } }
+  return {n:n,exact:share(0),w05:share(.5),w10:share(1),kappa:k,kLo:lo,kHi:hi,mean:m,sd:sd,loaLo:sd==null?null:m-1.96*sd,loaHi:sd==null?null:m+1.96*sd}; }
+var _AGREE=null;
+function runAgree(){ var r=agreeParse(el("agree_in").value), s=agreeStats(r.pairs), out=el("agree_out"); _AGREE=null;
+  var bad=r.bad.length?interp("warn","<b>"+r.bad.length+" line"+(r.bad.length===1?"":"s")+" not used.</b> Each line needs two EDSS values (0, or 1.0 to 10.0 in steps of 0.5): "+r.bad.slice(0,5).map(function(b){return "line "+b.line+" ("+_esc(b.text)+")";}).join("; ")+(r.bad.length>5?"; ...":"")+"."):"";
+  if(!s){ out.innerHTML=bad||interp("neutral","Paste at least one line with two EDSS values."); return; }
+  _AGREE={s:s,pairs:r.pairs}; var pc=function(x){ return x+" of "+s.n+" ("+(100*x/s.n).toFixed(1)+"%)"; }, f=function(x,d){ return x==null?"-":x.toFixed(d); };
+  out.innerHTML='<div class="scoreline"><div class="bigscore">'+f(s.kappa,2)+'<small> weighted kappa</small></div></div><div class="chips"><span class="chip">Exams <b>'+s.n+'</b></span><span class="chip">Same score <b>'+pc(s.exact)+'</b></span><span class="chip">Within 0.5 <b>'+pc(s.w05)+'</b></span><span class="chip">Within 1.0 <b>'+pc(s.w10)+'</b></span></div>'
+    +interp("neutral",(s.kappa==null?"Weighted kappa cannot be calculated when every rating is the same. ":"Weighted kappa "+f(s.kappa,3)+(s.kLo==null?" (the 95% interval needs at least 10 exams)":" (95% CI "+f(s.kLo,3)+" to "+f(s.kHi,3)+")")+". ")+"Mean difference (B minus A) "+f(s.mean,2)+(s.sd==null?"":"; 95% limits of agreement "+f(s.loaLo,2)+" to "+f(s.loaHi,2))+".")+bad
+    +'<div class="actions no-print"><button class="btn" onclick="agreeCSV()">Researcher: CSV</button></div>'; }
+function _esc(t){ return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function agreeCSV(){ if(!_AGREE) return; var s=_AGREE.s, q=function(v){ return '"'+_csvNoFormula(v==null?"":v).replace(/"/g,'""')+'"'; }, L=[["measure","value"],["exams",s.n],["same_score",s.exact],["within_0_5",s.w05],["within_1_0",s.w10],["weighted_kappa_quadratic",s.kappa],["kappa_ci95_low",s.kLo],["kappa_ci95_high",s.kHi],["mean_difference_b_minus_a",s.mean],["sd_difference",s.sd],["loa_low",s.loaLo],["loa_high",s.loaHi],[],["id","rating_a","rating_b","difference"]];
+  _AGREE.pairs.forEach(function(p){ L.push([p.id,p.a,p.b,p.b-p.a]); });
+  _download("edss_agreement.csv","\ufeff"+L.map(function(x){return x.map(q).join(",");}).join("\n"),"text/csv;charset=utf-8"); }
 function calcMFIS(){ const o=readMFIS(); const answered=Object.values(o).filter(v=>v!==null).length; const r=scoreMFIS(o); _flagScale("mf_",1,21,answered>0&&answered<21);
   let cls = r.total>=38?"warn":"good";
   let msg = r.total>=38 ? "Total ≥ 38 - suggests clinically significant fatigue (cut-off from Flachenecker 2002)." : "Below the 38 cut-off for significant fatigue (Flachenecker 2002).";
   if(answered<21 && r.total<38){ cls="neutral"; msg = "Only "+answered+" of 21 items answered (partial total "+r.total+"). The cut-off of 38 can be judged once all items are answered."; }
   else if(answered<21) msg = "Only "+answered+"/21 items answered - blanks count as 0 and lower the total. "+msg;
-  el("mfis_out").innerHTML='<div class="scoreline"><div class="bigscore">'+r.total+'<small> / 84 Total</small></div></div><div class="chips"><span class="chip">Physical <b>'+r.phys+'</b><small> /36</small></span><span class="chip">Cognitive <b>'+r.cog+'</b><small> /40</small></span><span class="chip">Psychosocial <b>'+r.psy+'</b><small> /8</small></span></div>'+interp(cls,msg)+'<div class="note">Higher = greater impact of fatigue. Subscales are simple sums of their items (no recoding).</div>';
+  el("mfis_out").innerHTML='<div class="scoreline"><div class="bigscore">'+r.total+'<small> / 84 Total</small></div></div><div class="chips"><span class="chip">Physical <b>'+r.phys+'</b><small> /36</small></span><span class="chip">Cognitive <b>'+r.cog+'</b><small> /40</small></span><span class="chip">Psychosocial <b>'+r.psy+'</b><small> /8</small></span>'+_mfis5Chip(o)+'</div>'+interp(cls,msg)+'<div class="note">Higher = greater impact of fatigue. Subscales are simple sums of their items (no recoding).</div>';
 }
 function fillMFIS(v){ _fillScale("mf_",1,21,v); calcMFIS(); }
 function clearMFIS(){ _clearScale("mf_",1,21); el("mfis_out").innerHTML=""; }
@@ -2964,6 +3027,9 @@ el("phq_items").innerHTML=Array.from({length:9},(_,k)=>{const i=k+1;
   var btns=[0,1,2,3].map(v=>'<button type="button" data-v="'+v+'" onclick="setScale(\'phq_\','+i+','+v+',calcPHQ)"><span class="sc-n">'+v+'</span><span class="sc-t">'+_PHQL[v]+'</span></button>').join("");
   return '<div class="item"><div><span class="qn">'+i+'.</span>'+PHQ_TEXT[i]+'</div><div class="scale"><input type="hidden" id="phq_'+i+'">'+btns+'</div></div>';}).join("");
 function readPHQ(){const o={};for(let i=1;i<=9;i++)o[i]=_num(el("phq_"+i).value);return o;}
+// PHQ-2 and GAD-2 are the first two items of each form (0 to 6). Cut point 3 for the PHQ-2: Kroenke 2003.
+function twoItem(o){ return (o[1]==null||o[2]==null)?null:o[1]+o[2]; }
+function _twoItemNote(name,v,txt){ return v==null?"":'<div class="note">'+name+' (first two items): <b>'+v+' / 6</b>. '+txt+'</div>'; }
 function calcPHQ(){const o=readPHQ();const ans=Object.values(o).filter(v=>v!=null).length;if(ans===0){el("phq9_out").innerHTML="";return;} for(var _pi=1;_pi<=9;_pi++){var _pr=el("phq_"+_pi); if(_pr&&_pr.parentNode)_pr.parentNode.classList.toggle("blank", ans<9 && _pr.value==="");}
   const r=scorePHQ(o);const t=r.total;
   const band=t<=4?["good","Minimal"]:t<=9?["neutral","Mild"]:t<=14?["warn","Moderate"]:t<=19?["warn","Moderately severe"]:["bad","Severe"];
@@ -2972,7 +3038,7 @@ function calcPHQ(){const o=readPHQ();const ans=Object.values(o).filter(v=>v!=nul
     extra=interp("bad phq9-i9", _pt?PHQ9_I9_PATIENT:"<b>Item 9 endorsed.</b> Thoughts of being better off dead or of self-harm were reported. Talk with the person directly and help connect them to appropriate support. If there is any immediate danger, contact local emergency services; in the US you can call or text <b>988</b> (Suicide &amp; Crisis Lifeline), and outside the US contact the local emergency number or crisis line. MSpectrum does not monitor answers or alert anyone.");}
   const note="PHQ-9 is a screening questionnaire, not a diagnosis. Cut-points: 5 mild, 10 moderate, 15 moderately severe, 20 severe; &ge;10 has good sensitivity/specificity for major depression.";
   const bandLine = ans<9 ? interp("neutral","<b>"+ans+" of 9 items answered.</b> The severity band is shown once all nine items are answered (partial total so far: "+t+").") : interp(band[0],"Depressive symptoms on screening: <b>"+band[1]+"</b>.");
-  el("phq9_out").innerHTML='<div class="scoreline"><div class="bigscore">'+(ans<9?"&ndash;":t)+'<small> / 27</small></div></div>'+bandLine+extra+'<div class="note keep">'+note+'</div>';}
+  el("phq9_out").innerHTML='<div class="scoreline"><div class="bigscore">'+(ans<9?"&ndash;":t)+'<small> / 27</small></div></div>'+bandLine+extra+_twoItemNote("PHQ-2",twoItem(o),"A PHQ-2 of 3 or more was the best cut point for further screening in primary care (Kroenke 2003).")+'<div class="note keep">'+note+'</div>';}
 function fillPHQ(v){for(let i=1;i<=9;i++)setScale("phq_",i,v,null);calcPHQ();}
 function clearPHQ(){for(let i=1;i<=9;i++){var _e=el("phq_"+i); if(_e){_e.value="";if(_e.parentNode){_e.parentNode.classList.remove("blank");_e.parentNode.querySelectorAll("button").forEach(function(b){b.classList.remove("on");});}}}el("phq9_out").innerHTML="";}
 
@@ -2986,7 +3052,7 @@ function calcGAD(){const o=readGAD();const ans=Object.values(o).filter(v=>v!=nul
   const band=t<=4?["good","Minimal"]:t<=9?["neutral","Mild"]:t<=14?["warn","Moderate"]:["bad","Severe"];
   const note="GAD-7 is a screening questionnaire, not a diagnosis. Cut-points: 5 mild, 10 moderate, 15 severe; &ge;10 is a reasonable threshold for further assessment of generalized anxiety.";
   const bandLine = ans<7 ? interp("neutral","<b>"+ans+" of 7 items answered.</b> The severity band is shown once all seven items are answered (partial total so far: "+t+").") : interp(band[0],"Anxiety symptoms on screening: <b>"+band[1]+"</b>.");
-  el("gad7_out").innerHTML='<div class="scoreline"><div class="bigscore">'+(ans<7?"&ndash;":t)+'<small> / 21</small></div></div>'+bandLine+'<div class="note keep">'+note+'</div>';}
+  el("gad7_out").innerHTML='<div class="scoreline"><div class="bigscore">'+(ans<7?"&ndash;":t)+'<small> / 21</small></div></div>'+bandLine+_twoItemNote("GAD-2",twoItem(o),"Core items of the GAD-7 (Kroenke 2007).")+'<div class="note keep">'+note+'</div>';}
 function fillGAD(v){_fillScale("gad_",1,7,v);calcGAD();}
 function clearGAD(){_clearScale("gad_",1,7);el("gad7_out").innerHTML="";}
 
@@ -3341,7 +3407,7 @@ function calcT25FW(){ const _t1=_num(el("t25fw_1").value),_t2=_num(el("t25fw_2")
   // Goldman 2013 benchmarks: 6 to 7.99 s and 8 s or more. The paper gives no label for times under 6 s, so the result is placed against the two benchmarks without a grade or colour.
   const bm=avg<6?"below both benchmarks":avg<8?"in the 6 to 7.99 s range":"at 8 s or more";
   const zw=zWalk(avg);
-  el("t25fw_out").innerHTML='<div class="scoreline"><div class="bigscore">'+avg.toFixed(2)+'<small> s (avg)</small></div></div>'+interp("neutral","Average walk time "+avg.toFixed(2)+" s. Lower = faster. Goldman 2013 identified two clinically meaningful benchmarks: 6 to 7.99 s (associated with walking with a cane and needing some help with instrumental activities of daily living) and 8 s or more (associated with walking with a walker and inability to do instrumental activities of daily living). This time is "+bm+". A change of about 20% between visits is generally considered clinically meaningful.")+(zw!=null?interp("neutral","Standardised: z = "+zw.toFixed(2)+" vs the NMSS Task Force MS reference cohort (not healthy norms; lower = slower than the reference)."):"")+'<div class="note">Clinician-timed walking speed; a component of the MSFC. z uses the Task Force reference (mean 9.54 s, SD 11.41).</div>'; }
+  el("t25fw_out").innerHTML='<div class="scoreline"><div class="bigscore">'+avg.toFixed(2)+'<small> s (avg)</small></div></div><div class="chips"><span class="chip">Walking speed <b>'+(7.62/avg).toFixed(2)+'</b><small> m/s</small></span><span class="chip"><b>'+(25/avg).toFixed(2)+'</b><small> ft/s</small></span></div>'+interp("neutral","Average walk time "+avg.toFixed(2)+" s. Lower = faster. Goldman 2013 identified two clinically meaningful benchmarks: 6 to 7.99 s (associated with walking with a cane and needing some help with instrumental activities of daily living) and 8 s or more (associated with walking with a walker and inability to do instrumental activities of daily living). This time is "+bm+". A change of about 20% between visits is generally considered clinically meaningful.")+(zw!=null?interp("neutral","Standardised: z = "+zw.toFixed(2)+" vs the NMSS Task Force MS reference cohort (not healthy norms; lower = slower than the reference)."):"")+'<div class="note">Clinician-timed walking speed; a component of the MSFC. z uses the Task Force reference (mean 9.54 s, SD 11.41).</div>'; }
 function calcNHPT(){ var _nv=["nhpt_d1","nhpt_d2","nhpt_n1","nhpt_n2"].map(function(id){return _num(el(id).value);}); var _ne=_nv.filter(function(x){return x!==null;}).length; _flagIds(["nhpt_d1","nhpt_d2","nhpt_n1","nhpt_n2"], _ne>0&&_ne<4); const o=scoreNHPT(_nv[0],_nv[1],_nv[2],_nv[3]);
   if(o.mean==null){el("nhpt_out").innerHTML="";return;}
   if(o.mean<=0){el("nhpt_out").innerHTML=interp("neutral","Enter each trial in seconds (more than 0).");return;}
@@ -3836,13 +3902,20 @@ function calcCDP(){ var b=_num(el("cdp_base").value), f=_num(el("cdp_fu").value)
 // validated in MSBase by Kunchok A et al. Mult Scler 2021;27(5):695-705 (2,293 patients; 12 +/- 6 months between two MRIs on a DMT; median follow-up 3.0 years).
 // 0 = no relapse and < 3 new T2 lesions; 1 = 1 relapse or >= 3 new T2; 2 = 1 relapse and >= 3 new T2, or >= 2 relapses.
 function magnimsScore(rel,t2){ if(rel==null||t2==null||rel<0||t2<0) return null; if(rel>=2) return 2; if(rel===1&&t2>=3) return 2; if(rel===1||t2>=3) return 1; return 0; }
+// Modified Rio score: Sormani 2013 (new T2 lesions more than 5 = 1; relapses 0 / 1 / 2 or more = 0 / 1 / 2).
+function modRio(rel,t2){ if(rel==null||t2==null||rel<0||t2<0) return null; return (t2>5?1:0)+Math.min(rel,2); }
+// MEDA: Prosperini 2020 (no relapse, 1 or 2 new T2 lesions, no contrast-enhancing lesion). "none" = no activity at all on these three items.
+function medaStatus(rel,t2,gd){ if(rel==null||t2==null) return null; if(rel>0||t2>2||gd==="yes") return "no"; if(gd!=="no") return "gd"; return t2===0?"none":"yes"; }
 function calcMAGNIMS(){ var r=el("magnims_rel").value, t=_num(el("magnims_t2").value); var rel=(r===""?null:Number(r));
   if(rel==null||t==null||t<0||t%1){ el("magnims_out").innerHTML=(t!=null&&(t<0||t%1))?interp("neutral","Enter the number of new T2 lesions as a whole number."):""; return; }
   var sc=magnimsScore(rel,t);
   var S={0:"17% treatment failure and 15% EDSS worsening at 3 years", 1:"27% treatment failure and 22% EDSS worsening at 3 years", 2:"48% treatment failure and 29% EDSS worsening at 3 years"};
   var K={0:"the reference group (worsening in 16% on all DMTs and 18% on interferon-beta)", 1:"worsening in 19% on all DMTs, no higher risk than score 0 (HR 0.95, 95% CI 0.74&ndash;1.20, all DMTs; HR 0.87, 0.63&ndash;1.21, interferon-beta)", 2:"worsening in 33% on all DMTs, a higher risk than score 0 (HR 1.72, 95% CI 1.25&ndash;2.36, all DMTs; HR 2.00, 1.33&ndash;3.00, interferon-beta)"};
   el("magnims_out").innerHTML='<div class="scoreline"><div class="bigscore">'+sc+'<small> / 2</small></div></div>'+interp("neutral","MAGNIMS score "+sc+" ("+(rel>=2?"2 or more relapses":rel+" relapse"+(rel===1?"":"s"))+", "+t+" new T2 lesion"+(t===1?"":"s")+" over the 12 months on treatment).")
-    +'<div class="note keep"><b>What was found with this score:</b> on interferon-beta, '+S[sc]+' (Sormani 2016; failure = EDSS worsening or a switch for lack of effect). In MSBase on several DMTs, disability worsening during follow-up (median 3.0 years): '+K[sc]+' (Kunchok 2021). Group-level risk, not a prediction for this patient.</div>'; }
+    +'<div class="note keep"><b>What was found with this score:</b> on interferon-beta, '+S[sc]+' (Sormani 2016; failure = EDSS worsening or a switch for lack of effect). In MSBase on several DMTs, disability worsening during follow-up (median 3.0 years): '+K[sc]+' (Kunchok 2021). Group-level risk, not a prediction for this patient.</div>'+_magnimsMore(rel,t); }
+function _magnimsMore(rel,t){ var mr=modRio(rel,t), R={0:"24%",1:"33%",2:"65%"}, m=medaStatus(rel,t,el("magnims_gd").value);
+  var M={no:"not met (MEDA needs no relapse, 1 or 2 new T2 lesions and no contrast-enhancing lesion).", gd:"enter the contrast-enhancing lesions to judge it.", none:"no relapse, no new T2 lesion and no enhancing lesion, so there was no activity on these three items.", yes:"met (no relapse, 1 or 2 new T2 lesions, no contrast-enhancing lesion)."};
+  return '<div class="chips"><span class="chip">Modified Rio score <b>'+mr+'</b><small> / 3</small></span></div><div class="note keep"><b>Modified Rio:</b> on interferon-beta, '+R[Math.min(mr,2)]+' of patients with a score of '+(mr>=2?"2 or more":mr)+' had disability progression at 3 years (Sormani 2013).</div><div class="note keep"><b>MEDA (Prosperini 2020):</b> '+M[m]+'</div>'; }
 
 // sNfL Z-score band: Benkert P et al. Lancet Neurol 2022;21(3):246-57, Supplementary Table 3 (Simoa; GAMLSS model of
 // 4,532 controls aged 18-81). sNfL in pg/mL at Z -2, -1, 0, 1, 1.5, 2, 2.5, 3 for age 20-75 (5-year steps) and BMI 20/25/30.
@@ -4386,6 +4459,20 @@ function clearMAS(){ MAS_MUSCLES.forEach(function(m){ ["R","L"].forEach(function
   document.addEventListener('DOMContentLoaded', function(){
     wrap('openClin', function(){ return 'Clinician summary opened'; });
   });
+})();
+</script>
+<script>
+/* Unsaved work: the browser asks before the page is left once something was entered. Nothing is stored or sent.
+   window._unsaved(false) marks the work as kept (saved, exported or cleared on purpose). */
+(function(){
+  var dirty=false, quiet=0;
+  function mark(e){ var t=e.target; if(!e.isTrusted||!t||!t.closest) return;
+    if(e.type==="click"){ if(t.closest('.panel .scale button, .panel .pdds-opt')) dirty=true; return; }
+    if(t.matches("input,select,textarea")&&t.type!=="file"&&!t.closest("[data-no-guard]")) dirty=true; }
+  document.addEventListener("input",mark,true); document.addEventListener("change",mark,true); document.addEventListener("click",mark,true);
+  window._unsaved=function(v){ if(v!==undefined) dirty=!!v; return dirty; };
+  window._unsavedPause=function(ms){ quiet=Date.now()+ms; };   // opening the mail app is not leaving the page
+  window.addEventListener("beforeunload",function(e){ if(dirty&&Date.now()>quiet){ e.preventDefault(); e.returnValue=""; } });
 })();
 </script>
 <script>

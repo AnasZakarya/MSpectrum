@@ -250,7 +250,7 @@ function page(form, pt) {
   const exported = new Set(Object.values(alias).concat(['m_fat_excl', 'pt_relapse_exam', 'pt_relapse90', 'a_score']));
   const formIds = Object.keys(opts).concat(E.MUSCLE_KEYS.flatMap(m => ['p_str_' + m + '_R', 'p_str_' + m + '_L']), ['amb_is_normal', 'amb_time_reported', 'v_cc', 'amb_distance_reported', 'amb_distance_measured', 'c_x_marker']);
   ok('CSV: every exam field of the guided form has a column', formIds.filter(id => !exported.has(id)).length === 0, formIds.filter(id => !exported.has(id)).join(','));
-  ok('CSV: the earlier columns keep their order; the new ones come after edss_source', keys.indexOf('record_id') === 0 && keys.indexOf('edss_source') === keys.indexOf('engine_version') + 1 && keys.indexOf('v_pallor_od') === keys.indexOf('edss_source') + 1 && keys[keys.length - 1] === 'c_rebound_leg_l', keys.indexOf('edss_source') + ' ' + keys.length);
+  ok('CSV: the earlier columns keep their order; the new ones come after edss_source', keys.indexOf('record_id') === 0 && keys.indexOf('edss_source') === keys.indexOf('engine_version') + 1 && keys.indexOf('v_pallor_od') === keys.indexOf('edss_source') + 1 && keys[keys.length - 1] === 'exam_entry_minutes', keys.indexOf('edss_source') + ' ' + keys.length);
   const tpl = P0.v31BatchTemplate().split('\n')[0].split(',');
   ok('batch template lists the new scored columns', ['v_pallor_od', 'p_refl_biceps_r', 'p_plantar_l', 'p_cutaneous', 'amb_is_normal'].every(c => tpl.includes(c)), tpl.length);
   ok('REDCap dictionary has labels for the three new columns without a choice list', /amb_is_normal:\s+\["text","Walks fully normally/.test(idx) && /amb_time_reported:\s+\["text","Time walked/.test(idx) && /v_cc:\s+\["text","Acuity tested with correction/.test(idx));

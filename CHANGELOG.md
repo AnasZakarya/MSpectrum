@@ -15,6 +15,14 @@ The scoring-rules version stays v3.5: no EDSS rule changed. Every item below cam
 - Number boxes: a typed decimal comma is the decimal point (5,2 used to become 52); Arabic-Indic and Persian digits also work in Safari's engine.
 - Guided exam header: the Roadmap / System switch is no longer cut off.
 
+**New (chosen by the owner)**
+- Unsaved work: the browser asks before a page with entries is left. Browser Back returns to the hub, or to the view before in AutoEDSSguide, and the entries stay.
+- Open exam file: an exam exported as JSON can be opened again on any device, with its P / T markers.
+- Rater agreement (converter page): two EDSS ratings per exam give exact agreement, within 0.5 and 1.0, quadratic weighted kappa with a 95% interval, and limits of agreement. The CSV export has two new last columns: start of the entry and minutes from first to last entry.
+- MAGNIMS tool: also the modified Rio score (Sormani 2013) and MEDA (Prosperini 2020).
+- MFIS-5, PHQ-2, GAD-2 and walking speed from answers already entered. OCT inter-eye difference helper in the Criteria Checker (informs only).
+- Fixed on the way: "Reset all" now also clears the P / T markers; a marker of one exam could exclude a finding of the next.
+
 **Text and sources**
 - CVLT-II panel: Parmenter 2010 found fewer impaired patients with regression norms on the total score and more on delayed recall; the panel said the opposite for the total.
 - T25FW: the two Goldman 2013 benchmarks are stated without the labels "typical" and "reduced" and without colours.

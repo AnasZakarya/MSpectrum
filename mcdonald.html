@@ -1074,6 +1074,16 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
                   <p class="subgroup-title">Select positive supporting visual tests:</p>
                   <label class="check-item"><input type="checkbox" id="on_mri"> Orbital MRI: typical intrinsic optic nerve lesion</label>
                   <label class="check-item"><input type="checkbox" id="on_oct"> OCT: GCIPL diff &ge; 4 &mu;m OR pRNFL diff &ge; 6 &mu;m</label>
+                  <details class="kflc-calc" id="oct-calc">
+                    <summary>OCT inter-eye difference (optional)</summary>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px">
+                      <label>pRNFL right (&mu;m)<input type="number" step="any" min="0" id="oct_rnfl_r" oninput="octCalc()"></label>
+                      <label>pRNFL left (&mu;m)<input type="number" step="any" min="0" id="oct_rnfl_l" oninput="octCalc()"></label>
+                      <label>GCIPL right (&mu;m)<input type="number" step="any" min="0" id="oct_gcipl_r" oninput="octCalc()"></label>
+                      <label>GCIPL left (&mu;m)<input type="number" step="any" min="0" id="oct_gcipl_l" oninput="octCalc()"></label>
+                    </div>
+                    <div id="oct_out" style="margin-top:8px" aria-live="polite"></div>
+                  </details>
                   <label class="check-item"><input type="checkbox" id="on_vep"> VEP: delayed latency or interocular delay &ge; 2.5 SD</label>
                   <div class="hint" id="on-tests-note" style="margin-top:4px;">VEP delay is judged against the testing centre's own normal values. The OCT inter-eye difference is validated 3 months or more after optic neuritis in one eye, and not for involvement of both optic nerves (Saidha 2025).</div>
                   <div class="range-warn" id="on-evidence-warn" style="display:none; margin-top:4px;">Tick at least one positive test; otherwise the optic nerve is not counted as a region.</div>
@@ -1545,6 +1555,7 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
         var box = document.getElementById(p[0]), lab = box && box.parentNode;
         if (lab && lab.style) lab.style.display = p[1] ? '' : 'none';
       });
+      var octBox = document.getElementById('oct-calc'); if (octBox && octBox.style) octBox.style.display = hasVisual ? '' : 'none';
       // The reading note concerns OCT and VEP only.
       var onNote = document.getElementById('on-tests-note');
       if (onNote && onNote.style) onNote.style.display = hasVisual ? '' : 'none';
@@ -2664,6 +2675,11 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
 </script>
 <script>
 // v33: k-FLC index and Reiber intrathecal fraction (calculator only; does not tick the criterion)
+// OCT inter-eye difference (calculator only; it does not tick the box). Thresholds: Saidha 2025 panel, pRNFL 6 or more, GCIPL 4 or more.
+function octCalc(){ const g=id=>{const v=parseFloat(document.getElementById(id).value); return isFinite(v)&&v>0?v:null;}, out=document.getElementById("oct_out");
+  const one=(name,a,b,cut)=>{ if(a==null||b==null) return ""; const d=Math.round(Math.abs(a-b)*100)/100; return '<b>'+name+' difference '+d+' &mu;m</b> ('+(d>=cut?'at or above':'below')+' '+cut+' &mu;m'+(d===0?'':'; thinner in the '+(a<b?'right':'left')+' eye')+'). '; };
+  const t=one("pRNFL",g("oct_rnfl_r"),g("oct_rnfl_l"),6)+one("GCIPL",g("oct_gcipl_r"),g("oct_gcipl_l"),4);
+  out.innerHTML=t?t+'Use values from the same device and scan session, after other eye disease is ruled out. Tick the OCT box above yourself if the result supports it.':""; }
 function kflcCalc(){ const g=id=>{const v=parseFloat(document.getElementById(id).value); return isFinite(v)?v:null;};
   const c=g("kflc_csf"), s=g("kflc_ser"), ca=g("kflc_calb"), sa=g("kflc_salb"), cut=g("kflc_cut")||6.1, out=document.getElementById("kflc_out");
   if(c==null||s==null||ca==null||sa==null||c<0||s<=0||sa<=0||ca<=0){ out.innerHTML=""; return; }
@@ -2710,6 +2726,20 @@ function kflcCalc(){ const g=id=>{const v=parseFloat(document.getElementById(id)
   [].forEach.call(document.querySelectorAll('.help-icon[data-tooltip]'),function(h){
     h.setAttribute('tabindex','0'); h.setAttribute('role','note'); h.setAttribute('aria-label','Help: '+h.getAttribute('data-tooltip'));
   });
+})();
+</script>
+<script>
+/* Unsaved work: the browser asks before the page is left once something was entered. Nothing is stored or sent.
+   window._unsaved(false) marks the work as kept (saved, exported or cleared on purpose). */
+(function(){
+  var dirty=false, quiet=0;
+  function mark(e){ var t=e.target; if(!e.isTrusted||!t||!t.closest) return;
+    if(e.type==="click"){ if(t.closest('.no-such-choice')) dirty=true; return; }
+    if(t.matches("input,select,textarea")&&t.type!=="file"&&!t.closest("[data-no-guard]")) dirty=true; }
+  document.addEventListener("input",mark,true); document.addEventListener("change",mark,true); document.addEventListener("click",mark,true);
+  window._unsaved=function(v){ if(v!==undefined) dirty=!!v; return dirty; };
+  window._unsavedPause=function(ms){ quiet=Date.now()+ms; };   // opening the mail app is not leaving the page
+  window.addEventListener("beforeunload",function(e){ if(dirty&&Date.now()>quiet){ e.preventDefault(); e.returnValue=""; } });
 })();
 </script>
 <script>
