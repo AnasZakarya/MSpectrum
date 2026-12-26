@@ -242,6 +242,22 @@ const text = s => s.replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;|&#\d+;/g, ' ').re
   ok('the PIRA paste box has an accessible name', /<textarea id="pira_paste"[^>]*aria-label="Visits to paste, one per line"/.test(sc));
 }
 
+// Small corrections.
+{
+  ok('FSS option 4 has no anchor word (Krupp 1989 anchors 1 and 7 only)', /4:"4",5:"5"/.test(sc) && !/4 - Neutral/.test(sc) && /1:"1 - Strongly disagree"/.test(sc) && /7:"7 - Strongly agree"/.test(sc));
+  ok('FSS: the 5% and 91% figures are placed in the Results text, the means in Table 3', /1989: means in Table 3, percentages in the Results text\)/.test(sc));
+  // MSIS-29 converter refused a line with one blank; the tool page scores the subscale that is complete.
+  const rng = new Function('CONV_RNG', cut(sc, 'function _convRangeErr(id,vals)') + '; return _convRangeErr;')(JSON.parse((sc.match(/const CONV_RNG=(\{[^;]*\});/) || ['', '{}'])[1].replace(/(\w+):/g, '"$1":')));
+  const a = sc.indexOf(' msis:{label:"MSIS-29 - MS impact"'), entry = sc.slice(a + 6, sc.indexOf('\n mfis:', a) > 0 ? sc.indexOf('\n mfis:', a) : sc.indexOf('}},\n', sc.indexOf('return {"Physical (0-100)"', a)) + 2);
+  const score = new Function('MSIS_PHYS', 'MSIS_PSY', '_fx', '_mkO', cut(sc, 'function scoreMSIS(items)') + '; return (' + entry.replace(/,\s*$/, '') + ').score;')(
+    Array.from({ length: 20 }, (_, k) => k + 1), Array.from({ length: 9 }, (_, k) => k + 21), (x, d) => (x == null || x === '' || isNaN(x)) ? '' : Number(x).toFixed(d), (v, n) => { const o = {}; for (let i = 0; i < n; i++) { const t = String(v[i]).trim(); o[i + 1] = (t === '' || /^na$/i.test(t) || isNaN(Number(t))) ? null : Number(t); } return o; });
+  const full = Array(29).fill('3'), blank29 = full.slice(0, 28).concat(['NA']), blank1 = ['NA'].concat(full.slice(1));
+  ok('MSIS-29 converter: item 29 blank still gives the physical score', rng('msis', blank29) === null && score(blank29)['Physical (0-100)'] === '50.0' && score(blank29)['Psychological (0-100)'] === '');
+  ok('MSIS-29 converter: item 1 blank still gives the psychological score', score(blank1)['Physical (0-100)'] === '' && score(blank1)['Psychological (0-100)'] === '50.0');
+  ok('MSIS-29 converter: complete line unchanged; no complete subscale gives a message', score(full)['Physical (0-100)'] === '50.0' && score(full)['Psychological (0-100)'] === '50.0' && /no complete subscale/.test(score(['NA'].concat(full.slice(1, 28)).concat(['NA']))._err || '') && /at least 9 answers are needed/.test(rng('msis', Array(29).fill('NA')) || ''));
+  ok('Check my MS: a row that cannot be built is reported in the console', (cut(sc, 'function buildReport()').match(/\}catch\(e\)\{ _repRowErr\(e\); \}/g) || []).length === 3 && /function _repRowErr\(e\)\{ try\{ console\.warn\(/.test(sc));
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));
