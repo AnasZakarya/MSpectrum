@@ -121,6 +121,30 @@ if (load.ok) {
   }
 }
 
+// ---- Wording corrections (deep review, mcdonald.md minor 2 to 5, 7 to 9) ----
+if (load.ok) {
+  ok('k-FLC: tooltip and calculator both say "at or above" the cut-off', /Index at or above your local laboratory cut-off \(cut-off 6\.1;/.test(html) && !/Index above your local/.test(html));
+  // Adults with RIS skip Step 3, where the RIS note used to be, so they never saw it.
+  $('age').value = '35'; $('course').value = 'ris'; BOXES.forEach(b => { $(b).checked = false; });
+  ok('RIS note: adults with RIS have no Step 3', getActiveSteps().indexOf(3) < 0, getActiveSteps().join());
+  ok('RIS note sits in Step 1', html.indexOf('id="clin-ris-inputs"') > html.indexOf('id="step-1"') && html.indexOf('id="clin-ris-inputs"') < html.indexOf('id="step-2"'));
+  fire('course', 'change');
+  ok('RIS note is shown when the RIS course is chosen', $('clin-ris-inputs').style.display === 'block', $('clin-ris-inputs').style.display);
+  $('course').value = 'relapsing'; fire('course', 'change');
+  ok('RIS note is hidden for the other courses', $('clin-ris-inputs').style.display === 'none');
+  ok('under 18: susceptibility hint and helper title do not state select-6 for every age', !/CVS needs &ge; 6 lesions/.test(html) && !/CVS select-6 calculator/.test(html) && /<span id="cvs-modal-title">CVS helper calculator<\/span>/.test(html));
+  ok('under 18: the select-6 help mark belongs to the adult label only', /<span id="cvs-label-adult">[^\n]*Select-6 rule: positive when[^\n]*\?<\/span><\/span><span id="cvs-label-ped"/.test(html) && !/<\/span> <span class="help-icon" data-tooltip="Select-6 rule/.test(html));
+  ok('the page names a result or category, not a diagnosis', !/Diagnostic result|Calculate diagnostic result|Diagnostic Verification|Diagnostic Tool|the diagnosis, the reasons/.test(html) && /id="result-heading">Result</.test(html));
+  {
+    const r = run({ ...ris, dis_sc: true });
+    ok('RIS arm, one region: label does not call ticked typical lesions non-specific', r.badge === 'Criteria not met: typical lesions in fewer than 2 regions' && /\bneutral\b/.test(r.cls) && /do not satisfy/.test(r.interp), r.badge);
+    ok('RIS arm, one region: basis does not say "brain" lesions (the cord may be the region)', /^The lesions entered do not meet DIS criteria/.test(r.basis) && !/Incidental brain T2/.test(r.basis), r.basis.slice(0, 60));
+    const d = run({ ...ris, dis_pv: true, dis_jc: true });
+    ok('RIS result: no "not MS yet" and no "to confirm MS"', d.badge === 'Radiologically Isolated Syndrome (RIS)' && /the 2024 criteria for MS are not met/.test(d.interp) && !/not MS yet/.test(d.interp) && !/Awaiting|to confirm MS/.test(d.basis), d.basis.slice(-80));
+  }
+  ok('Step 1 red-flag hint matches the engine (advice in every category)', /<b>Effect:<\/b> whatever the result category, the tool recommends testing AQP4-IgG/.test(html) && !/if MS is otherwise met/.test(html));
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) console.log(`  ${c.ok ? 'ok  ' : 'FAIL'} ${c.name}${c.ok || !c.info ? '' : '  [' + c.info + ']'}`);

@@ -823,7 +823,7 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
               <li>Built on the latest 2024 McDonald criteria.</li>
               <li>Checks each diagnostic route of the 2024 criteria in turn.</li>
               <li>Asks only the questions that fit the tests you have.</li>
-              <li>Gives a clear result: the diagnosis, the reasons behind it, cautions, and next steps.</li>
+              <li>Gives a clear result: the criteria category, the reasons behind it, cautions, and next steps.</li>
               <li>Works fully in your browser and exports to PDF.</li>
             </ul>
         </details>
@@ -897,6 +897,13 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
               <span class="range-warn select-msg">Select the onset course to continue.</span>
             </div>
 
+            <!-- RIS note (in Step 1: Step 3 is skipped for adults with RIS, so the note was never shown there) -->
+            <div id="clin-ris-inputs" style="display: none;">
+              <div class="usenote">
+                <strong>RIS or non-specific presentation:</strong> no MS-type attack or steady progression &ndash; either incidental demyelinating-type lesions on a scan done for another reason, or symptoms not specific to MS (e.g. paroxysmal symptoms, seizures). Same rule applies: DIS in &ge; 2 regions plus DIT, positive CSF, or select-6 CVS. Continue to enter the MRI findings.
+              </div>
+            </div>
+
             <!-- Vascular Risk checklist -->
             <div class="fld check-group" id="vasc-risks-container">
               <div class="subhead" style="margin:0 0 2px;">Vascular risk factors <span class="help-icon" data-tooltip="Hypertension, diabetes, smoking, hyperlipidaemia, or known macrovascular disease. These cause white-matter lesions that can mimic MS.">?</span></div>
@@ -913,7 +920,7 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
             <!-- Atypical Mimic Red Flags -->
             <div class="fld check-group flags">
               <div class="subhead" style="margin:0 0 2px;">Atypical features / red flags <span class="help-icon" data-tooltip="Features that are unusual for MS and point toward other diseases such as NMOSD or MOGAD.">?</span></div>
-              <div class="hint" style="margin-bottom:8px;"><b>Why we ask:</b> these are atypical for MS and suggest a mimic. <b>Effect:</b> if MS is otherwise met, the tool recommends testing AQP4-IgG (NMOSD) and MOG-IgG (MOGAD) before finalizing.</div>
+              <div class="hint" style="margin-bottom:8px;"><b>Why we ask:</b> these are atypical for MS and suggest a mimic. <b>Effect:</b> whatever the result category, the tool recommends testing AQP4-IgG (NMOSD) and MOG-IgG (MOGAD).</div>
               <div>
                 <label class="check-item"><input type="checkbox" id="flag_letm"> Longitudinally extensive myelitis (&ge; 3 vertebral segments)</label>
                 <label class="check-item"><input type="checkbox" id="flag_bilateral_on"> Bilateral, simultaneous, or severe optic neuritis</label>
@@ -1000,13 +1007,6 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
                 <label for="prog_months">Objective disease progression duration (months)</label>
                 <input type="number" id="prog_months" min="1" placeholder="e.g. 14">
                 <span class="range-warn" id="prog-months-warn" style="display: none;">PPMS requires at least 12 months of steady progression.</span>
-              </div>
-            </div>
-
-            <!-- RIS inputs -->
-            <div id="clin-ris-inputs" style="display: none;">
-              <div class="usenote">
-                <strong>RIS or non-specific presentation:</strong> no MS-type attack or steady progression &ndash; either incidental demyelinating-type lesions on a scan done for another reason, or symptoms not specific to MS (e.g. paroxysmal symptoms, seizures). Same rule applies: DIS in &ge; 2 regions plus DIT, positive CSF, or select-6 CVS. Continue to enter the MRI findings.
               </div>
             </div>
 
@@ -1123,7 +1123,7 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
               </div>
               <div class="x-checkbox-row">
                 <input type="checkbox" id="bio_kflc">
-                <label for="bio_kflc">Elevated CSF kappa free light chain (k-FLC) index <span class="help-icon" data-tooltip="Index above your local laboratory cut-off (cut-off 6.1; Hegen H et al. 2023 meta-analysis). Interchangeable with OCB in the 2024 criteria.">?</span></label>
+                <label for="bio_kflc">Elevated CSF kappa free light chain (k-FLC) index <span class="help-icon" data-tooltip="Index at or above your local laboratory cut-off (cut-off 6.1; Hegen H et al. 2023 meta-analysis). Interchangeable with OCB in the 2024 criteria.">?</span></label>
               </div>
               <details class="kflc-calc">
                 <summary>k-FLC index calculator (optional)</summary>
@@ -1142,12 +1142,12 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
             <!-- Susceptibility (CVS / PRL) -->
             <div id="bio-susceptibility-group" style="display: none;">
               <div class="subhead">Susceptibility MRI (SWI / QSM) markers</div>
-              <p class="hint">Both signs are read on the same susceptibility sequence. Note the required counts: CVS needs &ge; 6 lesions; PRL needs only &ge; 1.</p>
+              <p class="hint">Both signs are read on the same susceptibility sequence. Note the required counts: CVS follows the rule stated in its box; PRL needs only &ge; 1.</p>
               
               <div id="cvs-row" style="display: none;">
                 <div class="x-checkbox-row">
                   <input type="checkbox" id="bio_cvs">
-                  <label for="bio_cvs"><span id="cvs-label-adult">Central vein sign (CVS) positive (<b>select-6</b>: &ge; 6 CVS+ lesions, or a majority if &lt; 10 total)</span><span id="cvs-label-ped" style="display:none;">Central vein sign (CVS) positive (<b>under 18</b>: more than half of the T2 lesions show a central vein; select-6 is not validated in children)</span> <span class="help-icon" data-tooltip="Select-6 rule: positive when &ge; 6 white-matter lesions show a central vein; if fewer than 10 lesions total, CVS+ must be the majority. Use the helper below.">?</span></label>
+                  <label for="bio_cvs"><span id="cvs-label-adult">Central vein sign (CVS) positive (<b>select-6</b>: &ge; 6 CVS+ lesions, or a majority if &lt; 10 total) <span class="help-icon" data-tooltip="Select-6 rule: positive when &ge; 6 white-matter lesions show a central vein; if fewer than 10 lesions total, CVS+ must be the majority. Use the helper below.">?</span></span><span id="cvs-label-ped" style="display:none;">Central vein sign (CVS) positive (<b>under 18</b>: more than half of the T2 lesions show a central vein; select-6 is not validated in children)</span></label>
                 </div>
                 <div style="margin-top: 6px; margin-bottom: 12px; padding-left: 12px;">
                   <button type="button" class="gbtn" id="open-cvs-modal-btn">CVS helper calculator</button>
@@ -1175,7 +1175,7 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
 
       <!-- Dedicated Diagnostic Result Screen (Hidden during wizard input) -->
       <div class="panel" id="result-screen" style="display: none;">
-        <h3 class="result-label" id="result-heading">Diagnostic result</h3>
+        <h3 class="result-label" id="result-heading">Result</h3>
         
         <!-- Result Badge -->
         <div class="result-badge neutral" id="result-cat-badge">Awaiting Clinical Input...</div>
@@ -1256,7 +1256,7 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
   <div class="modal-overlay" id="cvs-modal">
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="cvs-modal-title">
       <div class="modal-hdr">
-        <span id="cvs-modal-title">CVS select-6 calculator</span>
+        <span id="cvs-modal-title">CVS helper calculator</span>
         <button class="modal-close" id="close-cvs-modal" type="button" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
@@ -1343,7 +1343,7 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
     </div>
 
     <div class="print-section">
-      <div class="print-section-title">Diagnostic Verification</div>
+      <div class="print-section-title">Basis of the result</div>
       <ul style="padding-left: 18px; font-size: 10pt; line-height: 1.5;" id="print-basis-list">
         <li>N/A</li>
       </ul>
@@ -1680,7 +1680,7 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
       
       const nextBtn = document.getElementById('btn-next');
       if (currentStepIndex === totalSteps - 1) {
-        nextBtn.innerText = 'Calculate diagnostic result';
+        nextBtn.innerText = 'Calculate result';
         nextBtn.classList.add('primary');
       } else {
         nextBtn.innerHTML = 'Next step<i class="nav-ic fwd" aria-hidden="true"></i>';
@@ -1895,7 +1895,7 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
       const basis = [...document.querySelectorAll('#result-basis li')].map(li => '- ' + li.textContent.trim());
       const alertEl = document.getElementById('result-alert');
       const steps = [...document.querySelectorAll('#result-next-steps li')].map(li => '- ' + li.textContent.trim());
-      let out = 'McDonald 2024 Diagnostic Tool (MSpectrum) - decision support only\n';
+      let out = 'MS Criteria Checker, McDonald 2024 (MSpectrum) - decision support only\n';
       out += 'Result: ' + badge + '\n\nDiagnostic basis:\n' + basis.join('\n');
       const compEl = document.getElementById('result-complete');
       if (compEl && compEl.style.display !== 'none') out += '\n\nWhat would complete the criteria: ' + document.getElementById('result-complete-text').textContent.trim();
@@ -2136,7 +2136,7 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
         } else if (hasDis) {
           status = "Radiologically Isolated Syndrome (RIS)";
           basis.push(`Incidental findings meet DIS (${disCount} zones: ${disLocationsList.join(', ')}).`);
-          basis.push("Awaiting supporting evidence (DIT, positive CSF, or positive CVS) to confirm MS.");
+          basis.push("Supporting evidence (DIT, positive CSF, or positive CVS) is needed for the 2024 criteria to be met.");
           complete = "Any one of: dissemination in time on follow-up MRI (new T2 or enhancing lesion, or simultaneous enhancing and non-enhancing lesions), positive CSF (OCB or kappa-FLC index), or select-6 CVS.";
           
           nextSteps.push("Obtain follow-up brain/spinal cord MRI to evaluate for DIT (new T2 or Gd+ lesions).");
@@ -2144,7 +2144,7 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
           nextSteps.push("Perform SWI brain MRI for CVS Select 6 rule verification.");
         } else {
           status = "Criteria not met (non-specific incidental lesions)";
-          basis.push(`Incidental brain T2 lesions do not meet DIS criteria (requires typical lesions in &ge; 2 of 5 zones; ${disCount} entered).`);
+          basis.push(`The lesions entered do not meet DIS criteria (requires typical lesions in &ge; 2 of 5 zones; ${disCount} entered).`);
           complete = "Typical lesions in at least 2 of the 5 topographies, plus one of: DIT on follow-up MRI, positive CSF (OCB or kappa-FLC index), or select-6 CVS.";
           nextSteps.push("Investigate alternative etiologies (e.g. vascular white matter disease, migraine, infectious).");
         }
@@ -2383,7 +2383,7 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
       "Possible MS (Under Evaluation)": "2024 McDonald criteria not yet met",
       "Possible MS (ADEM Onset)": "2024 McDonald criteria not yet met",
       "Criteria not met (clinically isolated syndrome)": "Criteria not met: clinically isolated syndrome",
-      "Criteria not met (non-specific incidental lesions)": "Criteria not met: non-specific incidental lesions",
+      "Criteria not met (non-specific incidental lesions)": "Criteria not met: typical lesions in fewer than 2 regions",
       "Incomplete - brain MRI required": "Incomplete: brain MRI required"
     };
 
@@ -2425,7 +2425,7 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
       } else if (status.indexOf("not met") !== -1) {
         itext = "The entered findings do not satisfy the 2024 McDonald criteria at this time. This does not exclude MS; new findings on follow-up may change the category.";
       } else if (status === "Radiologically Isolated Syndrome (RIS)") {
-        itext = "Incidental MS-like lesions meeting dissemination in space only, not MS yet. In cohort studies about 34% of people with RIS have a first clinical event by 5 years (Okuda et al., PLoS One 2014; higher risk with age under 37, male sex, spinal cord lesions) and about 51% by 10 years (Lebrun-Fr&eacute;nay et al., Ann Neurol 2020; higher risk with younger age, CSF oligoclonal bands, infratentorial or spinal cord lesions).";
+        itext = "Incidental MS-like lesions meeting dissemination in space only; the 2024 criteria for MS are not met. In cohort studies about 34% of people with RIS have a first clinical event by 5 years (Okuda et al., PLoS One 2014; higher risk with age under 37, male sex, spinal cord lesions) and about 51% by 10 years (Lebrun-Fr&eacute;nay et al., Ann Neurol 2020; higher risk with younger age, CSF oligoclonal bands, infratentorial or spinal cord lesions).";
       } else if (isAdem) {
         itext = "In a child with an ADEM presentation, MS cannot be diagnosed until a new non-ADEM attack or new MRI lesions appear more than 90 days after onset.";
       } else if (status.indexOf("Unlikely") !== -1) {
