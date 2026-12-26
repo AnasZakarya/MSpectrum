@@ -10448,11 +10448,19 @@ function v31BuildEMRNote() {
   if (inp.amb_assistance && inp.amb_assistance !== "none") amb.push(String(inp.amb_assistance).replace(/_/g, " "));
   const dist = _firstVal(inp.amb_distance_measured, inp.amb_distance_reported);
   if (dist != null) amb.push(dist + " m");
+  // Walking not entered: the engine assumes unrestricted walking, so the step is provisional. The note
+  // says so, as the header and the record do; it used to print a final EDSS with "AS 0 (unrestricted walking)".
+  const _prov = r.ambulation_source === "incomplete";
+  // Systems with no entry at all are counted as 0; the note names them (same rule as the on-screen notes).
+  let _noEntry = [];
+  try { if (typeof edssNoEntryNotes === "function") _noEntry = edssNoEntryNotes(inp).map(n => String(n.msg).replace(/^No entries for (.+?);.*$/, "$1")); } catch (e) {}
   const lines = [
-    `EDSS ${r.edss_step != null ? r.edss_step.toFixed(1) : "-"} (exam ${d}; Kurtzke EDSS with published standardized scoring rules)`,
+    `EDSS ${r.edss_step != null ? r.edss_step.toFixed(1) : "-"}${_prov ? " provisional, walking not entered" : ""} (exam ${d}; Kurtzke EDSS with published standardized scoring rules)`,
     `FS: Visual ${r.visual_fs} (converted ${r.visual_fs_conv}), Brainstem ${r.brainstem_fs}, Pyramidal ${r.pyramidal_fs}, Cerebellar ${r.cerebellar_fs}${x}, Sensory ${r.sensory_fs}, Bowel/Bladder ${r.bb_fs} (converted ${r.bb_fs_conv}), Cerebral ${r.cerebral_fs}${mood}.`,
-    `Ambulation: AS ${r.ambulation_score} (${AS_LABEL[Math.min(r.ambulation_score, 15)] || ""})${amb.length ? "; " + amb.join(", ") : ""}.`,
+    _prov ? `Ambulation: not entered. The step assumes unrestricted walking (AS 0) and is provisional until the walking distance or aid is entered.`
+          : `Ambulation: AS ${r.ambulation_score} (${AS_LABEL[Math.min(r.ambulation_score, 15)] || ""})${amb.length ? "; " + amb.join(", ") : ""}.`,
   ];
+  if (_noEntry.length) lines.push(`Not entered, counted as normal (FS 0): ${_noEntry.join(", ")}.`);
   if (pts.length) lines.push(`Not attributed to MS (P/T), excluded from FS/EDSS: ${pts.map(k => (typeof _ptLabel === "function" ? _ptLabel(k) : k) + " " + PT_FLAGS[k]).join("; ")}.`);
   const sev = v31Severity(inp, r.edss_step), ch = v31Change(inp, r.edss_step);
   const sv = [];

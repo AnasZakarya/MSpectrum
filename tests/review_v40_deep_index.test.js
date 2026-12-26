@@ -197,6 +197,19 @@ function page(form, pt) {
   ok('JSON export button writes that object', /const data = JSON\.stringify\(buildExportJSON\(\), null, 2\);/.test(idx));
 }
 
+// ---------------------------------------------------------------------------------------------
+// 4. EMR note: provisional wording when walking was not entered; systems with no entry are named.
+// ---------------------------------------------------------------------------------------------
+{
+  const noWalk = page({ p_str_hipflex_R: '3', p_str_hipflex_L: '5' }).v31BuildEMRNote();
+  ok('EMR note: walking not entered gives a provisional EDSS and no "AS 0 (unrestricted walking)"', /^EDSS 3\.0 provisional, walking not entered \(exam /.test(noWalk) && /\nAmbulation: not entered\. The step assumes unrestricted walking \(AS 0\) and is provisional/.test(noWalk) && !/Ambulation: AS 0/.test(noWalk), noWalk.slice(0, 200));
+  ok('EMR note: systems with no entry are named', /\nNot entered, counted as normal \(FS 0\): Visual, Brainstem, Cerebellar, Sensory, Bowel\/Bladder, Cerebral\./.test(noWalk), noWalk);
+  const walk = page({ p_str_hipflex_R: '3', p_str_hipflex_L: '5', amb_assistance: 'none', amb_distance_reported: '600' }).v31BuildEMRNote();
+  ok('EMR note: with walking entered the first line and the ambulation line are as before', /^EDSS 3\.0 \(exam [^;]+; Kurtzke EDSS with published standardized scoring rules\)\n/.test(walk) && /\nAmbulation: AS 1 \(.+\); 600 m\.\n/.test(walk), walk.slice(0, 260));
+  const full = { v_va_od: '20/20', b_eom: '0', p_str_hipflex_R: '3', c_head: '0', s_lhermitte: '0', bb_hes: '0', m_ment: '0', a_score: '0' };
+  ok('EMR note: no "not entered" line when every system has an entry', !/Not entered/.test(page(full).v31BuildEMRNote()) && /Ambulation: AS 0 \(/.test(page(full).v31BuildEMRNote()));
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));
