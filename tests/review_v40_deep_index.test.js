@@ -189,7 +189,7 @@ function page(form, pt) {
   ok('load: an exam saved by an earlier version (answers only) still loads, with no markers', JSON.stringify(old) === JSON.stringify({ form: { p_str_hipflex_R: '3', pt_id: 'A1' }, pt: {} }));
   ok('load: markers for a field that is not in the exam, or with another value than P / T, are dropped', JSON.stringify(P._unpackSavedExam({ form: { b_face: '2' }, pt: { b_face: 'X', b_nys: 'P', c_head: '<b>' } }).pt) === '{}');
   ok('load: a broken stored value gives an empty exam, not an exception', JSON.stringify([P._unpackSavedExam(null), P._unpackSavedExam('x'), P._unpackSavedExam([1])]) === JSON.stringify([{ form: {}, pt: {} }, { form: {}, pt: {} }, { form: {}, pt: {} }]));
-  ok('Save and Load use the two functions', /localStorage\.setItem\(STORAGE_KEY, JSON\.stringify\(_packSavedExam\(FORM_STATE, /.test(idx) && /const _saved = _unpackSavedExam\(JSON\.parse\(raw\)\);\s*FORM_STATE = _saved\.form;/.test(idx) && /PT_FLAGS = _saved\.pt;/.test(idx));
+  ok('Save and Load use the two functions', /localStorage\.setItem\(STORAGE_KEY, JSON\.stringify\(_packSavedExam\(FORM_STATE, /.test(idx) && /const _saved = _unpackSavedExam\(FORM_STATE\);[^\n]*\n\s*FORM_STATE = _saved\.form;/.test(idx) && /PT_FLAGS = _saved\.pt;/.test(idx));
   // JSON export
   const J = page({ p_str_hipflex_R: '3', b_face: '3', p_plantar_L: '1', amb_assistance: 'none', amb_distance_reported: '600', pt_id: 'A1' }, { b_face: 'T' }).buildExportJSON();
   ok('JSON export: inputs, P / T list, result, engine version and source line', J.inputs.p_str_hipflex_R === '3' && JSON.stringify(J.excluded_pt_flags) === '{"b_face":"T"}' && J.result.edss_final === '3.0' && J.result.fs_pyramidal === 3 && J.result.fs_brainstem === 0

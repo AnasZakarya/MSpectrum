@@ -8554,7 +8554,8 @@ document.addEventListener("click", (ev) => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) { showToast("Nothing saved yet"); return; }
-      const _saved = _unpackSavedExam(JSON.parse(raw));
+      FORM_STATE = JSON.parse(raw);
+      const _saved = _unpackSavedExam(FORM_STATE);   // { form, pt }; an older save is the answers alone
       FORM_STATE = _saved.form;
       // A saved exam holds no entry for a question that was left unanswered, so the form is emptied first.
       // Otherwise an answer of the exam on screen stayed selected and was scored into the loaded exam.
