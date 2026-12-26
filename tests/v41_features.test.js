@@ -65,6 +65,7 @@ ok('exam: Reset also clears the P / T markers', /PT_FLAGS = \{\}/.test(cut(idx, 
 ok('exam file: goes through the same cleaning as Load', /_cleanSavedForm/.test(cut(idx, 'function openExamFile(')) && /_cleanSavedForm/.test(cut(idx, 'function _showSavedExam(')));
 ok('export has the entry timing and the dictionary knows it', /exam_entry_minutes:   \["text"/.test(idx) && /examEntryTiming\(\)/.test(cut(idx, 'function buildFlatRecord(')));
 
+ok('converter page stays one full-width column', /pn\.id==="p_batch"/.test(sc));
 const failed = results.filter(r => !r.ok);
 failed.forEach(r => console.log('  FAIL ' + r.name + (r.info ? '  [' + r.info + ']' : '')));
 console.log(`v41 additions: ${results.length - failed.length}/${results.length} passed`);

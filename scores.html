@@ -1676,7 +1676,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     // panel sticks to the bottom of the screen while the form scrolls.
     document.querySelectorAll("section.panel").forEach(function(pn){
       if(!pn.querySelector("details.howto-read")) return;
-      if(pn.id==="p_pira") return; // multi-visit table and chart need the full width (approved mockup)
+      if(pn.id==="p_pira"||pn.id==="p_batch") return; // tables and charts need the full width (approved mockup)
       var res=pn.querySelector(":scope > .result"); if(!res) return;
       var kids=Array.prototype.slice.call(pn.children);
       var head=[], main=[], side=[];
@@ -4305,7 +4305,7 @@ html[data-theme="dark"] .howto-read{background:#16283a!important;border-color:#2
 html[data-theme="dark"] .pc-howread{background:#16283a!important;color:#bcd6f0!important;border-color:#2c4a63!important;}
 html[data-theme="dark"] .item{background:#1a2130!important;}
 html[data-theme="dark"] .gbtn{background:#1a2130!important;}
-html[data-theme="dark"] .interp.neutral{background:#141b28!important;}
+
 html[data-theme="dark"] .btn:not(.primary):not(.btn-primary-lg):not(.filled){background:#1a2130!important;}
 html[data-theme="dark"] .usenote{background:#16283a!important;color:#bcd6f0!important;border-color:#2c4a63!important;}
 html[data-theme="dark"] .rep-row{background:#1a2130!important;}

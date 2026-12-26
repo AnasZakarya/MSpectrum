@@ -22,6 +22,7 @@ The scoring-rules version stays v3.5: no EDSS rule changed. Every item below cam
 - MAGNIMS tool: also the modified Rio score (Sormani 2013) and MEDA (Prosperini 2020).
 - MFIS-5, PHQ-2, GAD-2 and walking speed from answers already entered. OCT inter-eye difference helper in the Criteria Checker (informs only).
 - Fixed on the way: "Reset all" now also clears the P / T markers; a marker of one exam could exclude a finding of the next.
+- Dark mode: the dark strip behind neutral result sentences in the Score Hub is gone.
 
 **Text and sources**
 - CVLT-II panel: Parmenter 2010 found fewer impaired patients with regression norms on the total score and more on delayed recall; the panel said the opposite for the total.
