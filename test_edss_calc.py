@@ -847,5 +847,32 @@ class TestSen2018Table3(unittest.TestCase):
             self.assertEqual(calc_edss_step(FSScores(visual=v, brainstem=bs, pyramidal=p, cerebellar=c, sensory=s, bb=bb, cerebral=cb), 0), want)
 
 
+class TestV40DeepReview(unittest.TestCase):
+    """Fixes made after the v40 deep review (same cases as tests/review_v40_deep_index.test.js)."""
+
+    def test_acuity_listed_values_unchanged(self):
+        listed = {"20/20": 0, "20/25": 1, "20/30": 2, "20/40": 2, "20/50": 2, "20/60": 3, "20/70": 3, "20/80": 3,
+                  "20/100": 4, "20/200": 4, "20/400": 5, "CF": 5, "HM": 5, "LP": 5, "NLP": 5}
+        for k, want in listed.items():
+            self.assertEqual(snellen_to_score(k), want, k)
+
+    def test_acuity_graded_by_range(self):
+        more = {"20/32": 2, "20/63": 3, "20/125": 4, "20/160": 4, "20/800": 5, "20/ 200": 4, "6/6": 0, "6/7.5": 1,
+                "6/9": 2, "6/18": 3, "6/36": 4, "6/60": 4, "3/60": 5, "1.0": 0, "0.8": 1, "0,8": 1, "0.67": 2,
+                "0.5": 2, "0,5": 2, "0.33": 3, "0.1": 4, "0,1": 4, "0.05": 5, "cf": 5, "nlp": 5}
+        for k, want in more.items():
+            self.assertEqual(snellen_to_score(k), want, k)
+
+    def test_acuity_unreadable_is_never_zero(self):
+        for k in ("20/4?", "FC", "abc", "0", "20", "20/0", "2040"):
+            self.assertIsNone(snellen_to_score(k), k)
+        for k in (None, "", "  ", "-"):
+            self.assertEqual(snellen_to_score(k), 0)
+        r = calculate_full_edss({"v_va_od": "FC", "v_va_os": "0.5"})
+        self.assertEqual(r["visual_acuity_unread"], ["v_va_od"])
+        r = calculate_full_edss({"v_va_od": "20/125", "v_va_os": "20/20"})
+        self.assertEqual((r["visual_fs"], r["visual_fs_conv"], r["edss_step"], r["visual_acuity_unread"]), (4, 3, 3.0, []))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

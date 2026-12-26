@@ -4632,10 +4632,36 @@ const SNELLEN_LOOKUP = {
     "20/400": 5, "CF": 5, "HM": 5, "LP": 5, "NLP": 5,
 };
 
+// One reader for every acuity entry (guided list, Sheet Scanner, batch CSV). It accepts a fraction a/b
+// (20 ft, 6 m or another test distance; spaces allowed), a decimal acuity with a point or a comma, and
+// CF / HM / LP / NLP in any letter case. The grade follows the same ranges as the table above; the
+// decimal limits are those ranges written with two decimals (1.0, 0.67, 0.34, 0.21, 0.10).
+// Returns the grade 0-5, or null when the text cannot be read. Unreadable text is never scored as normal.
+function acuityGrade(text) {
+    const t = String(text).trim().toUpperCase();
+    if (Object.prototype.hasOwnProperty.call(SNELLEN_LOOKUP, t)) return SNELLEN_LOOKUP[t];
+    const num = s => Number(s.replace(",", "."));
+    let m = t.match(/^([0-9]+(?:[.,][0-9]+)?)\s*\/\s*([0-9]+(?:[.,][0-9]+)?)$/);
+    if (m) {
+        const a = num(m[1]), b = num(m[2]);
+        if (!(a > 0 && b > 0)) return null;
+        const x = 20 * b / a;   // denominator of the equivalent 20/x fraction
+        return x <= 20 ? 0 : x < 30 ? 1 : x < 60 ? 2 : x < 100 ? 3 : x <= 200 ? 4 : 5;
+    }
+    m = t.match(/^([0-9]+(?:[.,][0-9]+)?|[.,][0-9]+)$/);
+    if (m) {
+        const d = num(m[1]);
+        if (!(d > 0 && d <= 2)) return null;   // 0, or a number that is not a decimal acuity
+        return d >= 1 ? 0 : d > 0.67 ? 1 : d >= 0.34 ? 2 : d >= 0.21 ? 3 : d >= 0.10 ? 4 : 5;
+    }
+    return null;
+}
+// Grade of one acuity entry: 0 when nothing is entered, null when the entry cannot be read.
 function snellenToScore(snellen) {
-    if (snellen === null || snellen === undefined || snellen === "" || snellen === "-") return 0;
+    if (snellen === null || snellen === undefined) return 0;
     const key = String(snellen).trim();
-    return SNELLEN_LOOKUP[key] ?? 0;
+    if (key === "" || key === "-") return 0;
+    return acuityGrade(key);
 }
 
 function calcVisualFS({ va_od, va_os, vf_od, vf_os, scotoma_od, scotoma_os, pallor_od, pallor_os } = {}) {
@@ -4647,14 +4673,16 @@ function calcVisualFS({ va_od, va_os, vf_od, vf_os, scotoma_od, scotoma_os, pall
     // signs-only 1->1, moderate 2->3, marked 3->4; scotoma: small 1->1, large 2->3.
     const _fieldConv   = v => [0, 1, 3, 4][Math.min(_safe(v), 3)];
     const _scotomaConv = v => [0, 1, 3][Math.min(_safe(v), 2)];
-    const od_score = Math.max(snellenToScore(va_od), _fieldConv(vf_od), _scotomaConv(scotoma_od), _safe(pallor_od) > 0 ? 1 : 0);
-    const os_score = Math.max(snellenToScore(va_os), _fieldConv(vf_os), _scotomaConv(scotoma_os), _safe(pallor_os) > 0 ? 1 : 0);
+    // An acuity entry that cannot be read (null) adds nothing here; calculateFullEDSS reports it in
+    // visual_acuity_unread, and every screen and export that shows a score must stop on it.
+    const aOD = snellenToScore(va_od) ?? 0, aOS = snellenToScore(va_os) ?? 0;
+    const od_score = Math.max(aOD, _fieldConv(vf_od), _scotomaConv(scotoma_od), _safe(pallor_od) > 0 ? 1 : 0);
+    const os_score = Math.max(aOS, _fieldConv(vf_os), _scotomaConv(scotoma_os), _safe(pallor_os) > 0 ? 1 : 0);
     const worse = Math.max(od_score, os_score);
     // Kurtzke 1983 grades 4-6: "grade 3 [4, 5] plus maximal ACUITY of better eye of 20/60
     // or less". The better eye is the less affected eye; only its visual ACUITY triggers
     // the bump (its fields, scotoma or pallor do not): 3->4, 4->5, 5->6. If both eyes have
     // the same grade, the eye with the better acuity is the better eye.
-    const aOD = snellenToScore(va_od), aOS = snellenToScore(va_os);
     const betterAcuity = od_score > os_score ? aOS : os_score > od_score ? aOD : Math.min(aOD, aOS);
     if (worse <= 2) return worse;
     return betterAcuity >= 3 ? Math.min(worse + 1, 6) : worse;
@@ -5077,6 +5105,8 @@ function calculateFullEDSS(inputs) {
         pallor_od: g("v_pallor_od"), pallor_os: g("v_pallor_os"),
     });
     const visual_fs_conv = visualFSConverted(visual_fs);
+    // Acuity entries that could not be read (input ids). They are not scored; see acuityGrade.
+    const visual_acuity_unread = ["v_va_od", "v_va_os"].filter(k => snellenToScore(g(k)) === null);
 
     const brainstem_fs = calcBrainstemFS({
         eom: g("b_eom"), nystagmus: g("b_nys"), trigeminal: g("b_trig"),
@@ -5190,7 +5220,7 @@ function calculateFullEDSS(inputs) {
     const edss = trace.edss;
 
     return {
-        visual_fs, visual_fs_conv,
+        visual_fs, visual_fs_conv, visual_acuity_unread,
         brainstem_fs, pyramidal_fs, cerebellar_fs,
         cerebellar_x, cerebellar_x_suggested, cerebellar_x_manual,
         sensory_fs,
@@ -5428,7 +5458,7 @@ function edssRuleNotes(inp, r) {
 // Export for node testing
 if (false) {
     module.exports = {
-        snellenToScore, calcVisualFS, visualFSConverted,
+        snellenToScore, acuityGrade, calcVisualFS, visualFSConverted,
         calcBrainstemFS, calcPyramidalFS, calcCerebellarFS, edssRuleNotes, edssStepGapNote,
         calcSensoryFS, calcBBFS, bbFSConverted, calcCerebralFS,
         calcAmbulationScore, shouldSuggestCerebellarX, cerebralMoodOnly,
@@ -7524,6 +7554,12 @@ function runConsistencyCheck(inp, r) {
       issues.push({ sev: "error", tab: null,
         msg: `${_ptLabel(_k)} = ${inp[_k]} is outside the valid range for ${_rule.what}. Check the entry (possible typo or OCR misread).` });
     }
+  }
+
+  // ── 15. Visual acuity that could not be read (it is never scored as normal) ─
+  for (const _k of (r.visual_acuity_unread || [])) {
+    issues.push({ sev: "error", tab: "visual",
+      msg: `Visual acuity ${_k === "v_va_od" ? "OD" : "OS"} "${escHtml(inp[_k])}" could not be read and is not scored. Enter it as 20/40, 6/12, a decimal such as 0.5, or CF, HM, LP, NLP.` });
   }
 
   return issues;
@@ -10425,6 +10461,33 @@ function v31FieldOptions() {
 }
 function _csvCell(v) { const s = _csvNoFormula(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
 
+// ---------- Entry check for typed or imported exam values (Sheet Scanner, Batch scorer) ----------
+// The valid values of each field are read from the guided form definitions, so there is one list.
+// Returns [{ id, msg }] (plain text) for values that must not be scored as they stand.
+function edssInputProblems(inp) {
+  const opts = v31FieldOptions(), out = [];
+  const span = a => a.every(x => typeof x === "number") ? Math.min(...a) + " to " + Math.max(...a) : a.join(", ");
+  for (const id in inp) {
+    const v = inp[id];
+    if (v === undefined || v === null || v === "" || /^pt_/.test(id)) continue;
+    if (id === "v_va_od" || id === "v_va_os") {
+      if (snellenToScore(v) === null) out.push({ id, msg: `Visual acuity ${id === "v_va_od" ? "OD" : "OS"} "${v}" could not be read. Enter it as 20/40, 6/12, a decimal such as 0.5, or CF, HM, LP, NLP.` });
+      continue;
+    }
+    if (id === "amb_distance_reported" || id === "amb_distance_measured") {
+      if (typeof v !== "number" || !isFinite(v) || v < 0) out.push({ id, msg: `Walking distance "${v}" is not a number of metres (0 or more).` });
+      continue;
+    }
+    let allowed = null;
+    if (/^p_str_/.test(id)) allowed = [0, 1, 2, 3, 4, 5];
+    else { const o = opts[id] || opts[id.replace(/^p_gait_spast_[RL]$/, "p_gait_spast")]; if (o) allowed = o.map(x => x.v); }
+    if (!allowed) continue;
+    if (typeof v === "boolean" && allowed.length === 2) continue;   // yes / no for a 0 / 1 item
+    if (!allowed.some(a => String(a) === String(v))) out.push({ id, msg: `${_ptLabel(id)} = ${v} is not a valid value (allowed: ${span(allowed)}).` });
+  }
+  return out;
+}
+
 // ---------- Batch CSV scorer ----------
 function _v31ParseCSV(text) {
   const first = (text.split(/\r?\n/).find(l => l.trim()) || "");
@@ -10455,6 +10518,7 @@ function v31ScoreBatch(text) {
   const out = [["record_id", "edss", "fs_visual_raw", "fs_visual_conv", "fs_brainstem", "fs_pyramidal", "fs_cerebellar", "fs_cerebellar_x", "fs_sensory",
     "fs_bowelbladder_raw", "fs_bowelbladder_conv", "fs_cerebral", "ambulation_score", "ambulation_source", "armss", "msss_updated",
     "edss_change", "worsening_flag", "consistency_issues", "consistency_notes", "excluded_pt_flags", "engine_version", "edss_source"]];
+  let rejected = 0;
   for (let i = 1; i < rows.length; i++) {
     const inp = {};
     col.forEach((id, j) => {
@@ -10467,15 +10531,18 @@ function v31ScoreBatch(text) {
     delete inp.excluded_pt_flags;
     ptRaw.split(/[;|]/).map(s => s.trim()).filter(Boolean).forEach(p => { const k = p.split("=")[0].trim(); delete inp[k]; });
     let r, issues = [];
+    // A value outside its range, an acuity that cannot be read or an unknown walking aid is reported, never scored.
+    const bad = edssInputProblems(inp);
+    if (bad.length) { rejected++; out.push([inp.pt_id || ("row " + i), "ERROR: not scored. " + bad.map(b => b.msg).join(" ")]); continue; }
     try { r = calculateFullEDSS(inp); try { issues = runConsistencyCheck(inp, r) || []; } catch (e) {} }
-    catch (e) { out.push([inp.pt_id || ("row " + i), "ERROR: " + e.message]); continue; }
+    catch (e) { rejected++; out.push([inp.pt_id || ("row " + i), "ERROR: " + e.message]); continue; }
     const sev = v31Severity(inp, r.edss_step), ch = v31Change(inp, r.edss_step);
     out.push([inp.pt_id || ("row " + i), r.edss_step != null ? r.edss_step.toFixed(1) : "", r.visual_fs, r.visual_fs_conv, r.brainstem_fs, r.pyramidal_fs,
       r.cerebellar_fs, r.cerebellar_x ? 1 : 0, r.sensory_fs, r.bb_fs, r.bb_fs_conv, r.cerebral_fs, r.ambulation_score, r.ambulation_source,
       sev.armss != null ? sev.armss.toFixed(2) : "", sev.msss_upd != null ? sev.msss_upd.toFixed(2) : "",
       ch ? ch.delta.toFixed(1) : "", ch ? ch.flag : "", issues.length, issues.slice(0, 3).map(x => x.msg).join(" | "), ptRaw, ENGINE_VERSION, EDSS_SOURCE]);
   }
-  return { csv: out.map(r => r.map(_csvCell).join(",")).join("\n"), n: rows.length - 1, unknown };
+  return { csv: out.map(r => r.map(_csvCell).join(",")).join("\n"), n: rows.length - 1, unknown, rejected };
 }
 function v31BatchTemplate() {
   const alias = v31ExportAliasMap();
@@ -10504,7 +10571,7 @@ function v31OpenBatch() {
       try {
         const res = v31ScoreBatch(m.querySelector("#v31-batch-text").value);
         downloadBlob(res.csv, "mspectrum_batch_scored.csv", "text/csv");
-        msg.innerHTML = `Scored ${res.n} row(s).` + (res.unknown.length ? ` <span style="color:#9a6700">Ignored unknown columns: ${res.unknown.map(escHtml).join(", ")}</span>` : "");
+        msg.innerHTML = `Scored ${res.n - res.rejected} of ${res.n} row(s).` + (res.rejected ? ` <span style="color:#9b2c2c">${res.rejected} row(s) not scored: see the ERROR text in the downloaded file.</span>` : "") + (res.unknown.length ? ` <span style="color:#9a6700">Ignored unknown columns: ${res.unknown.map(escHtml).join(", ")}</span>` : "");
       } catch (e) { msg.innerHTML = `<span style="color:#9b2c2c">${escHtml(e.message)}</span>`; }
     };
   }
