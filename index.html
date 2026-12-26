@@ -7864,7 +7864,7 @@ function buildEdssRecordHTML(r, opts) {
   if (_erVal("sc-relapse-exam") === "1") p1 += '<div class="er-why" style="margin:-4px 0 10px"><span class="er-k">During relapse</span>Yes. ' + E(RELAPSE_EXAM_NOTE) + '</div>';
   let sevLine = "";
   try { const fx = document.getElementById("fs-extras"); if (fx && r && !(opts && opts.scanner)) { /* scanner export: guided-form extras do not belong to the scanned sheet */ const c = fx.cloneNode(true); c.querySelectorAll(".fs-x-dim, .fs-x-relapse").forEach(function (e) { e.remove(); }); const t = c.textContent.replace(/\s+/g, " ").trim(); if (t) sevLine = t; } } catch (e) {}
-  if (sevLine) p1 += '<div class="er-why" style="margin:-4px 0 10px"><span class="er-k">Severity and change</span>' + E(sevLine) + ' <span style="color:#6b7383">(' + [/ARMSS/.test(sevLine) ? "ARMSS: Manouchehrinia 2017" : "", /MSSS/.test(sevLine) ? "MSSS: Roxburgh 2005" : "", /Change vs baseline/.test(sevLine) ? "change thresholds: Kappos 2020" : ""].filter(Boolean).join("; ") + ')</span></div>';
+  if (sevLine) p1 += '<div class="er-why" style="margin:-4px 0 10px"><span class="er-k">Severity and change</span>' + E(sevLine) + ' <span style="color:#6b7383">(' + [/ARMSS/.test(sevLine) ? "ARMSS: Manouchehrinia 2017" : "", /MSSS/.test(sevLine) ? "MSSS: Roxburgh 2005" : "", /Change vs baseline/.test(sevLine) ? "change thresholds: Müller 2023" : ""].filter(Boolean).join("; ") + ')</span></div>';
   p1 += '<div class="er-h">Walking</div><div class="er-amb">' + amb.map(function (x) { return '<div><span class="er-k">' + E(x.label) + '</span>' + (E(x.vals[0]) || "&ndash;") + '</div>'; }).join("") + '<div><span class="er-k">Ambulation score</span>' + (E(as) || "&ndash;") + '</div></div>';
   p1 += '<div class="er-h">Functional systems (Kurtzke order)</div><div class="er-fs">' + ER_KURTZKE_ORDER.map(function (k, i) {
     const n = fsNum[i], pct = Math.max(0, Math.min(100, n / ER_FSMAX[k] * 100));
@@ -10446,11 +10446,11 @@ function v31RenderExtras(inp, r) {
   if (ch) {
     const sign = ch.delta > 0 ? "+" : "";
     const msg = ch.flag === "worsening" ? `worsening threshold met (+${ch.thr.toFixed(1)}): <b>${ch.type}</b>. Needs a confirming visit at least 3 months later (preferably 6 or 12; Müller 2023) before it counts as confirmed disability progression.`
-      : ch.flag === "improvement" ? `improvement of at least ${ch.thr.toFixed(1)}.` : `below the worsening threshold (+${ch.thr.toFixed(1)}).`;
+      : ch.flag === "improvement" ? `decrease of at least ${ch.thr.toFixed(1)} (the size of the worsening threshold).` : `below the worsening threshold (+${ch.thr.toFixed(1)}).`;
     chHtml = `<div><b>Change vs baseline</b> ${ch.base.toFixed(1)} &rarr; ${edss.toFixed(1)} (${sign}${ch.delta.toFixed(1)}): ${msg}</div>`;
   }
   if (_duringRelapse(inp)) chHtml += `<div class="fs-x-relapse"><b>During relapse</b> ${escHtml(RELAPSE_EXAM_NOTE)}</div>`;
-  el.innerHTML = `<div>${parts.join(" &middot; ")}</div>${chHtml}<div class="fs-x-dim" style="margin-top:2px">ARMSS: Manouchehrinia 2017; MSSS: Roxburgh 2005 (updated global matrix; Manouchehrinia 2017, CC BY-NC 4.0). Change thresholds: Kappos 2020 (PIRA). Research aid; not a diagnosis.</div>`;
+  el.innerHTML = `<div>${parts.join(" &middot; ")}</div>${chHtml}<div class="fs-x-dim" style="margin-top:2px">ARMSS: Manouchehrinia 2017; MSSS: Roxburgh 2005 (updated global matrix; Manouchehrinia 2017, CC BY-NC 4.0). Change thresholds: Müller 2023; RAW / PIRA terms: Kappos 2020. Research aid; not a diagnosis.</div>`;
 }
 
 // ---------- EMR note ----------

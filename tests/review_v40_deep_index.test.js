@@ -256,6 +256,16 @@ function page(form, pt) {
   ok('REDCap dictionary has labels for the three new columns without a choice list', /amb_is_normal:\s+\["text","Walks fully normally/.test(idx) && /amb_time_reported:\s+\["text","Time walked/.test(idx) && /v_cc:\s+\["text","Acuity tested with correction/.test(idx));
 }
 
+// ---------------------------------------------------------------------------------------------
+// 6. Change thresholds (1.5 from 0, 1.0 from 1.0 to 5.0, 0.5 from 5.5) are Muller 2023, not Kappos 2020.
+// ---------------------------------------------------------------------------------------------
+{
+  const v31Change = new Function('_numOrNull', cut(idx, 'function v31Change(inp, edss)') + '; return v31Change;')(v => { const n = parseFloat(v); return isNaN(n) ? null : n; });
+  ok('change thresholds in the code are the Muller 2023 ones', v31Change({ pt_baseline_edss: 0 }, 1.5).flag === 'worsening' && v31Change({ pt_baseline_edss: 0 }, 1.0).flag === 'no_change' && v31Change({ pt_baseline_edss: 5.0 }, 5.5).flag === 'no_change' && v31Change({ pt_baseline_edss: 5.5 }, 6.0).flag === 'worsening');
+  ok('screen and record name Muller 2023 for the thresholds', /Change thresholds: Müller 2023; RAW \/ PIRA terms: Kappos 2020\./.test(idx) && /"change thresholds: Müller 2023/.test(idx) && !/[Cc]hange thresholds: Kappos 2020/.test(idx));
+  ok('a decrease is described as a decrease, with no unsourced "improvement" threshold', /`decrease of at least \$\{ch\.thr\.toFixed\(1\)\} \(the size of the worsening threshold\)\.`/.test(idx) && !/improvement of at least/.test(idx));
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));
