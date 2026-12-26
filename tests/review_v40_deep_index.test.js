@@ -333,6 +333,36 @@ function E_esc() { return new Function(cut(idx, 'function escHtml(v)') + '; retu
   }
 }
 
+// ---------------------------------------------------------------------------------------------
+// 7. Text corrections (each checked against the engine or the source named in the findings).
+// ---------------------------------------------------------------------------------------------
+{
+  const opts = page().v31FieldOptions();
+  ok('palmomental reflex: absent (0) or present (1)', JSON.stringify(opts.p_palmomental) === JSON.stringify([{ v: 0, t: 'Absent' }, { v: 1, t: 'Present' }]), JSON.stringify(opts.p_palmomental));
+  ok('abdominal reflex keeps its three choices', JSON.stringify(opts.p_cutaneous.map(o => o.v)) === '[0,1,2]');
+  ok('Visual FS 1 text: worse than 20/20 but better than 20/30 (20/30 is grade 2 in the engine)', E.snellenToScore('20/30') === 2 && E.snellenToScore('20/25') === 1 && !/VA 20\/20–20\/30/.test(idx) && (idx.match(/VA worse than 20\/20 but better than 20\/30/g) || []).length === 2);
+  ok('Cerebellar FS 4 text names the gait or truncal condition the engine requires', E.calcCerebellarFS({ tremor_ue_R: 4, tremor_ue_L: 4, tremor_le_R: 4, tremor_le_L: 4, gait_ataxia: 3, truncal_ataxia: 3 }) === 3 && E.calcCerebellarFS({ tremor_ue_R: 4, tremor_ue_L: 4, tremor_le_R: 4, gait_ataxia: 4 }) === 4
+    && (idx.match(/Severe ataxia in 3–4 limbs with severe gait or truncal ataxia/g) || []).length === 2 && !/"Severe ataxia in 3–4 limbs"/.test(idx));
+  ok('Sensory FS 1 has one wording in both lists', (idx.match(/Mild vibration\/figure-writing\/temp decrease in 1–2 limbs only/g) || []).length === 2 && !/"Mild vibration in 1–2 limbs only"/.test(idx));
+  const st = (v) => E.calcEDSSStep({ visual: v[0], brainstem: v[1], pyramidal: v[2], cerebellar: v[3], sensory: v[4], bb: v[5], cerebral: v[6] }, 0);
+  ok('"All EDSS steps" list follows the engine: 4.0, 4.5 and 5.0 patterns', st([3, 2, 2, 2, 0, 0, 0]) === 4.0 && st([4, 2, 0, 0, 0, 0, 0]) === 4.5 && st([4, 3, 3, 3, 3, 0, 0]) === 4.5 && st([4, 3, 3, 3, 3, 3, 0]) === 5.0
+    && /1 FS grade 3 plus 3 or more grade 2, or 6–7 FS grade 2\./.test(idx) && /Walks 300 to 499 m without aid \(AS = 2\); or 5 FS grade 3, or 1 FS grade 4 with any grade 2 or with 1–4 FS grade 3\./.test(idx)
+    && /Walks 200 to 299 m without aid \(AS = 3\); or 6–7 FS grade 3, 1 FS grade 4 with 5 or more FS grade 3, 2 or more FS grade 4/.test(idx) && !/Walks (300|200) m or more without aid/.test(idx));
+  const notes = E.edssRuleNotes({ s_pos_le_R: 3 }, E.calculateFullEDSS({ s_pos_le_R: 3 }));
+  ok('rule note: marked loss of position sense in one or two limbs is grade 4 (Kurtzke 1983)', E.calculateFullEDSS({ s_pos_le_R: 3 }).sensory_fs === 4 && notes.some(n => n.msg.includes('Sensory FS 4: marked loss of position sense in one or two limbs is grade 4 (Kurtzke 1983).')) && !/not placed by the FS definitions/.test(idx), JSON.stringify(notes));
+  ok('About: Baldassari 2018 subtitle, MFIS publisher, no "peer-reviewed" overstatement', /development and cross-sectional comparison to EDSS\. <em>Mult Scler<\/em> 2018;24\(10\):1347/.test(idx) && /Fatigue and Multiple Sclerosis\. Washington, DC: Paralyzed Veterans of America; 1998\./.test(idx)
+    && !/cross-sectional validation/.test(idx) && !/Guidelines, 1998 \(National MS Society\)/.test(idx) && /Every score implements a published scoring rule\./.test(idx) && !/published, peer-reviewed scoring rule/.test(idx));
+  ok('home text names Train mode; scanner banner names the EDSS record', /practice cases for raters \(Train mode\), or a plain-language self-check/.test(idx) && /then download the EDSS record or Summary table below\./.test(idx) && !/Full sheet or Summary table/.test(idx));
+  ok('Train notes fit the grades shown, and the source tag follows what set the step', /note: "Moderate nystagmus and moderate vibration loss in two limbs\."/.test(idx) && /note: "Severe nystagmus, every other system normal, walking unrestricted\."/.test(idx)
+    && /tr\.branch === "fs_pattern" \? "\[Kurtzke 1983; published FS combination rules\]" : tr\.branch === "as_fixed" \? "\[ambulation rules: Sen 2018; Fouad 2023\]"/.test(idx));
+  ok('Quick Check: PDDS instruction as on the form, full NARCOMS credit on the result, measured correlation', /help: "Please read the choices listed below and choose the one that best describes your own situation\. This scale focuses mainly on how well you walk\./.test(idx)
+    && /PDDS - Hohol MJ et al\. <em>Neurology<\/em> 1995\. The PDDS is provided for use by the NARCOMS Registry \(www\.narcoms\.org\/pdds\)\. NARCOMS is supported in part by the Consortium of Multiple Sclerosis Centers \(CMSC\) and the CMSC Foundation\.<\/p>/.test(idx)
+    && /correlates with the EDSS \(&rho; = 0\.78; Learmonth 2013\)/.test(idx) && !/correlates closely with the EDSS/.test(idx));
+  const img = cut(idx, 'function qcSaveAsImage(edssText, meaningText)');
+  ok('Quick Check image carries the Kurtzke source line and the PDDS credit', /ctx\.fillText\(`\$\{EDSS_SOURCE\}\. SRDSS: Kaufmann M et al\./.test(img) && /The PDDS is provided for use by the NARCOMS Registry/.test(img) && /CMSC Foundation/.test(img));
+  ok('scanner Summary table print carries the Kurtzke source line', /\$\{tableWrap\.outerHTML\}\s*<div class="sub" style="margin-top:12px">\$\{escHtml\(EDSS_SOURCE\)\}\.<\/div>/.test(cut(idx, 'function scExportTableImage()')));
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));

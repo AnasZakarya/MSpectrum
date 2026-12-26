@@ -3650,7 +3650,7 @@ try{(function(){
     <button type="button" class="back-to-explore" id="back-to-explore"><i class="nav-ic" aria-hidden="true"></i>Back to MSpectrum</button>
     <div class="tool-hero">
       <div class="tool-hero-frame"><h3><span class="tool-hero-icon" aria-hidden="true">🧠</span>AutoEDSSguide</h3></div>
-      <div class="tool-hero-desc">AutoEDSSguide scores the EDSS in real time from a full standardized neurological exam, with a print-ready sheet, OCR scanner and inconsistency flags. Choose how you want to work below: a guided exam, the classic system layout, a paper-sheet scanner, a fast clinical mode, a calculator for FS grades you already have, or a plain-language self-check for people with MS.</div>
+      <div class="tool-hero-desc">AutoEDSSguide scores the EDSS in real time from a full standardized neurological exam, with a print-ready sheet, OCR scanner and inconsistency flags. Choose how you want to work below: a guided exam, the classic system layout, a paper-sheet scanner, a fast clinical mode, a calculator for FS grades you already have, practice cases for raters (Train mode), or a plain-language self-check for people with MS.</div>
     </div>
     <div class="info-cards" role="note">
       <div class="info-card"><div class="info-card-head"><span class="info-title">Who can use each mode</span></div><p><b>Roadmap</b> and <b>System view</b> are for clinicians performing a full standardized EDSS exam. <b>Sheet Scanner</b> processes a completed paper form automatically. <b>Clinical EDSS</b> is the streamlined EDSS (sEDSS, Baldassari 2018), a shorter version for routine follow-up. <b>EDSS Calculator</b> takes Functional System grades you already have, plus walking, and applies the EDSS step rules. <b>Quick Check</b> is for <b>people with MS</b>: four published self-report questions that estimate an EDSS range without a clinical exam. <b>Train mode</b> lets raters practise the FS-to-EDSS step on reference cases.</p></div>
@@ -3842,12 +3842,12 @@ try{(function(){
       <p><b>No warranty.</b> MSpectrum is provided &ldquo;as is&rdquo;, without warranty of any kind, express or implied. To the maximum extent permitted by law, the authors accept no liability for any loss or harm arising from its use. Use is at your own discretion and risk.</p>
     </details>
     <details class="about-toggle" id="about-sources"><summary>References &amp; scoring sources</summary>
-    <p style="color:var(--ink-soft);font-size:13.5px;margin:8px 0 8px">Every score implements a published, peer-reviewed scoring rule. Primary sources, grouped by branch:</p>
+    <p style="color:var(--ink-soft);font-size:13.5px;margin:8px 0 8px">Every score implements a published scoring rule. Primary sources, grouped by branch:</p>
     <div class="ref-list">
       <div class="ref-cat">EDSS - AutoEDSSguide</div>
       <div class="ref-item"><span class="ref-name">How the EDSS engine is checked</span><span class="ref-cite">Every release runs the public test suite in the repository (<code>tests/</code>): engine checks of the Functional System and step rules (including the ten worked examples of Sen 2018, Table 3, and worked examples from Fouad et al. 2023), a second, independent Python implementation (<code>edss_calc.py</code>, with its own tests) that must give identical results to the JavaScript engine on 2000 random cases, and checks of each AutoEDSSguide mode, including the EDSS Calculator. Results are reproducible with <code>node tests/run.js</code>.</span></div>
       <div class="ref-item"><span class="ref-name">EDSS scoring</span><span class="ref-cite">Kurtzke JF. <em>Neurology</em> 1983;33:1444&ndash;52. &middot; Kurtzke JF. <em>Neurology</em> 1989;39:291&ndash;302. &middot; Kurtzke JF. On the origin of EDSS. <em>Mult Scler Relat Disord</em> 2015;4(2):95&ndash;103. &middot; Kurtzke JF. Further to the origin of EDSS. <em>Mult Scler Relat Disord</em> 2015;4(3):186. &middot; Kappos L, D&rsquo;Souza M, Lechner-Scott J, Lienert C. On the origin of Neurostatus. <em>Mult Scler Relat Disord</em> 2015;4(3):182&ndash;5. &middot; Sen S. Neurostatus and EDSS calculation with cases. <em>Arch Neuropsychiatry</em> 2018;55(Suppl 1):S80&ndash;S83. DOI:10.29399/npa.23412. &middot; Piri &Ccedil;&#305;nar B, G&uuml;ven Yorgun Y. What we learned from the history of multiple sclerosis measurement: Expanded Disability Status Scale. <em>Arch Neuropsychiatry</em> 2018;55(Suppl 1):S69&ndash;S75. DOI:10.29399/npa.23343. &middot; Fouad AM, Abdel Naseer M, Farghaly M, Hegazy MI. New algorithmic approach for easier and faster extended disability status scale calculation. <em>Mult Scler J Exp Transl Clin</em> 2023;9(1):20552173231155055. &middot; Open-source implementation: edss (Dobra&scaron;inovi&cacute; A, 2020; MIT licence). Kurtzke 1983 defines the Functional Systems and the EDSS steps (Kurtzke JF. <em>Neurology</em> 1983;33:1444&ndash;52). The later papers describe standardized scoring rules added for clinical trials (Visual and Bowel/Bladder conversion, optic disc pallor as Visual grade 1, fatigue in the Cerebral FS, walking-distance cut-offs); Kurtzke (2015) stated that these are not part of his scale, and their authors state that they claim no rights on the EDSS or its Functional Systems, only on their training and documentation tools (Kappos et al. 2015). MSpectrum applies them because current trials and raters use them, for every combination of Functional System grades and walking.</span></div>
-      <div class="ref-item"><span class="ref-name">Clinical (sEDSS)</span><span class="ref-cite">Baldassari LE et al. Streamlined EDSS for use in multiple sclerosis clinical practice: development and cross-sectional validation. <em>Mult Scler</em> 2018;24(10):1347&ndash;55 (Supplementary Appendix 1: sEDSS scoring, implemented as published).</span></div>
+      <div class="ref-item"><span class="ref-name">Clinical (sEDSS)</span><span class="ref-cite">Baldassari LE et al. Streamlined EDSS for use in multiple sclerosis clinical practice: development and cross-sectional comparison to EDSS. <em>Mult Scler</em> 2018;24(10):1347&ndash;55 (Supplementary Appendix 1: sEDSS scoring, implemented as published).</span></div>
       <div class="ref-item"><span class="ref-name">Quick Check (SRDSS + PDDS)</span><span class="ref-cite">Kaufmann M, Salmen A, Barin L et al. Development and validation of the self-reported disability status scale (SRDSS) to estimate EDSS-categories. <em>Mult Scler Relat Disord</em> 2020;42:102148 (CC BY-NC-ND 4.0; used unchanged). &middot; PDDS: Hohol MJ et al. <em>Neurology</em> 1995;45:251&ndash;5; Learmonth YC et al. <em>BMC Neurol</em> 2013;13:37. The PDDS is provided for use by the NARCOMS Registry (www.narcoms.org/pdds). NARCOMS is supported in part by the Consortium of Multiple Sclerosis Centers (CMSC) and the CMSC Foundation.</span></div>
       <div class="ref-cat">MS Score Hub</div>
       <div class="ref-item"><span class="ref-name">SDMT</span><span class="ref-cite">Smith A. Symbol Digit Modalities Test. Western Psychological Services, 1982. US norms: Strober LB et al. <em>Mult Scler Relat Disord</em> 2020;43:102154 (oral, stratified norms); Fellows RP, Schmitter-Edgecombe M. <em>Arch Clin Neuropsychol</em> 2020;35(1):105&ndash;115 (written, regression norms). Reliable change: Strober LB et al. <em>Mult Scler Relat Disord</em> 2022;57:103405.</span></div>
@@ -3856,7 +3856,7 @@ try{(function(){
       <div class="ref-item"><span class="ref-name">PDDS</span><span class="ref-cite">Hohol MJ, Orav EJ, Weiner HL. <em>Neurology</em> 1995; validated by Learmonth YC et al. <em>BMC Neurol</em> 2013.</span></div>
       <div class="ref-item"><span class="ref-name">MSWS-12</span><span class="ref-cite">Hobart JC, Riazi A, Lamping DL, Fitzpatrick R, Thompson AJ. <em>Neurology</em> 2003;60(1):31&ndash;6.</span></div>
       <div class="ref-item"><span class="ref-name">MSIS-29</span><span class="ref-cite">Hobart J, Lamping D, Fitzpatrick R, Riazi A, Thompson A. <em>Brain</em> 2001;124(Pt 5):962&ndash;73.</span></div>
-      <div class="ref-item"><span class="ref-name">MFIS</span><span class="ref-cite">Modified from Fisk JD et al. <em>Clin Infect Dis</em> 1994;18(Suppl 1):S79&ndash;83. 21-item MFIS: MS Council for Clinical Practice Guidelines, 1998 (National MS Society).</span></div>
+      <div class="ref-item"><span class="ref-name">MFIS</span><span class="ref-cite">Modified from Fisk JD et al. <em>Clin Infect Dis</em> 1994;18(Suppl 1):S79&ndash;83. 21-item MFIS: Multiple Sclerosis Council for Clinical Practice Guidelines. Fatigue and Multiple Sclerosis. Washington, DC: Paralyzed Veterans of America; 1998.</span></div>
       <div class="ref-item"><span class="ref-name">FSS</span><span class="ref-cite">Krupp LB, LaRocca NG, Muir-Nash J, Steinberg AD. <em>Arch Neurol</em> 1989;46(10):1121&ndash;3.</span></div>
       <div class="ref-item"><span class="ref-name">MSQOL-54</span><span class="ref-cite">Vickrey BG, Hays RD, Harooni R, Myers LW, Ellison GW. <em>Qual Life Res</em> 1995. &copy; UCLA.</span></div>
       <div class="ref-item"><span class="ref-name">PROMIS-29</span><span class="ref-cite">Cella D et al. <em>J Clin Epidemiol</em> 2010;63(11):1179&ndash;94. Profile v2.1, HealthMeasures (Northwestern); raw sums only.</span></div>
@@ -4560,9 +4560,9 @@ try{(function(){
         <li><span class="es-step">2.5</span><span class="es-desc">Minimal disability in 2 FS (2 FS grade 2, others ≤1).</span></li>
         <li><span class="es-step">3.0</span><span class="es-desc">Moderate disability in 1 FS (grade 3), or mild in 3–4 FS grade 2; fully ambulatory.</span></li>
         <li><span class="es-step">3.5</span><span class="es-desc">Fully ambulatory; moderate in 1 FS grade 3 + 1–2 FS grade 2; or 2 FS grade 3 (others ≤1); or 5 FS grade 2.</span></li>
-        <li><span class="es-step">4.0</span><span class="es-desc">Fully ambulatory; relatively severe disability: 1 FS grade 4 (others ≤1), 3–4 FS grade 3, 2 FS grade 3 plus any grade 2, or 6–7 FS grade 2.</span></li>
-        <li><span class="es-step">4.5</span><span class="es-desc">Walks 300 m or more without aid (AS = 2); or 5 FS grade 3, or 1 FS grade 4 with 1–2 FS grade 3.</span></li>
-        <li><span class="es-step">5.0</span><span class="es-desc">Walks 200 m or more without aid (AS = 3); or 6–7 FS grade 3, 2 or more FS grade 4, or any FS grade 5–6.</span></li>
+        <li><span class="es-step">4.0</span><span class="es-desc">Fully ambulatory; relatively severe disability: 1 FS grade 4 (others ≤1), 3–4 FS grade 3, 2 FS grade 3 plus any grade 2, 1 FS grade 3 plus 3 or more grade 2, or 6–7 FS grade 2.</span></li>
+        <li><span class="es-step">4.5</span><span class="es-desc">Walks 300 to 499 m without aid (AS = 2); or 5 FS grade 3, or 1 FS grade 4 with any grade 2 or with 1–4 FS grade 3.</span></li>
+        <li><span class="es-step">5.0</span><span class="es-desc">Walks 200 to 299 m without aid (AS = 3); or 6–7 FS grade 3, 1 FS grade 4 with 5 or more FS grade 3, 2 or more FS grade 4, or any FS grade 5–6.</span></li>
         <li><span class="es-step">5.5</span><span class="es-desc">Walks 100 to 199 m without aid (AS = 4).</span></li>
         <li><span class="es-step">6.0</span><span class="es-desc">Walks less than 100 m without aid (AS 5); one aid, 50 m or more (AS 6); or two aids, 120 m or more (AS 7).</span></li>
         <li><span class="es-step">6.5</span><span class="es-desc">One aid, less than 50 m (AS 8); or two aids, about 5 to 119 m (AS 9).</span></li>
@@ -5431,7 +5431,7 @@ function edssRuleNotes(inp, r) {
     const pos = [sa.pos_ue_R, sa.pos_ue_L, sa.pos_le_R, sa.pos_le_L].map(x => x || 0), vib = [sa.vib_ue_R, sa.vib_ue_L, sa.vib_le_R, sa.vib_le_L].map(x => x || 0);
     const nPos3 = pos.filter(x => x >= 3).length;
     if (deep === S && nPos3 >= 1 && nPos3 <= 2 && S === 4)
-        add("sensory", "Sensory FS 4: marked loss of position sense in one or two limbs is not placed by the FS definitions (moderate loss = FS 3). It is scored 4.");
+        add("sensory", "Sensory FS 4: marked loss of position sense in one or two limbs is grade 4 (Kurtzke 1983).");
     if (deep === S && nPos3 >= 3 && S === 4)
         add("sensory", "Sensory FS 4: marked loss of position sense in more than two limbs = FS 4. FS 5 from deep sensation needs position and vibration lost in all four limbs.");
     if (deep === S && S === 5 && sup < 5)
@@ -6020,7 +6020,7 @@ const CARDS = {
       { type: "list-compact", id: "p_drift_L",     label: "Position test UE, downward drift - L *",  options: [$(0,"None"),$(1,"Mild"),$(2,"Clear")]},
       { type: "list-compact", id: "p_pos_test_R",  label: "Position test LE, sinking - R *",   options: [$(0,"None"),$(1,"Mild sinking"),$(2,"Evident"),$(3,"One leg only"),$(4,"Cannot lift")]},
       { type: "list-compact", id: "p_pos_test_L",  label: "Position test LE, sinking - L *",   options: [$(0,"None"),$(1,"Mild sinking"),$(2,"Evident"),$(3,"One leg only"),$(4,"Cannot lift")]},
-      { type: "list-compact", id: "p_palmomental", label: "Palmomental reflex *",     options: [$(0,"Normal"),$(1,"Weak"),$(2,"Absent")]},
+      { type: "list-compact", id: "p_palmomental", label: "Palmomental reflex *",     options: [$(0,"Absent"),$(1,"Present")]},
     ],
     layout: "split-2",
     tip: `<p><strong>While patient is standing/walking:</strong></p><ul>
@@ -7157,7 +7157,7 @@ function _fsChip(raw, conv, x){
 const FS_SCORE_REF = {
   visual: [
     [0,"Normal"],
-    [1,"Disc pallor or small scotoma or VA 20/20–20/30 (worse eye)"],
+    [1,"Disc pallor or small scotoma or VA worse than 20/20 but better than 20/30 (worse eye)"],
     [2,"VA 20/30–20/59 worse eye"],
     [3,"Large scotoma, or moderate decrease in fields, or worse-eye VA 20/60–20/99"],
     [4,"Marked field loss or VA 20/100–20/200; or grade 3 + better eye ≤20/60"],
@@ -7186,7 +7186,7 @@ const FS_SCORE_REF = {
     [1,"Abnormal signs, no disability"],
     [2,"Mild ataxia, clear Romberg instability, or unable to tandem walk"],
     [3,"Moderate truncal or limb ataxia, or Romberg unstable with eyes open"],
-    [4,"Severe ataxia in 3–4 limbs"],
+    [4,"Severe ataxia in 3–4 limbs with severe gait or truncal ataxia"],
     [5,"Unable to perform coordinated movements due to ataxia"],
   ],
   sensory: [
@@ -7236,11 +7236,11 @@ const FS_SCORE_REF = {
 };
 // FS interpretation lookups for Roadmap summary boxes
 const FS_INTERP = {
-  visual: ["Normal","Disc pallor/scotoma or VA 20/20–20/30 worse eye","VA 20/30–20/59 worse eye","Large scotoma or moderate field loss, or VA 20/60–20/99 worse eye","Marked field loss or VA 20/100–20/200","Worse eye VA <20/200; grade 4 + better eye ≤20/60","Grade 5 + better eye VA ≤20/60"],
+  visual: ["Normal","Disc pallor/scotoma or VA worse than 20/20 but better than 20/30, worse eye","VA 20/30–20/59 worse eye","Large scotoma or moderate field loss, or VA 20/60–20/99 worse eye","Marked field loss or VA 20/100–20/200","Worse eye VA <20/200; grade 4 + better eye ≤20/60","Grade 5 + better eye VA ≤20/60"],
   brainstem: ["Normal","Signs only","Moderate nystagmus/EOM impairment or other mild CN disability","Severe nystagmus, marked EOM weakness, or moderate other CN disability","Marked dysarthria or other marked CN disability","Unable to swallow or speak"],
   pyramidal: ["Normal","Signs only - no disability","Minimal: motor fatigability or BMRC 4 in 1–2 groups","Mild-moderate paraparesis/hemiparesis or severe monoparesis (BMRC ≤2 in 1 group)","Marked paraparesis/hemiparesis (BMRC 2 in 2 limbs) or monoplegia or moderate tetraparesis","Paraplegia (BMRC 0–1 all LL groups), marked tetraparesis, or hemiplegia","Tetraplegia (BMRC 0–1 all UL and LL groups)"],
-  cerebellar: ["Normal","Abnormal signs, no disability","Mild ataxia, clear Romberg instability, or unable to tandem walk","Moderate truncal or limb ataxia, or Romberg unstable with eyes open","Severe ataxia in 3–4 limbs","Unable to perform coordinated movements due to ataxia"],
-  sensory: ["Normal","Mild vibration in 1–2 limbs only","Mild touch/pain/position or moderate vibration in 1–2 limbs; or mild vibration in >2 limbs","Moderate touch/pain/position or marked vibration in 1–2 limbs; or mild touch/pain and/or moderate loss in all proprioceptive tests in >2 limbs","Marked decrease in touch/pain or loss of proprioception in 1–2 limbs; or moderate touch/pain and/or marked proprioceptive loss in >2 limbs","Loss of sensation in 1–2 limbs; or moderate touch/pain and/or loss of proprioception for most of the body below the head","Sensation lost below the head"],
+  cerebellar: ["Normal","Abnormal signs, no disability","Mild ataxia, clear Romberg instability, or unable to tandem walk","Moderate truncal or limb ataxia, or Romberg unstable with eyes open","Severe ataxia in 3–4 limbs with severe gait or truncal ataxia","Unable to perform coordinated movements due to ataxia"],
+  sensory: ["Normal","Mild vibration/figure-writing/temp decrease in 1–2 limbs only","Mild touch/pain/position or moderate vibration in 1–2 limbs; or mild vibration in >2 limbs","Moderate touch/pain/position or marked vibration in 1–2 limbs; or mild touch/pain and/or moderate loss in all proprioceptive tests in >2 limbs","Marked decrease in touch/pain or loss of proprioception in 1–2 limbs; or moderate touch/pain and/or marked proprioceptive loss in >2 limbs","Loss of sensation in 1–2 limbs; or moderate touch/pain and/or loss of proprioception for most of the body below the head","Sensation lost below the head"],
   bb: ["Normal","Mild urinary hesitancy/urgency or constipation","Moderate hesitancy/urgency or rare incontinence (no more than once a week); or moderate bowel problem (pads or lifestyle change)","Frequent urinary incontinence, or intermittent self-catheterisation, or enemas/manual help for bowels","Almost constant catheterisation needed","Loss of bladder or bowel function","Loss of both bladder and bowel function"],
   cerebral: ["Normal","Mild fatigue, or a mentation change seen only on testing (depression or euphoria is recorded but not counted)","Mild mentation decrease; or moderate-severe fatigue","Moderate mentation decrease","Marked mentation decrease (disoriented in 1–2 spheres)","Dementia"],
   ambulation: ["Unrestricted","Fully ambulatory, 500 m or more, but walking is not fully normal","300–499 m unaided → EDSS ≥4.5","200–299 m unaided → EDSS 5.0","100–199 m unaided → EDSS 5.5","<100 m unaided → EDSS 6.0","Unilateral assistance 50 m or more → EDSS 6.0","Bilateral assistance 120 m or more → EDSS 6.0","Unilateral assistance <50 m → EDSS 6.5","Bilateral assistance about 5–119 m → EDSS 6.5","Wheelchair independent → EDSS 7.0","Wheelchair with help → EDSS 7.5","Bed/chair-bound, uses arms → EDSS 8.0","In bed much of the day, some arm use → EDSS 8.5","Helpless in bed, can communicate and eat → EDSS 9.0","Cannot communicate effectively or eat/swallow → EDSS 9.5"],
@@ -8895,7 +8895,7 @@ const QC_QUESTIONS = [
   {
     id: "qc_pdds",
     title: "Patient Determined Disease Steps (PDDS)",
-    help: "Choose the step that best describes you.",
+    help: "Please read the choices listed below and choose the one that best describes your own situation. This scale focuses mainly on how well you walk. You might not find a description that reflects your condition exactly, but please mark the one category that describes your situation the closest.",
     options: [
       { icon: "", title: "0 \u00b7 Normal", desc: "I may have some mild symptoms, mostly sensory due to MS but they do not limit my activity. If I do have an attack, I return to normal when the attack has passed.", value: 0 },
       { icon: "", title: "1 \u00b7 Mild Disability", desc: "I have some noticeable symptoms from my MS but they are minor and have only a small effect on my lifestyle.", value: 1 },
@@ -9000,13 +9000,13 @@ function qcShowResult() {
         <strong>What this usually means</strong>
         ${meaning}
       </div>
-      ${r.pdds != null ? `<div class="qc-result-meaning"><strong>Your PDDS step</strong>${escHtml(r.pddsLabel)}. PDDS ranges from 0 (normal) to 8 (bedridden) and correlates closely with the EDSS.</div>` : ""}
+      ${r.pdds != null ? `<div class="qc-result-meaning"><strong>Your PDDS step</strong>${escHtml(r.pddsLabel)}. PDDS ranges from 0 (normal) to 8 (bedridden) and correlates with the EDSS (&rho; = 0.78; Learmonth 2013).</div>` : ""}
       <div class="qc-result-meaning"><strong>How to read the EDSS</strong>It runs from 0 (normal examination) to 10 in half steps; a higher number means more disability. The steps are not equal in size: up to 3.5 they mostly reflect findings on the examination, and from 4.0 upward mainly how far and with what help you walk (Kurtzke 1983). Only an examination by a trained clinician gives the exact step.</div>
       <div class="qc-disclaimer">
         <div class="qc-disclaimer-title">Important - please read</div>
         This is a <strong>self-reported estimate</strong>, not an examined EDSS. The EDSS range comes from the self-reported disability status scale (SRDSS), which matched the neurologist's EDSS category in 88% of people in its validation study (Kaufmann et al. 2020). Only a neurological examination gives an exact EDSS. Please discuss this result with your neurologist.
       </div>
-      <p style="font-size:12px;color:var(--ink-faint);margin:10px 0 0">${EDSS_SOURCE_HTML}. Sources: SRDSS - Kaufmann M et al. <em>Mult Scler Relat Disord</em> 2020;42:102148 (CC BY-NC-ND 4.0; questions used unchanged). PDDS - Hohol MJ et al. <em>Neurology</em> 1995; provided for use by the NARCOMS Registry (www.narcoms.org/pdds).</p>
+      <p style="font-size:12px;color:var(--ink-faint);margin:10px 0 0">${EDSS_SOURCE_HTML}. Sources: SRDSS - Kaufmann M et al. <em>Mult Scler Relat Disord</em> 2020;42:102148 (CC BY-NC-ND 4.0; questions used unchanged). PDDS - Hohol MJ et al. <em>Neurology</em> 1995. The PDDS is provided for use by the NARCOMS Registry (www.narcoms.org/pdds). NARCOMS is supported in part by the Consortium of Multiple Sclerosis Centers (CMSC) and the CMSC Foundation.</p>
       <div class="qc-result-actions">
         <button class="qc-btn qc-btn-primary" id="qc-save-img">Save as image</button>
         <button class="qc-btn" id="qc-restart">Start over</button>
@@ -9113,6 +9113,11 @@ function qcSaveAsImage(edssText, meaningText) {
   const dt = new Date();
   const monthName = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][dt.getMonth()];
   ctx.fillText(`Generated ${monthName} ${dt.getDate()}, ${dt.getFullYear()} · AutoEDSSguide`, W/2, H - 130);
+  // Source line and PDDS credit (on every result and export), below the card.
+  ctx.font = "400 12px 'IBM Plex Sans', sans-serif";
+  ctx.fillText(`${EDSS_SOURCE}. SRDSS: Kaufmann M et al. Mult Scler Relat Disord 2020;42:102148 (CC BY-NC-ND 4.0).`, W/2, H - 66);
+  ctx.fillText("The PDDS is provided for use by the NARCOMS Registry (www.narcoms.org/pdds).", W/2, H - 48);
+  ctx.fillText("NARCOMS is supported in part by the Consortium of Multiple Sclerosis Centers (CMSC) and the CMSC Foundation.", W/2, H - 30);
 
   // Trigger download
   canvas.toBlob(blob => {
@@ -9182,7 +9187,7 @@ const TRAIN_CASES = [
   { title: "Isolated mild sign", fs: { visual: 0, brainstem: 0, pyramidal: 1, cerebellar: 0, sensory: 0, bb: 0, cerebral: 0 }, as: 0, note: "Brisk reflexes with a Babinski sign, no functional deficit." },
   { title: "Two systems, signs only", fs: { visual: 1, brainstem: 0, pyramidal: 0, cerebellar: 0, sensory: 1, bb: 0, cerebral: 0 }, as: 0, note: "Disc pallor on one side and reduced vibration sense at the toes." },
   { title: "One system at grade 2", fs: { visual: 0, brainstem: 0, pyramidal: 0, cerebellar: 2, sensory: 1, bb: 0, cerebral: 0 }, as: 0, note: "Mild limb ataxia; walking is unrestricted." },
-  { title: "Two systems at grade 2", fs: { visual: 0, brainstem: 2, pyramidal: 0, cerebellar: 0, sensory: 2, bb: 0, cerebral: 1 }, as: 0, note: "Moderate nystagmus and moderate sensory loss in two limbs." },
+  { title: "Two systems at grade 2", fs: { visual: 0, brainstem: 2, pyramidal: 0, cerebellar: 0, sensory: 2, bb: 0, cerebral: 1 }, as: 0, note: "Moderate nystagmus and moderate vibration loss in two limbs." },
   { title: "Four systems at grade 2", fs: { visual: 0, brainstem: 2, pyramidal: 2, cerebellar: 2, sensory: 2, bb: 1, cerebral: 0 }, as: 0, note: "Minimal disability in four systems, still fully ambulatory." },
   { title: "Five systems at grade 2", fs: { visual: 2, brainstem: 2, pyramidal: 2, cerebellar: 2, sensory: 2, bb: 0, cerebral: 0 }, as: 0, note: "Five FS at grade 2, nothing higher, no walking restriction." },
   { title: "One system at grade 3, walking unrestricted", fs: { visual: 0, brainstem: 0, pyramidal: 3, cerebellar: 1, sensory: 1, bb: 0, cerebral: 0 }, as: 0, note: "Mild paraparesis; walks 500 m or more without restriction." },
@@ -9192,7 +9197,7 @@ const TRAIN_CASES = [
   { title: "Walks 200 to 299 m", fs: { visual: 0, brainstem: 1, pyramidal: 3, cerebellar: 2, sensory: 1, bb: 1, cerebral: 0 }, as: 3, note: "Without aid or rest for about 250 m." },
   { title: "Unilateral aid, 50 m or more", fs: { visual: 0, brainstem: 1, pyramidal: 3, cerebellar: 3, sensory: 2, bb: 2, cerebral: 0 }, as: 6, note: "Needs one cane to walk about 100 m." },
   { title: "Wheelchair, transfers alone", fs: { visual: 1, brainstem: 2, pyramidal: 4, cerebellar: 3, sensory: 3, bb: 3, cerebral: 1 }, as: 10, note: "Cannot walk more than about 5 m even with aid; wheels the chair and transfers without help." },
-  { title: "Brainstem grade 3 alone (Sen 2018 Table 3, row 1)", fs: { visual: 0, brainstem: 3, pyramidal: 0, cerebellar: 0, sensory: 0, bb: 0, cerebral: 0 }, as: 0, src: "Sen 2018", note: "Marked cranial-nerve findings, every other system normal, walking unrestricted." },
+  { title: "Brainstem grade 3 alone (Sen 2018 Table 3, row 1)", fs: { visual: 0, brainstem: 3, pyramidal: 0, cerebellar: 0, sensory: 0, bb: 0, cerebral: 0 }, as: 0, src: "Sen 2018", note: "Severe nystagmus, every other system normal, walking unrestricted." },
   { title: "Brainstem 3 with minimal signs elsewhere (Sen 2018 Table 3, row 3)", fs: { visual: 1, brainstem: 3, pyramidal: 1, cerebellar: 1, sensory: 0, bb: 0, cerebral: 1 }, as: 0, src: "Sen 2018", note: "Grade 1 signs in visual, pyramidal, cerebellar and cerebral systems next to the brainstem grade 3." },
   { title: "Pyramidal 4 with cerebellar 2 (Sen 2018 Table 3, row 8)", fs: { visual: 0, brainstem: 1, pyramidal: 4, cerebellar: 2, sensory: 1, bb: 0, cerebral: 0 }, as: 0, src: "Sen 2018", note: "Marked paraparesis plus mild ataxia; still walks 500 m or more without aid or rest." },
   { title: "Two systems at grade 4 (Sen 2018 Table 3, row 10)", fs: { visual: 0, brainstem: 1, pyramidal: 4, cerebellar: 3, sensory: 4, bb: 1, cerebral: 1 }, as: 0, src: "Sen 2018", note: "Pyramidal 4, sensory 4 and cerebellar 3 with unrestricted walking. The FS pattern alone never exceeds 5.0; steps 5.5 and above are set by ambulation." },
@@ -9250,7 +9255,7 @@ function trainAnswer(v) {
   TRAIN_ANSWERS[TRAIN_INDEX] = { given: v, expected: tr.edss, correct, reason: tr.reason };
   document.querySelectorAll("#train-pick .train-chip").forEach(b => { b.disabled = true; b.classList.toggle("is-picked", parseFloat(b.getAttribute("data-v")) === v); b.classList.toggle("is-answer", Math.abs(parseFloat(b.getAttribute("data-v")) - tr.edss) < 0.01); });
   const fb = document.getElementById("train-feedback");
-  fb.innerHTML = `<div class="train-result ${correct ? "ok" : "miss"}"><b>${correct ? "Correct." : "Engine says " + tr.edss.toFixed(1) + "."}</b> ${tr.reason} <span class="train-src">[Kurtzke 1983; published FS combination rules]</span></div>
+  fb.innerHTML = `<div class="train-result ${correct ? "ok" : "miss"}"><b>${correct ? "Correct." : "Engine says " + tr.edss.toFixed(1) + "."}</b> ${tr.reason} <span class="train-src">${tr.branch === "fs_pattern" ? "[Kurtzke 1983; published FS combination rules]" : tr.branch === "as_fixed" ? "[ambulation rules: Sen 2018; Fouad 2023]" : "[ambulation rules: Sen 2018; FS combinations: Kurtzke 1983]"}</span></div>
     <div class="qc-nav" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn-cta" onclick="TRAIN_INDEX++; trainRender(); window.scrollTo({top:0,behavior:'smooth'});">${TRAIN_INDEX + 1 < TRAIN_CASES.length ? "Next case \u2192" : "See results"}</button></div>`;
 }
 document.getElementById("train-home-btn")?.addEventListener("click", backToEdssModes);
@@ -11207,7 +11212,7 @@ function scUpdateReviewBanner(nReview,nFilled){
       +'<div style="margin-top:6px;font-size:12px;color:#555555">Tip: open <b>OCR debug</b> to see exactly what each box was read as.</div>'
       +'<div style="margin-top:6px;font-size:12px;color:#555555">This check screen follows the layout of the sheet you scanned only so you can compare each value with it. MSpectrum uses the numbers alone: scores are calculated from them, and the downloads are the MSpectrum EDSS record and summary table, not a copy of the sheet.</div>';
   } else { b.classList.add("clean");
-    b.innerHTML='<svg class="sc-done-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><b>'+nFilled+'</b> field'+(nFilled===1?'':'s')+' read, none low-confidence. Still confirm the values against your sheet, then download the Full sheet or Summary table below.';
+    b.innerHTML='<svg class="sc-done-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><b>'+nFilled+'</b> field'+(nFilled===1?'':'s')+' read, none low-confidence. Still confirm the values against your sheet, then download the EDSS record or Summary table below.';
   }
 }
 function scRecountReview(){
@@ -11397,6 +11402,7 @@ function scExportTableImage() {
     <h2>AutoEDSSguide - EDSS Scores</h2>
     <div class="sub">Generated ${dateStr}</div>
     ${tableWrap.outerHTML}
+    <div class="sub" style="margin-top:12px">${escHtml(EDSS_SOURCE)}.</div>
     <script>window.onload=function(){window.print();}<\/script>
     </body></html>`;
   const w = window.open("","_blank","width=560,height=680");
