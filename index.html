@@ -9652,7 +9652,8 @@ function clinRender() {
   const stepOptions = step.dynamicOptions ? step.dynamicOptions(CLIN_STATE) : step.options;
 
   const opts = step.subs ? "" : stepOptions.map((o, i) => `
-    <div class="clinical-opt${CLIN_STATE[step.id] === o.score ? " selected" : ""}"
+    <div class="clinical-opt${CLIN_STATE[step.id] === o.score ? " selected" : ""}" role="button" tabindex="0" aria-pressed="${CLIN_STATE[step.id] === o.score ? "true" : "false"}"
+         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"
          onclick="clinSelect('${step.id}', ${o.score}, ${i})">
       <div class="clinical-opt-key">${o.key}</div>
       <div class="clinical-opt-body">
@@ -9668,7 +9669,8 @@ function clinRender() {
     subsHTML = step.subs.map(sb => {
       const sel = CLIN_STATE[sb.id] ?? null;
       const so = sb.options.map(o => `
-        <div class="clinical-opt${sel === o.score ? " selected" : ""}" style="padding:10px 14px;"
+        <div class="clinical-opt${sel === o.score ? " selected" : ""}" style="padding:10px 14px;" role="button" tabindex="0" aria-pressed="${sel === o.score ? "true" : "false"}"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"
              onclick="clinSelectSub('${step.id}', '${sb.id}', ${o.score})">
           <div class="clinical-opt-key" style="width:22px;height:22px;font-size:12px;">${o.key}</div>
           <div class="clinical-opt-body"><div class="clinical-opt-title" style="font-size:13px;">${o.title}</div></div>
@@ -9691,7 +9693,8 @@ function clinRender() {
   if (step.optional && CLIN_STATE[step.id] !== null && CLIN_STATE[step.id] !== undefined) {
     const selOpt = CLIN_STATE[step.optional.id] ?? null;
     const subOpts = step.optional.options.map(o => `
-      <div class="clinical-opt${selOpt === o.score ? " selected" : ""}" style="padding:10px 14px;"
+      <div class="clinical-opt${selOpt === o.score ? " selected" : ""}" style="padding:10px 14px;" role="button" tabindex="0" aria-pressed="${selOpt === o.score ? "true" : "false"}"
+           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"
            onclick="clinSelect('${step.optional.id}', ${o.score})">
         <div class="clinical-opt-key" style="width:22px;height:22px;font-size:12px;">${o.key}</div>
         <div class="clinical-opt-body"><div class="clinical-opt-title" style="font-size:13px;">${o.title}</div></div>

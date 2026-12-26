@@ -363,6 +363,13 @@ function E_esc() { return new Function(cut(idx, 'function escHtml(v)') + '; retu
   ok('scanner Summary table print carries the Kurtzke source line', /\$\{tableWrap\.outerHTML\}\s*<div class="sub" style="margin-top:12px">\$\{escHtml\(EDSS_SOURCE\)\}\.<\/div>/.test(cut(idx, 'function scExportTableImage()')));
 }
 
+// Clinical mode: the answer options could not be reached or chosen with the keyboard (code-quality Major 2).
+{
+  const tpl = [...idx.matchAll(/<div class="clinical-opt\$\{[^`]*?onclick="clinSelect(?:Sub)?\(/g)].map(m => m[0]);
+  ok('Clinical mode: the three option templates are focusable buttons with Enter / Space', tpl.length === 3 && tpl.every(t => /role="button" tabindex="0" aria-pressed="\$\{/.test(t) && /onkeydown="if\(event\.key==='Enter'\|\|event\.key===' '\)\{event\.preventDefault\(\);this\.click\(\);\}"/.test(t)), tpl.length);
+  ok('every clinical-opt template in the page has a role and a tabindex', [...idx.matchAll(/<div class="clinical-opt\$\{/g)].length === [...idx.matchAll(/<div class="clinical-opt\$\{[^>]*?role="button" tabindex="0"/g)].length);
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));
