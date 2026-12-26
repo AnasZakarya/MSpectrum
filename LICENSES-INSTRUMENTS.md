@@ -1,6 +1,6 @@
 # Instruments: owners, status and how MSpectrum uses them
 
-The AGPL-3.0-or-later licence (see `LICENSE`) covers MSpectrum's own code and interface only. Each instrument below stays the property of its authors or publisher. This table is MSpectrum's own reading of the published terms (version 40, December 2026). It is not legal advice. If you reuse MSpectrum, you are responsible for each instrument's own terms, licences and rater certification.
+The AGPL-3.0-or-later licence (see `LICENSE`) covers MSpectrum's own code and interface only. Each instrument below stays the property of its authors or publisher. This table is MSpectrum's own reading of the published terms (version 41, December 2026). It is not legal advice. If you reuse MSpectrum, you are responsible for each instrument's own terms, licences and rater certification.
 
 How to read the "Use in MSpectrum" column:
 

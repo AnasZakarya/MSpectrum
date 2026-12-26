@@ -64,7 +64,7 @@ ok('Check my MS: only a newly finished questionnaire is animated', sc.indexOf('c
 ok('Criteria Checker path is built from the step titles', mc.indexOf('document.querySelectorAll(".wizard-step .step-title")') > 0 && /<ol class="steps-path" id="steps-path" aria-label="Steps of the assessment" hidden><\/ol>/.test(mc) && (mc.match(/<h3 class="step-title">/g) || []).length === 5);
 ok('page cross-fade is off with reduced motion on all three pages', [idx, sc, mc].every(s => s.indexOf('@view-transition { navigation: auto; }\n@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }') > 0));
 ok('new motion in the Score Hub and the checker stops with reduced motion', sc.indexOf('@media(prefers-reduced-motion:reduce){.panel.active,.chk-row.chk-new,.chk-row.chk-new .chk-mark{animation:none}}') > 0 && mc.indexOf('@media (prefers-reduced-motion: reduce) { .steps-path::before, .steps-path li { animation: none; } }') > 0);
-ok('version v40 in page and service worker', /tool_version: "MSpectrum-v40"/.test(idx) && /const CACHE = "mspectrum-v40";/.test(sw));
+ok('version v41 in page and service worker', /tool_version: "MSpectrum-v41"/.test(idx) && /const CACHE = "mspectrum-v41";/.test(sw));
 // third pass (2026-12-16)
 ok('hub cards carry their icon again, hidden from screen readers', /<span class="card-ic" aria-hidden="true">/.test(sc) && (sc.match(/\bic:"/g) || []).length >= 46);
 ok('navigation arrows are drawn, not typed', [idx, sc, mc].every(s => /class="nav-ic/.test(s)) && !/Next \u2192|\u2190 Back/.test(idx + sc + mc));

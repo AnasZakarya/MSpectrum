@@ -2715,9 +2715,20 @@ function kflcCalc(){ const g=id=>{const v=parseFloat(document.getElementById(id)
 <script>
 // Number boxes reject Arabic-Indic and Persian digits in every browser, so a visitor on an Arabic or Persian keyboard cannot type a value.
 // Convert those digits (and the Arabic decimal mark) to 0-9 as they are typed or pasted.
+// Safari's engine drops those characters before "beforeinput" can see them, so the key press itself is read first.
+try{document.addEventListener("keydown",function(e){
+  var t=e.target; if(!t||t.tagName!=="INPUT"||t.type!=="number"||t.readOnly||e.ctrlKey||e.metaKey||e.altKey||e.isComposing) return;
+  var k=e.key||"", s=/^[\u0660-\u0669]$/.test(k)?String(k.charCodeAt(0)-0x660):/^[\u06F0-\u06F9]$/.test(k)?String(k.charCodeAt(0)-0x6F0):/^[,\u060C\u066B]$/.test(k)?".":"";
+  if(!s) return;
+  e.preventDefault();
+  if(s==="."&&String(t.value).indexOf(".")>=0) return;
+  try{document.execCommand("insertText",false,s)}catch(_){}
+},true)}catch(_){}
 try{document.addEventListener("beforeinput",function(e){
   var t=e.target; if(!t||t.tagName!=="INPUT"||t.type!=="number") return;
   var d=e.data; if(d==null&&e.dataTransfer){try{d=e.dataTransfer.getData("text/plain")}catch(_){}}
+  // A decimal comma is dropped by the browser in a number box, so 5,2 became 52. A typed comma (Latin or Arabic) is entered as the decimal point when the box has none yet.
+  if(d===","||d==="\u060C"){ e.preventDefault(); if(String(t.value).indexOf(".")<0){ try{document.execCommand("insertText",false,".")}catch(_){} } return; }
   if(!d||!/[\u0660-\u0669\u06F0-\u06F9\u066B]/.test(d)) return;
   var s=d.replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-0x660}).replace(/[\u06F0-\u06F9]/g,function(c){return c.charCodeAt(0)-0x6F0}).replace(/\u066B/g,".");
   e.preventDefault();

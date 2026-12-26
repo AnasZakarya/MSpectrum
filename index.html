@@ -3811,7 +3811,7 @@ try{(function(){
     <h2>Questions</h2>
     <div class="section-rule"></div>
     <div class="faq-list">
-      <details name="faq"><summary>Is MSpectrum free?</summary><p>Yes. It is free to use with no account, and the source code is public under the AGPL-3.0 licence.</p></details>
+      <details name="faq"><summary>Is MSpectrum free?</summary><p>Yes. It is free to use with no account, and the source code is public under the AGPL-3.0-or-later licence.</p></details>
       <details name="faq"><summary>Does it store patient data?</summary><p>No. Everything is computed in your browser and nothing is uploaded. Use a non-identifying code instead of a name.</p></details>
       <details name="faq"><summary>How do I know the scores are right?</summary><p>Each score follows a published scoring rule, cited on its tool page, and is checked against worked examples in the project's tests before each release.</p></details>
       <details name="faq"><summary>Does it make a diagnosis?</summary><p>No. It computes scores and applies published criteria; diagnosis and treatment stay with the treating clinician.</p></details>
@@ -10386,7 +10386,7 @@ function buildFlatRecord() {
     // v37 addition (appended)
     during_relapse: (g("pt_relapse_exam") === true || g("pt_relapse_exam") === "true") ? 1 : 0,
     // Metadata
-    tool_version: "MSpectrum-v40",
+    tool_version: "MSpectrum-v41",
     export_timestamp: new Date().toISOString(),
     engine_version: ENGINE_VERSION,
     edss_source: EDSS_SOURCE,
@@ -10419,7 +10419,7 @@ function buildFlatRecord() {
 
 // Spreadsheet programs run a cell that starts with = + - @ (or a tab / carriage return) as a formula.
 // A text cell that starts that way gets a leading apostrophe; plain numbers are left unchanged.
-function _csvNoFormula(v) { const s = String(v == null ? "" : v); return (/^[=+\-@\t\r]/.test(s) && !/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(s)) ? "'" + s : s; }
+function _csvNoFormula(v) { const s = String(v == null ? "" : v); return (/^[=+\-@\t\r]/.test(s) && !/^[+-]?(\d+(\.\d*)?|\.\d+)(e[+-]?\d+)?$/i.test(s)) ? "'" + s : s; }
 function objToCSV(obj) {
   const keys = Object.keys(obj);
   const vals = keys.map(k => {
@@ -11381,7 +11381,7 @@ function scExportSheet(){
   if(SC_SHEET_ISSUES.length){ alert("Some entries on the sheet cannot be read (marked in red). Correct them first; the record is made once the sheet can be scored."); return; }
   var w=window.open("","_blank","width=920,height=1040"); if(!w){ alert("Allow pop-ups to export the sheet."); return; }
   var fonts=document.getElementById("mspectrum-fonts"); var fontCss=fonts?fonts.outerHTML:"";
-  w.document.write("<!DOCTYPE html><html><head><meta charset=utf-8><base href=\""+location.href.replace(/[^/]*$/,"")+"\"><title>EDSS record</title>"+fontCss+ER_CSS+"<style>@page{size:A4;margin:0}body{margin:0;background:#ffffff}</style></head><body>"+buildEdssRecordHTML(r, { scanner: true })+"<scr"+"ipt>window.onload=function(){setTimeout(function(){window.print();},300);};</scr"+"ipt></body></html>");
+  w.document.write("<!DOCTYPE html><html><head><meta charset=utf-8><base href=\""+(location.origin+location.pathname).replace(/[^/]*$/,"")+"\"><title>EDSS record</title>"+fontCss+ER_CSS+"<style>@page{size:A4;margin:0}body{margin:0;background:#ffffff}</style></head><body>"+buildEdssRecordHTML(r, { scanner: true })+"<scr"+"ipt>window.onload=function(){setTimeout(function(){window.print();},300);};</scr"+"ipt></body></html>");
   w.document.close();
 }
 function scExportTableImage() {
@@ -12395,9 +12395,20 @@ window.scExtractAllZones = async function(){
 <script>
 // Number boxes reject Arabic-Indic and Persian digits in every browser, so a visitor on an Arabic or Persian keyboard cannot type a value.
 // Convert those digits (and the Arabic decimal mark) to 0-9 as they are typed or pasted.
+// Safari's engine drops those characters before "beforeinput" can see them, so the key press itself is read first.
+try{document.addEventListener("keydown",function(e){
+  var t=e.target; if(!t||t.tagName!=="INPUT"||t.type!=="number"||t.readOnly||e.ctrlKey||e.metaKey||e.altKey||e.isComposing) return;
+  var k=e.key||"", s=/^[\u0660-\u0669]$/.test(k)?String(k.charCodeAt(0)-0x660):/^[\u06F0-\u06F9]$/.test(k)?String(k.charCodeAt(0)-0x6F0):/^[,\u060C\u066B]$/.test(k)?".":"";
+  if(!s) return;
+  e.preventDefault();
+  if(s==="."&&String(t.value).indexOf(".")>=0) return;
+  try{document.execCommand("insertText",false,s)}catch(_){}
+},true)}catch(_){}
 try{document.addEventListener("beforeinput",function(e){
   var t=e.target; if(!t||t.tagName!=="INPUT"||t.type!=="number") return;
   var d=e.data; if(d==null&&e.dataTransfer){try{d=e.dataTransfer.getData("text/plain")}catch(_){}}
+  // A decimal comma is dropped by the browser in a number box, so 5,2 became 52. A typed comma (Latin or Arabic) is entered as the decimal point when the box has none yet.
+  if(d===","||d==="\u060C"){ e.preventDefault(); if(String(t.value).indexOf(".")<0){ try{document.execCommand("insertText",false,".")}catch(_){} } return; }
   if(!d||!/[\u0660-\u0669\u06F0-\u06F9\u066B]/.test(d)) return;
   var s=d.replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-0x660}).replace(/[\u06F0-\u06F9]/g,function(c){return c.charCodeAt(0)-0x6F0}).replace(/\u066B/g,".");
   e.preventDefault();

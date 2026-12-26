@@ -3,39 +3,49 @@
  * fetch-vendor.mjs - download and self-host MSpectrum's third-party libraries.
  *
  * Purpose: pull the export + OCR libraries from npm at their pinned versions
- * into ./vendor and ./fonts, so the app can run fully offline with no CDN
- * requests (privacy + supply-chain hardening for clinical use).
+ * into ./vendor, so the app runs with no CDN requests, and compare every file with
+ * the SHA-256 recorded in sbom.cdx.json (a different file is reported and not kept).
+ * Fonts are not fetched here.
  *
  * Usage:   node tools/fetch-vendor.mjs
  * Needs:   network access to the npm registry, `npm` on PATH, Node 18+.
  *
- * After running, the EXPORT libs are drop-in. To finish self-hosting the OCR
- * libs you must also re-point the loaders in index.html (documented at the
- * bottom of this file) and browser-test the Sheet Scanner.
+ * opencv.js is not on npm (docs.opencv.org build): it is not fetched, only checked by
+ * tests/review_v40_deep_shared.test.js, which compares every vendored file with the SBOM.
  */
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, copyFileSync, existsSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { mkdtempSync, mkdirSync, copyFileSync, existsSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 
 const ROOT = process.cwd();
 const VENDOR = join(ROOT, 'vendor');
-const FONTS = join(ROOT, 'fonts');
 mkdirSync(VENDOR, { recursive: true });
-mkdirSync(FONTS, { recursive: true });
 
-// package spec -> [ [fileInsideTarball, destPath], ... ]
+// SHA-256 values recorded in the SBOM; a fetched file must match one of them.
+const KNOWN = new Set(JSON.parse(readFileSync(join(ROOT, 'sbom.cdx.json'), 'utf8')).components
+  .flatMap((c) => (c.hashes || []).map((h) => h.content)));
+const sha256 = (p) => createHash('sha256').update(readFileSync(p)).digest('hex');
+
+// package spec -> [ [fileInsideTarball, destPath under vendor/], ... ]
 const JOBS = [
-  ['html2canvas@1.4.1', [['package/dist/html2canvas.min.js', join(VENDOR, 'html2canvas.min.js')]]],
-  ['jspdf@4.2.1', [['package/dist/jspdf.umd.min.js', join(VENDOR, 'jspdf.umd.min.js')]]],
-  // --- OCR libs (uncomment to vendor; then re-point loaders, see notes below) ---
-  // ['tesseract.js@5.1.0', [['package/dist/tesseract.min.js', join(VENDOR, 'tesseract.min.js')]]],
-  // ['pdfjs-dist@3.11.174', [
-  //   ['package/build/pdf.min.js', join(VENDOR, 'pdf.min.js')],
-  //   ['package/build/pdf.worker.min.js', join(VENDOR, 'pdf.worker.min.js')],
-  // ]],
-  // onnxruntime-web and opencv.js ship many wasm/data files; vendor their whole
-  // dist/ folders and set ort.env.wasm.wasmPaths / the opencv.js URL to local.
+  ['html2canvas@1.4.1', [['package/dist/html2canvas.min.js', 'html2canvas.min.js']]],
+  ['jspdf@4.2.1', [['package/dist/jspdf.umd.min.js', 'jspdf.umd.min.js']]],
+  ['pdfjs-dist@3.11.174', [
+    ['package/build/pdf.min.js', 'ocr/pdfjs/pdf.min.js'],
+    ['package/build/pdf.worker.min.js', 'ocr/pdfjs/pdf.worker.min.js']]],
+  ['tesseract.js@5.1.0', [
+    ['package/dist/tesseract.min.js', 'ocr/tesseract/tesseract.min.js'],
+    ['package/dist/worker.min.js', 'ocr/tesseract/worker.min.js']]],
+  ['tesseract.js-core@5.1.0', [
+    ['package/tesseract-core-lstm.wasm.js', 'ocr/tesseract-core/tesseract-core-lstm.wasm.js'],
+    ['package/tesseract-core-simd-lstm.wasm.js', 'ocr/tesseract-core/tesseract-core-simd-lstm.wasm.js']]],
+  ['@tesseract.js-data/eng@1.0.0', [['package/4.0.0_best_int/eng.traineddata.gz', 'ocr/tessdata/eng.traineddata.gz']]],
+  ['onnxruntime-web@1.19.2', [
+    ['package/dist/ort.min.js', 'ocr/ort/ort.min.js'],
+    ['package/dist/ort-wasm-simd-threaded.mjs', 'ocr/ort/ort-wasm-simd-threaded.mjs'],
+    ['package/dist/ort-wasm-simd-threaded.wasm', 'ocr/ort/ort-wasm-simd-threaded.wasm']]],
 ];
 
 function fetchInto(spec) {
@@ -52,24 +62,15 @@ for (const [spec, files] of JOBS) {
     for (const [src, dest] of files) {
       const p = join(work, src);
       if (!existsSync(p)) throw new Error(`missing ${src}`);
-      copyFileSync(p, dest);
+      if (!KNOWN.has(sha256(p))) throw new Error(`${src} does not match the SHA-256 in sbom.cdx.json; not copied`);
+      mkdirSync(dirname(join(VENDOR, dest)), { recursive: true });
+      copyFileSync(p, join(VENDOR, dest));
     }
     console.log('ok');
   } catch (e) {
     console.log('FAILED:', e.message);
+    process.exitCode = 1;
   }
 }
 
-console.log(`\nDone. vendor/ now has:`);
-for (const f of readdirSync(VENDOR)) console.log('  ' + f);
-
-console.log(`
-To fully self-host OCR (index.html), after vendoring the OCR libs above:
-  1. scLoadTesseract(): replace the 3 CDN URLs with "vendor/tesseract.min.js".
-  2. pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdf.worker.min.js"; and
-     load "vendor/pdf.min.js".
-  3. ort.env.wasm.wasmPaths = "vendor/ort/"; (vendor onnxruntime-web dist there)
-  4. _ocr2EnsureLib("vendor/opencv.js", ...) (vendor opencv.js locally)
-  5. Drop the now-unused CDN origins from the index.html <meta> CSP.
-  6. Browser-test the Sheet Scanner end to end before deploying.
-`);
+console.log('Done. Update sbom.cdx.json first when a version is changed on purpose, then test the exports and the Sheet Scanner.');

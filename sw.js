@@ -1,7 +1,7 @@
 /* MSpectrum service worker - NETWORK-FIRST.
    Always serves the freshest version when online (so deployed changes show immediately);
    falls back to the cached copy only when there is no connection. Bump CACHE to force-clear. */
-const CACHE = "mspectrum-v40";
+const CACHE = "mspectrum-v41";
 const CORE = [
   "./", "./index.html", "./scores.html", "./mcdonald.html", "./manifest.webmanifest",
   "./mspectrum-logo.svg", "./favicon.svg",
@@ -24,7 +24,8 @@ self.addEventListener("install", function (e) {
 self.addEventListener("activate", function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.map(function (k) { if (k !== CACHE) return caches.delete(k); }));
+      // Only this app's own old caches: other sites on the same address keep theirs.
+      return Promise.all(keys.map(function (k) { if (k.indexOf("mspectrum-") === 0 && k !== CACHE) return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
 });
@@ -35,7 +36,9 @@ self.addEventListener("fetch", function (e) {
   e.respondWith(
     fetch(req).then(function (res) {
       try {
-        if (res && res.status === 200 && new URL(req.url).origin === self.location.origin) {
+        // An address with a query (?utm=...) is the same page; storing each one would grow the cache without limit.
+        var u = new URL(req.url);
+        if (res && res.status === 200 && u.origin === self.location.origin && !u.search) {
           var copy = res.clone();
           caches.open(CACHE).then(function (c) { c.put(req, copy); }).catch(function () {});
         }
@@ -44,7 +47,7 @@ self.addEventListener("fetch", function (e) {
     }).catch(function () {
       // Offline: serve the cached copy. Only page navigations fall back to the app shell;
       // a failed script/asset request must not receive HTML.
-      return caches.match(req).then(function (m) {
+      return caches.match(req, { ignoreSearch: req.mode === "navigate" }).then(function (m) {
         if (m) return m;
         if (req.mode === "navigate") return caches.match("./index.html");
         return Response.error();
