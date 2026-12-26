@@ -1075,6 +1075,7 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
                   <label class="check-item"><input type="checkbox" id="on_mri"> Orbital MRI: typical intrinsic optic nerve lesion</label>
                   <label class="check-item"><input type="checkbox" id="on_oct"> OCT: GCIPL diff &ge; 4 &mu;m OR pRNFL diff &ge; 6 &mu;m</label>
                   <label class="check-item"><input type="checkbox" id="on_vep"> VEP: delayed latency or interocular delay &ge; 2.5 SD</label>
+                  <div class="hint" id="on-tests-note" style="margin-top:4px;">VEP delay is judged against the testing centre's own normal values. The OCT inter-eye difference is validated 3 months or more after optic neuritis in one eye, and not for involvement of both optic nerves (Saidha 2025).</div>
                   <div class="range-warn" id="on-evidence-warn" style="display:none; margin-top:4px;">Tick at least one positive test; otherwise the optic nerve is not counted as a region.</div>
                   <div class="range-warn" id="on-ped-warn" style="display:none; margin-top:4px;">Under 18, OCT or VEP alone is not counted: an optic nerve MRI lesion is needed for the optic nerve to count as a region.</div>
                 </div>
@@ -1536,6 +1537,9 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
         var box = document.getElementById(p[0]), lab = box && box.parentNode;
         if (lab && lab.style) lab.style.display = p[1] ? '' : 'none';
       });
+      // The reading note concerns OCT and VEP only.
+      var onNote = document.getElementById('on-tests-note');
+      if (onNote && onNote.style) onNote.style.display = hasVisual ? '' : 'none';
 
       // Step 5 subdivisions
       document.getElementById('bio-fluid-group').style.display = hasCsf ? 'block' : 'none';
@@ -2163,14 +2167,15 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
           updateUI(status, basis, alertMsg, alertType, nextSteps, disLocationsList, ageVal, course, needsSpecific, attacks, csfPositive, isDitMet, cvs, prl, complete);
           return;
         }
-        if (progMonths < 12) {
+        if (!(progMonths >= 12)) {
+          const noMonths = isNaN(progMonths);   // empty box: the wizard blocks it, the engine must not read it as 12 months
           status = "Possible MS (Under Evaluation)";
-          basis.push("Progressive symptoms from onset, but progression duration is under 12 months.");
+          basis.push(noMonths ? "Progressive symptoms from onset, but the progression duration was not entered." : "Progressive symptoms from onset, but progression duration is under 12 months.");
           alertMsg = "PPMS requires at least 12 months of steady clinical progression to be confirmed.";
           alertType = "warn";
           
           nextSteps.push("Monitor progression and re-evaluate once 12 months are complete.");
-          complete = `At least 12 months of steady progression (${progMonths} so far), then DIS (2 of 5 regions or &ge; 2 spinal cord lesions) plus one of: positive CSF, select-6 CVS, DIT, or lesions in &ge; 4 regions.`;
+          complete = `At least 12 months of steady progression (${noMonths ? 'duration not entered' : progMonths + ' so far'}), then DIS (2 of 5 regions or &ge; 2 spinal cord lesions) plus one of: positive CSF, select-6 CVS, DIT, or lesions in &ge; 4 regions.`;
           
           addRedFlags();
           addPaediatricMog();
@@ -2342,6 +2347,12 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
       if (isPediatric && cvs) {
         basis.push("Under 18, the central vein sign is counted only when more than half of the T2 lesions show a central vein (2024 criteria, Panel 5); select-6 is not validated in children.");
       }
+      if (isPediatric && prl) {
+        basis.push("Under 18, the diagnostic value of paramagnetic rim lesions is not yet established (2024 criteria, p 857).");
+      }
+      if (course === 'ris' && on && !on_mri) {
+        basis.push("The optic nerve was counted from OCT or VEP. In presentations without typical symptoms, what OCT or VEP adds to the diagnosis is not yet known (Saidha 2025, p 886).");
+      }
       if (onPedNotCounted) {
         basis.push("Optic nerve not counted: under 18, OCT or VEP alone is not recommended as the only evidence of optic nerve involvement (Saidha 2025). An optic nerve MRI lesion is needed.");
       }
@@ -2504,7 +2515,7 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
       else if (course === 'ris') courseText = "RIS (incidental)";
       document.getElementById('print-course').innerText = courseText;
 
-      document.getElementById('print-attacks').innerText = (course === 'relapsing') ? `${attacks} attacks` : 'N/A';
+      document.getElementById('print-attacks').innerText = (course === 'relapsing') ? (attacks >= 2 ? '2 or more attacks' : (attacks === 1 ? '1 attack' : 'N/A')) : 'N/A';
 
       const _av = id => { const e = document.getElementById(id); return !!(e && e.checked); };
       const _avMri = _av('avail_mri'), _avCsf = _av('avail_csf'), _avSusc = _av('avail_susc');
@@ -2647,7 +2658,7 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
 // v33: k-FLC index and Reiber intrathecal fraction (calculator only; does not tick the criterion)
 function kflcCalc(){ const g=id=>{const v=parseFloat(document.getElementById(id).value); return isFinite(v)?v:null;};
   const c=g("kflc_csf"), s=g("kflc_ser"), ca=g("kflc_calb"), sa=g("kflc_salb"), cut=g("kflc_cut")||6.1, out=document.getElementById("kflc_out");
-  if(c==null||s==null||ca==null||sa==null||s<=0||sa<=0||ca<=0){ out.innerHTML=""; return; }
+  if(c==null||s==null||ca==null||sa==null||c<0||s<=0||sa<=0||ca<=0){ out.innerHTML=""; return; }
   const qk=c/s, qalb=(ca/1000)/sa;           // CSF albumin mg/L -> g/L, serum albumin g/L
   const idx=qk/qalb, qk3=qk*1000, qa3=qalb*1000;
   const qlim=3.27*Math.sqrt(qa3*qa3+33)-8.2, IF=qk3>qlim?(1-qlim/qk3)*100:0;

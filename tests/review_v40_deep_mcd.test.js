@@ -145,6 +145,48 @@ if (load.ok) {
   ok('Step 1 red-flag hint matches the engine (advice in every category)', /<b>Effect:<\/b> whatever the result category, the tool recommends testing AQP4-IgG/.test(html) && !/if MS is otherwise met/.test(html));
 }
 
+// ---- Small engine and print corrections (mcdonald.md minor 12, 13, 15, 20; code-quality.md minor 21) ----
+if (load.ok) {
+  // Saidha 2025, Panel (p 887): VEP against the centre's own normal values; OCT inter-eye difference
+  // validated 3 months or more after unilateral optic neuritis, not for bilateral involvement.
+  ok('VEP and OCT reading note is on the page', /id="on-tests-note"[^>]*>VEP delay is judged against the testing centre's own normal values\. The OCT inter-eye difference is validated 3 months or more after optic neuritis in one eye, and not for involvement of both optic nerves \(Saidha 2025\)\./.test(html));
+  const note = (mri, visual) => { $('avail_mri').checked = mri; $('avail_visual').checked = visual; updateStepVisibilities(); return $('on-tests-note').style.display; };
+  ok('VEP and OCT reading note follows the visual tests box', note(true, false) === 'none' && note(true, true) === '' && note(false, true) === '', note(true, false) + '/' + note(true, true));
+  ok('print sheet: "1 attack"', run({ ...rel, dis_pv: true, dis_sc: true }).printAttacks === '1 attack', run({ ...rel, dis_pv: true, dis_sc: true }).printAttacks);
+  ok('print sheet: "2 or more attacks" for the option of 2 or more', run({ ...rel, attacks: '2', dis_pv: true, dis_sc: true }).printAttacks === '2 or more attacks');
+  ok('print sheet: no attack count outside the relapsing course', run({ ...prog, dis_pv: true, dis_jc: true }).printAttacks === 'N/A');
+  {
+    // Montalban 2025 p 857: the diagnostic value of PRL in paediatric-onset MS is not yet established.
+    const ped = run({ ...rel, age: '15', avail_susc: true, dis_pv: true, dit_new_t2: true, bio_prl: true });
+    ok('under 18 with PRL: result unchanged, basis carries the note', ped.badge === '2024 McDonald criteria met' && /Under 18, the diagnostic value of paramagnetic rim lesions is not yet established \(2024 criteria, p 857\)/.test(ped.basis), ped.basis.slice(-110));
+    const adult = run({ ...rel, age: '30', avail_susc: true, dis_pv: true, dit_new_t2: true, bio_prl: true });
+    ok('adult with PRL: no paediatric PRL note', adult.badge === '2024 McDonald criteria met' && !/paramagnetic rim lesions is not yet established/.test(adult.basis));
+    // Saidha 2025 p 886: the added benefit of OCT or VEP in vague presentations is unknown.
+    const r1 = run({ ...ris, avail_visual: true, avail_csf: true, dis_pv: true, dis_on: true, on_oct: true, bio_ocb: true });
+    ok('RIS arm, optic nerve by OCT only: result unchanged, basis carries the note', r1.badge === '2024 McDonald criteria met' && /The optic nerve was counted from OCT or VEP\..*not yet known \(Saidha 2025, p 886\)/.test(r1.basis), r1.basis.slice(-120));
+    const r2 = run({ ...ris, avail_visual: true, avail_csf: true, dis_pv: true, dis_on: true, on_mri: true, on_oct: true, bio_ocb: true });
+    ok('RIS arm, optic nerve with an MRI lesion: no OCT/VEP note', r2.badge === '2024 McDonald criteria met' && !/counted from OCT or VEP/.test(r2.basis));
+    const r3 = run({ ...rel, avail_visual: true, avail_csf: true, dis_pv: true, dis_on: true, on_oct: true, bio_ocb: true });
+    ok('relapsing arm, optic nerve by OCT: no OCT/VEP note', r3.badge === '2024 McDonald criteria met' && !/counted from OCT or VEP/.test(r3.basis));
+  }
+  {
+    // An empty duration used to pass "progMonths < 12" (NaN) and the result read "criteria met" with "NaN months".
+    const e = run({ ...prog, prog_months: '', avail_csf: true, dis_pv: true, dis_jc: true, bio_ocb: true });
+    ok('progressive, duration empty: not "criteria met", no NaN on screen', e.badge === NOT_YET && /duration was not entered/.test(e.basis) && !/NaN/.test(e.basis + $('result-complete-text').innerHTML), e.badge + ' :: ' + e.basis.slice(0, 70));
+    const s = run({ ...prog, prog_months: '6', dis_pv: true, dis_sc: true });
+    ok('progressive, 6 months: wording unchanged', /progression duration is under 12 months/.test(s.basis) && /\(6 so far\)/.test($('result-complete-text').innerHTML), $('result-complete-text').innerHTML.slice(0, 60));
+    const m = run({ ...prog, prog_months: '12', avail_csf: true, dis_pv: true, dis_jc: true, bio_ocb: true });
+    ok('progressive, 12 months with DIS and CSF: criteria met', m.badge === '2024 McDonald criteria met');
+  }
+  {
+    const k = (csf, ser, calb, salb, cut) => { $('kflc_csf').value = csf; $('kflc_ser').value = ser; $('kflc_calb').value = calb; $('kflc_salb').value = salb; $('kflc_cut').value = cut; kflcCalc(); return $('kflc_out').innerHTML; };
+    // index = (CSF k-FLC / serum k-FLC) / (CSF albumin / serum albumin); albumin 250 mg/L over 50 g/L gives Q = 0.005
+    ok('k-FLC helper: index 6.10 with cut-off 6.1 reads "at or above"', /k-FLC index 6\.10<\/b> \(at or above the cut-off of 6\.1\)/.test(k('0.305', '10', '250', '50', '6.1')), k('0.305', '10', '250', '50', '6.1').slice(0, 70));
+    ok('k-FLC helper: index 6.00 reads "below"', /k-FLC index 6\.00<\/b> \(below the cut-off of 6\.1\)/.test(k('0.3', '10', '250', '50', '6.1')));
+    ok('k-FLC helper: a negative CSF value gives no result', k('-0.3', '10', '250', '50', '6.1') === '');
+  }
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) console.log(`  ${c.ok ? 'ok  ' : 'FAIL'} ${c.name}${c.ok || !c.info ? '' : '  [' + c.info + ']'}`);
