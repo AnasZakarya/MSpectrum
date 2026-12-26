@@ -1,6 +1,6 @@
 # MSpectrum test tool
 
-Zero-dependency regression tests. Run from `Codes/`:
+Zero-dependency regression tests. Run from the repository root:
 
 ```
 npm test          # or: node tests/run.js
@@ -8,15 +8,36 @@ npm test          # or: node tests/run.js
 
 ## What it checks
 - **engine.test.js** — loads the EDSS engine straight out of `index.html`
-  (via the `module.exports` hook) and runs a 64-case battery covering every
+  (via the `module.exports` hook) and runs a battery (139 checks at v40) covering every
   Functional System, the visual/BB conversions, the FS-combination table, and
   the ambulation-score → EDSS mapping. Expected values follow the audited
   Neurostatus (Kappos 2011 / Fouad 2023) rules.
 - **scorehub.test.js** — loads every inline script of `scores.html` under a DOM
   stub. Catches the "stray `,,`" class of crash that passes `node --check` but
-  breaks the hub at runtime. Also verifies all 29 tools have a panel and that
+  breaks the hub at runtime. Also verifies that every tool in `TOOLS` (47 at v40) has a panel and that
   every `calc*()` runs on empty input without throwing.
-- **mcdonald.test.js** — same load-without-throw check for `mcdonald.html`.
+- **mcdonald.test.js** — same load-without-throw check for `mcdonald.html`, then
+  pathway checks (80 at v40) that drive `calculateDiagnosis()` and read the internal
+  status it hands to `updateUI` (which the test replaces).
+- **review_v40_deep_mcd.test.js** — runs the real `updateUI` and `updatePrintLayout`
+  of `mcdonald.html`, so the label, badge style, explanation, basis, next steps and
+  print sheet are checked as the user sees them; also the k-FLC helper, the
+  reference list and the licence and notice documents.
+
+## Other suites
+
+- **convert.test.js**: Score & norm converter (`runConvert()` output).
+- **promis.test.js**: no PROMIS T-score or SE table ships; raw domain sums work.
+- **norms.test.js**: oral SDMT norms (Strober 2020) locked to the published values.
+- **v29.test.js**: v29 and v31 engine regressions (gait spasticity from the guided form).
+- **v33_scorehub.test.js**: written SDMT norms (Fellows 2020), FES-I and SymptoMScreen wording.
+- **v34_scorehub.test.js**: MSQLI scales scored as in the 1997 manual; SDMT reliable change (Strober 2022).
+- **v36_scorehub.test.js**: RAND-36, Sleep Condition Indicator, P-MSSS, CDP thresholds (Müller 2023).
+- **disclaimer.test.js**: the "Use and limitations" box and the footers on every page.
+- **checkmyms.test.js**: every Check my MS step has checklist text, a panel and a report row.
+- **edss_record.test.js**: the EDSS record carries every sheet value and reproduces no paper form.
+- **fscalc.test.js**: the EDSS Calculator uses the same engine rules.
+- **review_v39.test.js**: fixes from the v39 end-to-end review.
 
 ## After editing app code
 Run `npm test` before deploying. Green = safe to upload. If you add a Score Hub

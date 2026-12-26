@@ -8,33 +8,43 @@ Internal reference for architecture, deployment, and updates.
 
 - Source: https://github.com/AnasZakarya/MSpectrum
 - Live: https://anaszakarya.github.io/MSpectrum/
-- GitHub Pages serves from the **repo root**; the local `Codes/` folder is a
-  mirror of that root. Deploy by uploading changed files to the repo root.
+- GitHub Pages serves from the **repo root**. The GitHub repository is the source
+  of truth: work in a clone and deploy by committing the changed files to `main`.
 
 ---
 
 ## File structure
 
 ```
-index.html            EDSS app (HTML + CSS + JS + inlined OCR engine, ~1.7 MB)
+index.html            EDSS app (HTML + CSS + JS + inlined OCR engine and model, ~1.9 MB)
 scores.html           MS Score Hub (instruments, norms, "Check my MS")
 mcdonald.html         2024 McDonald criteria checker
-ocr2.js               source of the OCR2 engine (inlined into index.html)
+404.html              "Page not found" page (sets its own <base> so links work at any address)
 edss_calc.py          Python reference port of the scoring engine
 test_edss_calc.py     Python parity/UI tests
 tests/                Node test harness (zero-dep): `node tests/run.js`
 fonts/                self-hosted woff2 + OFL licenses (replaces Google Fonts)
 vendor/               self-hosted html2canvas / jsPDF (MIT) and the OCR libraries (vendor/ocr)
+tools/fetch-vendor.mjs  downloads the export libraries at their pinned versions (its OCR
+                      section is still commented out; the OCR libraries are already in vendor/ocr)
 deploy/               nginx + apache security-header samples
 _headers              Netlify / Cloudflare Pages header rules
 sw.js                 service worker (network-first PWA cache)
 manifest.webmanifest  PWA manifest + icons, og-image.png
+robots.txt, sitemap.xml  search-engine files
 SECURITY.md           security model + vuln reporting
 PRIVACY-and-HIPAA.md  privacy / HIPAA-conscious usage guide
+LICENSES-INSTRUMENTS.md  one row per clinical instrument: owner, terms, how it is used
+THIRD_PARTY_NOTICES.md   bundled libraries, fonts and the embedded scanner model
+sbom.cdx.json         CycloneDX list of the bundled components with file hashes
+CITATION.cff          how to cite MSpectrum (GitHub "Cite this repository")
+CHANGELOG.md          release notes
 ```
 
 > The app is one file per page; `index.html` is large because the OCR2 engine
 > and its assets are inlined. This is intentional (single-file, offline-capable).
+> There is no separate `ocr2.js`: the inlined copy in `index.html` is the only
+> source of the OCR engine.
 
 ---
 
@@ -116,9 +126,13 @@ load with no page errors is the real check).
   ("2024 McDonald criteria met", "... (pending exclusion of alternatives)",
   "2024 McDonald criteria not yet met", "Radiologically Isolated Syndrome (RIS)",
   "Criteria not met: clinically isolated syndrome", "Criteria not met:
-  non-specific incidental lesions", "Incomplete: brain MRI required"). Badge and
-  print logic key on the substrings "pending exclusion", "criteria met",
-  "Possible", "not met", "Incomplete". Every branch that is not "criteria met"
+  typical lesions in fewer than 2 regions", "Incomplete: brain MRI required"). The
+  "not yet met" style and explanation are chosen from the internal status (it
+  starts with "Possible"), before the label replaces it; the other badge and
+  print logic keys on the substrings "pending exclusion", "criteria met",
+  "not yet met", "not met", "Incomplete". `tests/mcdonald.test.js` stubs `updateUI`
+  (it checks the internal status); `tests/review_v40_deep_mcd.test.js` runs the
+  real `updateUI` and reads the result screen. Every branch that is not "criteria met"
   sets `complete` (the "What would complete the criteria" line, `#result-complete`
   and `#print-complete`). The specific-marker caution uses `needsSpecific`
   (age >= 50 or any vascular risk factor). Print sheet says "Not assessed" for
@@ -143,12 +157,12 @@ load with no page errors is the real check).
 
 ## Updating the app
 
-1. Edit files locally in `Codes/`.
+1. Edit files in a clone of the GitHub repository.
 2. Run `node tests/run.js` (green) and confirm inline JS parses.
-3. Upload changed files to the GitHub repo root (Add file -> Upload files, or
-   edit in place), commit to `main`. Pages redeploys in ~30 s.
-4. **When adding the new `fonts/` and `vendor/` folders, upload them to the root
-   too**, or self-hosted fonts and `scores.html` PDF export will 404.
+3. Commit and push to `main` (or upload the changed files to the repo root on
+   GitHub). Pages redeploys in ~30 s.
+4. **`fonts/` and `vendor/` must be in the repo root too**, or self-hosted fonts
+   and `scores.html` PDF export will 404.
 
 ---
 

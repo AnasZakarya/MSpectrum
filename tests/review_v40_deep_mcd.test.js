@@ -222,6 +222,17 @@ if (load.ok) {
   ok('embedded scanner model is an SBOM component with the same hash', mc && mc.hashes[0].content === sha && /not recorded in the repository/.test(mc.description) && sbom.metadata.component.licenses[0].license.id === spdx);
 }
 
+// ---- Developer notes (code-quality.md minor 13, 14): statements that no longer matched the repository ----
+{
+  const dev = read('DEVELOPER.md'), tr = read('tests/README.md');
+  const listed = (dev.match(/```\n([\s\S]*?)```/) || ['', ''])[1].split('\n').filter(l => /^\S/.test(l)).map(l => l.split(/\s{2,}/)[0]).join(', ').split(/,\s*/).filter(Boolean);
+  const missing = listed.filter(n => !fs.existsSync(path.join(root, n.replace(/\/$/, ''))));
+  ok('DEVELOPER.md: every file in the file list exists', listed.length >= 15 && missing.length === 0, missing.join(', '));
+  ok('DEVELOPER.md: no ocr2.js file entry, no Codes/ folder, lists the notice files', !/^ocr2\.js\s/m.test(dev) && !/Codes\//.test(dev) && /^404\.html\s/m.test(dev) && /THIRD_PARTY_NOTICES\.md/.test(dev) && /LICENSES-INSTRUMENTS\.md/.test(dev) && /sbom\.cdx\.json/.test(dev));
+  ok('DEVELOPER.md: Criteria Checker labels as on the page', /typical lesions in fewer than 2 regions/.test(dev) && !/non-specific incidental lesions"/.test(dev) && html.includes('"Criteria not met: typical lesions in fewer than 2 regions"'));
+  ok('tests/README.md: no stale counts or folder; every suite of run.js is described', !/64-case|all 29 tools|Codes\//.test(tr) && (read('tests/run.js').match(/'[a-z0-9_]+\.test\.js'/g) || []).every(s => tr.includes(s.replace(/'/g, ''))), (read('tests/run.js').match(/'[a-z0-9_]+\.test\.js'/g) || []).filter(s => !tr.includes(s.replace(/'/g, ''))).join(' '));
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) console.log(`  ${c.ok ? 'ok  ' : 'FAIL'} ${c.name}${c.ok || !c.info ? '' : '  [' + c.info + ']'}`);
