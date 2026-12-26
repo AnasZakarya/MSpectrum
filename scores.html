@@ -348,7 +348,7 @@ html[data-theme="dark"] .viz-trk{background:#2a3446}html[data-theme="dark"] .viz
 .sb-track{position:relative;display:flex;height:10px;border-radius:var(--r-pill);overflow:visible;background:#e6edf3}
 .sb-seg{display:block;height:100%}
 .sb-seg:first-child{border-radius:99px 0 0 99px}.sb-seg:last-child{border-radius:0 99px 99px 0}
-.sb-g{background:#8fcf9f}.sb-w{background:#f2d27a}.sb-o{background:#f0a868}.sb-b{background:#e08a8a}
+.sb-g{background:#8fcf9f}.sb-w{background:#f2d27a}.sb-o{background:#f0a868}.sb-b{background:#e08a8a}.sb-n{background:#c3ccd6}html[data-theme="dark"] .sb-n{background:#5d7a9c}
 .sb-marker{position:absolute;top:-5px;width:2px;height:20px;background:var(--ink);transform:translateX(-1px)}
 .sb-marker b{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:var(--fs-12);white-space:nowrap;color:var(--ink);background:var(--paper);padding:0 4px;border-radius:var(--r-ctl)}
 .sb-labels{display:flex;margin-top:4px}
@@ -443,7 +443,7 @@ footer{max-width:860px;margin:32px auto 0;padding:16px 22px 8px;border-top:1px s
 .pc-overlay.show{display:flex}
 .chk-done{background:#e4f3e8!important;border-color:#2f8f4e!important;color:#256b3b!important;font-weight:700}
 .chk-todo{opacity:.9}
-.pdds-opt:hover{background:#f3f7fb}.pdds-opt.sel{background:#e8eef4;outline:2px solid #1e4a6e}
+.pdds-opt:hover{background:#f3f7fb}.pdds-opt.sel{background:#e8eef4;outline:2px solid #1e4a6e}.pdds-opt:focus-visible{outline:2px solid #1e4a6e;outline-offset:2px}
 .pc-card{background:#ffffff;max-width:560px;width:100%;height:max-content;border-radius:var(--r-card);padding:26px}
 .pc-head{display:flex;justify-content:space-between;align-items:center;font-size:var(--fs-12);color:var(--ink-faint);border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:14px}
 .pc-brand{font-family:var(--serif);font-weight:700;color:var(--accent-ink);font-size:var(--fs-16)}
@@ -816,7 +816,7 @@ input[type=date]{padding-left:10px;padding-right:10px}
     <div class="result" id="sdmt_out"></div>
     <details class="howto-read" open><summary>Scoring and sources</summary><div>
 <b>Raw score:</b> Correct symbol-to-digit substitutions in 90 seconds (range 0&ndash;110). Higher = better processing speed.<br>
-<b>z-score (automatic norm):</b> Compares the raw score to matched healthy people (same age, sex, education). z = 0 is the population average; z &le; &minus;1.5 is the impairment cut-off used across MS cognitive research (Benedict RHB et al. <em>J Int Neuropsychol Soc</em> 2006;12:549&ndash;58; Langdon DW et al. <em>Mult Scler</em> 2012;18:891&ndash;8).<br>
+<b>z-score (automatic norm):</b> Compares the raw score to matched healthy people (same age, sex, education). z = 0 is the population average; z &le; &minus;1.5 is a commonly used impairment cut-off (for example Parmenter BA et al. <em>J Int Neuropsychol Soc</em> 2010;16(1):6&ndash;16: more than 1.5 SD below the control mean).<br>
 <b>Change between visits:</b> a 4-point (or 10%) change is often cited (Benedict RHB et al. <em>Mult Scler</em> 2017;23(5):721&ndash;33). In 219 healthy adults, a statistically reliable change needed about 7 to 10 points over 6 months and 8 to 12 points over 1 year (at 70% to 90% confidence) (Strober LB et al. <em>Mult Scler Relat Disord</em> 2022;57:103405), so treat smaller changes with caution.<br>
 <b>Norms source</b> (published papers, not the test manual): Oral: Strober LB et al. <em>Mult Scler Relat Disord</em> 2020;43:102154 (663 healthy US adults, Table 5; norms stratified by age, sex and education). Written: Fellows RP, Schmitter-Edgecombe M. <em>Arch Clin Neuropsychol</em> 2020;35(1):105&ndash;115 (536 healthy US adults aged 18&ndash;91; regression on age, sex and education).
 </div></details>
@@ -827,14 +827,14 @@ input[type=date]{padding-left:10px;padding-right:10px}
     <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>PDDS</h2><p class="lead">Patient Determined Disease Steps - the patient-reported analogue of the EDSS.</p>
     <input type="hidden" id="pdds_v">
-    <div class="usenote" style="margin:4px 0 8px">Tap the step that best describes you:</div>
-    <details open style="margin:2px 0 8px"><summary style="cursor:pointer;font-size:14px;color:#1e4a6e;font-weight:600">Steps 0–8 (tap one to select)</summary><div class="items" style="margin-top:8px"><div class="item pdds-opt" data-v="0" onclick="setPdds(0)" style="grid-template-columns:auto 1fr;cursor:pointer;border-radius:8px;padding:6px 8px"><span class="qn">0</span><span><b>Normal:</b> I may have some mild symptoms, mostly sensory due to MS but they do not limit my activity. If I do have an attack, I return to normal when the attack has passed.</span></div><div class="item pdds-opt" data-v="1" onclick="setPdds(1)" style="grid-template-columns:auto 1fr;cursor:pointer;border-radius:8px;padding:6px 8px"><span class="qn">1</span><span><b>Mild Disability:</b> I have some noticeable symptoms from my MS but they are minor and have only a small effect on my lifestyle.</span></div><div class="item pdds-opt" data-v="2" onclick="setPdds(2)" style="grid-template-columns:auto 1fr;cursor:pointer;border-radius:8px;padding:6px 8px"><span class="qn">2</span><span><b>Moderate Disability:</b> I don't have any limitations in my walking ability. However, I do have significant problems due to MS that limit daily activities in other ways.</span></div><div class="item pdds-opt" data-v="3" onclick="setPdds(3)" style="grid-template-columns:auto 1fr;cursor:pointer;border-radius:8px;padding:6px 8px"><span class="qn">3</span><span><b>Gait Disability:</b> MS does interfere with my activities, especially my walking. I can work a full day, but athletic or physically demanding activities are more difficult than they used to be. I usually don't need a cane or other assistance to walk, but I might need some assistance during an attack.</span></div><div class="item pdds-opt" data-v="4" onclick="setPdds(4)" style="grid-template-columns:auto 1fr;cursor:pointer;border-radius:8px;padding:6px 8px"><span class="qn">4</span><span><b>Early Cane:</b> I use a cane or a single crutch or some other form of support (such as touching a wall or leaning on someone's arm) for walking all the time or part of the time, especially when walking outside. I think I can walk 25 feet in 20 seconds without a cane or crutch. I always need some assistance (cane or crutch) if I want to walk as far as 3 blocks.</span></div><div class="item pdds-opt" data-v="5" onclick="setPdds(5)" style="grid-template-columns:auto 1fr;cursor:pointer;border-radius:8px;padding:6px 8px"><span class="qn">5</span><span><b>Late Cane:</b> To be able to walk 25 feet, I have to have a cane, crutch or someone to hold onto. I can get around the house or other buildings by holding onto furniture or touching the walls for support. I may use a scooter or wheelchair if I want to go greater distances.</span></div><div class="item pdds-opt" data-v="6" onclick="setPdds(6)" style="grid-template-columns:auto 1fr;cursor:pointer;border-radius:8px;padding:6px 8px"><span class="qn">6</span><span><b>Bilateral Support:</b> To be able to walk as far as 25 feet I must have 2 canes or crutches or a walker. I may use a scooter or wheelchair for longer distances.</span></div><div class="item pdds-opt" data-v="7" onclick="setPdds(7)" style="grid-template-columns:auto 1fr;cursor:pointer;border-radius:8px;padding:6px 8px"><span class="qn">7</span><span><b>Wheelchair/Scooter:</b> My main form of mobility is a wheelchair. I may be able to stand and/or take one or two steps, but I can't walk 25 feet, even with crutches or a walker.</span></div><div class="item pdds-opt" data-v="8" onclick="setPdds(8)" style="grid-template-columns:auto 1fr;cursor:pointer;border-radius:8px;padding:6px 8px"><span class="qn">8</span><span><b>Bedridden:</b> Unable to sit in a wheelchair for more than one hour.</span></div></div></details>
+    <div class="usenote" style="margin:4px 0 8px">Please read the choices listed below and choose the one that best describes your own situation. This scale focuses mainly on how well you walk. You might not find a description that reflects your condition exactly, but please mark the one category that describes your situation the closest.</div>
+    <details open style="margin:2px 0 8px"><summary style="cursor:pointer;font-size:14px;color:#1e4a6e;font-weight:600">Steps 0–8 (tap one to select)</summary><div class="items" role="radiogroup" aria-label="PDDS step, 0 to 8" style="margin-top:8px"><div class="item pdds-opt" role="radio" aria-checked="false" tabindex="0" data-v="0" onclick="setPdds(0)" style="grid-template-columns:auto 1fr;cursor:pointer;border-radius:8px;padding:6px 8px"><span class="qn">0</span><span><b>Normal:</b> I may have some mild symptoms, mostly sensory due to MS but they do not limit my activity. If I do have an attack, I return to normal when the attack has passed.</span></div><div class="item pdds-opt" role="radio" aria-checked="false" tabindex="0" data-v="1" onclick="setPdds(1)" style="grid-template-columns:auto 1fr;cursor:pointer;border-radius:8px;padding:6px 8px"><span class="qn">1</span><span><b>Mild Disability:</b> I have some noticeable symptoms from my MS but they are minor and have only a small effect on my lifestyle.</span></div><div class="item pdds-opt" role="radio" aria-checked="false" tabindex="0" data-v="2" onclick="setPdds(2)" style="grid-template-columns:auto 1fr;cursor:pointer;border-radius:8px;padding:6px 8px"><span class="qn">2</span><span><b>Moderate Disability:</b> I don't have any limitations in my walking ability. However, I do have significant problems due to MS that limit daily activities in other ways.</span></div><div class="item pdds-opt" role="radio" aria-checked="false" tabindex="0" data-v="3" onclick="setPdds(3)" style="grid-template-columns:auto 1fr;cursor:pointer;border-radius:8px;padding:6px 8px"><span class="qn">3</span><span><b>Gait Disability:</b> MS does interfere with my activities, especially my walking. I can work a full day, but athletic or physically demanding activities are more difficult than they used to be. I usually don't need a cane or other assistance to walk, but I might need some assistance during an attack.</span></div><div class="item pdds-opt" role="radio" aria-checked="false" tabindex="0" data-v="4" onclick="setPdds(4)" style="grid-template-columns:auto 1fr;cursor:pointer;border-radius:8px;padding:6px 8px"><span class="qn">4</span><span><b>Early Cane:</b> I use a cane or a single crutch or some other form of support (such as touching a wall or leaning on someone's arm) for walking all the time or part of the time, especially when walking outside. I think I can walk 25 feet in 20 seconds without a cane or crutch. I always need some assistance (cane or crutch) if I want to walk as far as 3 blocks.</span></div><div class="item pdds-opt" role="radio" aria-checked="false" tabindex="0" data-v="5" onclick="setPdds(5)" style="grid-template-columns:auto 1fr;cursor:pointer;border-radius:8px;padding:6px 8px"><span class="qn">5</span><span><b>Late Cane:</b> To be able to walk 25 feet, I have to have a cane, crutch or someone to hold onto. I can get around the house or other buildings by holding onto furniture or touching the walls for support. I may use a scooter or wheelchair if I want to go greater distances.</span></div><div class="item pdds-opt" role="radio" aria-checked="false" tabindex="0" data-v="6" onclick="setPdds(6)" style="grid-template-columns:auto 1fr;cursor:pointer;border-radius:8px;padding:6px 8px"><span class="qn">6</span><span><b>Bilateral Support:</b> To be able to walk as far as 25 feet I must have 2 canes or crutches or a walker. I may use a scooter or wheelchair for longer distances.</span></div><div class="item pdds-opt" role="radio" aria-checked="false" tabindex="0" data-v="7" onclick="setPdds(7)" style="grid-template-columns:auto 1fr;cursor:pointer;border-radius:8px;padding:6px 8px"><span class="qn">7</span><span><b>Wheelchair/Scooter:</b> My main form of mobility is a wheelchair. I may be able to stand and/or take one or two steps, but I can't walk 25 feet, even with crutches or a walker.</span></div><div class="item pdds-opt" role="radio" aria-checked="false" tabindex="0" data-v="8" onclick="setPdds(8)" style="grid-template-columns:auto 1fr;cursor:pointer;border-radius:8px;padding:6px 8px"><span class="qn">8</span><span><b>Bedridden:</b> Unable to sit in a wheelchair for more than one hour.</span></div></div></details>
     <div class="row"><div class="fld"><label for="pdds_dur">Years since first MS symptoms <span class="hint">optional, for P-MSSS (0&ndash;45)</span></label><input type="number" id="pdds_dur" min="0" max="45" step="1" oninput="calcPDDS()"></div></div>
     <div class="result" id="pdds_out"></div>
     <details class="howto-read" open><summary>Scoring and sources</summary><div>
 <b>Scoring:</b> Single ordinal item - patient selects one step (0 = Normal, 8 = Bedridden). The selected step is the score; no calculation needed.<br>
 <b>Relationship to EDSS:</b> Strong correlation with clinician-rated EDSS (&#961; = 0.78, Spearman; Learmonth YC et al. <em>BMC Neurol</em> 2013). Not interchangeable: PDDS captures lived walking experience; EDSS covers all neurological functions.<br>
-<b>Reference:</b> Hohol MJ, Orav EJ, Weiner HL. <em>Neurology</em> 1995;45(2):251&ndash;5. Self-report version: Marrie RA, Goldman M. <em>Mult Scler</em> 2007;13(9):1176&ndash;82. Learmonth YC et al. <em>BMC Neurol</em> 2013;13:37. PDDS is free to use, with the NARCOMS credit line. The PDDS is provided for use by the NARCOMS Registry (www.narcoms.org/pdds). NARCOMS is supported in part by the Consortium of Multiple Sclerosis Centers (CMSC) and the CMSC Foundation.
+<b>Reference:</b> Disease Steps (the clinician-rated original): Hohol MJ, Orav EJ, Weiner HL. <em>Neurology</em> 1995;45(2):251&ndash;5. Validation of the PDDS against the EDSS: Learmonth YC et al. <em>BMC Neurol</em> 2013;13:37. PDDS is free to use, with the NARCOMS credit line. The PDDS is provided for use by the NARCOMS Registry (www.narcoms.org/pdds). NARCOMS is supported in part by the Consortium of Multiple Sclerosis Centers (CMSC) and the CMSC Foundation.
 </div></details>
     <div class="actions no-print"><button class="btn" onclick="patientSummary('pdds','PDDS')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('pdds','PDDS')">Researcher: CSV</button></div>
   </section>
@@ -879,7 +879,7 @@ input[type=date]{padding-left:10px;padding-right:10px}
       <div class="fld"><label for="cv5">Trial 5 <span class="hint">0&ndash;16</span></label><input type="number" id="cv5" min="0" max="16" oninput="calcCVLT()"></div>
     </div>
     <div class="subhead">Regression-based norms (Parmenter 2010)</div>
-    <div class="note" style="margin-top:2px"><b>What is a norm?</b> It compares this score with results from a large group of similar people, matched for age, sex and education, turning the raw number into a <b>z-score</b> (0 = average, &le;-1.5 = impaired range). Regression-based norms (used here) adjust continuously for demographics and identify more impairment cases that discrete manual tables miss in MS (Parmenter et al. <em>J Int Neuropsychol Soc</em> 2010;16:6&ndash;16).</div>
+    <div class="note" style="margin-top:2px"><b>What is a norm?</b> It compares this score with results from a large group of similar people, matched for age, sex and education, turning the raw number into a <b>z-score</b> (0 = average, &le;-1.5 = impaired range). Regression-based norms (used here) adjust continuously for demographics. In the source study they classified fewer MS patients as impaired on the CVLT-II total than the manual norms (3% vs 13%) and more on delayed recall (33% vs 29%) (Parmenter et al. <em>J Int Neuropsychol Soc</em> 2010;16:6&ndash;16, Table 6).</div>
     <div class="row">
       <div class="fld"><label for="cvlt_age">Age (years) <span class="hint">norms 20&ndash;60</span></label><input type="number" id="cvlt_age" min="18" max="90" oninput="calcCVLT()"></div>
       <div class="fld"><label for="cvlt_sex">Sex</label><select id="cvlt_sex" oninput="calcCVLT()"><option value="">- select -</option><option value="1">Male</option><option value="2">Female</option></select></div>
@@ -908,7 +908,7 @@ input[type=date]{padding-left:10px;padding-right:10px}
 <b>Recognition (d&prime;):</b> Signal-detection discriminability index = z(hit rate) &minus; z(false positive rate). Higher = better; values near 0 or negative indicate poor discrimination.<br>
 <b>Forced Choice validity:</b> &le; 14 / 16 correct is the commonly used cut-off for possible sub-optimal effort (Schwartz ES et al. <em>J Int Neuropsychol Soc</em> 2016;22(8):851&ndash;8); &le; 15 is a more liberal alternative (Erdodi LA et al. <em>Arch Clin Neuropsychol</em> 2018;33(7):845&ndash;60). The CVLT-II manual does not endorse a specific cut-off.<br>
 <b>z-score (regression-based norms):</b> Total T1&ndash;T5 vs healthy controls, continuously adjusted for age, age&sup2;, sex, and education. <b>Norms:</b> Parmenter BA et al. <em>J Int Neuropsychol Soc</em> 2010;16:6&ndash;16 (US MACFIMS, MS-validated, co-normed with BVMT-R and SDMT). z &le; &minus;1.5 (T &le; 35) = impaired.<br>
-<b>Why regression norms:</b> Parmenter et al. showed that regression-based norms identify more impairment cases in MS that discrete manual tables miss, by adjusting continuously for demographics instead of using fixed age brackets.<br>
+<b>Why regression norms:</b> they adjust continuously for demographics instead of using fixed age brackets. In Parmenter 2010 (Table 6, 395 MS patients) the regression-based norms classified fewer patients as impaired on the CVLT-II total than the manual norms (12 vs 50 patients, 3% vs 13%) and more on delayed recall (129 vs 114 patients, 33% vs 29%).<br>
 <b>Reference:</b> Delis DC et al. CVLT-II manual. Pearson, 2000 (test instrument; MSpectrum is not affiliated with or endorsed by Pearson). LDFR T-score from Parmenter 2010.
 </div></details>
     <div class="actions no-print"><button class="btn" onclick="patientSummary('cvlt','CVLT-II')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('cvlt','CVLT-II')">Researcher: CSV</button></div>
@@ -924,7 +924,7 @@ input[type=date]{padding-left:10px;padding-right:10px}
 <b>Scoring:</b> 21 items &times; 0&ndash;4 &rarr; total 0&ndash;84 (higher = greater fatigue impact). Three subscales: Physical (9 items, 0&ndash;36), Cognitive (10 items, 0&ndash;40), Psychosocial (2 items, 0&ndash;8).<br>
 <b>Cut-off:</b> Total &ge; 38 = clinically significant fatigue impact on daily functioning (Flachenecker P et al. <em>Mult Scler</em> 2002;8(6):523&ndash;6).<br>
 <b>Clinically meaningful change:</b> about 4 points on the total (minimal important difference, Rooney S et al. <em>Mult Scler Relat Disord</em> 2019;35:158&ndash;63). Other studies have used different cut-offs; 38 is the value reported by Flachenecker 2002.<br>
-<b>Reference:</b> Fisk JD et al. <em>Clin Infect Dis</em> 1994;18(Suppl 1):S79&ndash;83. 21-item version: NMSS Clinical Practice Guidelines 1998. MFIS is free; distributed in the National MS Society MSQLI manual (1997).
+<b>Reference:</b> Fisk JD et al. <em>Clin Infect Dis</em> 1994;18(Suppl 1):S79&ndash;83. 21-item version: Multiple Sclerosis Council for Clinical Practice Guidelines. <em>Fatigue and Multiple Sclerosis</em>. Paralyzed Veterans of America; 1998. MFIS is free; distributed in the National MS Society MSQLI manual (1997).
 </div></details>
     <div class="actions no-print"><button class="btn" onclick="patientSummary('mfis','MFIS')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('mfis','MFIS')">Researcher: CSV</button></div>
   </section>
@@ -938,8 +938,8 @@ input[type=date]{padding-left:10px;padding-right:10px}
     <div class="result" id="msqol_out"></div>
     <details class="howto-read" open><summary>Scoring and sources</summary><div>
 <b>Scoring:</b> 54 items recoded to 0&ndash;100 (higher = better quality of life); subscale score = mean of answered items. Partial completion is allowed per subscale.<br>
-<b>Physical Health Composite (PHC):</b> Weighted average of 8 subscales: 0.17&times;PF + 0.17&times;HP + 0.12&times;Energy + 0.12&times;Role-P + 0.11&times;Pain + 0.08&times;Sexual + 0.12&times;Social + 0.11&times;HealthDistress. <em>All 8 subscales must be complete.</em><br>
-<b>Mental Health Composite (MHC):</b> 0.14&times;HealthDistress + 0.18&times;OverallQoL + 0.29&times;Emotional + 0.24&times;Role-E + 0.15&times;Cognitive. <em>All 5 subscales must be complete.</em><br>
+<b>Physical Health Composite (PHC):</b> Weighted average of 8 subscales: 0.17&times;PF + 0.17&times;HP + 0.12&times;Energy + 0.12&times;Role-P + 0.11&times;Pain + 0.08&times;Sexual + 0.12&times;Social + 0.11&times;HealthDistress. <em>Each of the 8 subscales needs at least one answered item.</em><br>
+<b>Mental Health Composite (MHC):</b> 0.14&times;HealthDistress + 0.18&times;OverallQoL + 0.29&times;Emotional + 0.24&times;Role-E + 0.15&times;Cognitive. <em>Each of the 5 subscales needs at least one answered item.</em><br>
 <b>No universal cut-off exists</b> for MSQOL-54.<br>
 <b>Reference:</b> Vickrey BG et al. <em>Qual Life Res</em> 1995;4(3):187&ndash;206. Composite weights: MSQOL-54 scoring manual (Vickrey BG, UCLA).
 </div></details>
@@ -968,7 +968,7 @@ input[type=date]{padding-left:10px;padding-right:10px}
     <div class="result" id="fss_out"></div>
     <details class="howto-read" open><summary>Scoring and sources</summary><div>
 <b>Scoring:</b> 9 statements rated 1&ndash;7; score = mean of 9 items (range 1.0&ndash;7.0). Higher = more severe fatigue.<br>
-<b>Cut-off:</b> Mean &ge; 4.0 = clinically significant fatigue. Original validation: healthy controls averaged 2.3 and people with MS 4.8; 1 of 20 controls (5%) and 91% of people with MS scored 4 or more (Krupp LB et al. <em>Arch Neurol</em> 1989, Table 3). Other studies have used different cut-offs, for example 4.6 (Flachenecker P et al. <em>Mult Scler</em> 2002;8(6):523&ndash;6).<br>
+<b>Cut-off:</b> Mean &ge; 4.0 = clinically significant fatigue. Original validation: healthy controls averaged 2.3 and people with MS 4.8; 1 of 20 controls (5%) and 91% of people with MS scored 4 or more (Krupp LB et al. <em>Arch Neurol</em> 1989: means in Table 3, percentages in the Results text). Other studies have used different cut-offs, for example 4.6 (Flachenecker P et al. <em>Mult Scler</em> 2002;8(6):523&ndash;6).<br>
 <b>Clinically meaningful change:</b> about 0.45 points in the mean (minimal important difference, Rooney S et al. <em>Mult Scler Relat Disord</em> 2019;35:158&ndash;63).<br>
 <b>Reference:</b> Krupp LB, LaRocca NG, Muir-Nash J, Steinberg AD. <em>Arch Neurol</em> 1989;46(10):1121&ndash;3. FSS is copyrighted; item wording is not reproduced. Users are responsible for any permission the owner requires.
 </div></details>
@@ -977,7 +977,7 @@ input[type=date]{padding-left:10px;padding-right:10px}
 
   <section class="panel" id="p_phq9">
     <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
-    <h2>PHQ-9</h2><p class="lead">Patient Health Questionnaire-9 - depression screen. &ldquo;Over the last 2 weeks, how often have you been bothered by the following?&rdquo;</p>
+    <h2>PHQ-9</h2><p class="lead">Patient Health Questionnaire-9 - depression screen. &ldquo;Over the last 2 weeks, how often have you been bothered by any of the following problems?&rdquo;</p>
     <div class="actions fill-row"><button class="btn" onclick="fillPHQ(0)">All 0</button><button class="btn" onclick="fillPHQ(3)">All 3</button><button class="btn" onclick="clearPHQ()">Clear</button></div>
     <div class="items" id="phq_items"></div>
     <div class="result" id="phq9_out"></div>
@@ -994,7 +994,7 @@ input[type=date]{padding-left:10px;padding-right:10px}
 
   <section class="panel" id="p_gad7">
     <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
-    <h2>GAD-7</h2><p class="lead">Generalized Anxiety Disorder-7 - anxiety screen. &ldquo;Over the last 2 weeks, how often have you been bothered by the following?&rdquo;</p>
+    <h2>GAD-7</h2><p class="lead">Generalized Anxiety Disorder-7 - anxiety screen. &ldquo;Over the last 2 weeks, how often have you been bothered by the following problems?&rdquo;</p>
     <div class="actions fill-row"><button class="btn" onclick="fillGAD(0)">All 0</button><button class="btn" onclick="fillGAD(3)">All 3</button><button class="btn" onclick="clearGAD()">Clear</button></div>
     <div class="items" id="gad_items"></div>
     <div class="result" id="gad7_out"></div>
@@ -1054,7 +1054,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     </div>
     <div class="result" id="edss_out"></div>
     <details class="howto-read" open><summary>Scoring and sources</summary><div>
-<b>ARMSS (Age-Related MS Severity Score):</b> Compares your EDSS to MS patients worldwide of the same age using a global calibration matrix (Manouchehrinia A et al. <em>Mult Scler</em> 2017;23:1938&ndash;46). Score 0&ndash;10; 5.0 = median disability for your age. &gt; 5 = more disabled than the median patient at that age.<br>
+<b>ARMSS (Age-Related MS Severity Score):</b> Compares your EDSS to MS patients of the same age, using a matrix built from 26,058 patients in Sweden, Canada and the United Kingdom (Manouchehrinia A et al. <em>Mult Scler</em> 2017;23:1938&ndash;46). Score 0&ndash;10; 5.0 = median disability for your age. &gt; 5 = more disabled than the median patient at that age.<br>
 <b>Updated (global) MSSS:</b> Compares EDSS to MS patients with the same disease duration, using the global matrix of Manouchehrinia A et al. <em>Mult Scler</em> 2017;23:1938&ndash;46 (method of Roxburgh RH et al. <em>Neurology</em> 2005;64:1144&ndash;51). Score 0&ndash;10; 5.0 = median at that disease duration.<br>
 <b>Original MSSS:</b> From the original Roxburgh 2005 lookup table (slightly different calibration).<br>
 <b>These are cross-sectional severity benchmarks, not prognostic tools</b> - they show where the patient stands relative to the MS population, not where they are headed.<br>
@@ -1167,6 +1167,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
 <b>Scoring:</b> Average of two consecutive 25-foot (7.62 m) timed walks (seconds). Lower = faster = better walking speed.<br>
 <b>MSFC reference values (NMSS Task Force / Fischer 2001 MSFC Manual):</b> Mean = 9.54 sec, SD = 11.41 sec in the MS reference cohort. The z-score formula is: z = &minus;(time &minus; 9.54) / 11.41 (sign flipped so positive z = better than reference).<br>
 <b>Meaningful change:</b> A &ge; 20% increase in time (worsening) is the commonly used clinically meaningful threshold in MS trials (Kragt JJ et al. <em>Mult Scler</em> 2006;12:594&ndash;8).<br>
+<b>Benchmarks:</b> 6 to 7.99 s and 8 s or more, each linked to real-life walking and work limitations in a cross-sectional study (Goldman MD et al. <em>Neurology</em> 2013;81(21):1856&ndash;63). The authors state that benchmarks below 6 s still need study, so MSpectrum gives no label to faster times.<br>
 <b>Reference:</b> Fischer JS, Rudick RA, Cutter GR, Reingold SC. <em>Mult Scler</em> 1999;5(4):244&ndash;50. NMSS Task Force MSFC Scoring Manual (Fischer JS et al., 2001).
 </div></details>
     <div class="actions no-print"><button class="btn" onclick="patientSummary('t25fw','T25FW')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('t25fw','T25FW')">Researcher: CSV</button></div>
@@ -1186,7 +1187,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     <div class="result" id="nhpt_out"></div>
     <details class="howto-read" open><summary>Scoring and sources</summary><div>
 <b>Scoring:</b> Average of 2 trials per hand (place and remove 9 pegs). Lower time = better dexterity. Both hands averaged for the MSFC.<br>
-<b>MSFC z-score uses the reciprocal</b> (1/time, so faster = larger value): z = (mean 1/time &minus; 0.0439) / 0.0101, where the reference mean is 0.0439 s<sup>&minus;1</sup> (equivalent to ~22.8 sec average across both hands in the MS reference cohort) and SD = 0.0101 s<sup>&minus;1</sup> (NMSS Task Force / Fischer 2001 MSFC Manual).<br>
+<b>MSFC z-score uses the reciprocal</b> (1/time, so faster = larger value): z = (mean 1/time &minus; 0.0439) / 0.0101, where the reference mean is 0.0439 s<sup>&minus;1</sup> (1 / 0.0439 = 22.8 s; the manual gives the mean of 1/time, not a mean time) and SD = 0.0101 s<sup>&minus;1</sup> (NMSS Task Force / Fischer 2001 MSFC Manual).<br>
 <b>Healthy-adult norms:</b> published by age and sex in Mathiowetz V et al. <em>Occup Ther J Res</em> 1985;5(1):24&ndash;38. MSpectrum compares only with the MS Task Force reference above.<br>
 <b>Meaningful change:</b> &ge; 20% change in time (Kragt 2006).<br>
 <b>Reference:</b> Mathiowetz V et al. <em>Occup Ther J Res</em> 1985;5(1):24&ndash;38. Fischer JS et al. <em>Mult Scler</em> 1999;5(4):244&ndash;50.
@@ -1325,7 +1326,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
         <li>Score 1 &ndash; 4: Mild pain.</li>
         <li>Score 5 &ndash; 6: Moderate pain.</li>
         <li>Score 7 &ndash; 10: Severe pain.</li>
-        <li>These bands describe intensity only (Serlin RC et al. <em>Pain</em> 1995;61:277&ndash;84), not interference with daily life.</li>
+        <li>These bands describe intensity only and were derived in people with cancer pain (Serlin RC et al. <em>Pain</em> 1995;61:277&ndash;84); they do not describe interference with daily life.</li>
       </ul>
       <b>Reference:</b> Cella D et al. <em>Value Health</em> 2019;22(5):537&ndash;44 (PROMIS adult profiles, average pain intensity 0&ndash;10).
     </div></details>
@@ -1414,7 +1415,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     <details class="howto-read" open><summary>Scoring and sources</summary><div>
       <b>Scoring:</b> Record the number of letters read correctly (0 to 70) for each eye at both contrast levels. Sloan low-contrast charts have 14 lines of 5 letters (70 letters).<br>
       <b>Normal values:</b> MSpectrum does not label a score as normal or abnormal, because no published monocular reference table is applied here. Use the score to track change in the same eye over time.<br>
-      <b>Change over time:</b> A change of <b>7 letters or more</b> is considered clinically meaningful and beyond test-retest variability (MSOAC review: Balcer LJ et al. <em>Mult Scler</em> 2017;23(5):734&ndash;47). The natalizumab trials first used a 10-letter (2-line) worsening sustained for 12 weeks (Balcer LJ et al. <em>Neurology</em> 2007;68(16):1299&ndash;305).<br><b>Reference:</b> Sloan LL. <em>Am J Ophthalmol</em> 1959;48:807&ndash;13; Balcer LJ et al. <em>Neurology</em> 2003;61(10):1367&ndash;73; Balcer LJ et al. <em>Neurology</em> 2007;68(16):1299&ndash;305; Balcer LJ et al. <em>Mult Scler</em> 2017;23(5):734&ndash;47.
+      <b>Change over time:</b> A change of <b>7 letters or more</b> is considered clinically meaningful and beyond test-retest variability (MSOAC review: Balcer LJ et al. <em>Mult Scler</em> 2017;23(5):734&ndash;47). The natalizumab trials first used a 10-letter (2-line) worsening sustained for 12 weeks (Balcer LJ et al. <em>Neurology</em> 2007;68(16):1299&ndash;304).<br><b>Reference:</b> Sloan LL. <em>Am J Ophthalmol</em> 1959;48:807&ndash;13; Balcer LJ et al. <em>Neurology</em> 2003;61(10):1367&ndash;73; Balcer LJ et al. <em>Neurology</em> 2007;68(16):1299&ndash;304; Balcer LJ et al. <em>Mult Scler</em> 2017;23(5):734&ndash;47.
     </div></details>
     <div class="actions no-print"><button class="btn" onclick="patientSummary('lcva','LCVA')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('lcva','LCVA')">Researcher: CSV</button></div>
   </section>
@@ -1423,7 +1424,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
   <section class="panel" id="p_arr">
     <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>Annualized Relapse Rate (ARR)</h2>
-    <p class="lead">The average number of MS relapses per year over an observation period - a core efficacy measure in every MS disease-modifying therapy trial.</p>
+    <p class="lead">The average number of MS relapses per year over an observation period.</p>
     <div class="row">
       <div class="fld"><label for="arr_n">Number of relapses</label><input type="number" id="arr_n" min="0" step="1" oninput="calcARR()"></div>
       <div class="fld"><label for="arr_dur">Observation period</label><input type="number" id="arr_dur" min="0" step="0.1" oninput="calcARR()"></div>
@@ -1458,7 +1459,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     <details class="howto-read" open><summary>Scoring and sources</summary><div>
       <b>Progression threshold (increase from baseline EDSS):</b> baseline 0 &rarr; &ge; 1.5; baseline 1.0&ndash;5.0 &rarr; &ge; 1.0; baseline 5.5 or more &rarr; &ge; 0.5 (harmonized definition, M&uuml;ller 2023).<br>
       <b>Confirmed</b> means the higher EDSS is sustained at a repeat assessment no earlier than 3 months later (preferably 6 or 12 months); a single-visit increase is only <em>possible</em> progression. Older trials used 1.0&ndash;5.5 / 6.0 or more, so cut-offs vary slightly between studies. Reference definition, not a diagnosis.<br>
-      <b>Composite CDP (cCDP):</b> progression on <em>any one</em> of EDSS (thresholds above), T25FW or 9-HPT. For the timed tests MSpectrum uses the harmonized threshold of more than 20% slower than baseline (M&uuml;ller 2023), the same rule as the PIRA / RAW tool; the 9-HPT value is the mean of both hands. Trial definitions differ in detail: MUSETTE / GAVOTTE counted an EDSS increase of at least 1.0 from a baseline of 5.5 or less (0.5 above 5.5) or an increase of at least 20% in T25FW or 9-HPT, confirmed at 12 weeks (Hauser SL et al. <em>Lancet</em> 2026;407:2180&ndash;94); ASCEND assessed the 9-HPT on each hand and confirmed it on the same hand (ClinicalTrials.gov NCT01416181).
+      <b>Composite CDP (cCDP):</b> progression on <em>any one</em> of EDSS (thresholds above), T25FW or 9-HPT. For the timed tests MSpectrum uses the harmonized threshold of more than 20% slower than the reference value (M&uuml;ller 2023; here the reference is the baseline you enter), the same rule as the PIRA / RAW tool; the 9-HPT value is the mean of both hands. Trial definitions differ in detail: MUSETTE / GAVOTTE counted an EDSS increase of at least 1.0 from a baseline of 5.5 or less (0.5 above 5.5) or an increase of at least 20% in T25FW or 9-HPT, confirmed at 12 weeks (Hauser SL et al. <em>Lancet</em> 2026;407:2180&ndash;94); ASCEND counted an increase of 20% or more in the 9-HPT on either hand (Kapoor R et al. <em>Lancet Neurol</em> 2018;17(5):405&ndash;15; ClinicalTrials.gov NCT01416181).
     </div></details>
     <div class="actions no-print"><button class="btn" onclick="patientSummary('cdp','CDP')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('cdp','CDP')">Researcher: CSV</button></div>
   </section>
@@ -1472,7 +1473,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     <div class="subhead">1. Visits</div>
     <div style="overflow-x:auto"><table class="ptab" style="border-collapse:collapse;width:100%;font-size:13px"><thead><tr><th>#</th><th>Date</th><th>EDSS</th><th>T25FW (s) <small>optional</small></th><th>9-HPT (s) <small>optional, mean of hands</small></th><th>SDMT <small>optional</small></th><th style="position:relative"><span class="sr-only">Remove row</span></th></tr></thead><tbody id="pira_rows"></tbody></table></div>
     <div class="actions"><button class="btn" onclick="piraAddVisit()">+ Add visit</button><button class="btn" onclick="var d=el('pira_paste_box');d.style.display=d.style.display==='none'?'block':'none'">Paste from spreadsheet</button><button class="btn" onclick="piraClear()">Clear</button></div>
-    <div id="pira_paste_box" style="display:none"><div class="note">One visit per line: date (YYYY-MM-DD or MM/DD/YYYY), EDSS, T25FW, 9-HPT, SDMT (comma or tab separated; leave optional values empty).</div><textarea id="pira_paste" rows="4" style="width:100%"></textarea><button class="btn" onclick="piraPaste()">Use these visits</button></div>
+    <div id="pira_paste_box" style="display:none"><div class="note">One visit per line: date (YYYY-MM-DD or MM/DD/YYYY), EDSS, T25FW, 9-HPT, SDMT (comma or tab separated; leave optional values empty).</div><textarea id="pira_paste" rows="4" style="width:100%" aria-label="Visits to paste, one per line"></textarea><button class="btn" onclick="piraPaste()">Use these visits</button></div>
     <div class="subhead">2. Relapse onsets</div>
     <div class="row"><div class="fld"><label for="pira_rel_d">Relapse onset date</label><input type="date" id="pira_rel_d"></div><div class="fld" style="align-self:flex-end"><button class="btn" onclick="piraAddRel()">+ Add relapse</button></div></div>
     <div class="chips" id="pira_rel"></div>
@@ -1501,7 +1502,8 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     <details class="howto-read" open><summary>Scoring and sources</summary><div>
       <b>NEDA-3</b> = none of: (1) relapses, (2) MRI activity (new/enlarging T2 or gadolinium-enhancing lesions), (3) confirmed EDSS progression - over the period.<br>
       <b>NEDA-4</b> adds a fourth criterion: annualized brain volume loss &le; 0.4%.<br>
-      Any single item present = evidence of disease activity, and NEDA is not met. A snapshot status, not a diagnosis.
+      Any single item present = evidence of disease activity, and NEDA is not met. A snapshot status, not a diagnosis.<br>
+      <b>Sources:</b> NEDA-3 (disease-activity-free): Havrdov&aacute; E et al. <em>Lancet Neurol</em> 2009;8(3):254&ndash;60. NEDA-4 and the 0.4% annual brain volume loss threshold (thresholds from 0.2% to 1.2% were tested): Kappos L et al. <em>Mult Scler</em> 2016;22(10):1297&ndash;305.
     </div></details>
     <div class="actions no-print"><button class="btn" onclick="patientSummary('neda','NEDA')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('neda','NEDA')">Researcher: CSV</button></div>
   </section>
@@ -1519,8 +1521,8 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     <details class="howto-read" open><summary>Scoring and sources</summary><div>
       <b>Score:</b> 0 = no relapse and fewer than 3 new T2 lesions; 1 = 1 relapse, or 3 or more new T2 lesions; 2 = 1 relapse and 3 or more new T2 lesions, or 2 or more relapses. Relapses and lesions are counted over about 12 months on the same DMT: the first year of treatment in Sormani 2016; in Kunchok 2021, 12 months (&plusmn;6) between two brain MRIs, with the DMT started at least 3 months before the first MRI, counting new or enlarging T2 lesions.<br>
       <b>Original study:</b> 1,280 patients with relapsing-remitting MS on interferon-beta in 9 MAGNIMS centres. At 3 years, treatment failure (EDSS worsening or a switch for lack of effect) was 17%, 27% and 48% for scores 0, 1 and 2; EDSS worsening alone was 15%, 22% and 29% (Sormani MP et al. <em>Neurology</em> 2016;87(2):134&ndash;40).<br>
-      <b>Validation:</b> 2,293 patients in MSBase on interferon-beta, natalizumab, fingolimod or glatiramer acetate (median follow-up 3.0 years after the second MRI). Score 2 was linked to more disability worsening than score 0 (HR 1.72 on all DMTs; 2.00 on interferon-beta); score 1 was not. Adding gadolinium-enhancing lesions did not improve the score (Kunchok A et al. <em>Mult Scler</em> 2021;27(5):695&ndash;705).<br>
-      <b>Limits:</b> group-level risk, not a prediction for one patient; patients on anti-CD20 or other newer DMTs were not part of the analysis.
+      <b>Validation:</b> 2,293 patients in MSBase, most of them on interferon-beta, natalizumab, fingolimod or glatiramer acetate (median follow-up 3.0 years after the second MRI). Score 2 was linked to more disability worsening than score 0 (HR 1.72 on all DMTs; 2.00 on interferon-beta); score 1 was not. Adding gadolinium-enhancing lesions did not improve the score (Kunchok A et al. <em>Mult Scler</em> 2021;27(5):695&ndash;705).<br>
+      <b>Limits:</b> group-level risk, not a prediction for one patient; very few patients on anti-CD20 or other newer DMTs were in the analysis (5 on rituximab).
     </div></details>
     <div class="actions no-print"><button class="btn" onclick="patientSummary('magnims','MAGNIMS score')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Save patient summary</button><button class="btn" onclick="exportCSV('magnims','MAGNIMS score')">Researcher: CSV</button></div>
   </section>
@@ -1585,9 +1587,10 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     <div class="ref-cat">Cognition</div>
     <div class="ref-item"><span class="ref-name">SDMT</span><span class="ref-cite">Smith A. <em>Symbol Digit Modalities Test</em>. Los Angeles: Western Psychological Services, 1982 (test instrument; MSpectrum does not embed the WPS Manual normative tables and is not affiliated with or endorsed by WPS). <b>Oral SDMT norms:</b> Strober LB, Bruce JM, Arnett PA, Alschuler KN, Lebkuecher A, Di Benedetto M, Cozart J, Thelen J, Guty E, Roman C. A new look at an old test: normative data of the symbol digit modalities test - oral version. <em>Mult Scler Relat Disord</em> 2020;43:102154 (US norms stratified by age, sex and education, Table 5; 663 healthy adults, 675 enrolled; ages 18-74). <b>Written SDMT norms:</b> Fellows RP, Schmitter-Edgecombe M. Symbol Digit Modalities Test: regression-based normative data and clinical utility. <em>Arch Clin Neuropsychol</em> 2020;35(1):105&ndash;115 (536 healthy US adults aged 18&ndash;91). Reliable change / meaningful change (4 points or 10%): Benedict RHB, DeLuca J, Phillips G, LaRocca N, Hudson LD, Rudick R. <em>Mult Scler</em> 2017;23(5):721–33. Oral SDMT Reliable Change Index: Strober LB et al. <em>Mult Scler Relat Disord</em> 2022;57:103405.</span></div>
     <div class="ref-item"><span class="ref-name">BVMT-R</span><span class="ref-cite">Benedict RHB. <em>Brief Visuospatial Memory Test&ndash;Revised</em>. PAR, 1997 (test instrument; manual norm tables not used; MSpectrum is not affiliated with or endorsed by PAR). <b>Primary (MS-validated) regression norms for Total Recall:</b> Parmenter BA, Testa SM, Schretlen DJ, Weinstock-Guttman B, Benedict RHB. <em>J Int Neuropsychol Soc</em> 2010;16(1):6&ndash;16 (MACFIMS regression, N=100 healthy controls, validated in N=395 MS).</span></div>
-    <div class="ref-item"><span class="ref-name">CVLT-II</span><span class="ref-cite">Delis DC, Kramer JH, Kaplan E, Ober BA. <em>California Verbal Learning Test&ndash;Second Edition</em>. Pearson, 2000 (test instrument; MSpectrum is not affiliated with or endorsed by Pearson). <b>Primary (MS-validated) regression norms for Total Learning (Trials 1&ndash;5):</b> Parmenter BA, Testa SM, Schretlen DJ, Weinstock-Guttman B, Benedict RHB. <em>J Int Neuropsychol Soc</em> 2010;16(1):6&ndash;16 (MACFIMS regression; LDFR T-score also from this source).</span></div>
+    <div class="ref-item"><span class="ref-name">CVLT-II</span><span class="ref-cite">Delis DC, Kramer JH, Kaplan E, Ober BA. <em>California Verbal Learning Test&ndash;Second Edition</em>. Pearson, 2000 (test instrument; MSpectrum is not affiliated with or endorsed by Pearson). <b>Primary (MS-validated) regression norms for Total Learning (Trials 1&ndash;5):</b> Parmenter BA, Testa SM, Schretlen DJ, Weinstock-Guttman B, Benedict RHB. <em>J Int Neuropsychol Soc</em> 2010;16(1):6&ndash;16 (MACFIMS regression; LDFR T-score also from this source). Forced Choice validity cut-offs: Schwartz ES, Erdodi L, Rodriguez N et al. <em>J Int Neuropsychol Soc</em> 2016;22(8):851&ndash;8; Erdodi LA, Abeare CA, Medoff B et al. <em>Arch Clin Neuropsychol</em> 2018;33(7):845&ndash;60.</span></div>
+    <div class="ref-item"><span class="ref-name">Norms in other populations</span><span class="ref-cite">Marrie RA, Whitehouse CE, Patel R et al. Performance of regression-based norms for cognitive functioning of persons with multiple sclerosis in an independent sample. <em>Front Neurol</em> 2021;11:621010.</span></div>
     <div class="ref-cat">Fatigue</div>
-    <div class="ref-item"><span class="ref-name">MFIS</span><span class="ref-cite">Modified from Fisk JD et al. <em>Clin Infect Dis</em> 1994;18(Suppl 1):S79&ndash;83. 21-item MFIS: Multiple Sclerosis Council for Clinical Practice Guidelines, 1998 (National MS Society). Cut-off 38: Flachenecker P, K&uuml;mpfel T, Kallmann B et al. <em>Mult Scler</em> 2002;8(6):523&ndash;6. Minimal important difference: Rooney S, McFadyen A, Wood L, Moffat F, Paul L. <em>Mult Scler Relat Disord</em> 2019;35:158&ndash;63. MSpectrum is not affiliated with or endorsed by the National MS Society.</span></div>
+    <div class="ref-item"><span class="ref-name">MFIS</span><span class="ref-cite">Modified from Fisk JD et al. <em>Clin Infect Dis</em> 1994;18(Suppl 1):S79&ndash;83. 21-item MFIS: Multiple Sclerosis Council for Clinical Practice Guidelines. <em>Fatigue and Multiple Sclerosis: Evidence-Based Management Strategies for Fatigue in Multiple Sclerosis</em>. Paralyzed Veterans of America; 1998. Cut-off 38: Flachenecker P, K&uuml;mpfel T, Kallmann B et al. <em>Mult Scler</em> 2002;8(6):523&ndash;6. Minimal important difference: Rooney S, McFadyen A, Wood L, Moffat F, Paul L. <em>Mult Scler Relat Disord</em> 2019;35:158&ndash;63. MSpectrum is not affiliated with or endorsed by the National MS Society.</span></div>
     <div class="ref-item"><span class="ref-name">FSS</span><span class="ref-cite">Krupp LB, LaRocca NG, Muir-Nash J, Steinberg AD. <em>Arch Neurol</em> 1989;46(10):1121&ndash;3.</span></div>
     <div class="ref-item"><span class="ref-name">SymptoMScreen</span><span class="ref-cite">Green R, Kalina J, Ford R, Pandey K, Kister I. SymptoMScreen: a tool for rapid assessment of symptom severity in MS across multiple domains. <em>Appl Neuropsychol Adult</em> 2017;24(2):183&ndash;9. Free to use (symptomscreen.org), with attribution.</span></div>
     <div class="ref-item"><span class="ref-name">FSMC</span><span class="ref-cite">Penner IK, Raselli C, St&ouml;cklin M, Opwis K, Kappos L, Calabrese P. <em>Mult Scler</em> 2009;15(12):1509&ndash;17.</span></div>
@@ -1596,20 +1599,20 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     <div class="ref-item"><span class="ref-name">GAD-7</span><span class="ref-cite">Spitzer RL, Kroenke K, Williams JBW, L&ouml;we B. <em>Arch Intern Med</em> 2006;166(10):1092&ndash;7. Minimal clinically important difference: Toussaint A, H&uuml;sing P, Gumz A et al. <em>J Affect Disord</em> 2020;265:395&ndash;401. Copyright Pfizer Inc.; no permission required to reproduce, translate, display or distribute.</span></div>
     <div class="ref-cat">Supplementary measures (balance, falls, vision, pain, cognition &amp; mood)</div>
     <div class="ref-item"><span class="ref-name">PROMIS Cog 4a</span><span class="ref-cite">Cella D et al. <em>J Clin Epidemiol</em> 2010;63(11):1179&ndash;94. PROMIS Cognitive Function Abilities 4a; raw sum only (T-score tables not included).</span></div>
-    <div class="ref-item"><span class="ref-name">PROMIS Pain Intensity</span><span class="ref-cite">Average pain intensity item (0&ndash;10 numeric rating), part of the PROMIS-29 profile: Cella D et al. <em>Value Health</em> 2019;22(5):537&ndash;44. NRS bands (mild 1&ndash;4, moderate 5&ndash;6, severe 7&ndash;10): Serlin RC, Mendoza TR, Nakamura Y, Edwards KR, Cleeland CS. <em>Pain</em> 1995;61(2):277&ndash;84.</span></div>
+    <div class="ref-item"><span class="ref-name">PROMIS Pain Intensity</span><span class="ref-cite">Average pain intensity item (0&ndash;10 numeric rating), part of the PROMIS-29 profile: Cella D et al. <em>Value Health</em> 2019;22(5):537&ndash;44. NRS bands (mild 1&ndash;4, moderate 5&ndash;6, severe 7&ndash;10; derived in cancer pain): Serlin RC, Mendoza TR, Nakamura Y, Edwards KR, Cleeland CS. <em>Pain</em> 1995;61(2):277&ndash;84.</span></div>
     <div class="ref-item"><span class="ref-name">ABC Scale</span><span class="ref-cite">Powell LE, Myers AM. <em>J Gerontol A Biol Sci Med Sci</em> 1995;50A(1):M28&ndash;34. Bands (&gt; 80, 50&ndash;80, &lt; 50): Myers AM et al. <em>J Gerontol A Biol Sci Med Sci</em> 1998;53(4):M287&ndash;94. 67% fall-risk cut-off: Lajoie Y, Gallagher SP. <em>Arch Gerontol Geriatr</em> 2004;38(1):11&ndash;26.</span></div>
     <div class="ref-item"><span class="ref-name">FES-I</span><span class="ref-cite">Yardley L, Beyer N, Hauer K, Kempen G, Piot-Ziegler C, Todd C. <em>Age Ageing</em> 2005;34(6):614&ndash;9. Cut-points: Delbaere K, Close JCT, Mikolaizak AS, Sachdev PS, Brodaty H, Lord SR. <em>Age Ageing</em> 2010;39(2):210&ndash;6.</span></div>
-    <div class="ref-item"><span class="ref-name">LCVA (Sloan)</span><span class="ref-cite">Sloan LL. New test charts for the measurement of visual acuity at far and near distances. <em>Am J Ophthalmol</em> 1959;48:807&ndash;13. Balcer LJ et al. <em>Neurology</em> 2003;61(10):1367&ndash;73. Balcer LJ et al. <em>Neurology</em> 2007;68(16):1299&ndash;305. 7-letter change: Balcer LJ et al. <em>Mult Scler</em> 2017;23(5):734&ndash;47.</span></div>
+    <div class="ref-item"><span class="ref-name">LCVA (Sloan)</span><span class="ref-cite">Sloan LL. New test charts for the measurement of visual acuity at far and near distances. <em>Am J Ophthalmol</em> 1959;48:807&ndash;13. Balcer LJ et al. <em>Neurology</em> 2003;61(10):1367&ndash;73. Balcer LJ et al. <em>Neurology</em> 2007;68(16):1299&ndash;304. 7-letter change: Balcer LJ et al. <em>Mult Scler</em> 2017;23(5):734&ndash;47.</span></div>
     <div class="ref-cat">Disease activity &amp; progression</div>
-    <div class="ref-item"><span class="ref-name">ARR</span><span class="ref-cite">Annualized relapse rate = relapses &divide; patient-years of follow-up; standard efficacy endpoint across MS disease-modifying therapy trials.</span></div>
+    <div class="ref-item"><span class="ref-name">ARR</span><span class="ref-cite">Annualized relapse rate = relapses &divide; patient-years of follow-up. This is plain arithmetic: there is no instrument, table or cut-off behind it.</span></div>
     <div class="ref-item"><span class="ref-name">CDP</span><span class="ref-cite">M&uuml;ller J, Cagol A, Lorscheider J et al. Harmonizing definitions for progression independent of relapse activity in multiple sclerosis: a systematic review. <em>JAMA Neurol</em> 2023;80(11):1232&ndash;45 (EDSS increase &ge; 1.5 from 0, &ge; 1.0 from 1.0&ndash;5.0, &ge; 0.5 from 5.5 or more; confirmation &ge; 3 months). Earlier trials used similar cut-offs with slightly different bands.</span></div>
-    <div class="ref-item"><span class="ref-name">Composite CDP</span><span class="ref-cite">Components and thresholds: M&uuml;ller 2023 (above; T25FW and 9-HPT more than 20% worse). Trial definitions: Hauser SL, Giovannoni G, Montalban X et al. Efficacy and safety of a bodyweight-adjusted higher dose of ocrelizumab in relapsing (MUSETTE) and primary progressive (GAVOTTE) multiple sclerosis. <em>Lancet</em> 2026;407(10544):2180&ndash;94; ASCEND, ClinicalTrials.gov NCT01416181.</span></div>
+    <div class="ref-item"><span class="ref-name">Composite CDP</span><span class="ref-cite">Components and thresholds: M&uuml;ller 2023 (above; T25FW and 9-HPT more than 20% worse). Trial definitions: Hauser SL, Giovannoni G, Montalban X et al. Efficacy and safety of a bodyweight-adjusted higher dose of ocrelizumab in relapsing (MUSETTE) and primary progressive (GAVOTTE) multiple sclerosis. <em>Lancet</em> 2026;407(10544):2180&ndash;94; ASCEND: Kapoor R, Ho PR, Campbell N et al. <em>Lancet Neurol</em> 2018;17(5):405&ndash;15 (ClinicalTrials.gov NCT01416181).</span></div>
     <div class="ref-item"><span class="ref-name">MAGNIMS score</span><span class="ref-cite">Sormani MP, Gasperini C, Romeo M et al. Assessing response to interferon-&beta; in a multicenter dataset of patients with MS. <em>Neurology</em> 2016;87(2):134&ndash;40. Kunchok A, Lechner-Scott J, Granella F et al. Prediction of on-treatment disability worsening in RRMS with the MAGNIMS score. <em>Mult Scler</em> 2021;27(5):695&ndash;705.</span></div>
     <div class="ref-item"><span class="ref-name">sNfL Z-score</span><span class="ref-cite">Benkert P, Meier S, Schaedelin S et al. Serum neurofilament light chain for individual prognostication of disease activity in people with multiple sclerosis: a retrospective modelling and validation study. <em>Lancet Neurol</em> 2022;21(3):246&ndash;57 (reference values from Supplementary Table 3; plasma-to-serum conversion from the Supplementary Methods).</span></div>
     <div class="ref-item"><span class="ref-name">NEDA-3 / NEDA-4</span><span class="ref-cite">NEDA-3 (disease-activity-free): Havrdov&aacute; E, Galetta S, Hutchinson M et al. <em>Lancet Neurol</em> 2009;8(3):254&ndash;60. NEDA-4 (adds brain volume loss &le; 0.4%/yr): Kappos L et al. <em>Mult Scler</em> 2016;22(10):1297&ndash;1305.</span></div>
     <div class="ref-cat">Performance &amp; composites</div>
     <div class="ref-item"><span class="ref-name">PASAT</span><span class="ref-cite">Gronwall DMA. <em>Percept Mot Skills</em> 1977;44:367&ndash;73. (MSFC cognitive component; Task Force reference.)</span></div>
-    <div class="ref-item"><span class="ref-name">MSFC / T25FW</span><span class="ref-cite">Fischer JS, Rudick RA, Cutter GR, Reingold SC. <em>Mult Scler</em> 1999;5(4):244&ndash;50. T25FW benchmarks (6 s, 8 s): Goldman MD, Motl RW, Scagnelli J, Pula JH, Sosnoff JJ, Cadavid D. <em>Neurology</em> 2013;81(21):1856&ndash;63. 20% meaningful change: Kragt JJ et al. <em>Mult Scler</em> 2006;12(5):594&ndash;8. MSpectrum is not affiliated with or endorsed by the National MS Society.</span></div>
+    <div class="ref-item"><span class="ref-name">MSFC / T25FW</span><span class="ref-cite">Fischer JS, Rudick RA, Cutter GR, Reingold SC. <em>Mult Scler</em> 1999;5(4):244&ndash;50. T25FW benchmarks (6 s, 8 s): Goldman MD, Motl RW, Scagnelli J, Pula JH, Sosnoff JJ, Cadavid D. <em>Neurology</em> 2013;81(21):1856&ndash;63. 20% meaningful change: Kragt JJ et al. <em>Mult Scler</em> 2006;12(5):594&ndash;8. Reference means and SDs for the z-scores (T25FW, 9-HPT, PASAT-3): Fischer JS, Jak AJ, Kniker JE, Rudick RA, Cutter G. <em>Multiple Sclerosis Functional Composite (MSFC) Administration and Scoring Manual</em>. Revised October 2001. National Multiple Sclerosis Society. MSpectrum is not affiliated with or endorsed by the National MS Society.</span></div>
     <div class="ref-item"><span class="ref-name">9-HPT</span><span class="ref-cite">Mathiowetz V, Weber K, Kashman N, Volland G. <em>Occup Ther J Res</em> 1985;5(1):24&ndash;38.</span></div>
     <div class="ref-item"><span class="ref-name">Ambulation Index</span><span class="ref-cite">Hauser SL, Dawson DM, Lehrich JR et al. Intensive immunosuppression in progressive multiple sclerosis. <em>N Engl J Med</em> 1983;308(4):173&ndash;80 (Appendix 2). Grade labels in MSpectrum wording.</span></div>
     <div class="ref-item"><span class="ref-name">BICAMS</span><span class="ref-cite">Langdon DW, Amato MP, Boringa J et al. <em>Mult Scler J</em> 2012;18(6):891&ndash;8.</span></div>
@@ -1620,7 +1623,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
     <div class="ref-item"><span class="ref-name">MSWS-12</span><span class="ref-cite">Hobart JC, Riazi A, Lamping DL, Fitzpatrick R, Thompson AJ. <em>Neurology</em> 2003;60(1):31&ndash;6.</span></div>
     <div class="ref-item"><span class="ref-name">6MWT</span><span class="ref-cite">Enright PL, Sherrill DL. <em>Am J Respir Crit Care Med</em> 1998;158(5):1384&ndash;7 (predicted distance, ages 40&ndash;80). In MS: Goldman MD, Marrie RA, Cohen JA. <em>Mult Scler</em> 2008;14(3):383&ndash;90. Meaningful change: Baert I, Freeman J, Smedal T et al. <em>Neurorehabil Neural Repair</em> 2014;28(7):621&ndash;31.</span></div>
     <div class="ref-item"><span class="ref-name">MSIS-29</span><span class="ref-cite">Hobart J, Lamping D, Fitzpatrick R, Riazi A, Thompson A. <em>Brain</em> 2001;124(Pt 5):962&ndash;73. Meaningful change, physical (7 points at EDSS 0 to 5, 8 at EDSS 5.5 to 8.5): Costelloe L, O'Rourke K, Kearney H et al. <em>J Neurol Neurosurg Psychiatry</em> 2007;78(8):841&ndash;4.</span></div>
-    <div class="ref-item"><span class="ref-name">PDDS</span><span class="ref-cite">Hohol MJ, Orav EJ, Weiner HL. <em>Neurology</em> 1995;45(2):251&ndash;5. Self-report version: Marrie RA, Goldman M. <em>Mult Scler</em> 2007;13(9):1176&ndash;82. Validation against EDSS: Learmonth YC et al. <em>BMC Neurol</em> 2013;13:37. The PDDS is provided for use by the NARCOMS Registry (www.narcoms.org/pdds). NARCOMS is supported in part by the Consortium of Multiple Sclerosis Centers (CMSC) and the CMSC Foundation.</span></div>
+    <div class="ref-item"><span class="ref-name">PDDS</span><span class="ref-cite">Disease Steps (the clinician-rated original): Hohol MJ, Orav EJ, Weiner HL. <em>Neurology</em> 1995;45(2):251&ndash;5. Validation of the PDDS against the EDSS: Learmonth YC et al. <em>BMC Neurol</em> 2013;13:37. The PDDS is provided for use by the NARCOMS Registry (www.narcoms.org/pdds). NARCOMS is supported in part by the Consortium of Multiple Sclerosis Centers (CMSC) and the CMSC Foundation.</span></div>
     <div class="ref-item"><span class="ref-name">MSQOL-54</span><span class="ref-cite">Vickrey BG, Hays RD, Harooni R, Myers LW, Ellison GW. <em>Qual Life Res</em> 1995;4(3):187&ndash;206. &copy; 1995 UCLA; item wording not reproduced.</span></div>
     <div class="ref-item"><span class="ref-name">PROMIS-29</span><span class="ref-cite">Cella D et al. <em>J Clin Epidemiol</em> 2010;63(11):1179&ndash;94. PROMIS-29 Profile v2.1. MSpectrum shows raw sums only; official T-scores need the HealthMeasures scoring tables, which are not included. PROMIS&reg; is a registered trademark of the U.S. Department of Health and Human Services.</span></div>
     <div class="ref-item"><span class="ref-name">MSQLI scales</span><span class="ref-cite">Ritvo PG, Fischer JS, Miller DM, Andrews H, Paty DW, LaRocca NG. <em>Multiple Sclerosis Quality of Life Inventory: A User&rsquo;s Manual</em>. New York: National Multiple Sclerosis Society; 1997 (PES, BLCS, BWCS, IVIS, SSS, PDQ, MHI-18, MSSS: items and scoring as in the manual). Field test: Fischer JS et al. <em>Mult Scler</em> 1999;5(4):251&ndash;9. PDQ: Sullivan MJL, Edgley K, Dehoux E. <em>Can J Rehabil</em> 1990;4:99&ndash;105. MHI: Veit CT, Ware JE. <em>J Consult Clin Psychol</em> 1983;51(5):730&ndash;42. MOS Social Support Survey: Sherbourne CD, Stewart AL. <em>Soc Sci Med</em> 1991;32(6):705&ndash;14. Not affiliated with or endorsed by the National MS Society. PES, MHI-18 and MOS-SSS: free for non-commercial use (RAND).</span></div>
@@ -1699,6 +1702,8 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", run); else run();
 })();
+// Scrolling done by scripts is instant when the visitor asked for reduced motion (CSS cannot stop a scripted smooth scroll).
+function _scrollBeh(){ try{ return (window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)?"auto":"smooth"; }catch(e){ return "auto"; } }
 function _pbSet(id,v){ var e=document.getElementById(id); if(!e) return; if(v===""||v==null){ return; } e.value=v; }
 // Clears every value on the page between patients: nothing is stored, so emptying the fields and reloading is enough.
 function newPatient(){
@@ -1715,7 +1720,7 @@ function pbApply(){
   _pbSet("sixmwt_age",age); _pbSet("sixmwt_sex",sex);
   _pbSet("edss_age",age); _pbSet("edss_dur",dur);
   var parts=[]; if(age) parts.push(age+" y"); if(sex) parts.push(sex==="M"?"male":"female"); if(edu!=="") parts.push(edu+" y education"); if(dur!=="") parts.push("MS "+dur+" y");
-  var txt=parts.length?("Norms use "+parts.join(", ")+' (from "This patient" on the hub). <a href="#patient-bar" onclick="showHome(); setTimeout(function(){var e=document.getElementById(\'pb_age\'); if(e){ e.focus(); e.scrollIntoView({behavior:\'smooth\',block:\'center\'}); }},80); return false;">Edit</a>'):"";
+  var txt=parts.length?("Norms use "+parts.join(", ")+' (from "This patient" on the hub). <a href="#patient-bar" onclick="showHome(); setTimeout(function(){var e=document.getElementById(\'pb_age\'); if(e){ e.focus(); e.scrollIntoView({behavior:_scrollBeh(),block:\'center\'}); }},80); return false;">Edit</a>'):"";
   ["sdmt","bvmt","cvlt","bicams","sixmwt","edss"].forEach(function(t){ var n=document.getElementById("pbnote_"+t); if(!n) return; n.innerHTML=txt; n.style.display=txt?"block":"none"; });
   [["calcSDMT"],["calcBVMT"],["calcCVLT"],["calcBICAMS"],["calc6MWT"],["calcEDSSage"]].forEach(function(f){ try{ if(typeof window[f[0]]==="function") window[f[0]](); }catch(e){} });
 }
@@ -1730,7 +1735,7 @@ const BAR_SPECS = {
   fss_out:{min:1,max:7,bands:[[4,"Below cut-off","g"],[7,"4 or more: significant fatigue","o"]]},
   fsmc_out:{min:20,max:100,bands:[[43,"None","g"],[53,"Mild","w"],[63,"Moderate","o"],[100,"Severe","b"]]},
   fesi_out:{min:16,max:64,bands:[[20,"Low concern","g"],[28,"Moderate","w"],[64,"High","b"]]},
-  t25fw_out:{min:0,max:15,bands:[[6,"Typical","g"],[8,"Reduced","w"],[15,"8 s or more","b"]],unit:"s",dp:2},
+  t25fw_out:{min:0,max:15,bands:[[6,"Below 6 s","n"],[8,"6 to 7.99 s","n"],[15,"8 s or more","n"]],unit:"s",dp:2},   // Goldman 2013 benchmarks; one neutral colour (no grade)
   sdmt_out:{z:true}, bvmt_out:{z:true}, cvlt_out:{z:true}   // PASAT: MS reference cohort, no z bar
 };
 const Z_BANDS=[[-1.5,"Impaired","b"],[-0.5,"Borderline","w"],[3,"Normal","g"]];  // Cut-offs from Parmenter 2010 (impaired > 1.5 SD below; borderline 0.5 to 1.5 SD below). The paper uses the three groups for MRR3 and 9-HPT and intact / impaired for cognition; "Borderline" here is a descriptive label.
@@ -1904,7 +1909,7 @@ const TOOLS=[
   {id:"smscreen", ic:"🩹", name:"SymptoMScreen", tag:"Symptom burden", desc:"12-domain MS symptom self-report (0–72)."},
   {id:"sixmwt", ic:"🏃", name:"6MWT", tag:"Walking endurance", desc:"Six-Minute Walk Test (distance ± % predicted)."},
   {id:"fsmc", ic:"💤", name:"FSMC", tag:"Fatigue, motor + cognitive", desc:"Fatigue Scale for Motor & Cognitive Functions (scoring aid)."},
-  {id:"promiscog", ic:"🧠", name:"PROMIS Cog Abilities 4a", tag:"Subjective cognition", desc:"PROMIS-4a: mental sharpness, memory, attention, thinking speed."},
+  {id:"promiscog", ic:"🧠", name:"PROMIS Cog Abilities 4a", tag:"Subjective cognition", desc:"PROMIS-4a: mental sharpness, memory, keeping track, thinking speed."},
   {id:"promispain", ic:"⚡", name:"PROMIS Pain Intensity", tag:"Pain severity", desc:"PROMIS Global07 single-item 0-10 pain intensity scale."},
   {id:"abc", ic:"⚖️", name:"ABC Scale", tag:"Balance confidence", desc:"Activities-specific Balance Confidence Scale (16 items, 0-100%)."},
   {id:"fesi", ic:"🚶", name:"FES-I", tag:"Fear of falls", desc:"Falls Efficacy Scale-International: concern of falling (16-64)."},
@@ -1936,7 +1941,7 @@ const MFIS_TEXT={
 3:"I have been unable to think clearly.",4:"I have been clumsy and uncoordinated.",5:"I have been forgetful.",
 6:"I have had to pace myself in my physical activities.",7:"I have been less motivated to do anything that requires physical effort.",
 8:"I have been less motivated to participate in social activities.",9:"I have been limited in my ability to do things away from home.",
-10:"I have trouble maintaining physical effort for long periods.",11:"I have had difficulty making decisions.",
+10:"I have had trouble maintaining physical effort for long periods.",11:"I have had difficulty making decisions.",
 12:"I have been less motivated to do anything that requires thinking.",13:"My muscles have felt weak.",
 14:"I have been physically uncomfortable.",15:"I have had trouble finishing tasks that require thinking.",
 16:"I have had difficulty organizing my thoughts when doing things at home or at work.",
@@ -1958,7 +1963,7 @@ function openSub(id,parent){ RETURN_TO=parent;
 }
 function _openChk(id){ RETURN_TO="report"; showTool(id); }
 function goBack(){ if(RETURN_TO){ var t=RETURN_TO; RETURN_TO=null; showTool(t); if(t==="report"&&typeof renderChecklist==="function") renderChecklist(); } else { showHome(); } }
-function showHome(){GUIDED=false;RETURN_TO=null;try{document.body.classList.remove("patient-flow");}catch(e){}var g=el("gnav");if(g)g.style.display="none";document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active","panel-exit"));el("home").style.display="block";var _bs=document.getElementById('brandSub');if(_bs)_bs.textContent='MS Score Hub';setTimeout(function(){window.scrollTo({top:window._hubSY||0,behavior:"smooth"});},20);}
+function showHome(){GUIDED=false;RETURN_TO=null;try{document.body.classList.remove("patient-flow");}catch(e){}var g=el("gnav");if(g)g.style.display="none";document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active","panel-exit"));el("home").style.display="block";var _bs=document.getElementById('brandSub');if(_bs)_bs.textContent='MS Score Hub';setTimeout(function(){window.scrollTo({top:window._hubSY||0,behavior:_scrollBeh()});},20);}
 // Accessibility: give every field a name for screen readers. A .fld label is linked to its control;
 // questionnaire rows (.item) name each control with the question text shown beside it.
 function _a11yLabels(root){ root=root||document; if(!root.querySelectorAll) return;
@@ -1966,8 +1971,8 @@ function _a11yLabels(root){ root=root||document; if(!root.querySelectorAll) retu
   root.querySelectorAll(".item").forEach(function(it){ var q=it.firstElementChild; if(!q||q.matches("select,input")) return; var t=(q.textContent||"").replace(/\s+/g," ").trim().slice(0,200); if(!t) return;
     it.querySelectorAll("select,input:not([type=hidden]),textarea").forEach(function(c){ if(!c.getAttribute("aria-label")&&!(c.labels&&c.labels.length)) c.setAttribute("aria-label",t); }); }); }
 document.addEventListener("DOMContentLoaded",function(){ try{_a11yLabels(document);}catch(e){} });
-function showTool(id){try{document.body.classList.toggle("patient-flow", !!(GUIDED||RETURN_TO==="report"));}catch(e){} if(el("home").style.display!=="none"){window._hubSY=window.scrollY;}var cur=document.querySelector(".panel.active");function _sw(){el("home").style.display="none";document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active","panel-exit"));el("p_"+id).classList.add("active");try{_a11yLabels(el("p_"+id));}catch(e){}var _bs=document.getElementById('brandSub');if(_bs)_bs.textContent=(id==='report'?'Check my MS':((_TMAP[id]&&_TMAP[id].name.replace(/&amp;/g,'&'))||'MS Score Hub'));if(id!=="report"){var bk=document.querySelector("#p_"+id+" .tool-back");if(bk){var nm={bicams:"BICAMS",msfc:"MSFC",report:"Check my MS"};bk.innerHTML='<i class="nav-ic" aria-hidden="true"></i>'+((RETURN_TO&&nm[RETURN_TO])?("Back to "+nm[RETURN_TO]):"Back to Score Hub");}}try{if(id==="bicams")calcBICAMS();else if(id==="msfc")calcMSFC();else if(id==="report")renderChecklist();}catch(e){}window.scrollTo({top:0,behavior:"smooth"});}if(cur){cur.classList.add("panel-exit");setTimeout(_sw,130);}else{_sw();}}
-(function(){if(typeof document==="undefined")return;var mk=function(){if(document.getElementById("scroll-top-btn"))return;var btn=document.createElement("button");btn.id="scroll-top-btn";btn.className="no-print";btn.textContent="Top";btn.setAttribute("aria-label","Scroll to top");btn.style.display="none";btn.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};document.body.appendChild(btn);window.addEventListener("scroll",function(){btn.style.display=window.scrollY>300?"block":"none";},{passive:true});};if(document.body)mk();else document.addEventListener("DOMContentLoaded",mk);})();
+function showTool(id){try{document.body.classList.toggle("patient-flow", !!(GUIDED||RETURN_TO==="report"));}catch(e){} if(el("home").style.display!=="none"){window._hubSY=window.scrollY;}var cur=document.querySelector(".panel.active");function _sw(){el("home").style.display="none";document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active","panel-exit"));el("p_"+id).classList.add("active");try{_a11yLabels(el("p_"+id));}catch(e){}var _bs=document.getElementById('brandSub');if(_bs)_bs.textContent=(id==='report'?'Check my MS':((_TMAP[id]&&_TMAP[id].name.replace(/&amp;/g,'&'))||'MS Score Hub'));if(id!=="report"){var bk=document.querySelector("#p_"+id+" .tool-back");if(bk){var nm={bicams:"BICAMS",msfc:"MSFC",report:"Check my MS"};bk.innerHTML='<i class="nav-ic" aria-hidden="true"></i>'+((RETURN_TO&&nm[RETURN_TO])?("Back to "+nm[RETURN_TO]):"Back to Score Hub");}}try{if(id==="bicams")calcBICAMS();else if(id==="msfc")calcMSFC();else if(id==="report")renderChecklist();}catch(e){}window.scrollTo({top:0,behavior:_scrollBeh()});}if(cur){cur.classList.add("panel-exit");setTimeout(_sw,130);}else{_sw();}}
+(function(){if(typeof document==="undefined")return;var mk=function(){if(document.getElementById("scroll-top-btn"))return;var btn=document.createElement("button");btn.id="scroll-top-btn";btn.className="no-print";btn.textContent="Top";btn.setAttribute("aria-label","Scroll to top");btn.style.display="none";btn.onclick=function(){window.scrollTo({top:0,behavior:_scrollBeh()});};document.body.appendChild(btn);window.addEventListener("scroll",function(){btn.style.display=window.scrollY>300?"block":"none";},{passive:true});};if(document.body)mk();else document.addEventListener("DOMContentLoaded",mk);})();
 function _ord(n){ const v=Math.round(+n), t=v%100; return v+((t>=11&&t<=13)?"th":(["th","st","nd","rd"][v%10]||"th")); }
 function interp(cls,txt){ return '<div class="interp '+cls+'">'+txt+'</div>'; }
 // Bands follow Parmenter 2010: impaired = more than 1.5 SD below the control mean; borderline = 0.5 to 1.5 SD below.
@@ -2095,17 +2100,17 @@ const _SAMT=[[4,"Not at all"],[3,"A little"],[2,"Somewhat"],[1,"Much"],[0,"Very 
 const SCI_REF='Espie CA, Kyle SD, Hames P, Gardani M, Fleming L, Cape J. The Sleep Condition Indicator: a clinical screening tool to evaluate insomnia disorder. <em>BMJ Open</em> 2014;4(3):e004183 (Appendix). &copy; Sleepio Limited; the SCI is licensed free for non-commercial use under a Creative Commons Attribution Non Commercial 4.0 International license (CC BY-NC 4.0). Used unchanged. MSpectrum is not affiliated with or endorsed by Sleepio or Big Health.';
 const MSQLI_SCALES={
  pes:{short:"PES", name:"MOS Pain Effects Scale (PES)", min:6, max:30, hi:"greater impact of pain on mood and behavior",
-  instr:"Individuals with MS can sometimes experience unpleasant sensory symptoms as a result of their MS (e.g., pain, tingling, burning). The next set of questions covers pain and other unpleasant sensations, and how they affect you. Please circle the one number that best indicates the extent to which your sensory symptoms (including pain) interfered with that aspect of your life during the past 4 weeks.",
+  instr:"Individuals with MS can sometimes experience unpleasant sensory symptoms as a result of their MS (e.g., pain, tingling, burning). The next set of questions covers pain and other unpleasant sensations, and how they affect you. Please circle the one number that best indicates the extent to which your sensory symptoms (including pain) interfered with that aspect of your life during the past 4 weeks. Please answer every question. If you are not sure which answer to select, please choose the one answer that comes closest to describing you.",
   stem:"During the past 4 weeks, how much did these symptoms interfere with your...",
   items:["mood","ability to walk or move around","sleep","normal work (both outside your home and at home)","recreational activities","enjoyment of life"],
   opts:[[1,"Not at all"],[2,"A little"],[3,"Moderately"],[4,"Quite a bit"],[5,"To an extreme degree"]]},
  blcs:{short:"BLCS", name:"Bladder Control Scale (BLCS)", min:0, max:22, hi:"greater bladder control problems",
-  instr:"The next set of questions concerns bladder problems that can occur in MS. Many of these questions are very personal, but this is an important topic to cover. Please circle the appropriate response based on your bladder function during the past 4 weeks.",
+  instr:"The next set of questions concerns bladder problems that can occur in MS. Many of these questions are very personal, but this is an important topic to cover. Please circle the appropriate response based on your bladder function during the past 4 weeks. Please answer every question. If you are not sure which answer to select, please choose the one answer that comes closest to describing you.",
   stem:"During the past 4 weeks, how often have you...",
   items:["lost control of your bladder or had an accident?","almost lost control of your bladder or had an accident?","altered your activities because of bladder problems?","During the past 4 weeks, how much have bladder problems restricted your overall lifestyle?"],
   itemOpts:{4:_N10}, opts:_F4},
  bwcs:{short:"BWCS", name:"Bowel Control Scale (BWCS)", min:0, max:26, hi:"greater bowel control problems",
-  instr:"The next set of questions concerns bowel problems that can occur in MS. Many of these questions are very personal, but this is an important topic to cover. Please circle the appropriate response based on your bowel function during the past 4 weeks.",
+  instr:"The next set of questions concerns bowel problems that can occur in MS. Many of these questions are very personal, but this is an important topic to cover. Please circle the appropriate response based on your bowel function during the past 4 weeks. Please answer every question. If you are not sure which answer to select, please choose the one answer that comes closest to describing you.",
   stem:"During the past 4 weeks, how often have you...",
   items:["been constipated?","lost control of your bowels or had an accident?","almost lost control of your bowels or almost had an accident?","altered your activities because of bowel control problems?","During the past 4 weeks, how much have bowel problems restricted your overall lifestyle?"],
   itemOpts:{5:_N10}, opts:_F4},
@@ -2119,7 +2124,7 @@ const MSQLI_SCALES={
     const it=v.slice(1); if(v[0]==null||it.some(x=>x==null)) return null; const t=it.reduce((a,b)=>a+b,0);
     return {done:true, html:_msqliBig(t,24)+interp("neutral","Total "+t+" (range 4&ndash;24); higher scores indicate greater problems with sexual satisfaction.")}; }},
  ivis:{short:"IVIS", name:"Impact of Visual Impairment Scale (IVIS)", min:0, max:15, hi:"greater impact of visual problems on daily activities",
-  instr:"The following questions concern your vision and how any visual problems have affected your ability to do your daily activities. Please circle the appropriate response based on how your vision has been during the past 4 weeks.",
+  instr:"The following questions concern your vision and how any visual problems have affected your ability to do your daily activities. Please circle the appropriate response based on how your vision has been during the past 4 weeks. Please answer every question. If you are not sure which answer to select, please choose the one answer that comes closest to describing you.",
   stem:"During the past 4 weeks, how difficult did you find it to...",
   items:["read or access personal letters or notes?","read or access printed materials, such as books, magazines, newspaper, etc.?","read or access dials, such as on stoves, thermostats, etc.?","watch television or identify faces from a distance?","identify house numbers, street signs, etc.?"],
   opts:[[0,"Not at all difficult"],[1,"Somewhat difficult"],[2,"Extremely difficult"],[3,"Could not do due to visual problems"]]},
@@ -2257,7 +2262,7 @@ function calcSDMT(){ const r=_num(el("sdmt_raw").value);
   if(nm&&nm.oor){ out+='<div class="note">Norms cover ages '+(nm.range||"18-78")+'; enter an age in range for an automatic z-score.</div>'; }
   else if(nm){ const icls=nm.z<=-1.5?"bad":(nm.z<=-0.5?"warn":"good");
     out+=interp(icls,"Norm-based: <b>z = "+nm.z.toFixed(2)+"</b> &middot; <b>T = "+(50+10*nm.z).toFixed(0)+"</b> &middot; ~"+_ord(nm.pct)+" percentile vs the normative reference"+(nm.z<=-1.5?" - impaired range":"")+".")
-       +'<div class="note"><b>Norms:</b> '+(nm.src||"Peer-reviewed published norms")+'. Norms from this published paper, not from the test manual. T = 50 + 10&times;z (mean=50, SD=10; T&le;35 ~ impaired). '+_zPlain(nm.z)+'</div>'; }
+       +'<div class="note"><b>Norms:</b> '+(nm.src||"Peer-reviewed published norms")+'. Norms from this published paper, not from the test manual. T = 50 + 10&times;z (mean=50, SD=10), shown rounded. The range is decided on the z-score (impaired at z &le; -1.5), not on the rounded T. '+_zPlain(nm.z)+'</div>'; }
   else { out+='<div class="note">Higher is better. '+(ver==="written"?"Enter age, sex &amp; education above for an automatic z-score &amp; percentile (Fellows 2020 US regression-based norms for the written SDMT, ages 18-91).":"Enter age, sex &amp; education above for an automatic z-score &amp; percentile (Strober 2020 US norms stratified by age × sex × education, ages 18-74).")+' A 4-point change is often cited, but a reliable change needs about 7 to 10 points at 6 months and 8 to 12 at 1 year, at 70% to 90% confidence (Strober 2022). For research use only; verify clinically.</div>'; }
   out+=sdmtChange(r, ver);
   el("sdmt_out").innerHTML=out;
@@ -2324,12 +2329,14 @@ const PMSSS=[[2.19,5.34,6.74,7.84,8.87,9.39,9.67,9.86,9.97],
  [0.20,0.62,1.13,1.88,2.88,4.08,5.62,8.10,9.86]];
 function pmsss(pdds,yrs){ if(pdds==null||yrs==null||yrs<0||pdds<0||pdds>8) return null; const y=Math.floor(yrs); if(y>45) return {oor:true}; return {v:PMSSS[y][pdds], y:y}; }
 const PDDS_LABELS={0:"Normal",1:"Mild disability",2:"Moderate disability",3:"Gait disability",4:"Early cane",5:"Late cane",6:"Bilateral support",7:"Wheelchair / scooter",8:"Bedridden"};
-function setPdds(n){ el("pdds_v").value=n; document.querySelectorAll(".pdds-opt").forEach(function(x){x.classList.toggle("sel",+x.getAttribute("data-v")===n);}); calcPDDS(); }
+function setPdds(n){ el("pdds_v").value=n; document.querySelectorAll(".pdds-opt").forEach(function(x){var on=+x.getAttribute("data-v")===n; x.classList.toggle("sel",on); x.setAttribute("aria-checked",on?"true":"false");}); calcPDDS(); }
+// The PDDS steps are divs, so they could not be reached or chosen without a mouse or touch: Tab reaches each step, Enter or Space selects it.
+try{ document.addEventListener("keydown",function(e){ var t=e.target; if(!t||!t.classList||!t.classList.contains("pdds-opt")) return; if(e.key==="Enter"||e.key===" "||e.key==="Spacebar"){ e.preventDefault(); setPdds(+t.getAttribute("data-v")); } }); }catch(e){}
 function calcPDDS(){ const v=el("pdds_v").value;
   if(v===""){
   el("pdds_out").innerHTML="";return;}
   const n=+v; const lab=n+" - "+(PDDS_LABELS[n]||"");
-  const cls=n<=1?"good":n<=3?"neutral":n<=6?"warn":"bad";
+  const cls="neutral";   // PDDS has no published cut-off: no colour grade (same as its row in Check my MS)
   const _du=_num(el("pdds_dur")?el("pdds_dur").value:null), _pm=pmsss(n,_du);
   const _pmh=(_du==null)?"":(_pm&&_pm.oor?'<div class="note">P-MSSS is published for 0&ndash;45 years from symptom onset only.</div>':(_pm?interp("neutral","P-MSSS (disease-duration-adjusted rank of PDDS, NARCOMS): <b>"+_pm.v.toFixed(2)+"</b> on a 0&ndash;10 scale at "+_pm.y+" year(s) from symptom onset. This is roughly the "+_ord(Math.round(_pm.v*10))+" percentile rank of disability among NARCOMS participants with the same disease duration; higher = more severe for disease duration.")+'<div class="note">P-MSSS: Kister I et al. <em>Neurology</em> 2013;80(11):1018&ndash;24 (Figure 2; 27,918 NARCOMS participants). A population reference, not a prognosis for one person.</div>':""));
   el("pdds_out").innerHTML='<div class="scoreline"><div class="bigscore">'+n+'<small> / 8</small></div></div>'+interp(cls, lab+". Steps run 0 (normal) to 8 (bedridden); higher = greater walking/mobility disability. This is the patient’s own rating of function.")+'<div class="note">Single patient-reported item; the self-report analogue of the EDSS (correlates strongly but does not replace the examined EDSS).</div>'+_pmh;
@@ -2395,7 +2402,7 @@ function calcCVLT(){ const ts=["cv1","cv2","cv3","cv4","cv5"].map(id=>_num(el(id
   if(nmP){
     const pri=nmP, cls=pri.z<=-1.5?"bad":(pri.z<=-0.5?"warn":"good");
     zhtml=interp(cls,"Parmenter 2010 MACFIMS (MS-validated; published paper, not the test manual): <b>z = "+pri.z.toFixed(2)+"</b> &middot; T = "+_zT(pri.z).toFixed(0)+" (scaled "+pri.scaled+")"+(pri.z<=-1.5?" - impaired range":"")+".");
-    zhtml+='<div class="note"><b>Norms:</b> Primary = Parmenter BA et al. <em>J Int Neuropsychol Soc</em> 2010;16:6-16 (MACFIMS regression, N=100 healthy controls, MS-validated in N=395). Norms from this published paper, not from the test manual. T = 50 + 10&times;z (mean=50, SD=10; T&le;35 ~ impaired).</div>';
+    zhtml+='<div class="note"><b>Norms:</b> Primary = Parmenter BA et al. <em>J Int Neuropsychol Soc</em> 2010;16:6-16 (MACFIMS regression, N=100 healthy controls, MS-validated in N=395). Norms from this published paper, not from the test manual. T = 50 + 10&times;z (mean=50, SD=10), shown rounded. The range is decided on the z-score (impaired at z &le; -1.5), not on the rounded T.</div>';
     zhtml+=_parNote(age,edu)+'<div class="note">'+_zPlain(pri.z)+'</div>';
   } else {
     zhtml='<div class="note">Enter age, sex &amp; education above for the Parmenter 2010 z &amp; T scores.</div>';
@@ -2441,7 +2448,7 @@ const MSQOL_GROUPS=[
  ["Overall quality of life","OverallQoL",[53,54]],
  ["Single items","single",[2,50]],
 ];
-const MSQOL_LABEL={1:"General health",2:"Health vs 1 year ago",3:"Vigorous activities",4:"Moderate activities",5:"Lifting/carrying groceries",6:"Several flights of stairs",7:"One flight of stairs",8:"Bending, kneeling, stooping",9:"Walking >1 mile",10:"Walking several blocks",11:"Walking one block",12:"Bathing / dressing",13:"Cut down time (physical)",14:"Accomplished less (physical)",15:"Limited in kind of activity",16:"Difficulty performing activity",17:"Cut down time (emotional)",18:"Accomplished less (emotional)",19:"Did activity less carefully",20:"Social activities interfered",21:"Amount of pain",22:"Pain interfered with work",23:"Full of pep",24:"Very nervous",25:"Down in the dumps",26:"Calm and peaceful",27:"Energy",28:"Downhearted and blue",29:"Worn out",30:"Happy person",31:"Tired",32:"Rested on waking",33:"Health interfered w/ social",34:"Gets sick more easily than others",35:"Health vs others",36:"Expect health to worsen",37:"Health is excellent",38:"Discouraged by health",39:"Frustrated about health",40:"Health a worry in life",41:"Weighed down by health",42:"Concentration difficulty",43:"Keeping attention",44:"Memory difficulty",45:"Others noticed memory/concentration",46:"Sexual - interest",47:"Sexual - arousal",48:"Sexual - orgasm/function",49:"Sexual - satisfaction",50:"Satisfaction w/ sexual function",51:"Family / social activities",52:"Pain",53:"Overall QoL (0–10)",54:"Feeling about life as a whole"};
+const MSQOL_LABEL={1:"General health",2:"Health vs 1 year ago",3:"Vigorous activities",4:"Moderate activities",5:"Lifting/carrying groceries",6:"Several flights of stairs",7:"One flight of stairs",8:"Bending, kneeling, stooping",9:"Walking >1 mile",10:"Walking several blocks",11:"Walking one block",12:"Bathing / dressing",13:"Cut down time (physical)",14:"Accomplished less (physical)",15:"Limited in kind of activity",16:"Difficulty performing activity",17:"Cut down time (emotional)",18:"Accomplished less (emotional)",19:"Did activity less carefully",20:"Social activities interfered",21:"Amount of pain",22:"Pain interfered with work",23:"Full of pep",24:"Very nervous",25:"Down in the dumps",26:"Calm and peaceful",27:"Energy",28:"Downhearted and blue",29:"Worn out",30:"Happy person",31:"Tired",32:"Rested on waking",33:"Health interfered w/ social",34:"Gets sick more easily than others",35:"Health vs others",36:"Expect health to worsen",37:"Health is excellent",38:"Discouraged by health",39:"Frustrated about health",40:"Health a worry in life",41:"Weighed down by health",42:"Concentration difficulty",43:"Keeping attention",44:"Memory difficulty",45:"Others noticed memory/concentration",46:"Sexual - interest",47:"Sexual - arousal",48:"Sexual - orgasm/function",49:"Sexual - satisfying partner",50:"Satisfaction w/ sexual function",51:"Bowel / bladder and social activities",52:"Pain and enjoyment of life",53:"Overall QoL (0–10)",54:"Feeling about life as a whole"};
 function _grpBar(base, idx){
   return '<span style="float:right;font-weight:400">'
     +'<button class="gbtn" onclick="'+base+'Normal('+idx+')">Normal</button>'
@@ -2618,11 +2625,12 @@ function qpasteFill(id){ const q=QPASTE[id], box=el("qp_"+id), msg=el("qpm_"+id)
   const items=toks.slice(0,q.n), err=_convRangeErr(q.rng,items)||_convFieldErr(q.rng,items);
   if(err){ msg.textContent="Not filled: "+err+"."; return; }
   if(q.extra&&toks.length===n){ const pi=Number(toks[n-1]); if(!(Number.isInteger(pi)&&pi>=0&&pi<=10)){ msg.textContent="Not filled: pain intensity must be 0-10."; return; } }
+  let filled=0; const skipped=[];   // a value that is not an answer option of the form on this page (ABC: 0-100 in steps of 10) is not filled, and is reported
   items.forEach((v,k)=>{ if(/^na$/i.test(v)) v=""; const e=el(q.px+(k+1)); if(!e) return;
-    if(e.tagName==="SELECT"&&v!==""&&![...e.options].some(o=>o.value===String(Number(v)))){ return; }
-    setScale(q.px,k+1,v===""?"":Number(v),null); });
+    if(e.tagName==="SELECT"&&v!==""&&![...e.options].some(o=>o.value===String(Number(v)))){ skipped.push(k+1); return; }
+    setScale(q.px,k+1,v===""?"":Number(v),null); if(v!=="") filled++; });
   if(q.extra&&toks.length===n){ const e=el(q.extra); if(e) e.value=String(Number(toks[n-1])); }
-  msg.textContent="Filled "+items.filter(v=>v!==""&&!/^na$/i.test(v)).length+" answers. Check them against the form."; try{ window[q.calc](); }catch(e){} }
+  msg.textContent="Filled "+filled+" answers."+(skipped.length?" Not filled: item"+(skipped.length>1?"s ":" ")+skipped.join(", ")+" (the value is not one of the answer options on this page).":"")+" Check them against the form."; try{ window[q.calc](); }catch(e){} }
 (function(){ function run(){ Object.keys(QPASTE).forEach(function(id){ const pn=el("p_"+id); if(!pn||el("qp_"+id)) return; const q=QPASTE[id];
     const d=document.createElement("details"); d.className="qpaste no-print";
     d.innerHTML='<summary>Paste answers</summary><div class="note">Type or paste all '+q.n+' answers in item order, separated by spaces, commas or tabs'+(q.extra?' (add the 0-10 pain intensity as answer '+(q.n+1)+')':'')+'. Use NA for a skipped item. The same range checks as the converter apply.</div><textarea id="qp_'+id+'" rows="2" style="width:100%;font:inherit" aria-label="Paste answers"></textarea><div class="actions" style="margin-top:6px"><button type="button" class="btn" onclick="qpasteFill(\''+id+'\')">Fill the form</button><span id="qpm_'+id+'" class="note" style="margin:0 0 0 10px;align-self:center" aria-live="polite"></span></div>';
@@ -2633,7 +2641,11 @@ function qpasteFill(id){ const q=QPASTE[id], box=el("qp_"+id), msg=el("qpm_"+id)
 function _collectInputs(toolId){ const ids=EXPORT_SRC[toolId]||[toolId]; const o={};
   ids.forEach(function(tid){ const p=el("p_"+tid); if(!p) return; p.querySelectorAll("input,select").forEach(function(e){ if(e.id && e.value!=="") o[e.id]=(e.tagName==="SELECT"&&e.selectedOptions[0]?e.selectedOptions[0].text:e.value); }); });
   return o; }
-function _resultText(toolId){ const r=el(toolId+"_out"); return r? r.textContent.replace(/\s+/g," ").trim() : ""; }
+// Text of a result for the CSV. The charts repeat the score as axis and band labels ("Impaired", "Borderline", "Normal", "-3 0 +3"),
+// so they are left out; a space is put after each block so the score, the interpretation and the notes do not run together.
+function _resultText(toolId){ const r=el(toolId+"_out"); if(!r) return ""; const c=r.cloneNode(true);
+  c.querySelectorAll(".scorebar,.viz").forEach(n=>n.remove()); c.querySelectorAll("div,p,li,dd").forEach(n=>n.append(" "));
+  return c.textContent.replace(/\s+/g," ").trim(); }
 function _download(fn,txt,mime){ const b=new Blob([txt],{type:mime}); const u=URL.createObjectURL(b);
   const a=document.createElement("a"); a.href=u; a.download=fn; document.body.appendChild(a); a.click();
   a.remove(); setTimeout(()=>URL.revokeObjectURL(u),1500);
@@ -2658,7 +2670,7 @@ function _cvSex(t){ if(t==null)return null; const x=String(t).trim().toLowerCase
 function _fx(x,d){ return (x==null||x===""||isNaN(x))?"":Number(x).toFixed(d); }
 function _mkO(v,n){ const o={}; for(let i=0;i<n;i++)o[i+1]=_cvNum(v[i]); return o; }
 // Item-range checks for the converter (same answer ranges as each tool page). [lo, hi, minimum answered]
-const CONV_RNG={phq9:[0,3,9],gad7:[0,3,7],mfis:[0,4,21],fss:[1,7,9],msws:[1,5,12],msis:[1,5,29],smscreen:[0,6,12],fsmc:[1,5,20],fesi:[1,4,12],abc:[0,100,16],promis29:[1,5,0],promiscog:[1,5,4],pdds:[0,8,1],pasat:[0,60,1]};
+const CONV_RNG={phq9:[0,3,9],gad7:[0,3,7],mfis:[0,4,21],fss:[1,7,9],msws:[1,5,12],msis:[1,5,9],smscreen:[0,6,12],fsmc:[1,5,20],fesi:[1,4,12],abc:[0,100,16],promis29:[1,5,0],promiscog:[1,5,4],pdds:[0,8,1],pasat:[0,60,1]};
 function _convRangeErr(id,vals){ const r=CONV_RNG[id]; if(!r) return null; let ans=0;
   for(let i=0;i<vals.length;i++){ const t=String(vals[i]).trim(); if(t===""||/^na$/i.test(t)) continue; const x=Number(t); if(isNaN(x)) return "item "+(i+1)+" is not a number";
     if(x<r[0]||x>r[1]||(id!=="abc"&&x%1)) return "item "+(i+1)+" ("+t+") is outside "+r[0]+"-"+r[1]; ans++; }
@@ -2675,6 +2687,7 @@ function _convFieldErr(id,vals){
   const f=CONV_FIELDS[id]; if(!f) return null;
   for(let i=0;i<f.length;i++){ const r=f[i]; if(!r) continue; const s=String(vals[i]).trim(); if(s===""||/^na$/i.test(s)) continue; const x=Number(s);
     if(isNaN(x)) return "value "+(i+1)+" ("+s+") is not a number";
+    if(id==="nhpt"&&x===777) continue;   // MSFC manual p. 39: a hand that cannot complete the 9-HPT is coded 777 (the 9-HPT tool accepts it too)
     if(x<r[0]||x>r[1]||(r[2]&&Math.abs(x/r[2]-Math.round(x/r[2]))>1e-9)) return "value "+(i+1)+" ("+s+") is outside "+r[0]+"-"+r[1]+(r[2]===0.5?" in 0.5 steps":""); }
   return null; }
 const CONV_GROUPS=[
@@ -2708,7 +2721,8 @@ const CONV={
  mfis:{label:"MFIS - fatigue impact", n:21, fmt:"21 answers, each 0-4 (items 1-21).", score:v=>{const r=scoreMFIS(_mkO(v,21)); return {Total:r.total, Physical:r.phys, Cognitive:r.cog, Psychosocial:r.psy};}},
  fss:{label:"FSS - fatigue severity", n:9, fmt:"9 answers, each 1-7.", score:v=>{const r=scoreFSS(_mkO(v,9)); return {"Mean (1-7)":_fx(r.mean,2)};}},
  msws:{label:"MSWS-12 - walking", n:12, fmt:"12 answers, each 1-5.", score:v=>{const r=scoreMSWS(_mkO(v,12)); return {"Score (0-100)":_fx(r.transformed,1)};}},
- msis:{label:"MSIS-29 - MS impact", n:29, fmt:"29 answers, each 1-5 (items 1-29).", score:v=>{const r=scoreMSIS(_mkO(v,29)); return {"Physical (0-100)":_fx(r.physT,1), "Psychological (0-100)":_fx(r.psyT,1)};}},
+ msis:{label:"MSIS-29 - MS impact", n:29, fmt:"29 answers, each 1-5 (items 1-29).", score:v=>{const r=scoreMSIS(_mkO(v,29)); if(r.physT==null&&r.psyT==null) return {_err:"no complete subscale (physical = items 1-20, psychological = items 21-29)"};   // a complete subscale is scored even if the other has a blank (NA), as on the tool page
+   return {"Physical (0-100)":_fx(r.physT,1), "Psychological (0-100)":_fx(r.psyT,1)};}},
  msqol:{label:"MSQOL-54 - quality of life", n:54, fmt:"54 answers in item order (1-54); item 53 = 0-10, item 54 = 1-7, rest per the form.", score:v=>{const r=scoreMSQOL(_mkO(v,54)); const f=x=>x==null?"":Math.round(x*10)/10; const o={"Physical composite":f(r.PHC),"Mental composite":f(r.MHC)}; MSQOL_GROUPS.filter(g=>g[1]!=="single").forEach(g=>{ o[g[0]]=f(r[g[1]]); }); return o;}},
  smscreen:{label:"SymptoMScreen", n:12, fmt:"12 answers, each 0-6.", score:v=>{const r=scoreSymptoMScreen(_mkO(v,12)); return {"Total (0-72)":r.total};}},
  fsmc:{label:"FSMC - motor & cognitive fatigue", n:20, fmt:"20 answers, each 1-5 (items 1-20).", score:v=>{const r=scoreFSMC(_mkO(v,20)); return {Total:r.total, Motor:r.motor, Cognitive:r.cognitive};}},
@@ -2722,7 +2736,7 @@ const CONV={
  cvlt:{label:"CVLT-II - verbal memory", n:9, fmt:"trial1..trial5, LDFR, age, sex (M/F), education - e.g. <code>8,10,11,12,13,12,40,F,16</code>. Parmenter 2010 MACFIMS (MS-validated US norms; published paper, not test manual).", score:v=>{const t=[0,1,2,3,4].map(i=>_cvNum(v[i])); const ldfr=_cvNum(v[5]),age=_cvNum(v[6]),sx=_cvSex(v[7]),edu=_cvNum(v[8]); if(t.some(x=>x==null)||age==null||!sx)return{Total:"","z (Parmenter)":"?"}; const total=t.reduce((a,b)=>a+b,0); const nmP=cvltNormPar(total,age,sx.n,edu); return {Total:total, "z (Parmenter)":nmP?_fx(nmP.z,2):"", "T (Parmenter)":nmP?_fx(_zT(nmP.z),0):"", "LDFR T":(ldfr!=null)?_fx(ldfrT(ldfr,age,sx.n,edu),0):"", "Parmenter range":_parRange(age,edu)};}},
  pasat:{label:"PASAT-3 - working memory", n:1, fmt:"1 value: number correct (0-60).", score:v=>{const r=_cvNum(v[0]); return {Raw:(r==null?"":r), z:_fx(zPasat(r),2)};}},
  t25fw:{label:"T25FW - timed walk", n:2, fmt:"2 trial times in seconds - e.g. <code>6.2, 6.8</code>", score:v=>{const avg=scoreT25(_cvNum(v[0]),_cvNum(v[1])); return {"Mean (s)":_fx(avg,2), z:_fx(zWalk(avg),2)};}},
- nhpt:{label:"9-HPT - hand dexterity", n:4, fmt:"dominant t1, dominant t2, non-dominant t1, non-dominant t2 (seconds).", score:v=>{const nh=scoreNHPT(_cvNum(v[0]),_cvNum(v[1]),_cvNum(v[2]),_cvNum(v[3])); return {"Mean (s)":_fx(nh.mean,1), z:_fx(zPeg(nh),2)};}},
+ nhpt:{label:"9-HPT - hand dexterity", n:4, fmt:"dominant t1, dominant t2, non-dominant t1, non-dominant t2 (seconds, 0.1 to 300). Enter 777 for a hand that cannot complete the test (MSFC manual code).", score:v=>{const nh=scoreNHPT(_cvNum(v[0]),_cvNum(v[1]),_cvNum(v[2]),_cvNum(v[3])); return {"Mean (s)":_fx(nh.mean,1), z:_fx(zPeg(nh),2)};}},
  pes:{label:"PES - pain effects (MSQLI)", n:6, fmt:"6 answers, each 1-5.", score:v=>_msqliConv("pes",v)},
  blcs:{label:"BLCS - bladder control (MSQLI)", n:4, fmt:"4 answers: items 1-3 each 0-4, item 4 = 0-10.", score:v=>_msqliConv("blcs",v)},
  bwcs:{label:"BWCS - bowel control (MSQLI)", n:5, fmt:"5 answers: items 1-4 each 0-4, item 5 = 0-10.", score:v=>_msqliConv("bwcs",v)},
@@ -2735,9 +2749,9 @@ const CONV={
  sci:{label:"SCI - sleep condition indicator", n:8, fmt:"8 item scores, each 0-4 as on the form (4 = best).", score:v=>{ const x=v.map(_cvNum); if(x.some(q=>q==null||q<0||q>4||q%1)) return {_err:"every item needs a score 0-4"}; const t=x.reduce((a,b)=>a+b,0); return {"Total (0-32)":t, "0-10 format":Math.round(t/3.2*10)/10, "Probable insomnia (16 or less)":t<=16?"yes":"no"}; }},
  promis29:{label:"PROMIS-29 - 7 domains", n:28, fmt:"28 answers, each 1-5 as printed on the form (sleep items 17-18 and the social items are already reversed on the form), in item order (items 1-28). Raw sums only.", score:v=>{const resp={}; for(let i=0;i<28;i++)resp[i+1]=_cvNum(v[i]); const o=scorePROMIS(resp,null); const out={}; for(const d of PROMIS_DOMAINS){ const val=o[d[1]]; out[d[0]+" raw"]=(val==null?"":val); } return out;}},
  promiscog:{label:"PROMIS Cognitive 4a", n:4, fmt:"4 answers, each 1-5. Raw sum only.", score:v=>{let s2=0,ok=true; for(let i=0;i<4;i++){const x=_cvNum(v[i]); if(x==null)ok=false; else s2+=x;} if(!ok||s2<4||s2>20)return{Raw:""}; return {Raw:s2};}},
- armss:{label:"ARMSS - severity vs age", n:2, fmt:"EDSS, age - e.g. <code>4.0, 45</code>", score:v=>{const r=computeARMSS(_cvNum(v[0]),_cvNum(v[1])); return {ARMSS:(r==null?"":r)};}},
+ armss:{label:"ARMSS - severity vs age", n:2, fmt:"EDSS, age - e.g. <code>4.0, 45</code>", score:v=>{const r=computeARMSS(_cvNum(v[0]),_cvNum(v[1])); return {ARMSS:_fx(r,2)};}},
  snfl:{label:"sNfL Z-score band (serum, Simoa)", n:3, fmt:"serum NfL (pg/mL), age (years), BMI (kg/m&sup2;) - e.g. <code>9.1, 40, 25</code>. Band from the nearest age / BMI row of Benkert 2022 Supplementary Table 3.", score:v=>{const r=snflBand(_cvNum(v[0]),_cvNum(v[1]),_cvNum(v[2])); if(!r) return {_err:"all 3 values are needed"}; if(r.err) return {_err:r.err.replace(/&sup2;/g,"2")}; return {"Z band":r.txt.replace(/&minus;/g,"-"), "Percentile band":r.pct, "Table row":"age "+r.row[0]+", BMI "+r.row[1]};}},
- msss:{label:"MSSS - severity vs duration", n:2, fmt:"EDSS, disease duration in years - e.g. <code>4.0, 10</code>", score:v=>{const e=_cvNum(v[0]),d=_cvNum(v[1]); const u=computeMSSSupd(e,d),o=computeMSSSorig(e,d); return {"MSSS (updated)":(u==null?"":u), "MSSS (original)":(o==null?"":o)};}}
+ msss:{label:"MSSS - severity vs duration", n:2, fmt:"EDSS, disease duration in years - e.g. <code>4.0, 10</code>", score:v=>{const e=_cvNum(v[0]),d=_cvNum(v[1]); const u=computeMSSSupd(e,d),o=computeMSSSorig(e,d); return {"MSSS (updated)":_fx(u,2), "MSSS (original)":_fx(o,3)};}}
 };
 const CONV_EG={"snfl": "9.1, 40, 25", "pmsss": "3, 12", "rand36": "2,3,1,2,2,3,3,2,3,3,3,3,2,2,2,2,2,2,2,2,3,2,3,4,5,3,3,4,4,3,4,4,4,2,4,2", "sci": "3,2,2,3,3,2,2,1", "pes": "2,3,2,1,2,3", "blcs": "1,2,1,4", "bwcs": "2,0,1,1,3", "ivis": "1,1,0,2,1", "sss": "1,2,3,2,3", "pdq": "2,1,2,3,1,2,0,2,3,1,1,2,3,1,0,2,1,1,0,2", "mhi": "3,4,2,5,2,4,3,3,5,3,4,4,3,5,3,5,6,4", "mosss": "4,5,4,3,5,4,4,5,5,3,3,4,3,5,4,4,4,5", "phq9": "2,1,3,2,0,1,2,1,0", "gad7": "1,2,1,0,2,1,1", "mfis": "2,3,1,2,0,2,3,1,2,3,1,2,0,2,1,3,2,1,2,2,3", "fss": "5,6,4,5,6,7,5,6,4", "msws": "3,2,4,3,2,3,4,2,3,3,2,3", "msis": "3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3", "msqol": "3,2,1,1,2,2,3,2,1,2,3,2,1,1,2,2,1,1,2,3,2,3,3,2,2,3,3,2,3,3,2,3,2,3,3,2,3,3,2,3,3,2,3,2,3,3,2,3,2,2,3,3,7,4", "smscreen": "3,4,2,3,5,1,2,4,3,2,3,4", "fsmc": "3,4,2,3,4,2,3,4,2,3,4,2,3,4,2,3,4,2,3,4", "pdds": "3", "abc": "85,90,80,95,70,88,92,75,80,85,90,78,82,88,90,84", "fesi": "1,2,1,3,2,1,2,1,2,3,1,2,2,1,2,1", "sdmt": "45, 52, F, 16", "sdmt_w": "45, 52, F, 16", "bvmt": "10,11,12, 10, 40, F, 16", "cvlt": "8,10,11,12,13, 12, 40, F, 16", "pasat": "48", "t25fw": "6.2, 6.8", "nhpt": "18.5, 19.0, 20.1, 21.3", "promis29": "3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3", "promiscog": "4,3,4,3", "armss": "4.0, 45", "msss": "4.0, 10"};
 function _convOpts(){ let h=""; for(const grp of CONV_GROUPS){ h+='<optgroup label="'+grp.g+'">'; for(const id of grp.ids){ h+='<option value="'+id+'">'+CONV[id].label+'</option>'; } h+='</optgroup>'; } return h; }
@@ -2759,7 +2773,7 @@ function runConvert(){ _convRaw=null; const sel=el("conv_tool"); const id=sel?se
   let html='<div class="note"><b>'+esc(c.label)+'</b> &middot; '+rows.length+' patient(s)'+(warn?' &middot; <span style="color:#9b2c2c">'+warn+' line(s) need a look</span>':'')+'.</div>';
   html+='<div style="overflow:auto;max-height:360px;border:1px solid var(--rule);border-radius:8px"><table style="border-collapse:collapse;font-size:12px;white-space:nowrap"><thead><tr>'+cols.map(x=>'<th style="position:sticky;top:0;background:#f4f6f8;padding:4px 8px;border-bottom:1px solid var(--rule);text-align:left">'+esc(x)+'</th>').join("")+'</tr></thead><tbody>';
   html+=rows.map(rr=>'<tr>'+(rr._err?('<td style="padding:3px 8px;color:#9b2c2c">'+esc(rr.ID)+'</td><td colspan="'+(cols.length-1)+'" style="padding:3px 8px;color:#9b2c2c">&#9888; '+esc(rr._err)+'</td>'):cols.map(x=>'<td style="padding:3px 8px;border-bottom:1px solid var(--rule)">'+esc(rr[x])+'</td>').join(""))+'</tr>').join("");
-  html+='</tbody></table></div><div class="actions no-print"><button class="btn" onclick="convDownload()">&#128229; Download results CSV</button>'+(id==="promis29"?'<button class="btn" onclick="convPromisHM()">HealthMeasures Scoring Service file</button>':'')+'</div>'+(id==="promis29"?'<div class="note">For official T-scores, upload the HealthMeasures file to the free HealthMeasures Scoring Service (assessmentcenter.net/ac_scoringservice).</div>':'');
+  html+='</tbody></table></div><div class="actions no-print"><button class="btn" onclick="convDownload()">&#128229; Download results CSV</button>'+(id==="promis29"?'<button class="btn" onclick="convPromisHM()">HealthMeasures Scoring Service file</button>':'')+'</div>'+(id==="promis29"?'<div class="note">For official T-scores, upload the HealthMeasures file to the free HealthMeasures Scoring Service (assessmentcenter.net/ac_scoringservice). In the service choose the instrument PROMIS-29 Profile v2.1; a file holds one instrument only and may be up to 200 KB (about 4,000 rows), so split a larger group into several files.</div>':'');
   out.innerHTML=html; }
 function convDownload(){ if(!_convResult)return; const cols=_convResult.cols; const esc=c=>'"'+_csvNoFormula(c).replace(/"/g,'""')+'"'; const lines=[cols.map(esc).join(",")]; for(const rr of _convResult.rows){ if(rr._err)continue; lines.push(cols.map(c=>esc(rr[c])).join(",")); } _download("MSpectrum_conversions.csv", String.fromCharCode(0xFEFF)+lines.join("\r\n"), "text/csv"); }
 convInit();
@@ -2817,6 +2831,7 @@ function patientSummary(toolId,name){ const r=el(toolId+"_out");
   const clone=r.cloneNode(true);
   // Keep plain-language notes and warnings for the patient; drop only technical source notes.
   clone.querySelectorAll(".note").forEach(n=>{ if(!n.classList.contains("keep") && /^\s*(Norms?\b|Abbreviations|Reference|Sub-score T-scores|z uses|Standardised against)/.test(n.textContent)) n.remove(); });
+  clone.querySelectorAll(".phq9-i9").forEach(n=>{ n.innerHTML=PHQ9_I9_PATIENT; });   // the card is handed to the patient: item 9 message in patient wording
   el("pc_title").textContent=name+": your result"; window._pcName=name;
   var subtEl=el("pc_subtitle"); if(subtEl){subtEl.textContent=TOOL_INFO[toolId]||"";}
   el("pc_date").textContent=new Date().toLocaleDateString();
@@ -2864,14 +2879,16 @@ function _printCard(){
 // ===== FSS =====
 const FSS_TEXT={1:"Motivation",2:"Exercise",3:"Easily fatigued",4:"Physical functioning",5:"Frequent problems",6:"Sustained activity",7:"Duties and responsibilities",8:"Among most disabling symptoms",9:"Work, family, social life"};  // v28: topic labels only; FSS item wording (© Krupp) not reproduced
 el("fss_items").innerHTML=Array.from({length:9},(_,k)=>{const i=k+1;
-  const labs={1:"1 - Strongly disagree",2:"2",3:"3",4:"4 - Neutral",5:"5",6:"6",7:"7 - Strongly agree"};
+  const labs={1:"1 - Strongly disagree",2:"2",3:"3",4:"4",5:"5",6:"6",7:"7 - Strongly agree"};
   let opts=""; for(let v=1;v<=7;v++) opts+='<option value="'+v+'">'+labs[v]+'</option>';
   return '<div class="item"><div><span class="qn">'+i+'.</span>'+FSS_TEXT[i]+'</div><select id="fss_'+i+'" oninput="calcFSS()"><option value="">- select -</option>'+opts+'</select></div>';}).join("");
 function readFSS(){const o={};for(let i=1;i<=9;i++)o[i]=_num(el("fss_"+i).value);return o;}
 function calcFSS(){const o=readFSS();const r=scoreFSS(o); if(r.answered===0){el("fss_out").innerHTML="";return;} if(r.answered<9)_flagBlanks("fss_",1,9);else _clearBlanks("fss_",1,9);
+  // The FSS score is the mean of all 9 items (Krupp 1989): no mean, cut-off line or colour until the form is complete (same as PHQ-9).
+  if(r.answered<9){ el("fss_out").innerHTML='<div class="scoreline"><div class="bigscore">&ndash;<small> mean (1–7)</small></div></div>'+interp("neutral","<b>"+r.answered+" of 9 items answered.</b> The mean and the comparison with the cut-off are shown once all nine items are answered.")+'<div class="note">Score = average of the 9 items (1&ndash;7). Higher = more fatigue impact.</div>'; return; }
   const m=r.mean; const cls=m>=4?"warn":"good";
   const msg=m>=4?"Mean &ge; 4 - clinically significant fatigue (cut-off used since Krupp 1989).":"Below the cut-off of 4 for significant fatigue.";
-  const note=(r.answered<9?("&#9888; "+r.answered+"/9 answered - the mean uses answered items only. "):"")+"Score = average of the 9 items (1&ndash;7). Higher = more fatigue impact. In the original study, healthy controls averaged 2.3 and people with MS 4.8 (Krupp 1989).";
+  const note="Score = average of the 9 items (1&ndash;7). Higher = more fatigue impact. In the original study, healthy controls averaged 2.3 and people with MS 4.8 (Krupp 1989).";
   el("fss_out").innerHTML='<div class="scoreline"><div class="bigscore">'+m.toFixed(2)+'<small> mean (1–7)</small></div></div>'+interp(cls,msg)+'<div class="note">'+note+'</div>';}
 function fillFSS(v){for(let i=1;i<=9;i++)el("fss_"+i).value=v;calcFSS();}
 function clearFSS(){for(let i=1;i<=9;i++)el("fss_"+i).value="";_clearBlanks("fss_",1,9);el("fss_out").innerHTML="";}
@@ -2927,17 +2944,21 @@ function readFSMC(){const o={};for(let i=1;i<=20;i++){const v=el("fsmc_"+i).valu
 function scoreFSMC(o){let ans=0,total=0,motor=0,cog=0;for(let i=1;i<=20;i++){const v=o[i];if(v!=null&&!isNaN(v)){ans++;total+=v;if(FSMC_MOTOR.indexOf(i)>=0)motor+=v;else cog+=v;}}return{answered:ans,total,motor,cognitive:cog};}
 function calcFSMC(){const o=readFSMC();const r=scoreFSMC(o);if(r.answered===0){el("fsmc_out").innerHTML="";return;}
   for(let i=1;i<=20;i++){const e=el("fsmc_"+i);if(e)e.classList.toggle("blank",e.value==="");}
+  // The Penner 2009 cut-offs are for the 20-item total and the two 10-item subscales: no total, band or colour until the form is complete (same as PHQ-9).
+  if(r.answered<20){ el("fsmc_out").innerHTML='<div class="scoreline"><div class="bigscore">&ndash;<small> / 100</small></div></div>'+interp("neutral","<b>"+r.answered+" of 20 items answered.</b> The total, the two subscales and the fatigue band are shown once all 20 items are answered (partial total so far: "+r.total+").")+'<div class="note">Total = sum of the 20 items (20&ndash;100). Higher = more fatigue.</div>'; return; }
   const cls=r.total>=63?"bad":r.total>=43?"warn":"good";
   const band=r.total>=63?"severe fatigue":r.total>=53?"moderate fatigue":r.total>=43?"mild fatigue":"no fatigue";
   const msg="Total "+r.total+"/100 - "+band+" (Penner 2009: &ge; 43 mild, &ge; 53 moderate, &ge; 63 severe).";
-  const note=(r.answered<20?("&#9888; "+r.answered+"/20 answered - scores use answered items only. "):"")+"Motor "+r.motor+"/50 ("+(r.motor>=32?"severe":r.motor>=27?"moderate":r.motor>=22?"mild":"below cut-off")+") &middot; Cognitive "+r.cognitive+"/50 ("+(r.cognitive>=34?"severe":r.cognitive>=28?"moderate":r.cognitive>=22?"mild":"below cut-off")+"). Subscale cut-offs (Penner 2009, Table 7): motor 22 / 27 / 32, cognitive 22 / 28 / 34 for mild / moderate / severe. Higher = more fatigue.";
+  const note="Motor "+r.motor+"/50 ("+(r.motor>=32?"severe":r.motor>=27?"moderate":r.motor>=22?"mild":"below cut-off")+") &middot; Cognitive "+r.cognitive+"/50 ("+(r.cognitive>=34?"severe":r.cognitive>=28?"moderate":r.cognitive>=22?"mild":"below cut-off")+"). Subscale cut-offs (Penner 2009, Table 7): motor 22 / 27 / 32, cognitive 22 / 28 / 34 for mild / moderate / severe. Higher = more fatigue.";
   el("fsmc_out").innerHTML='<div class="scoreline"><div class="bigscore">'+r.total+'<small> / 100</small></div></div>'+interp(cls,msg)+'<div class="note">'+note+'</div>';}
 function fillFSMC(v){for(let i=1;i<=20;i++)el("fsmc_"+i).value=v;calcFSMC();}
 function clearFSMC(){for(let i=1;i<=20;i++){el("fsmc_"+i).value="";const e=el("fsmc_"+i);if(e)e.classList.remove("blank");}el("fsmc_out").innerHTML="";}
 
 // ===== PHQ-9 / GAD-7 shared options =====
-const PHQ_TEXT={1:"Little interest or pleasure in doing things",2:"Feeling down, depressed, or hopeless",3:"Trouble falling or staying asleep, or sleeping too much",4:"Feeling tired or having little energy",5:"Poor appetite or overeating",6:"Feeling bad about yourself - or that you are a failure or have let yourself or your family down",7:"Trouble concentrating on things, such as reading the newspaper or watching television",8:"Moving or speaking so slowly that other people could have noticed - or the opposite, being so fidgety or restless that you have been moving around a lot more than usual",9:"Thoughts that you would be better off dead, or of hurting yourself in some way"};
+const PHQ_TEXT={1:"Little interest or pleasure in doing things",2:"Feeling down, depressed, or hopeless",3:"Trouble falling or staying asleep, or sleeping too much",4:"Feeling tired or having little energy",5:"Poor appetite or overeating",6:"Feeling bad about yourself - or that you are a failure or have let yourself or your family down",7:"Trouble concentrating on things, such as reading the newspaper or watching television",8:"Moving or speaking so slowly that other people could have noticed? Or the opposite - being so fidgety or restless that you have been moving around a lot more than usual",9:"Thoughts that you would be better off dead or of hurting yourself in some way"};
 var _PHQL={0:"Not at all",1:"Several days",2:"More than half the days",3:"Nearly every day"};
+// Item 9 message written for the patient (same wording as the Check my MS report); used in the guided flow and on the patient summary card.
+var PHQ9_I9_PATIENT="<b>You reported thoughts of being better off dead or of self-harm.</b> Please reach out for support now. In the US you can call or text <b>988</b> (Suicide &amp; Crisis Lifeline); outside the US, contact your local emergency number or crisis line. Tell your care team or someone you trust. If you are in immediate danger, contact emergency services. MSpectrum does not monitor answers or alert anyone.";
 el("phq_items").innerHTML=Array.from({length:9},(_,k)=>{const i=k+1;
   var btns=[0,1,2,3].map(v=>'<button type="button" data-v="'+v+'" onclick="setScale(\'phq_\','+i+','+v+',calcPHQ)"><span class="sc-n">'+v+'</span><span class="sc-t">'+_PHQL[v]+'</span></button>').join("");
   return '<div class="item"><div><span class="qn">'+i+'.</span>'+PHQ_TEXT[i]+'</div><div class="scale"><input type="hidden" id="phq_'+i+'">'+btns+'</div></div>';}).join("");
@@ -2946,7 +2967,8 @@ function calcPHQ(){const o=readPHQ();const ans=Object.values(o).filter(v=>v!=nul
   const r=scorePHQ(o);const t=r.total;
   const band=t<=4?["good","Minimal"]:t<=9?["neutral","Mild"]:t<=14?["warn","Moderate"]:t<=19?["warn","Moderately severe"]:["bad","Severe"];
   let extra="";
-  if(o[9]!=null&&o[9]>0){extra=interp("bad","<b>Item 9 endorsed.</b> Thoughts of being better off dead or of self-harm were reported. Talk with the person directly and help connect them to appropriate support. If there is any immediate danger, contact local emergency services; in the US you can call or text <b>988</b> (Suicide &amp; Crisis Lifeline), and outside the US contact the local emergency number or crisis line. MSpectrum does not monitor answers or alert anyone.");}
+  if(o[9]!=null&&o[9]>0){ let _pt=false; try{ _pt=document.body.classList.contains("patient-flow"); }catch(e){}   // Check my MS guided flow: the reader is the patient
+    extra=interp("bad phq9-i9", _pt?PHQ9_I9_PATIENT:"<b>Item 9 endorsed.</b> Thoughts of being better off dead or of self-harm were reported. Talk with the person directly and help connect them to appropriate support. If there is any immediate danger, contact local emergency services; in the US you can call or text <b>988</b> (Suicide &amp; Crisis Lifeline), and outside the US contact the local emergency number or crisis line. MSpectrum does not monitor answers or alert anyone.");}
   const note="PHQ-9 is a screening questionnaire, not a diagnosis. Cut-points: 5 mild, 10 moderate, 15 moderately severe, 20 severe; &ge;10 has good sensitivity/specificity for major depression.";
   const bandLine = ans<9 ? interp("neutral","<b>"+ans+" of 9 items answered.</b> The severity band is shown once all nine items are answered (partial total so far: "+t+").") : interp(band[0],"Depressive symptoms on screening: <b>"+band[1]+"</b>.");
   el("phq9_out").innerHTML='<div class="scoreline"><div class="bigscore">'+(ans<9?"&ndash;":t)+'<small> / 27</small></div></div>'+bandLine+extra+'<div class="note keep">'+note+'</div>';}
@@ -2954,7 +2976,7 @@ function fillPHQ(v){for(let i=1;i<=9;i++)setScale("phq_",i,v,null);calcPHQ();}
 function clearPHQ(){for(let i=1;i<=9;i++){var _e=el("phq_"+i); if(_e){_e.value="";if(_e.parentNode){_e.parentNode.classList.remove("blank");_e.parentNode.querySelectorAll("button").forEach(function(b){b.classList.remove("on");});}}}el("phq9_out").innerHTML="";}
 
 // ===== GAD-7 =====
-const GAD_TEXT={1:"Feeling nervous, anxious, or on edge",2:"Not being able to stop or control worrying",3:"Worrying too much about different things",4:"Trouble relaxing",5:"Being so restless that it is hard to sit still",6:"Becoming easily annoyed or irritable",7:"Feeling afraid, as if something awful might happen"};
+const GAD_TEXT={1:"Feeling nervous, anxious or on edge",2:"Not being able to stop or control worrying",3:"Worrying too much about different things",4:"Trouble relaxing",5:"Being so restless that it is hard to sit still",6:"Becoming easily annoyed or irritable",7:"Feeling afraid as if something awful might happen"};
 el("gad_items").innerHTML=Array.from({length:7},(_,k)=>{const i=k+1;
   return _scaleRow("gad_",i,GAD_TEXT[i],[[0,"Not at all"],[1,"Several days"],[2,"More than half the days"],[3,"Nearly every day"]],"calcGAD");}).join("");
 function readGAD(){const o={};for(let i=1;i<=7;i++)o[i]=_num(el("gad_"+i).value);return o;}
@@ -3030,12 +3052,14 @@ function calcEDSSage(){ const e=el("edss_v").value, ag=_num(el("edss_age").value
   let html=sl+interp(cls,"EDSS "+ed.toFixed(1)+" - "+meaning+".");
   if(sev!=null) html+=interp(sevCls,"<b>ARMSS (severity by age): "+sev.toFixed(2)+"/10.</b> Your disability is greater than about "+(sev*10).toFixed(0)+"% of people who have MS at your age - lower = milder than peers. This severity score is the main result of this tool.");
   else if(ag==null) html+='<div class="note">Enter your age above to get the ARMSS severity score - it compares your EDSS with other people who have MS at the same age.</div>';
+  else if(Math.floor(ag)<18||Math.floor(ag)>75) html+='<div class="note">No ARMSS at this age: the published ARMSS table covers ages 18 to 75 (Manouchehrinia 2017).</div>';   // say why there is no score
   if(mu!=null||mo!=null){ let chips='<div class="chips" style="margin-top:10px">';
     if(mu!=null) chips+='<span class="chip">MSSS by disease duration (updated) <b>'+mu.toFixed(2)+'</b>/10</span>';
-    if(mo!=null) chips+='<span class="chip">Original MSSS <b>'+mo.toFixed(2)+'</b>/10</span>';
-    chips+='</div>'; html+=chips; }
+    if(mo!=null) chips+='<span class="chip">Original MSSS <b>'+mo.toFixed(3)+'</b>/10</span>';
+    chips+='</div>'; html+=chips;
+    if(Math.round(dur)>30) html+='<div class="note">Disease duration above 30 years: the published MSSS tables end at 30 years, so the 30-year row is used.</div>'; }
   else if(dur==null && ag!=null) html+='<div class="note">Enter disease duration (years since first symptoms) to also get the MSSS - severity compared with people who have had MS for the same number of years.</div>';
-  html+=_decileHTML([{label:"ARMSS",v:sev},{label:"MSSS",v:mu}],"Each score ranks your EDSS against people with MS of the same age (ARMSS, Manouchehrinia 2017) or the same disease duration (MSSS, Roxburgh 2005): 5 is the middle of that group.");
+  html+=_decileHTML([{label:"ARMSS",v:sev},{label:"MSSS",v:mu}],"Each score ranks your EDSS against people with MS of the same age (ARMSS, Manouchehrinia 2017) or the same disease duration (updated MSSS, Manouchehrinia 2017): 5 is the middle of that group.");
   el("edss_out").innerHTML=html; }
 let GUIDED=false, GSTEP=0;
 // v28: the guided patient flow uses only instruments whose wording may be shown (public domain or free to use).
@@ -3099,6 +3123,8 @@ function renderChecklist(){
   if(_fill&&_chkPct!=null&&_chkPct!==_pct&&_fill.animate&&!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)) _fill.animate([{width:_chkPct},{width:_pct}],{duration:600,easing:"cubic-bezier(.16,1,.3,1)"});
   _chkPct=_pct;
 }
+// A report row that cannot be built is left out; say so in the console instead of failing silently.
+function _repRowErr(e){ try{ console.warn("Check my MS: a row could not be built", e); }catch(_){} }
 function buildReport(){
   const rows=[], flags=[]; let urgent="";
 
@@ -3129,7 +3155,7 @@ function buildReport(){
   const pv=el("pdds_v").value;
   if(pv!==""){
     const n=+pv, lab=(PDDS_LABELS[+pv]||'');
-    const d = "Your own rating of how MS affects walking and daily activity: step "+n+" of 8 ("+lab+"). Steps follow the official PDDS wording (Hohol 1995); higher = more disability. There is no published cut-off.";
+    const d = "Your own rating of how MS affects walking and daily activity: step "+n+" of 8 ("+lab+"). Steps follow the official PDDS wording (NARCOMS Registry); higher = more disability. There is no published cut-off.";
     rows.push(["Disability self-rating (PDDS)", n+"/8 - "+lab,
       "neutral", d]);
   }
@@ -3171,7 +3197,8 @@ function buildReport(){
                     "Your fatigue score is 4 or more, the usual cut-off for clinically significant fatigue (Krupp 1989). Fatigue is one of the most common symptoms of MS.";
     rows.push(["Fatigue (FSS)", m.toFixed(1)+"/7", m>=4?"warn":"good", d]);
     if(m>=4) flags.push("Fatigue (FSS "+m.toFixed(1)+"/7): at or above 4, the usual cut-off for clinically significant fatigue (Krupp 1989).");
-  } else if(mfisScore){
+  }
+  if(mfisScore){   // shown with or without the FSS: they are two different questionnaires
     const tot=mfisScore.total;
     const d = tot<38 ? "Your fatigue impact score is below 38, the cut-off for clinically significant fatigue impact (Flachenecker 2002)." :
                        "Your fatigue impact score is 38 or more, the cut-off for clinically significant fatigue impact (Flachenecker 2002).";
@@ -3189,16 +3216,16 @@ function buildReport(){
   // ── PHQ-9 ────────────────────────────────────────────────────────
    try{ const cg=readPromisCog(), cAns=Object.values(cg).filter(v=>v!=null).length;
      if(cAns===4){ const raw=Object.values(cg).reduce((a,b)=>a+(b||0),0);
-       rows.push(["Thinking & memory (PROMIS Cog 4a)", raw+"/20 raw", "neutral", "Self-reported thinking and memory (raw sum; higher = better). T-scores are not included."]); } }catch(e){}
+       rows.push(["Thinking & memory (PROMIS Cog 4a)", raw+"/20 raw", "neutral", "Self-reported thinking and memory (raw sum; higher = better). T-scores are not included."]); } }catch(e){ _repRowErr(e); }
    try{ const fo=readFesi(), fAns=Object.values(fo).filter(v=>v!=null).length;
      if(fAns>=12){ const raw=Object.values(fo).reduce((a,b)=>a+(b||0),0); const s=fAns===16?raw:Math.ceil(raw/fAns*16);   // FES-I instructions: up to 4 blank, prorate and round up
        const d = (s<=19 ? "Low concern about falling." : s<=27 ? "Moderate concern about falling." : "High concern about falling; worth discussing balance and falls with your team.")+" Bands from Delbaere 2010 (older adults)."+(fAns<16?" "+(16-fAns)+" item(s) blank: total prorated as in the FES-I instructions.":"");
        rows.push(["Concern about falling (FES-I)", s+"/64", s>=28?"bad":s>=20?"warn":"good", d]);
-       if(s>=28) flags.push("Concern about falling (FES-I "+s+"/64): in the high-concern band (28 or more, Delbaere 2010)."); } }catch(e){}
+       if(s>=28) flags.push("Concern about falling (FES-I "+s+"/64): in the high-concern band (28 or more, Delbaere 2010)."); } }catch(e){ _repRowErr(e); }
    try{ const pv=_num(el("promispain_1")?el("promispain_1").value:null);
-     if(pv!=null){ const d = (pv===0 ? "No pain." : pv>=7 ? "Severe pain intensity; worth discussing with your care team." : pv>=5 ? "Moderate pain intensity." : "Mild pain intensity.")+(pv>0?" Bands describe intensity only (Serlin 1995).":"");
+     if(pv!=null){ const d = (pv===0 ? "No pain." : pv>=7 ? "Severe pain intensity; worth discussing with your care team." : pv>=5 ? "Moderate pain intensity." : "Mild pain intensity.")+(pv>0?" Bands describe intensity only and were derived in people with cancer pain (Serlin 1995).":"");
        rows.push(["Pain intensity (PROMIS)", pv+"/10", pv>=7?"bad":pv>=5?"warn":"good", d]);
-       if(pv>=7) flags.push("Pain intensity (PROMIS "+pv+"/10): in the severe band (7-10, Serlin 1995)."); } }catch(e){}
+       if(pv>=7) flags.push("Pain intensity (PROMIS "+pv+"/10): in the severe band (7-10, Serlin 1995)."); } }catch(e){ _repRowErr(e); }
   const pho=readPHQ(), phAns=Object.values(pho).filter(v=>v!=null).length;
   if(phAns>0 && phAns<9){
     rows.push(["Mood - depression (PHQ-9)", phAns+" of 9 answered", "warn", "Incomplete: answer all nine items to get a score band."]);
@@ -3285,7 +3312,7 @@ function buildReport(){
   }
   html+='<div class="note keep">This summary reflects only the questionnaires you completed and is not a diagnosis. EDSS, ARMSS, MSSS, PDDS, MSWS-12, MSIS-29, MSQOL-54, RAND-36, PDQ, BLCS, BWCS, the SymptoMScreen total and the MFIS cognitive items have no published cut-offs, so they are shown without a severity colour. Bring it to your neurologist / MS team to discuss.</div>';
   el("report_out").innerHTML=html; el("report_actions").style.display="flex";
-  el("report_out").scrollIntoView({behavior:"smooth",block:"nearest"});
+  el("report_out").scrollIntoView({behavior:_scrollBeh(),block:"nearest"});
 }
 
 function reportPDF(){ const r=el("report_out"); if(!r||!r.textContent.trim())return;
@@ -3310,9 +3337,10 @@ function zPasat(p){ return p==null?null:(p-MSFC_REF.pasatM)/MSFC_REF.pasatSD; }
 function calcT25FW(){ const _t1=_num(el("t25fw_1").value),_t2=_num(el("t25fw_2").value); const avg=scoreT25(_t1,_t2); _flagIds(["t25fw_1","t25fw_2"], ((_t1!==null||_t2!==null)&&(_t1===null||_t2===null)));
   if(avg==null){el("t25fw_out").innerHTML="";return;}
   if(avg<=0){el("t25fw_out").innerHTML=interp("neutral","Enter the timed walk in seconds (more than 0).");return;}
-  const cls=avg<6?"good":avg<8?"warn":"bad";   // Goldman 2013 benchmarks: 6 s and 8 s
+  // Goldman 2013 benchmarks: 6 to 7.99 s and 8 s or more. The paper gives no label for times under 6 s, so the result is placed against the two benchmarks without a grade or colour.
+  const bm=avg<6?"below both benchmarks":avg<8?"in the 6 to 7.99 s range":"at 8 s or more";
   const zw=zWalk(avg);
-  el("t25fw_out").innerHTML='<div class="scoreline"><div class="bigscore">'+avg.toFixed(2)+'<small> s (avg)</small></div></div>'+interp(cls,"Average walk time "+avg.toFixed(2)+" s. Lower = faster. Benchmarks (Goldman 2013): under 6 s typical; 6 to 8 s reduced; 8 s or more marks a level of walking disability associated with loss of independence in daily activities. A change of about 20% between visits is generally considered clinically meaningful.")+(zw!=null?interp("neutral","Standardised: z = "+zw.toFixed(2)+" vs the NMSS Task Force MS reference cohort (not healthy norms; lower = slower than the reference)."):"")+'<div class="note">Clinician-timed walking speed; a component of the MSFC. z uses the Task Force reference (mean 9.54 s, SD 11.41).</div>'; }
+  el("t25fw_out").innerHTML='<div class="scoreline"><div class="bigscore">'+avg.toFixed(2)+'<small> s (avg)</small></div></div>'+interp("neutral","Average walk time "+avg.toFixed(2)+" s. Lower = faster. Goldman 2013 identified two clinically meaningful benchmarks: 6 to 7.99 s (associated with walking with a cane and needing some help with instrumental activities of daily living) and 8 s or more (associated with walking with a walker and inability to do instrumental activities of daily living). This time is "+bm+". A change of about 20% between visits is generally considered clinically meaningful.")+(zw!=null?interp("neutral","Standardised: z = "+zw.toFixed(2)+" vs the NMSS Task Force MS reference cohort (not healthy norms; lower = slower than the reference)."):"")+'<div class="note">Clinician-timed walking speed; a component of the MSFC. z uses the Task Force reference (mean 9.54 s, SD 11.41).</div>'; }
 function calcNHPT(){ var _nv=["nhpt_d1","nhpt_d2","nhpt_n1","nhpt_n2"].map(function(id){return _num(el(id).value);}); var _ne=_nv.filter(function(x){return x!==null;}).length; _flagIds(["nhpt_d1","nhpt_d2","nhpt_n1","nhpt_n2"], _ne>0&&_ne<4); const o=scoreNHPT(_nv[0],_nv[1],_nv[2],_nv[3]);
   if(o.mean==null){el("nhpt_out").innerHTML="";return;}
   if(o.mean<=0){el("nhpt_out").innerHTML=interp("neutral","Enter each trial in seconds (more than 0).");return;}
@@ -3353,7 +3381,8 @@ function calcBICAMS(){
     if(t.v==null){ rows+='<div class="rep-row"><div class="rep-dom">'+t.n+'</div><div class="rep-val">-</div><div class="rep-mean">not entered (open its tool)</div></div>'; continue; }
     have++; const z=t.z;
     if(z==null){ rows+='<div class="rep-row"><div class="rep-dom">'+t.n+'</div><div class="rep-val">raw '+t.v+'</div><div class="rep-mean">'+((t===tests[0]&&sdVer!=="written"&&sx&&edu!=null&&age!=null&&(age<18||age>74))?"the oral norms cover ages 18 to 74: no z-score at this age":"enter age, sex &amp; education above for a z-score")+'</div></div>'; }
-    else{ zc++; const im=z<=-1.5; if(im)imp++; rows+='<div class="rep-row '+(im?"bad":"good")+'"><div class="rep-dom">'+t.n+'</div><div class="rep-val">raw '+t.v+' &middot; z '+z.toFixed(2)+'</div><div class="rep-mean">'+(im?"Impaired (z &le; -1.5)":"Within normal range")+'</div></div>'; }
+    else{ zc++; const im=z<=-1.5, bo=!im&&z<=-0.5; if(im)imp++;   // same three ranges and words as _zPlain in the single tools (Parmenter 2010)
+      rows+='<div class="rep-row '+(im?"bad":bo?"warn":"good")+'"><div class="rep-dom">'+t.n+'</div><div class="rep-val">raw '+t.v+' &middot; z '+z.toFixed(2)+'</div><div class="rep-mean">'+(im?"Impaired (z &le; -1.5)":bo?"Borderline (z between -1.5 and -0.5)":"Within normal range")+'</div></div>'; }
   }
   if(have===0){ el("bicams_out").innerHTML=interp("neutral","Open the SDMT, CVLT-II and BVMT-R tools and enter the raw scores, plus the demographics above, then it computes here."); return; }
   const summary= zc>0 ? (imp+" of "+zc+" cognitive domain(s) impaired (z &le; -1.5).") : "Raw scores captured. Enter age, sex &amp; education above to get z-scores and impairment flags.";
@@ -3440,7 +3469,7 @@ function clinReportPDF(){ var r=el("clin_out"); if(!r||!r.textContent.trim())ret
 /* ===== Supplementary measures logic (isolated); functions global (hoisted) ===== */
 // ===== PROMIS Cognitive Abilities (4a) =====
 const COG_TEXT = {1:"Mental sharpness",2:"Memory",3:"Keeping track",4:"Thinking speed"};  // v28: topic labels only
-const COG_OPTS = [[1,"Not at all"],[2,"A little"],[3,"Somewhat"],[4,"Quite a bit"],[5,"Very much"]];
+const COG_OPTS = [[1,"Not at all"],[2,"A little bit"],[3,"Somewhat"],[4,"Quite a bit"],[5,"Very much"]];
 
 el("promiscog_items").innerHTML = Array.from({length:4}, (_, k) => {
   const i = k + 1;
@@ -3513,7 +3542,7 @@ function calcPromisPain() {
     <div class="scoreline">
       <div class="bigscore">${val}<small> / 10</small></div>
     </div>
-    ${interp(cls, `Pain intensity: <b>${desc}</b> These bands describe intensity only (Serlin 1995), not how much the pain interferes with daily life.`)}
+    ${interp(cls, `Pain intensity: <b>${desc}</b> These bands describe intensity only and were derived in people with cancer pain (Serlin 1995); they do not show how much the pain interferes with daily life.`)}
     <div class="note">Pain intensity is measured on an 11-point numeric scale (0 = no pain, 10 = worst pain imaginable).</div>
   `;
 }
@@ -3784,7 +3813,7 @@ function calcCDP(){ var b=_num(el("cdp_base").value), f=_num(el("cdp_fu").value)
   if(!hasE&&!timed.length){el("cdp_out").innerHTML="";return;}
   var confirmed=(conf==="12"||conf==="24"||conf==="48");
   var thr=hasE?((b===0)?1.5:(b<=5.0?1.0:0.5)):null; var delta=hasE?+(f-b).toFixed(1):null; var met=hasE&&delta>=thr;
-  var srcNote='<div class="note keep">'+(hasE?'Threshold for baseline EDSS '+b+' = &ge; '+thr.toFixed(1)+' point increase; ':'')+(timed.length?'T25FW and 9-HPT: more than 20% slower than baseline; ':'')+'confirmation = sustained at a repeat visit at least 3 months later (12, 24 or 48 weeks). Neither the increase nor the confirming visit should fall within 30 days before or 90 days after a relapse onset; otherwise the change may be relapse-associated (RAW) rather than progression (M&uuml;ller 2023).</div>';
+  var srcNote='<div class="note keep">'+(hasE?'Threshold for baseline EDSS '+b+' = &ge; '+thr.toFixed(1)+' point increase; ':'')+(timed.length?'T25FW and 9-HPT: more than 20% slower than the reference value (the baseline entered here); ':'')+'confirmation = sustained at a repeat visit at least 3 months later (12, 24 or 48 weeks). Neither the increase nor the confirming visit should fall within 30 days before or 90 days after a relapse onset; otherwise the change may be relapse-associated (RAW) rather than progression (M&uuml;ller 2023).</div>';
   if(!timed.length){ var cls, head;
     if(delta<0){ cls="good"; head="EDSS improved by "+Math.abs(delta).toFixed(1)+" point(s) - no progression."; }
     else if(!met){ cls="good"; head="Change of +"+delta.toFixed(1)+" does not reach the threshold (&ge; "+thr.toFixed(1)+" for baseline "+b+")."; }
@@ -3955,7 +3984,8 @@ function piraRender(){ const tb=el("pira_rows"); if(!tb) return;
   el("pira_rel").innerHTML=PIRA_REL.map((d,k)=>'<span class="chip">'+a(d)+' <a href="javascript:void(0)" onclick="PIRA_REL.splice('+k+',1);piraRender()" aria-label="Remove relapse">&times;</a></span>').join(""); }
 function piraAddVisit(){ PIRA_ROWS.push({d:"",edss:"",t25:"",hpt:"",sdmt:""}); piraRender(); }
 function piraAddRel(){ const d=el("pira_rel_d").value; if(!d) return; if(!PIRA_REL.includes(d)) PIRA_REL.push(d); PIRA_REL.sort(); el("pira_rel_d").value=""; piraRender(); }
-function _piraIso(s){ s=(s||"").trim(); if(/^\d{4}-\d{2}-\d{2}$/.test(s)) return _pd(s)!=null?s:null;
+function _piraIso(s){ s=(s||"").trim(); if(/^\d{4}-\d{2}-\d{2}$/.test(s)){ const t=_pd(s); if(t==null) return null; const d0=new Date(t);   // Date.parse reads 2025-02-30 as 2 March: keep only a date that reads back as typed
+    return (d0.getUTCMonth()+1===+s.slice(5,7)&&d0.getUTCDate()===+s.slice(8,10))?s:null; }
   const m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); if(!m) return null; // US month/day/year
   const iso=m[3]+"-"+String(m[1]).padStart(2,"0")+"-"+String(m[2]).padStart(2,"0"); const d=new Date(iso+"T00:00:00Z");
   return (!isNaN(d)&&d.getUTCMonth()+1===+m[1]&&d.getUTCDate()===+m[2])?iso:null; }
@@ -4363,6 +4393,8 @@ function clearMAS(){ MAS_MUSCLES.forEach(function(m){ ["R","L"].forEach(function
 try{document.addEventListener("beforeinput",function(e){
   var t=e.target; if(!t||t.tagName!=="INPUT"||t.type!=="number") return;
   var d=e.data; if(d==null&&e.dataTransfer){try{d=e.dataTransfer.getData("text/plain")}catch(_){}}
+  // A decimal comma is dropped by the browser in a number box, so 5,2 became 52. A typed comma (Latin or Arabic) is entered as the decimal point when the box has none yet.
+  if(d===","||d==="\u060C"){ e.preventDefault(); if(String(t.value).indexOf(".")<0){ try{document.execCommand("insertText",false,".")}catch(_){} } return; }
   if(!d||!/[\u0660-\u0669\u06F0-\u06F9\u066B]/.test(d)) return;
   var s=d.replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-0x660}).replace(/[\u06F0-\u06F9]/g,function(c){return c.charCodeAt(0)-0x6F0}).replace(/\u066B/g,".");
   e.preventDefault();
