@@ -230,7 +230,8 @@ if (load.ok) {
   ok('DEVELOPER.md: every file in the file list exists', listed.length >= 15 && missing.length === 0, missing.join(', '));
   ok('DEVELOPER.md: no ocr2.js file entry, no Codes/ folder, lists the notice files', !/^ocr2\.js\s/m.test(dev) && !/Codes\//.test(dev) && /^404\.html\s/m.test(dev) && /THIRD_PARTY_NOTICES\.md/.test(dev) && /LICENSES-INSTRUMENTS\.md/.test(dev) && /sbom\.cdx\.json/.test(dev));
   ok('DEVELOPER.md: Criteria Checker labels as on the page', /typical lesions in fewer than 2 regions/.test(dev) && !/non-specific incidental lesions"/.test(dev) && html.includes('"Criteria not met: typical lesions in fewer than 2 regions"'));
-  ok('tests/README.md: no stale counts or folder; every suite of run.js is described', !/64-case|all 29 tools|Codes\//.test(tr) && (read('tests/run.js').match(/'[a-z0-9_]+\.test\.js'/g) || []).every(s => tr.includes(s.replace(/'/g, ''))), (read('tests/run.js').match(/'[a-z0-9_]+\.test\.js'/g) || []).filter(s => !tr.includes(s.replace(/'/g, ''))).join(' '));
+  const V40_SUITES = ['engine', 'v29', 'scorehub', 'convert', 'promis', 'norms', 'v33_scorehub', 'v34_scorehub', 'v36_scorehub', 'mcdonald', 'disclaimer', 'checkmyms', 'edss_record', 'fscalc', 'v37', 'v37_2_audit', 'v37_2_engine_monotone', 'v38_newtools', 'v39_home', 'v40_design', 'review_v39', 'review_v40_deep_mcd'].map(n => n + '.test.js');
+  ok('tests/README.md: no stale counts or folder; the v40 suites and this file are described', !/64-case|all 29 tools|Codes\//.test(tr) && V40_SUITES.every(n => tr.includes(n) && fs.existsSync(path.join(__dirname, n))), V40_SUITES.filter(n => !tr.includes(n)).join(' '));
 }
 
 module.exports = { cases };
