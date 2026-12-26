@@ -10330,6 +10330,30 @@ function buildFlatRecord() {
     export_timestamp: new Date().toISOString(),
     engine_version: ENGINE_VERSION,
     edss_source: EDSS_SOURCE,
+    // v40 review additions (appended after every earlier column, so none of them moves).
+    // Scored inputs that were missing: without them a row re-scored by the Batch scorer could give a lower EDSS.
+    v_pallor_od: g("v_pallor_od"), v_pallor_os: g("v_pallor_os"),
+    p_refl_biceps_r: g("p_refl_biceps_R"),   p_refl_biceps_l: g("p_refl_biceps_L"),
+    p_refl_triceps_r: g("p_refl_triceps_R"), p_refl_triceps_l: g("p_refl_triceps_L"),
+    p_refl_brach_r: g("p_refl_brach_R"),     p_refl_brach_l: g("p_refl_brach_L"),
+    p_refl_knee_r: g("p_refl_knee_R"),       p_refl_knee_l: g("p_refl_knee_L"),
+    p_refl_ankle_r: g("p_refl_ankle_R"),     p_refl_ankle_l: g("p_refl_ankle_L"),
+    p_plantar_r: g("p_plantar_R"), p_plantar_l: g("p_plantar_L"),
+    p_cutaneous: g("p_cutaneous"),
+    amb_is_normal: g("amb_is_normal"),
+    // Items that are entered and recorded but not scored.
+    amb_time_reported: g("amb_time_reported"), v_cc: g("v_cc"), bb_sexual: g("bb_sexual"),
+    s_par_ue_r: g("s_par_ue_R"), s_par_ue_l: g("s_par_ue_L"),
+    s_par_trunk_r: g("s_par_trunk_R"), s_par_trunk_l: g("s_par_trunk_L"),
+    s_par_le_r: g("s_par_le_R"), s_par_le_l: g("s_par_le_L"),
+    p_walk_heels: g("p_walk_heels"), p_walk_toes: g("p_walk_toes"),
+    p_hop_r: g("p_hop_R"), p_hop_l: g("p_hop_L"),
+    p_pronator_r: g("p_pronator_R"), p_pronator_l: g("p_pronator_L"),
+    p_drift_r: g("p_drift_R"), p_drift_l: g("p_drift_L"),
+    p_pos_test_r: g("p_pos_test_R"), p_pos_test_l: g("p_pos_test_L"),
+    p_palmomental: g("p_palmomental"),
+    c_rebound_arm_r: g("c_rebound_arm_R"), c_rebound_arm_l: g("c_rebound_arm_L"),
+    c_rebound_leg_r: g("c_rebound_leg_R"), c_rebound_leg_l: g("c_rebound_leg_L"),
   };
 }
 
@@ -10675,6 +10699,9 @@ function exportREDCapDictionary() {
     relapse_last_90d:     ["yesno","Relapse in the last 90 days","","","","","",""],
     during_relapse:       ["yesno","Exam done during a relapse (1=yes; recorded only, does not change the score)","","","","","",""],
     edss_source:          ["text","EDSS source (Kurtzke 1983)","","","","","",""],
+    amb_is_normal:        ["text","Walks fully normally, no restriction (true/false; true sets Ambulation Score 0)","","","","","",""],
+    amb_time_reported:    ["text","Time walked, reported (min; recorded only)","","number","0","","",""],
+    v_cc:                 ["text","Acuity tested with correction (true/false; recorded only)","","","","","",""],
   };
 
   // v31: item fields get REDCap dropdown choices with the form's own coding; every cell is CSV-quoted.

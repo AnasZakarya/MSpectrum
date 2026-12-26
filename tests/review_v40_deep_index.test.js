@@ -210,6 +210,52 @@ function page(form, pt) {
   ok('EMR note: no "not entered" line when every system has an entry', !/Not entered/.test(page(full).v31BuildEMRNote()) && /Ambulation: AS 0 \(/.test(page(full).v31BuildEMRNote()));
 }
 
+// ---------------------------------------------------------------------------------------------
+// 5. CSV export: every scored input is a column, so the site's own Batch scorer reproduces the EDSS.
+// ---------------------------------------------------------------------------------------------
+{
+  const roundTrip = (form, pt) => { const P = page(form, pt); const rec = P.buildFlatRecord(); const out = P._v31ParseCSV(P.v31ScoreBatch(P.objToCSV(rec)).csv); const row = {}; out[0].forEach((h, j) => row[h] = out[1][j]); return { rec, row }; };
+  const pl = roundTrip({ p_plantar_R: '2', a_score: '0' });
+  ok('CSV: an exam with only an extensor plantar response exports the plantar column (Pyramidal 1, EDSS 1.0)', pl.rec.p_plantar_r === '2' && pl.rec.fs_pyramidal === 1 && pl.rec.edss_final === '1.0');
+  ok('CSV: that row re-scored by the Batch scorer gives Pyramidal 1, EDSS 1.0 (was 0 and 0.0)', pl.row.fs_pyramidal === '1' && pl.row.edss === '1.0', JSON.stringify(pl.row).slice(0, 160));
+  for (const [name, form, col] of [['disc pallor', { v_pallor_os: '1', a_score: '0' }, 'v_pallor_os'], ['a brisk reflex', { p_refl_knee_L: '4', a_score: '0' }, 'p_refl_knee_l'], ['absent abdominal reflex', { p_cutaneous: '2', a_score: '0' }, 'p_cutaneous']]) {
+    const t = roundTrip(form);
+    ok('CSV: ' + name + ' alone is exported and re-scored to the same EDSS', t.rec[col] !== '' && t.rec.edss_final === '1.0' && t.row.edss === '1.0', t.rec.edss_final + ' / ' + t.row.edss);
+  }
+  const nrm = roundTrip({ amb_is_normal: true, amb_distance_reported: '600', b_nys: '1' });
+  ok('CSV: "walks fully normally" is exported', nrm.rec.amb_is_normal === true && nrm.rec.ambulation_score === 0 && nrm.row.edss === nrm.rec.edss_final);
+  // Random guided exams: the exported row, scored by the Batch scorer, gives the same EDSS and FS.
+  const P0 = page(); const opts = P0.v31FieldOptions();
+  let seed = 20261226; const rnd = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+  const pick = a => a[Math.floor(rnd() * a.length)];
+  const scoredIds = Object.keys(opts).filter(k => /^(v_|b_|p_|c_|s_|bb_|m_)/.test(k));
+  let bad = [], n = 0;
+  for (let i = 0; i < 400; i++) {
+    const form = {}, pt = {};
+    for (const id of scoredIds) if (rnd() < 0.25) form[id] = String(pick(opts[id]).v);
+    for (const m of E.MUSCLE_KEYS) for (const sd of ['R', 'L']) if (rnd() < 0.3) form['p_str_' + m + '_' + sd] = String(pick([5, 5, 4, 3, 2, 1, 0]));
+    if (rnd() < 0.15) form.m_fat_excl = true;
+    if (rnd() < 0.1) form.c_x_marker = true;
+    const w = rnd();
+    if (w < 0.2) form.a_score = String(Math.floor(rnd() * 16));
+    else if (w < 0.9) { if (rnd() < 0.8) form.amb_assistance = pick(opts.amb_assistance).v; if (rnd() < 0.7) form.amb_distance_reported = String(pick([3, 20, 49, 50, 100, 119, 120, 250, 300, 499, 500, 800])); if (rnd() < 0.2) form.amb_distance_measured = String(pick([40, 150, 600])); if (rnd() < 0.2) form.amb_is_normal = true; }
+    for (const id of Object.keys(form)) if (/^(v_|b_|p_|c_|s_|bb_|m_)/.test(id) && typeof form[id] === 'string' && form[id] !== '0' && rnd() < 0.08) pt[id] = pick(['P', 'T']);
+    const t = roundTrip(form, pt); n++;
+    if (t.rec.edss_final !== t.row.edss || String(t.rec.fs_pyramidal) !== t.row.fs_pyramidal || String(t.rec.fs_visual_raw) !== t.row.fs_visual_raw || String(t.rec.fs_sensory) !== t.row.fs_sensory
+      || String(t.rec.fs_brainstem) !== t.row.fs_brainstem || String(t.rec.fs_cerebellar) !== t.row.fs_cerebellar || String(t.rec.fs_bowelbladder_raw) !== t.row.fs_bowelbladder_raw || String(t.rec.fs_cerebral) !== t.row.fs_cerebral) bad.push(JSON.stringify([form, pt, t.rec.edss_final, t.row.edss]));
+  }
+  ok('CSV: 400 random guided exams (with P / T markers) give the same EDSS and FS after export and batch re-scoring', n === 400 && bad.length === 0, bad.length + ' differ; first: ' + (bad[0] || '').slice(0, 400));
+  // Every form field has a column, and the old columns keep their place.
+  const rec = P0.buildFlatRecord(), keys = Object.keys(rec), alias = P0.v31ExportAliasMap();
+  const exported = new Set(Object.values(alias).concat(['m_fat_excl', 'pt_relapse_exam', 'pt_relapse90', 'a_score']));
+  const formIds = Object.keys(opts).concat(E.MUSCLE_KEYS.flatMap(m => ['p_str_' + m + '_R', 'p_str_' + m + '_L']), ['amb_is_normal', 'amb_time_reported', 'v_cc', 'amb_distance_reported', 'amb_distance_measured', 'c_x_marker']);
+  ok('CSV: every exam field of the guided form has a column', formIds.filter(id => !exported.has(id)).length === 0, formIds.filter(id => !exported.has(id)).join(','));
+  ok('CSV: the earlier columns keep their order; the new ones come after edss_source', keys.indexOf('record_id') === 0 && keys.indexOf('edss_source') === keys.indexOf('engine_version') + 1 && keys.indexOf('v_pallor_od') === keys.indexOf('edss_source') + 1 && keys[keys.length - 1] === 'c_rebound_leg_l', keys.indexOf('edss_source') + ' ' + keys.length);
+  const tpl = P0.v31BatchTemplate().split('\n')[0].split(',');
+  ok('batch template lists the new scored columns', ['v_pallor_od', 'p_refl_biceps_r', 'p_plantar_l', 'p_cutaneous', 'amb_is_normal'].every(c => tpl.includes(c)), tpl.length);
+  ok('REDCap dictionary has labels for the three new columns without a choice list', /amb_is_normal:\s+\["text","Walks fully normally/.test(idx) && /amb_time_reported:\s+\["text","Time walked/.test(idx) && /v_cc:\s+\["text","Acuity tested with correction/.test(idx));
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));
