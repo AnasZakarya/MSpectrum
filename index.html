@@ -4024,12 +4024,12 @@ try{(function(){
             <!-- Uploaded image preview for Page 1 -->
             <div id="sc-img-preview-0" style="display:none;margin-bottom:12px;text-align:center;">
               <div style="font-size:12px;font-weight:700;color:#666666;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;">Uploaded Page 1 - for visual comparison</div>
-              <img id="sc-img-0" src="" alt="Page 1" style="max-width:100%;max-height:520px;width:auto;height:auto;border:1px solid #dddddd;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.1);">
+              <img id="sc-img-0" alt="Page 1" style="max-width:100%;max-height:520px;width:auto;height:auto;border:1px solid #dddddd;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.1);">
             </div>
             <!-- ================= PAGE 1 ================= -->
             <div id="sc-img-preview-1" style="display:none;margin-bottom:12px;text-align:center;">
               <div style="font-size:12px;font-weight:700;color:#666666;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;">Uploaded Page 2 - for visual comparison</div>
-              <img id="sc-img-1" src="" alt="Page 2" style="max-width:100%;max-height:520px;width:auto;height:auto;border:1px solid #dddddd;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.1);">
+              <img id="sc-img-1" alt="Page 2" style="max-width:100%;max-height:520px;width:auto;height:auto;border:1px solid #dddddd;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.1);">
             </div>
             <!-- ================= PAGE 2 ================= -->
             <div class="sc-page" id="sc-page-1">
@@ -6867,8 +6867,8 @@ function renderPTPanel(){
   else{
     var avail=abn.filter(function(a){return !PT_FLAGS[a.id];});
     var flagged=abn.filter(function(a){return PT_FLAGS[a.id];});
-    var opts='<option value="">- select a finding that is NOT due to MS -</option>'+avail.map(function(a){return '<option value="'+a.id+'">'+_ptLabel(a.id)+' ('+a.v+')</option>';}).join("");
-    var flist=flagged.length? '<div style="margin-top:8px">'+flagged.map(function(a){return '<div style="font-size:13px;padding:3px 0">- '+_ptLabel(a.id)+' <b>'+a.v+'</b> ('+PT_FLAGS[a.id]+', excluded) <button type="button" data-ptrm="'+a.id+'" style="font-size:12px;margin-left:6px;cursor:pointer">remove</button></div>';}).join("")+'</div>' : '';
+    var opts='<option value="">- select a finding that is NOT due to MS -</option>'+avail.map(function(a){return '<option value="'+escHtml(a.id)+'">'+escHtml(_ptLabel(a.id))+' ('+escHtml(a.v)+')</option>';}).join("");
+    var flist=flagged.length? '<div style="margin-top:8px">'+flagged.map(function(a){return '<div style="font-size:13px;padding:3px 0">- '+escHtml(_ptLabel(a.id))+' <b>'+escHtml(a.v)+'</b> ('+escHtml(PT_FLAGS[a.id])+', excluded) <button type="button" data-ptrm="'+escHtml(a.id)+'" style="font-size:12px;margin-left:6px;cursor:pointer">remove</button></div>';}).join("")+'</div>' : '';
     box.style.cssText="margin:16px 0;padding:12px 14px;border:1px solid #d7c9a8;background:#fbf7ec;border-radius:10px";
     box.innerHTML='<div style="font-weight:700;color:#6b5320;font-size:14px;margin-bottom:4px">Anything not caused by MS? (optional)</div><div style="font-size:12px;color:#6b6b6b;margin-bottom:8px">If a finding is <b>not</b> due to MS, pick it and mark <b>P</b> (permanent) or <b>T</b> (temporary). It is documented but <b>excluded</b> from the FS score and EDSS.</div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><select id="pt-pick" onchange="event.stopPropagation()" oninput="event.stopPropagation()" style="font-size:13px;flex:1;min-width:200px;padding:5px;border:1px solid #cbb98c;border-radius:6px">'+opts+'</select><button type="button" id="pt-add-P" style="font-size:12px;padding:5px 12px;cursor:pointer;border:1px solid #cbb98c;border-radius:6px;background:#ffffff;font-weight:600">Mark P</button><button type="button" id="pt-add-T" style="font-size:12px;padding:5px 12px;cursor:pointer;border:1px solid #cbb98c;border-radius:6px;background:#ffffff;font-weight:600">Mark T</button></div>'+flist;
     var add=function(kind){ var sel=document.getElementById("pt-pick"); if(sel&&sel.value) setPT(sel.value,kind); };
@@ -7106,7 +7106,7 @@ function renderASDisplay(r) {
   }
   target.innerHTML = `
     <div class="as-display">
-      <div class="as-value">${r.ambulation_score != null ? r.ambulation_score : "-"}</div>
+      <div class="as-value">${r.ambulation_score != null ? escHtml(r.ambulation_score) : "-"}</div>
       <div class="as-info">
         <strong>Ambulation Score</strong>
         ${badge} <span style="margin-left:8px;">${desc}</span>
@@ -7561,7 +7561,7 @@ function runConsistencyCheck(inp, r) {
   // ── 15. Visual acuity that could not be read (it is never scored as normal) ─
   for (const _k of (r.visual_acuity_unread || [])) {
     issues.push({ sev: "error", tab: "visual",
-      msg: `Visual acuity ${_k === "v_va_od" ? "OD" : "OS"} "${escHtml(inp[_k])}" could not be read and is not scored. Enter it as 20/40, 6/12, a decimal such as 0.5, or CF, HM, LP, NLP.` });
+      msg: `Visual acuity ${_k === "v_va_od" ? "OD" : "OS"} "${inp[_k]}" could not be read and is not scored. Enter it as 20/40, 6/12, a decimal such as 0.5, or CF, HM, LP, NLP.` });
   }
 
   return issues;
@@ -7670,7 +7670,7 @@ function applyChecks(inp, r) {
         : "";
       return `<li class="incon-item ${iss.sev}">
         <span class="incon-sev ${iss.sev}">${sevLabel}</span>
-        <span class="incon-msg">${iss.msg}</span>
+        <span class="incon-msg">${escHtml(iss.msg)}</span>
         ${jumpBtn}
       </li>`;
     }).join("");
@@ -7892,7 +7892,7 @@ function buildEdssRecordHTML(r, opts) {
       list.map(function (x) { num++; return '<tr' + (x.abn ? ' class="ab"' : "") + '><td class="n">' + num + '</td><td>' + E(x.label) + '</td><td class="v">' + (E(x.vals[0]) || "&ndash;") + '</td>' + (anyTwo ? '<td class="v">' + (x.two ? (E(x.vals[1]) || "&ndash;") : "") + '</td>' : "") + '</tr>'; }).join("") + '</table></div>';
   };
   const left = ["V", "BS", "P"].map(secHTML).join(""), right = ["C", "S", "BB", "CB", "A"].map(secHTML).join("");
-  let p2 = top("Transcription list", (E(_erVal("patient-id")) || "") + (exam ? " · " + exam : ""));
+  let p2 = top("Transcription list", (E(_erVal("patient-id")) || "") + (exam ? " · " + E(exam) : ""));
   p2 += '<div class="er-intro">All entered values in the sequence used by common paper EDSS forms, to copy onto a paper record. Labels are MSpectrum&rsquo;s own. Shaded = abnormal. P / T = not due to MS (recorded, not scored). X = weakness or sensory loss limits cerebellar testing. &ldquo;&ndash;&rdquo; = not entered.</div>';
   p2 += '<div class="er-cols"><div>' + left + '</div><div>' + right + '</div></div>';
   p2 += '<div class="er-sum"><div><b>EDSS ' + E(step) + '</b></div><div>' + ER_PAPER_ORDER.filter(function (k) { return k !== "A"; }).map(function (k) { return ER_SEC[k] + " " + (fsv[k] === "" ? "&ndash;" : E(fsv[k])) + conv(k); }).join(" · ") + " · Walking " + (E(as) || "&ndash;") + '</div></div>';
@@ -8517,6 +8517,44 @@ function _unpackSavedExam(raw) {
   for (const k in ptIn) if ((ptIn[k] === "P" || ptIn[k] === "T") && Object.prototype.hasOwnProperty.call(form, k)) pt[k] = ptIn[k];
   return { form, pt };
 }
+// Ids of the exam form, with the field type, read from the form definitions.
+function _examFieldTypes() {
+  const types = { c_x_marker: "checkbox" };
+  const walk = (node) => {
+    if (!node || typeof node !== "object") return;
+    if (Array.isArray(node)) { node.forEach(walk); return; }
+    if (typeof node.id === "string" && typeof node.type === "string") types[node.id] = node.type;
+    if (node.bilateral && Array.isArray(node.bilateral.rows)) node.bilateral.rows.forEach(rw => { const id = Array.isArray(rw) ? rw[0] : rw; types[id + "_R"] = "list"; types[id + "_L"] = "list"; });
+    if (Array.isArray(node.bmrc)) node.bmrc.forEach(rw => { const k = Array.isArray(rw) ? rw[0] : rw; types["p_str_" + k + "_R"] = "list"; types["p_str_" + k + "_L"] = "list"; });
+    for (const k in node) if (k !== "options" && k !== "bmrc") walk(node[k]);
+  };
+  walk(CARDS);
+  return types;
+}
+// Saved data comes from browser storage, which other pages of the same web address can write. Load keeps
+// only what the form itself can hold: a key that is an exam field, and a value of the kind that field
+// takes (one of its choices, a number, a date, true / false, or short text). Everything else is dropped.
+function _cleanSavedForm(form, inForm) {
+  const types = _examFieldTypes(), opts = v31FieldOptions(), out = {};
+  for (const k of Object.keys((form && typeof form === "object") ? form : {})) {
+    if (!/^[A-Za-z][A-Za-z0-9_]{0,59}$/.test(k)) continue;
+    const type = Object.prototype.hasOwnProperty.call(types, k) ? types[k] : null;
+    if (!type && !(inForm && inForm(k))) continue;
+    const v = form[k], t = typeof v;
+    if (t === "boolean") { out[k] = v; continue; }
+    if (type === "checkbox") continue;
+    if (t === "number" && isFinite(v)) { /* checked against the choices below */ }
+    else if (!(t === "string" && v.length <= 200)) continue;
+    if (v !== "") {
+      const allowed = /^p_str_/.test(k) ? [0, 1, 2, 3, 4, 5] : (opts[k] ? opts[k].map(o => o.v) : null);
+      if (allowed && !allowed.some(a => String(a) === String(v))) continue;
+      if (type === "number" && !/^-?[0-9]+(\.[0-9]+)?$/.test(String(v))) continue;
+      if (type === "date" && !/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(String(v))) continue;
+    }
+    out[k] = v;
+  }
+  return out;
+}
 // JSON export: the answers, the P / T markers, and the result with its engine version and source line.
 // The result is taken from the CSV record (buildFlatRecord), so both files carry the same numbers.
 function buildExportJSON() {
@@ -8555,7 +8593,9 @@ document.addEventListener("click", (ev) => {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) { showToast("Nothing saved yet"); return; }
       FORM_STATE = JSON.parse(raw);
-      const _saved = _unpackSavedExam(FORM_STATE);   // { form, pt }; an older save is the answers alone
+      let _saved = _unpackSavedExam(FORM_STATE);   // { form, pt }; an older save is the answers alone
+      const _root = document.getElementById("form-root");
+      _saved = _unpackSavedExam({ form: _cleanSavedForm(_saved.form, k => { const el = document.getElementById(k); return !!(el && _root && _root.contains(el)); }), pt: _saved.pt });
       FORM_STATE = _saved.form;
       // A saved exam holds no entry for a question that was left unanswered, so the form is emptied first.
       // Otherwise an answer of the exam on screen stayed selected and was scored into the loaded exam.
@@ -8627,7 +8667,7 @@ function fillExplainPanel(r) {
     ["Ambulation Score", `${r.ambulation_score} (${r.ambulation_source})`],
   ];
   list.innerHTML = items.map(([k, v]) =>
-    `<li><span class="fs-name">${k}</span><span class="fs-val">${v}</span></li>`).join("");
+    `<li><span class="fs-name">${escHtml(k)}</span><span class="fs-val">${escHtml(v)}</span></li>`).join("");
 
   const rule = document.getElementById("explain-rule");
   rule.textContent = explainRule(r);
@@ -11285,7 +11325,7 @@ function scRunOCRInconsistencyCheck(fs, edss) {
     const tabField = { visual:"v-acuity-od", brainstem:"b-eom", pyramidal:"p-str-deltoids-r", cerebellar:"c-tremor-ue-r", sensory:"s-sup-ue-r", bowelbladder:"bb-hesitancy", cerebral:"cb-mentation", ambulation:"amb-meters-reported" };
     const fid = tabField[it.tab];
     const jump = fid ? '<button onclick="scJumpToField(\'' + fid + '\')" style="margin-left:8px;font-size:12px;padding:2px 8px;border:1px solid #aaaaaa;border-radius:4px;background:#ffffff;cursor:pointer;">Go to field</button>' : '';
-    return '<div style="margin:6px 0;padding:10px 14px;border:1px solid ' + border + ';background:' + color + ';border-radius:4px;"><strong>' + icon + ' ' + title + '</strong>' + jump + '<div style="margin-top:4px;font-size:13px;color:#444444;">' + it.msg + '</div></div>';
+    return '<div style="margin:6px 0;padding:10px 14px;border:1px solid ' + border + ';background:' + color + ';border-radius:4px;"><strong>' + icon + ' ' + title + '</strong>' + jump + '<div style="margin-top:4px;font-size:13px;color:#444444;">' + escHtml(it.msg) + '</div></div>';
   }).join("");
   container.innerHTML += html;
 }
@@ -11382,7 +11422,7 @@ function scReset() {
     const prev = document.getElementById("sc-img-preview-" + p);
     if (prev) prev.style.display = "none";
     const img = document.getElementById("sc-img-" + p);
-    if (img) img.src = "";
+    if (img) img.removeAttribute("src");
   }
 }
 

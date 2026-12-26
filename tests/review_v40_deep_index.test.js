@@ -171,9 +171,9 @@ const scan = values => { const s = sheet(values); const inp = s.api.inputs(); re
 function page(form, pt) {
   return new Function('calculateFullEDSS', 'snellenToScore', 'ENGINE_VERSION', 'EDSS_SOURCE', 'todayLocalISO', 'v31Severity', 'v31Change', 'window', 'AS_LABEL', '_firstVal', '_duringRelapse', 'RELAPSE_EXAM_NOTE', 'edssNoEntryNotes', 'runConsistencyCheck',
     'var FORM_STATE = ' + JSON.stringify(form || {}) + ', PT_FLAGS = ' + JSON.stringify(pt || {}) + '; function captureState() { return {}; }'
-    + FIELD_HELPERS + ['function examStarted(inputs)', 'function readForm()', 'function buildFlatRecord()', 'function _packSavedExam(form, pt)', 'function _unpackSavedExam(raw)', 'function buildExportJSON()',
+    + FIELD_HELPERS + ['function examStarted(inputs)', 'function readForm()', 'function buildFlatRecord()', 'function _packSavedExam(form, pt)', 'function _unpackSavedExam(raw)', 'function _examFieldTypes()', 'function _cleanSavedForm(form, inForm)', 'function buildExportJSON()',
       'function _csvNoFormula(v)', 'function objToCSV(obj)', 'function v31ExportAliasMap()', 'function _csvCell(v)', 'function _v31ParseCSV(text)', 'function v31ScoreBatch(text)', 'function v31BatchTemplate()', 'function _v31Inputs()', 'function v31BuildEMRNote()'].map(h => cut(idx, h)).join(';')
-    + ';' + cut(idx, 'const V31_BATCH_EXTRA = {') + '; return { buildFlatRecord, buildExportJSON, objToCSV, v31ScoreBatch, v31BatchTemplate, v31ExportAliasMap, _v31ParseCSV, _packSavedExam, _unpackSavedExam, v31BuildEMRNote, readForm, v31FieldOptions };')(
+    + ';' + cut(idx, 'const V31_BATCH_EXTRA = {') + '; return { buildFlatRecord, buildExportJSON, objToCSV, v31ScoreBatch, v31BatchTemplate, v31ExportAliasMap, _v31ParseCSV, _packSavedExam, _unpackSavedExam, _cleanSavedForm, _examFieldTypes, v31BuildEMRNote, readForm, v31FieldOptions };')(
     E.calculateFullEDSS, E.snellenToScore, E.ENGINE_VERSION, E.EDSS_SOURCE, () => '2026-12-26', () => ({}), () => null, {}, E.AS_LABEL, (...v) => v.find(x => x !== undefined && x !== null && x !== ''), E._duringRelapse, E.RELAPSE_EXAM_NOTE, E.edssNoEntryNotes, () => []);
 }
 {
@@ -189,7 +189,7 @@ function page(form, pt) {
   ok('load: an exam saved by an earlier version (answers only) still loads, with no markers', JSON.stringify(old) === JSON.stringify({ form: { p_str_hipflex_R: '3', pt_id: 'A1' }, pt: {} }));
   ok('load: markers for a field that is not in the exam, or with another value than P / T, are dropped', JSON.stringify(P._unpackSavedExam({ form: { b_face: '2' }, pt: { b_face: 'X', b_nys: 'P', c_head: '<b>' } }).pt) === '{}');
   ok('load: a broken stored value gives an empty exam, not an exception', JSON.stringify([P._unpackSavedExam(null), P._unpackSavedExam('x'), P._unpackSavedExam([1])]) === JSON.stringify([{ form: {}, pt: {} }, { form: {}, pt: {} }, { form: {}, pt: {} }]));
-  ok('Save and Load use the two functions', /localStorage\.setItem\(STORAGE_KEY, JSON\.stringify\(_packSavedExam\(FORM_STATE, /.test(idx) && /const _saved = _unpackSavedExam\(FORM_STATE\);[^\n]*\n\s*FORM_STATE = _saved\.form;/.test(idx) && /PT_FLAGS = _saved\.pt;/.test(idx));
+  ok('Save and Load use the two functions', /localStorage\.setItem\(STORAGE_KEY, JSON\.stringify\(_packSavedExam\(FORM_STATE, /.test(idx) && /let _saved = _unpackSavedExam\(FORM_STATE\);[\s\S]{0,400}?FORM_STATE = _saved\.form;/.test(idx) && /PT_FLAGS = _saved\.pt;/.test(idx));
   // JSON export
   const J = page({ p_str_hipflex_R: '3', b_face: '3', p_plantar_L: '1', amb_assistance: 'none', amb_distance_reported: '600', pt_id: 'A1' }, { b_face: 'T' }).buildExportJSON();
   ok('JSON export: inputs, P / T list, result, engine version and source line', J.inputs.p_str_hipflex_R === '3' && JSON.stringify(J.excluded_pt_flags) === '{"b_face":"T"}' && J.result.edss_final === '3.0' && J.result.fs_pyramidal === 3 && J.result.fs_brainstem === 0
@@ -265,6 +265,38 @@ function page(form, pt) {
   ok('screen and record name Muller 2023 for the thresholds', /Change thresholds: Müller 2023; RAW \/ PIRA terms: Kappos 2020\./.test(idx) && /"change thresholds: Müller 2023/.test(idx) && !/[Cc]hange thresholds: Kappos 2020/.test(idx));
   ok('a decrease is described as a decrease, with no unsourced "improvement" threshold', /`decrease of at least \$\{ch\.thr\.toFixed\(1\)\} \(the size of the worsening threshold\)\.`/.test(idx) && !/improvement of at least/.test(idx));
 }
+
+// ---------------------------------------------------------------------------------------------
+// Security (security.md M1, m1): a saved exam comes from browser storage, which other pages of the same
+// address can write. Load keeps only real form fields with values the form can hold, and the four
+// places that print state as HTML escape it.
+// ---------------------------------------------------------------------------------------------
+{
+  const P = page();
+  const evil = '<img src=x onerror="window.__pwn=1">';
+  const cleaned = P._cleanSavedForm({ a_score: evil, ['p_str_' + evil]: 9, 'x"y': '1', b_nys: evil, p_str_biceps_R: '9', amb_distance_reported: evil, pt_exam: evil, pt_dob: '19<b>', m_fat_excl: evil, c_x_marker: 'true', __proto__x: '1', constructor: '1',
+    pt_id: 'A-17 "x"', pt_rater: 'y'.repeat(201), b_face: { toString: 1 }, c_head: ['1'], s_lhermitte: null }, () => false);
+  ok('Load: a script payload in a value or in a key is dropped', JSON.stringify(cleaned) === JSON.stringify({ pt_id: 'A-17 "x"' }), JSON.stringify(cleaned));
+  ok('Load: loading {a_score: "<img ... onerror>"} leaves nothing to render', JSON.stringify(P._cleanSavedForm({ a_score: evil }, () => true)) === '{}');
+  const good = { pt_id: '0042', pt_exam: '2026-12-26', pt_dob: '1980', pt_sex: 'F', pt_baseline_edss: '1.5', pt_relapse_exam: true, v_va_od: '20/40', v_va_os: 'CF', v_vf_od: '2', b_dysarth: '5', p_str_hipflex_R: '3', p_str_hipflex_L: '', p_refl_knee_L: '4',
+    c_x_marker: true, c_tremor_ue_R: '2', s_sup_le_L: '5', bb_cath: '1', m_fat: '2', m_fat_excl: false, amb_assistance: 'unilateral', amb_distance_reported: '40', amb_distance_measured: '35.5', amb_is_normal: false, a_score: '', p_gait_spast: '1', c_rebound_arm_R: '1' };
+  const kept = P._cleanSavedForm(good, () => false);
+  ok('Load: a normal saved exam is kept whole', JSON.stringify(kept) === JSON.stringify(good), Object.keys(good).filter(k => !(k in kept)).join(','));
+  const sc = f => { const c = {}; for (const k in f) { if (f[k] === '' || f[k] === false) continue; c[k] = /^-?\d+(\.\d+)?$/.test(f[k]) && !/^(pt_|v_va)/.test(k) ? Number(f[k]) : f[k]; } return E.calculateFullEDSS(c).edss_step; };
+  ok('Load: and it scores to the same EDSS as before it was saved', sc(kept) === sc(good) && sc(good) === 6.5, sc(good));
+  ok('Load: a field that exists in the page but is not in the definitions is kept when the page confirms it', JSON.stringify(P._cleanSavedForm({ extra_field: 'abc' }, k => k === 'extra_field')) === '{"extra_field":"abc"}' && JSON.stringify(P._cleanSavedForm({ extra_field: 'abc' }, () => false)) === '{}');
+  ok('Load uses the filter before the form is filled', /_saved = _unpackSavedExam\(\{ form: _cleanSavedForm\(_saved\.form, k => \{[^\n]*_root\.contains\(el\)[^\n]*\n\s*FORM_STATE = _saved\.form;/.test(idx));
+  // The four HTML sinks
+  const tgt = { innerHTML: '' };
+  new Function('document', 'escHtml', 'FORM_STATE', cut(idx, 'function renderASDisplay(r)') + '; renderASDisplay({ ambulation_source: "manual", ambulation_score: ' + JSON.stringify(evil) + ' });')({ getElementById: () => tgt }, E_esc(), {});
+  ok('Ambulation Score display escapes its value', !/<img/.test(tgt.innerHTML) && /&lt;img src=x/.test(tgt.innerHTML), tgt.innerHTML.slice(0, 200));
+  ok('P / T panel escapes field ids, labels and values', /'<option value="'\+escHtml\(a\.id\)\+'">'\+escHtml\(_ptLabel\(a\.id\)\)\+' \('\+escHtml\(a\.v\)\+'\)<\/option>'/.test(idx) && /data-ptrm="'\+escHtml\(a\.id\)\+'"/.test(idx) && !/'\+a\.(id|v)\+'/.test(cut(idx, 'function renderPTPanel()')));
+  ok('consistency list escapes the message (guided exam and scanner)', /<span class="incon-msg">\$\{escHtml\(iss\.msg\)\}<\/span>/.test(idx) && /escHtml\(it\.msg\) \+ '<\/div><\/div>'/.test(idx) && !/\$\{iss\.msg\}/.test(idx));
+  ok('explain panel escapes names and values', /<span class="fs-name">\$\{escHtml\(k\)\}<\/span><span class="fs-val">\$\{escHtml\(v\)\}<\/span>/.test(idx));
+  ok('EDSS record: the exam date in the page-2 header is escaped', /\(exam \? " · " \+ E\(exam\) : ""\)/.test(idx));
+  ok('scanner page images have no empty src attribute', !/<img id="sc-img-[01]" src=""/.test(idx) && /<img id="sc-img-0" alt="Page 1"/.test(idx) && /if \(img\) img\.removeAttribute\("src"\);/.test(idx));
+}
+function E_esc() { return new Function(cut(idx, 'function escHtml(v)') + '; return escHtml;')(); }
 
 module.exports = { cases };
 if (require.main === module) {
