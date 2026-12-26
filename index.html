@@ -11639,7 +11639,9 @@ function ruleFor(z){
   if(id.startsWith('p_refl_')||id.startsWith('p_plantar_')||id.startsWith('p_cut_')||id.startsWith('p_palm_'))
                                   return {type:'single', wl:'012345'};         // reflex grade 0-5
   if(id.startsWith('p_spast_')||id==='p_gait_spast') return {type:'single', wl:'01234'}; // spasticity 0-4
+  if(id.startsWith('s_sup_'))     return {type:'single', wl:'012345'};         // superficial sensation 0-5
   if(id.startsWith('s_'))         return {type:'single', wl:'01234'};          // sensory 0-4
+  if(id==='b_dysarth'||id==='b_dysphag') return {type:'single', wl:'012345'};  // dysarthria, dysphagia 0-5
   if(id.startsWith('b_'))         return {type:'single', wl:'01234'};          // brainstem 0-4
   if(id.startsWith('v_vf'))       return {type:'single', wl:'0123'};           // visual fields 0-3
   if(id.startsWith('v_scotoma')||id.startsWith('v_pallor')) return {type:'single', wl:'0123'};

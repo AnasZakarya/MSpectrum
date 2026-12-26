@@ -157,6 +157,13 @@ const scan = values => { const s = sheet(values); const inp = s.api.inputs(); re
   ok('scanner: scCalculate shows no score while entries cannot be read', /if \(SC_SHEET_ISSUES\.length\) _r = null;/.test(idx));
 }
 
+// The reader's value list per box: dysarthria, dysphagia and superficial sensation go to 5, so a 5 on paper must be readable.
+{
+  const ruleFor = new Function(cut(idx, 'function ruleFor(z)') + '; return ruleFor;')();
+  ok('OCR value lists: dysarthria, dysphagia and superficial sensation accept 5', ['b_dysarth', 'b_dysphag', 's_sup_ue_R', 's_sup_trunk_L', 's_sup_le_R'].every(id => ruleFor({ id }).wl === '012345'));
+  ok('OCR value lists: the other brainstem and sensory boxes are unchanged', ['b_eom', 'b_nys', 'b_face', 's_vib_ue_R', 's_pos_le_L'].every(id => ruleFor({ id }).wl === '01234'));
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));
