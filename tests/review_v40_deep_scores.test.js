@@ -258,6 +258,13 @@ const text = s => s.replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;|&#\d+;/g, ' ').re
   ok('Check my MS: a row that cannot be built is reported in the console', (cut(sc, 'function buildReport()').match(/\}catch\(e\)\{ _repRowErr\(e\); \}/g) || []).length === 3 && /function _repRowErr\(e\)\{ try\{ console\.warn\(/.test(sc));
 }
 
+// Reduced motion: scripted scrolling still animated (owner rule: every motion stops).
+{
+  const mk = reduce => new Function('window', cut(sc, 'function _scrollBeh()') + '; return _scrollBeh();')({ matchMedia: q => ({ matches: reduce && /prefers-reduced-motion: reduce/.test(q) }) });
+  ok('scripted scrolling is instant with reduced motion and smooth without', mk(true) === 'auto' && mk(false) === 'smooth' && new Function('window', cut(sc, 'function _scrollBeh()') + '; return _scrollBeh();')({}) === 'smooth');
+  ok('no scripted scroll in the Score Hub is always smooth', !/behavior:\s*\\?["']smooth/.test(sc) && (sc.match(/behavior:_scrollBeh\(\)/g) || []).length === 5);
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));
