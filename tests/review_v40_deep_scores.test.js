@@ -102,6 +102,37 @@ const text = s => s.replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;|&#\d+;/g, ' ').re
   ok('the T note no longer gives a cut-off on the rounded T', !/T&le;35 ~ impaired/.test(sc) && (sc.match(/T = 50 \+ 10&times;z \(mean=50, SD=10\), shown rounded\. The range is decided on the z-score \(impaired at z &le; -1\.5\), not on the rounded T\./g) || []).length === 2);
 }
 
+// Exports. (1) The CSV "Result" cell held the chart labels with no separator ("70 correctImpairedBorderlineNormal-30+3z = ..."),
+// so a search for "Impaired" matched every row. (2) The converter refused 777 for the 9-HPT, the MSFC manual code for a hand
+// that cannot complete, which the 9-HPT tool accepts. (3) Original MSSS printed with 3 decimals in the converter and 2 in the tool.
+// (4) PIRA paste kept the impossible date 2025-02-30 (read as 2 March).
+{
+  const rt = new Function('el', cut(sc, 'function _resultText(toolId)') + '; return _resultText;');
+  const mkOut = () => { const parts = [['scoreline', '70 correct'], ['scorebar', 'ImpairedBorderlineNormal-30+3z = 0.69'], ['interp', 'Norm-based: z = 0.69.'], ['viz', '-3 0 +3'], ['note', 'Norms: Strober 2020.']].map(p => ({ cls: p[0], t: p[1] }));
+    const node = { querySelectorAll: sel => sel.split(',').some(x => x.trim()[0] !== '.') ? parts.filter(p => !p.gone).map(p => ({ append: x => { p.t += x; } })) : parts.filter(p => sel.split(',').map(x => x.trim().slice(1)).includes(p.cls)).map(p => ({ remove: () => { p.gone = true; } })),
+      get textContent() { return parts.filter(p => !p.gone).map(p => p.t).join(''); } };
+    return { cloneNode: () => node, get textContent() { return parts.map(p => p.t).join(''); } }; };
+  const txt = rt(() => mkOut())('sdmt');
+  ok('CSV result text leaves out the chart labels', txt.length > 10 && !/Impaired|Borderline|Normal-3|-3 0 \+3/.test(txt), txt);
+  ok('CSV result text keeps the score, the interpretation and the note, separated', txt === '70 correct Norm-based: z = 0.69. Norms: Strober 2020.', txt);
+  ok('CSV result text of a missing panel is empty', rt(() => null)('x') === '');
+
+  const fe = new Function('CONV_FIELDS', '_msqRec', cut(sc, 'function _convFieldErr(id,vals)') + '; return _convFieldErr;')({ nhpt: [[0.1, 300], [0.1, 300], [0.1, 300], [0.1, 300]], t25fw: [[0.1, 300], [0.1, 300]] }, () => null);
+  ok('converter accepts 777 for a 9-HPT hand that cannot complete', fe('nhpt', ['777', '777', '25', '25']) === null && fe('nhpt', ['20.5', '21', '22', '23']) === null);
+  ok('converter still refuses other 9-HPT times above 300 s and any T25FW 777', /outside 0\.1-300/.test(fe('nhpt', ['776', '20', '20', '20']) || '') && /outside 0\.1-300/.test(fe('nhpt', ['301', '20', '20', '20']) || '') && /outside 0\.1-300/.test(fe('t25fw', ['777', '6']) || ''));
+  ok('converter 9-HPT format line explains 777', /nhpt:\{label:"9-HPT - hand dexterity", n:4, fmt:"[^"]*777[^"]*MSFC manual[^"]*"/.test(sc));
+  const zp = new Function('MSFC_REF', cut(sc, 'function _armRecip(nh)') + ';' + cut(sc, 'function zPeg(nh)') + ';' + cut(sc, 'function scoreNHPT(d1,d2,n1,n2)') + '; return v=>zPeg(scoreNHPT(v[0],v[1],v[2],v[3]));')({ pegM: 0.0439, pegSD: 0.0101 });
+  ok('9-HPT 777 in both hands scores z -4.22 (MSFC manual example)', Math.abs(zp([777, 777, 777, 777]) + 4.2191) < 0.0005);
+
+  ok('MS severity tool and converter print the same decimals (ARMSS 2, updated MSSS 2, original MSSS 3)', /Original MSSS <b>'\+mo\.toFixed\(3\)\+'<\/b>/.test(sc) && /updated\) <b>'\+mu\.toFixed\(2\)\+'<\/b>/.test(sc) && /"MSSS \(updated\)":_fx\(u,2\), "MSSS \(original\)":_fx\(o,3\)/.test(sc) && /return \{ARMSS:_fx\(r,2\)\};/.test(sc));
+  const fx = new Function(cut(sc, 'function _fx(x,d)') + '; return _fx;')();
+  ok('_fx keeps trailing zeros and gives an empty cell for no value', fx(5.2, 3) === '5.200' && fx(6.3, 2) === '6.30' && fx(null, 2) === '' && fx(5.267, 3) === '5.267');
+
+  const iso = new Function(cut(sc, 'function _pd(s)') + ';' + cut(sc, 'function _piraIso(s)') + '; return _piraIso;')();
+  ok('PIRA paste refuses impossible ISO dates', iso('2025-02-30') === null && iso('2025-04-31') === null && iso('2023-02-29') === null && iso('2025-13-01') === null && iso('2025-00-10') === null);
+  ok('PIRA paste keeps real dates in both formats', iso('2024-02-29') === '2024-02-29' && iso('2025-12-31') === '2025-12-31' && iso('2/29/2024') === '2024-02-29' && iso('02/30/2025') === null && iso(' 2025-01-05 ') === '2025-01-05');
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));

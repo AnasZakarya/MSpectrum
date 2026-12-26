@@ -2634,7 +2634,11 @@ function qpasteFill(id){ const q=QPASTE[id], box=el("qp_"+id), msg=el("qpm_"+id)
 function _collectInputs(toolId){ const ids=EXPORT_SRC[toolId]||[toolId]; const o={};
   ids.forEach(function(tid){ const p=el("p_"+tid); if(!p) return; p.querySelectorAll("input,select").forEach(function(e){ if(e.id && e.value!=="") o[e.id]=(e.tagName==="SELECT"&&e.selectedOptions[0]?e.selectedOptions[0].text:e.value); }); });
   return o; }
-function _resultText(toolId){ const r=el(toolId+"_out"); return r? r.textContent.replace(/\s+/g," ").trim() : ""; }
+// Text of a result for the CSV. The charts repeat the score as axis and band labels ("Impaired", "Borderline", "Normal", "-3 0 +3"),
+// so they are left out; a space is put after each block so the score, the interpretation and the notes do not run together.
+function _resultText(toolId){ const r=el(toolId+"_out"); if(!r) return ""; const c=r.cloneNode(true);
+  c.querySelectorAll(".scorebar,.viz").forEach(n=>n.remove()); c.querySelectorAll("div,p,li,dd").forEach(n=>n.append(" "));
+  return c.textContent.replace(/\s+/g," ").trim(); }
 function _download(fn,txt,mime){ const b=new Blob([txt],{type:mime}); const u=URL.createObjectURL(b);
   const a=document.createElement("a"); a.href=u; a.download=fn; document.body.appendChild(a); a.click();
   a.remove(); setTimeout(()=>URL.revokeObjectURL(u),1500);
@@ -2676,6 +2680,7 @@ function _convFieldErr(id,vals){
   const f=CONV_FIELDS[id]; if(!f) return null;
   for(let i=0;i<f.length;i++){ const r=f[i]; if(!r) continue; const s=String(vals[i]).trim(); if(s===""||/^na$/i.test(s)) continue; const x=Number(s);
     if(isNaN(x)) return "value "+(i+1)+" ("+s+") is not a number";
+    if(id==="nhpt"&&x===777) continue;   // MSFC manual p. 39: a hand that cannot complete the 9-HPT is coded 777 (the 9-HPT tool accepts it too)
     if(x<r[0]||x>r[1]||(r[2]&&Math.abs(x/r[2]-Math.round(x/r[2]))>1e-9)) return "value "+(i+1)+" ("+s+") is outside "+r[0]+"-"+r[1]+(r[2]===0.5?" in 0.5 steps":""); }
   return null; }
 const CONV_GROUPS=[
@@ -2723,7 +2728,7 @@ const CONV={
  cvlt:{label:"CVLT-II - verbal memory", n:9, fmt:"trial1..trial5, LDFR, age, sex (M/F), education - e.g. <code>8,10,11,12,13,12,40,F,16</code>. Parmenter 2010 MACFIMS (MS-validated US norms; published paper, not test manual).", score:v=>{const t=[0,1,2,3,4].map(i=>_cvNum(v[i])); const ldfr=_cvNum(v[5]),age=_cvNum(v[6]),sx=_cvSex(v[7]),edu=_cvNum(v[8]); if(t.some(x=>x==null)||age==null||!sx)return{Total:"","z (Parmenter)":"?"}; const total=t.reduce((a,b)=>a+b,0); const nmP=cvltNormPar(total,age,sx.n,edu); return {Total:total, "z (Parmenter)":nmP?_fx(nmP.z,2):"", "T (Parmenter)":nmP?_fx(_zT(nmP.z),0):"", "LDFR T":(ldfr!=null)?_fx(ldfrT(ldfr,age,sx.n,edu),0):"", "Parmenter range":_parRange(age,edu)};}},
  pasat:{label:"PASAT-3 - working memory", n:1, fmt:"1 value: number correct (0-60).", score:v=>{const r=_cvNum(v[0]); return {Raw:(r==null?"":r), z:_fx(zPasat(r),2)};}},
  t25fw:{label:"T25FW - timed walk", n:2, fmt:"2 trial times in seconds - e.g. <code>6.2, 6.8</code>", score:v=>{const avg=scoreT25(_cvNum(v[0]),_cvNum(v[1])); return {"Mean (s)":_fx(avg,2), z:_fx(zWalk(avg),2)};}},
- nhpt:{label:"9-HPT - hand dexterity", n:4, fmt:"dominant t1, dominant t2, non-dominant t1, non-dominant t2 (seconds).", score:v=>{const nh=scoreNHPT(_cvNum(v[0]),_cvNum(v[1]),_cvNum(v[2]),_cvNum(v[3])); return {"Mean (s)":_fx(nh.mean,1), z:_fx(zPeg(nh),2)};}},
+ nhpt:{label:"9-HPT - hand dexterity", n:4, fmt:"dominant t1, dominant t2, non-dominant t1, non-dominant t2 (seconds, 0.1 to 300). Enter 777 for a hand that cannot complete the test (MSFC manual code).", score:v=>{const nh=scoreNHPT(_cvNum(v[0]),_cvNum(v[1]),_cvNum(v[2]),_cvNum(v[3])); return {"Mean (s)":_fx(nh.mean,1), z:_fx(zPeg(nh),2)};}},
  pes:{label:"PES - pain effects (MSQLI)", n:6, fmt:"6 answers, each 1-5.", score:v=>_msqliConv("pes",v)},
  blcs:{label:"BLCS - bladder control (MSQLI)", n:4, fmt:"4 answers: items 1-3 each 0-4, item 4 = 0-10.", score:v=>_msqliConv("blcs",v)},
  bwcs:{label:"BWCS - bowel control (MSQLI)", n:5, fmt:"5 answers: items 1-4 each 0-4, item 5 = 0-10.", score:v=>_msqliConv("bwcs",v)},
@@ -2736,9 +2741,9 @@ const CONV={
  sci:{label:"SCI - sleep condition indicator", n:8, fmt:"8 item scores, each 0-4 as on the form (4 = best).", score:v=>{ const x=v.map(_cvNum); if(x.some(q=>q==null||q<0||q>4||q%1)) return {_err:"every item needs a score 0-4"}; const t=x.reduce((a,b)=>a+b,0); return {"Total (0-32)":t, "0-10 format":Math.round(t/3.2*10)/10, "Probable insomnia (16 or less)":t<=16?"yes":"no"}; }},
  promis29:{label:"PROMIS-29 - 7 domains", n:28, fmt:"28 answers, each 1-5 as printed on the form (sleep items 17-18 and the social items are already reversed on the form), in item order (items 1-28). Raw sums only.", score:v=>{const resp={}; for(let i=0;i<28;i++)resp[i+1]=_cvNum(v[i]); const o=scorePROMIS(resp,null); const out={}; for(const d of PROMIS_DOMAINS){ const val=o[d[1]]; out[d[0]+" raw"]=(val==null?"":val); } return out;}},
  promiscog:{label:"PROMIS Cognitive 4a", n:4, fmt:"4 answers, each 1-5. Raw sum only.", score:v=>{let s2=0,ok=true; for(let i=0;i<4;i++){const x=_cvNum(v[i]); if(x==null)ok=false; else s2+=x;} if(!ok||s2<4||s2>20)return{Raw:""}; return {Raw:s2};}},
- armss:{label:"ARMSS - severity vs age", n:2, fmt:"EDSS, age - e.g. <code>4.0, 45</code>", score:v=>{const r=computeARMSS(_cvNum(v[0]),_cvNum(v[1])); return {ARMSS:(r==null?"":r)};}},
+ armss:{label:"ARMSS - severity vs age", n:2, fmt:"EDSS, age - e.g. <code>4.0, 45</code>", score:v=>{const r=computeARMSS(_cvNum(v[0]),_cvNum(v[1])); return {ARMSS:_fx(r,2)};}},
  snfl:{label:"sNfL Z-score band (serum, Simoa)", n:3, fmt:"serum NfL (pg/mL), age (years), BMI (kg/m&sup2;) - e.g. <code>9.1, 40, 25</code>. Band from the nearest age / BMI row of Benkert 2022 Supplementary Table 3.", score:v=>{const r=snflBand(_cvNum(v[0]),_cvNum(v[1]),_cvNum(v[2])); if(!r) return {_err:"all 3 values are needed"}; if(r.err) return {_err:r.err.replace(/&sup2;/g,"2")}; return {"Z band":r.txt.replace(/&minus;/g,"-"), "Percentile band":r.pct, "Table row":"age "+r.row[0]+", BMI "+r.row[1]};}},
- msss:{label:"MSSS - severity vs duration", n:2, fmt:"EDSS, disease duration in years - e.g. <code>4.0, 10</code>", score:v=>{const e=_cvNum(v[0]),d=_cvNum(v[1]); const u=computeMSSSupd(e,d),o=computeMSSSorig(e,d); return {"MSSS (updated)":(u==null?"":u), "MSSS (original)":(o==null?"":o)};}}
+ msss:{label:"MSSS - severity vs duration", n:2, fmt:"EDSS, disease duration in years - e.g. <code>4.0, 10</code>", score:v=>{const e=_cvNum(v[0]),d=_cvNum(v[1]); const u=computeMSSSupd(e,d),o=computeMSSSorig(e,d); return {"MSSS (updated)":_fx(u,2), "MSSS (original)":_fx(o,3)};}}
 };
 const CONV_EG={"snfl": "9.1, 40, 25", "pmsss": "3, 12", "rand36": "2,3,1,2,2,3,3,2,3,3,3,3,2,2,2,2,2,2,2,2,3,2,3,4,5,3,3,4,4,3,4,4,4,2,4,2", "sci": "3,2,2,3,3,2,2,1", "pes": "2,3,2,1,2,3", "blcs": "1,2,1,4", "bwcs": "2,0,1,1,3", "ivis": "1,1,0,2,1", "sss": "1,2,3,2,3", "pdq": "2,1,2,3,1,2,0,2,3,1,1,2,3,1,0,2,1,1,0,2", "mhi": "3,4,2,5,2,4,3,3,5,3,4,4,3,5,3,5,6,4", "mosss": "4,5,4,3,5,4,4,5,5,3,3,4,3,5,4,4,4,5", "phq9": "2,1,3,2,0,1,2,1,0", "gad7": "1,2,1,0,2,1,1", "mfis": "2,3,1,2,0,2,3,1,2,3,1,2,0,2,1,3,2,1,2,2,3", "fss": "5,6,4,5,6,7,5,6,4", "msws": "3,2,4,3,2,3,4,2,3,3,2,3", "msis": "3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3", "msqol": "3,2,1,1,2,2,3,2,1,2,3,2,1,1,2,2,1,1,2,3,2,3,3,2,2,3,3,2,3,3,2,3,2,3,3,2,3,3,2,3,3,2,3,2,3,3,2,3,2,2,3,3,7,4", "smscreen": "3,4,2,3,5,1,2,4,3,2,3,4", "fsmc": "3,4,2,3,4,2,3,4,2,3,4,2,3,4,2,3,4,2,3,4", "pdds": "3", "abc": "85,90,80,95,70,88,92,75,80,85,90,78,82,88,90,84", "fesi": "1,2,1,3,2,1,2,1,2,3,1,2,2,1,2,1", "sdmt": "45, 52, F, 16", "sdmt_w": "45, 52, F, 16", "bvmt": "10,11,12, 10, 40, F, 16", "cvlt": "8,10,11,12,13, 12, 40, F, 16", "pasat": "48", "t25fw": "6.2, 6.8", "nhpt": "18.5, 19.0, 20.1, 21.3", "promis29": "3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3", "promiscog": "4,3,4,3", "armss": "4.0, 45", "msss": "4.0, 10"};
 function _convOpts(){ let h=""; for(const grp of CONV_GROUPS){ h+='<optgroup label="'+grp.g+'">'; for(const id of grp.ids){ h+='<option value="'+id+'">'+CONV[id].label+'</option>'; } h+='</optgroup>'; } return h; }
@@ -3037,7 +3042,7 @@ function calcEDSSage(){ const e=el("edss_v").value, ag=_num(el("edss_age").value
   else if(ag==null) html+='<div class="note">Enter your age above to get the ARMSS severity score - it compares your EDSS with other people who have MS at the same age.</div>';
   if(mu!=null||mo!=null){ let chips='<div class="chips" style="margin-top:10px">';
     if(mu!=null) chips+='<span class="chip">MSSS by disease duration (updated) <b>'+mu.toFixed(2)+'</b>/10</span>';
-    if(mo!=null) chips+='<span class="chip">Original MSSS <b>'+mo.toFixed(2)+'</b>/10</span>';
+    if(mo!=null) chips+='<span class="chip">Original MSSS <b>'+mo.toFixed(3)+'</b>/10</span>';
     chips+='</div>'; html+=chips; }
   else if(dur==null && ag!=null) html+='<div class="note">Enter disease duration (years since first symptoms) to also get the MSSS - severity compared with people who have had MS for the same number of years.</div>';
   html+=_decileHTML([{label:"ARMSS",v:sev},{label:"MSSS",v:mu}],"Each score ranks your EDSS against people with MS of the same age (ARMSS, Manouchehrinia 2017) or the same disease duration (MSSS, Roxburgh 2005): 5 is the middle of that group.");
@@ -3963,7 +3968,8 @@ function piraRender(){ const tb=el("pira_rows"); if(!tb) return;
   el("pira_rel").innerHTML=PIRA_REL.map((d,k)=>'<span class="chip">'+a(d)+' <a href="javascript:void(0)" onclick="PIRA_REL.splice('+k+',1);piraRender()" aria-label="Remove relapse">&times;</a></span>').join(""); }
 function piraAddVisit(){ PIRA_ROWS.push({d:"",edss:"",t25:"",hpt:"",sdmt:""}); piraRender(); }
 function piraAddRel(){ const d=el("pira_rel_d").value; if(!d) return; if(!PIRA_REL.includes(d)) PIRA_REL.push(d); PIRA_REL.sort(); el("pira_rel_d").value=""; piraRender(); }
-function _piraIso(s){ s=(s||"").trim(); if(/^\d{4}-\d{2}-\d{2}$/.test(s)) return _pd(s)!=null?s:null;
+function _piraIso(s){ s=(s||"").trim(); if(/^\d{4}-\d{2}-\d{2}$/.test(s)){ const t=_pd(s); if(t==null) return null; const d0=new Date(t);   // Date.parse reads 2025-02-30 as 2 March: keep only a date that reads back as typed
+    return (d0.getUTCMonth()+1===+s.slice(5,7)&&d0.getUTCDate()===+s.slice(8,10))?s:null; }
   const m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); if(!m) return null; // US month/day/year
   const iso=m[3]+"-"+String(m[1]).padStart(2,"0")+"-"+String(m[2]).padStart(2,"0"); const d=new Date(iso+"T00:00:00Z");
   return (!isNaN(d)&&d.getUTCMonth()+1===+m[1]&&d.getUTCDate()===+m[2])?iso:null; }
