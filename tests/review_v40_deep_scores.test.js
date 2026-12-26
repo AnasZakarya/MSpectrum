@@ -83,6 +83,25 @@ const text = s => s.replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;|&#\d+;/g, ' ').re
   ok('T25FW panel cites Goldman 2013 for the benchmarks', /<b>Benchmarks:<\/b>[^\n]*Goldman MD et al\. <em>Neurology<\/em> 2013;81\(21\):1856&ndash;63/.test(sc));
 }
 
+// BICAMS called every z above -1.5 "Within normal range"; the SDMT, BVMT-R and CVLT-II tools call a z between
+// -1.5 and -0.5 "borderline" (Parmenter 2010 bands). Same z, same word, same colour. The impaired count is unchanged.
+{
+  const src = cut(sc, 'function calcBICAMS()');
+  const run = (zs) => { const out = { innerHTML: '' }; const vals = { sdmt_raw: '50', bv1: '5', bv2: '5', bv3: '5', cv1: '9', cv2: '9', cv3: '9', cv4: '9', cv5: '9', bic_age: '40', bic_sex: 'F', bic_edu: '14', sdmt_ver: 'written' };
+    new Function('el', '_num', 'interp', '_srcOor', '_SRC_OOR_TXT', 'sdmtWrittenFellows', 'SDMT_NORM', '_ageBand', 'cvltNormPar', 'bvmtNormPar', '_zStripHTML', '_parNote', src + '; calcBICAMS();')(
+      id => id === 'bicams_out' ? out : (id in vals ? { value: vals[id] } : null), _num, interp, () => false, 'oor', () => ({ z: zs[0] }), {}, () => 0, () => ({ z: zs[1] }), () => ({ z: zs[2] }), () => '', () => '');
+    return [...out.innerHTML.matchAll(/<div class="rep-row ?(\w*)">[\s\S]*?<div class="rep-mean">([^<]*)<\/div>/g)].map(m => m[1] + '|' + m[2]).concat([out.innerHTML]); };
+  const r = run([-0.95, -1.5, -0.49]), edge = run([-0.5, -1.49, 0.8]);
+  ok('BICAMS row: z -0.95 is borderline (amber), as in the SDMT tool', src.length > 1500 && r[0] === 'warn|Borderline (z between -1.5 and -0.5)', r.slice(0, 3).join(' ; '));
+  ok('BICAMS row: z -1.5 is impaired, z -0.49 is within the normal range', r[1] === 'bad|Impaired (z &le; -1.5)' && r[2] === 'good|Within normal range');
+  ok('BICAMS row: boundaries equal those of _zPlain (-0.5 and -1.49 borderline)', edge[0].startsWith('warn|Borderline') && edge[1].startsWith('warn|Borderline') && edge[2] === 'good|Within normal range');
+  ok('BICAMS impaired count is unchanged (1 of 3)', /1 of 3 cognitive domain\(s\) impaired \(z &le; -1\.5\)/.test(r[3]) && /0 of 3 cognitive domain\(s\) impaired/.test(edge[3]));
+  const zp = new Function(cut(sc, 'function _zPlain(z)') + '; return _zPlain;')();
+  ok('single tools use the same three ranges', /borderline/.test(zp(-0.95)) && /borderline/.test(zp(-0.5)) && /impaired range/.test(zp(-1.5)) && /normal range/.test(zp(-0.49)));
+  // T is printed as a whole number, so z -1.46 printed "T = 35" as borderline beside a note "T<=35 ~ impaired".
+  ok('the T note no longer gives a cut-off on the rounded T', !/T&le;35 ~ impaired/.test(sc) && (sc.match(/T = 50 \+ 10&times;z \(mean=50, SD=10\), shown rounded\. The range is decided on the z-score \(impaired at z &le; -1\.5\), not on the rounded T\./g) || []).length === 2);
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));

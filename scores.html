@@ -2258,7 +2258,7 @@ function calcSDMT(){ const r=_num(el("sdmt_raw").value);
   if(nm&&nm.oor){ out+='<div class="note">Norms cover ages '+(nm.range||"18-78")+'; enter an age in range for an automatic z-score.</div>'; }
   else if(nm){ const icls=nm.z<=-1.5?"bad":(nm.z<=-0.5?"warn":"good");
     out+=interp(icls,"Norm-based: <b>z = "+nm.z.toFixed(2)+"</b> &middot; <b>T = "+(50+10*nm.z).toFixed(0)+"</b> &middot; ~"+_ord(nm.pct)+" percentile vs the normative reference"+(nm.z<=-1.5?" - impaired range":"")+".")
-       +'<div class="note"><b>Norms:</b> '+(nm.src||"Peer-reviewed published norms")+'. Norms from this published paper, not from the test manual. T = 50 + 10&times;z (mean=50, SD=10; T&le;35 ~ impaired). '+_zPlain(nm.z)+'</div>'; }
+       +'<div class="note"><b>Norms:</b> '+(nm.src||"Peer-reviewed published norms")+'. Norms from this published paper, not from the test manual. T = 50 + 10&times;z (mean=50, SD=10), shown rounded. The range is decided on the z-score (impaired at z &le; -1.5), not on the rounded T. '+_zPlain(nm.z)+'</div>'; }
   else { out+='<div class="note">Higher is better. '+(ver==="written"?"Enter age, sex &amp; education above for an automatic z-score &amp; percentile (Fellows 2020 US regression-based norms for the written SDMT, ages 18-91).":"Enter age, sex &amp; education above for an automatic z-score &amp; percentile (Strober 2020 US norms stratified by age × sex × education, ages 18-74).")+' A 4-point change is often cited, but a reliable change needs about 7 to 10 points at 6 months and 8 to 12 at 1 year, at 70% to 90% confidence (Strober 2022). For research use only; verify clinically.</div>'; }
   out+=sdmtChange(r, ver);
   el("sdmt_out").innerHTML=out;
@@ -2396,7 +2396,7 @@ function calcCVLT(){ const ts=["cv1","cv2","cv3","cv4","cv5"].map(id=>_num(el(id
   if(nmP){
     const pri=nmP, cls=pri.z<=-1.5?"bad":(pri.z<=-0.5?"warn":"good");
     zhtml=interp(cls,"Parmenter 2010 MACFIMS (MS-validated; published paper, not the test manual): <b>z = "+pri.z.toFixed(2)+"</b> &middot; T = "+_zT(pri.z).toFixed(0)+" (scaled "+pri.scaled+")"+(pri.z<=-1.5?" - impaired range":"")+".");
-    zhtml+='<div class="note"><b>Norms:</b> Primary = Parmenter BA et al. <em>J Int Neuropsychol Soc</em> 2010;16:6-16 (MACFIMS regression, N=100 healthy controls, MS-validated in N=395). Norms from this published paper, not from the test manual. T = 50 + 10&times;z (mean=50, SD=10; T&le;35 ~ impaired).</div>';
+    zhtml+='<div class="note"><b>Norms:</b> Primary = Parmenter BA et al. <em>J Int Neuropsychol Soc</em> 2010;16:6-16 (MACFIMS regression, N=100 healthy controls, MS-validated in N=395). Norms from this published paper, not from the test manual. T = 50 + 10&times;z (mean=50, SD=10), shown rounded. The range is decided on the z-score (impaired at z &le; -1.5), not on the rounded T.</div>';
     zhtml+=_parNote(age,edu)+'<div class="note">'+_zPlain(pri.z)+'</div>';
   } else {
     zhtml='<div class="note">Enter age, sex &amp; education above for the Parmenter 2010 z &amp; T scores.</div>';
@@ -3360,7 +3360,8 @@ function calcBICAMS(){
     if(t.v==null){ rows+='<div class="rep-row"><div class="rep-dom">'+t.n+'</div><div class="rep-val">-</div><div class="rep-mean">not entered (open its tool)</div></div>'; continue; }
     have++; const z=t.z;
     if(z==null){ rows+='<div class="rep-row"><div class="rep-dom">'+t.n+'</div><div class="rep-val">raw '+t.v+'</div><div class="rep-mean">'+((t===tests[0]&&sdVer!=="written"&&sx&&edu!=null&&age!=null&&(age<18||age>74))?"the oral norms cover ages 18 to 74: no z-score at this age":"enter age, sex &amp; education above for a z-score")+'</div></div>'; }
-    else{ zc++; const im=z<=-1.5; if(im)imp++; rows+='<div class="rep-row '+(im?"bad":"good")+'"><div class="rep-dom">'+t.n+'</div><div class="rep-val">raw '+t.v+' &middot; z '+z.toFixed(2)+'</div><div class="rep-mean">'+(im?"Impaired (z &le; -1.5)":"Within normal range")+'</div></div>'; }
+    else{ zc++; const im=z<=-1.5, bo=!im&&z<=-0.5; if(im)imp++;   // same three ranges and words as _zPlain in the single tools (Parmenter 2010)
+      rows+='<div class="rep-row '+(im?"bad":bo?"warn":"good")+'"><div class="rep-dom">'+t.n+'</div><div class="rep-val">raw '+t.v+' &middot; z '+z.toFixed(2)+'</div><div class="rep-mean">'+(im?"Impaired (z &le; -1.5)":bo?"Borderline (z between -1.5 and -0.5)":"Within normal range")+'</div></div>'; }
   }
   if(have===0){ el("bicams_out").innerHTML=interp("neutral","Open the SDMT, CVLT-II and BVMT-R tools and enter the raw scores, plus the demographics above, then it computes here."); return; }
   const summary= zc>0 ? (imp+" of "+zc+" cognitive domain(s) impaired (z &le; -1.5).") : "Raw scores captured. Enter age, sex &amp; education above to get z-scores and impairment flags.";
