@@ -1,0 +1,49 @@
+// Regression checks for the Score Hub fixes of the deep review of v40 (2026-12-25).
+const fs = require('fs'); const path = require('path');
+const root = path.join(__dirname, '..');
+const sc = fs.readFileSync(path.join(root, 'scores.html'), 'utf8');
+const cases = [];
+function ok(name, cond, info) { cases.push({ name, ok: !!cond, info: info || '' }); }
+// Cut one top-level function out of the page so it can run here without the page.
+function cut(src, head) { const a = src.indexOf(head); if (a < 0) return ''; let d = 0, i = src.indexOf('{', a);
+  for (; i < src.length; i++) { if (src[i] === '{') d++; else if (src[i] === '}' && --d === 0) return src.slice(a, i + 1); } return ''; }
+const interp = (c, t) => '<div class="interp ' + c + '">' + t + '</div>';
+const _num = v => (v === '' || v === null || v === undefined) ? null : (isNaN(Number(v)) ? null : Number(v));
+// Visible text of the page (markup and scripts removed) for wording checks.
+const text = s => s.replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;|&#\d+;/g, ' ').replace(/\s+/g, ' ');
+
+// FSS and FSMC printed a cut-off verdict in colour from a partly answered form (one FSS item answered 7 gave
+// "clinically significant fatigue"; 14 of 20 FSMC items gave "no fatigue" in green). The FSS is the mean of all
+// 9 items and the FSMC cut-offs are for the 20-item total, so the band waits for the last answer (as in PHQ-9).
+{
+  const mkEl = vals => { const out = { innerHTML: '' }; const els = {}; return { out, el: id => id.endsWith('_out') ? out : (els[id] || (els[id] = { value: id in vals ? String(vals[id]) : '', classList: { add() {}, remove() {}, toggle() {} } })) }; };
+  const fssSrc = [cut(sc, 'function scoreFSS(items)'), cut(sc, 'function readFSS()'), cut(sc, 'function calcFSS()'), cut(sc, 'function _flagBlanks(p,a,b)'), cut(sc, 'function _clearBlanks(p,a,b)')].join(';');
+  const fss = vals => { const d = mkEl(vals); new Function('el', '_num', 'interp', fssSrc + '; calcFSS();')(d.el, _num, interp); return d.out.innerHTML; };
+  const all = v => Object.fromEntries(Array.from({ length: 9 }, (_, k) => ['fss_' + (k + 1), v]));
+  const one = fss({ fss_1: 7 }), eight = fss(Object.assign(all(7), { fss_9: '' }));
+  ok('FSS: one item answered gives no mean, no cut-off verdict and no colour', /1 of 9 items answered/.test(one) && !/clinically significant|Below the cut-off|interp (warn|good|bad)/.test(one) && /class="bigscore">&ndash;</.test(one), one.slice(0, 200));
+  ok('FSS: 8 of 9 answered still waits', /8 of 9 items answered/.test(eight) && !/interp (warn|good|bad)/.test(eight));
+  ok('FSS: a complete form is scored as before (mean 4.00 at the cut-off, 3.89 below)', /4\.00<small> mean/.test(fss(all(4))) && /interp warn">Mean &ge; 4/.test(fss(all(4))) && /3\.89<small> mean/.test(fss(Object.assign(all(4), { fss_1: 3 }))) && /interp good">Below the cut-off of 4/.test(fss(Object.assign(all(4), { fss_1: 3 }))));
+  ok('FSS: an empty form clears the result', fss({}) === '');
+
+  const fsmcSrc = ['const FSMC_MOTOR=[2,3,5,6,9,10,12,14,16,19]', cut(sc, 'function scoreFSMC(o)'), cut(sc, 'function readFSMC()'), cut(sc, 'function calcFSMC()')].join(';');
+  const fsmc = vals => { const d = mkEl(vals); new Function('el', '_num', 'interp', fsmcSrc + '; calcFSMC();')(d.el, _num, interp); return d.out.innerHTML; };
+  const n = (k, v) => Object.fromEntries(Array.from({ length: k }, (_, i) => ['fsmc_' + (i + 1), v]));
+  const part = fsmc(n(14, 3)), eight5 = fsmc(n(8, 5));
+  ok('FSMC: 14 of 20 answered gives no total, no band and no colour', /14 of 20 items answered/.test(part) && !/no fatigue|mild|moderate fatigue|severe fatigue|below cut-off|interp (warn|good|bad)/.test(part) && /class="bigscore">&ndash;</.test(part), part.slice(0, 260));
+  ok('FSMC: 8 items answered 5 is not called "no fatigue"', /8 of 20 items answered/.test(eight5) && !/no fatigue/.test(eight5));
+  ok('FSMC: complete forms keep the Penner 2009 bands (42 none, 43 mild, 53 moderate, 63 severe)',
+    /42<small> \/ 100/.test(fsmc(Object.assign(n(20, 2), { fsmc_1: 3, fsmc_2: 3 }))) && /interp good">Total 42\/100 - no fatigue/.test(fsmc(Object.assign(n(20, 2), { fsmc_1: 3, fsmc_2: 3 }))) &&
+    /interp warn">Total 43\/100 - mild fatigue/.test(fsmc(Object.assign(n(20, 2), { fsmc_1: 3, fsmc_2: 3, fsmc_3: 3 }))) &&
+    /interp warn">Total 53\/100 - moderate fatigue/.test(fsmc(Object.assign(n(20, 3), n(7, 2)))) &&
+    /interp bad">Total 63\/100 - severe fatigue/.test(fsmc(Object.assign(n(20, 3), n(3, 4)))));
+  ok('FSS and FSMC: the score-position bar has no number to read on a partial form', /const v=parseFloat\(t\); if\(isNaN\(v\)\) return;/.test(sc));
+}
+
+module.exports = { cases };
+if (require.main === module) {
+  for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));
+  const f = cases.filter(c => !c.ok).length;
+  console.log(`v40 deep review, Score Hub: ${cases.length - f}/${cases.length} passed`);
+  process.exit(f ? 1 : 0);
+}

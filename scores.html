@@ -2869,9 +2869,11 @@ el("fss_items").innerHTML=Array.from({length:9},(_,k)=>{const i=k+1;
   return '<div class="item"><div><span class="qn">'+i+'.</span>'+FSS_TEXT[i]+'</div><select id="fss_'+i+'" oninput="calcFSS()"><option value="">- select -</option>'+opts+'</select></div>';}).join("");
 function readFSS(){const o={};for(let i=1;i<=9;i++)o[i]=_num(el("fss_"+i).value);return o;}
 function calcFSS(){const o=readFSS();const r=scoreFSS(o); if(r.answered===0){el("fss_out").innerHTML="";return;} if(r.answered<9)_flagBlanks("fss_",1,9);else _clearBlanks("fss_",1,9);
+  // The FSS score is the mean of all 9 items (Krupp 1989): no mean, cut-off line or colour until the form is complete (same as PHQ-9).
+  if(r.answered<9){ el("fss_out").innerHTML='<div class="scoreline"><div class="bigscore">&ndash;<small> mean (1–7)</small></div></div>'+interp("neutral","<b>"+r.answered+" of 9 items answered.</b> The mean and the comparison with the cut-off are shown once all nine items are answered.")+'<div class="note">Score = average of the 9 items (1&ndash;7). Higher = more fatigue impact.</div>'; return; }
   const m=r.mean; const cls=m>=4?"warn":"good";
   const msg=m>=4?"Mean &ge; 4 - clinically significant fatigue (cut-off used since Krupp 1989).":"Below the cut-off of 4 for significant fatigue.";
-  const note=(r.answered<9?("&#9888; "+r.answered+"/9 answered - the mean uses answered items only. "):"")+"Score = average of the 9 items (1&ndash;7). Higher = more fatigue impact. In the original study, healthy controls averaged 2.3 and people with MS 4.8 (Krupp 1989).";
+  const note="Score = average of the 9 items (1&ndash;7). Higher = more fatigue impact. In the original study, healthy controls averaged 2.3 and people with MS 4.8 (Krupp 1989).";
   el("fss_out").innerHTML='<div class="scoreline"><div class="bigscore">'+m.toFixed(2)+'<small> mean (1–7)</small></div></div>'+interp(cls,msg)+'<div class="note">'+note+'</div>';}
 function fillFSS(v){for(let i=1;i<=9;i++)el("fss_"+i).value=v;calcFSS();}
 function clearFSS(){for(let i=1;i<=9;i++)el("fss_"+i).value="";_clearBlanks("fss_",1,9);el("fss_out").innerHTML="";}
@@ -2927,10 +2929,12 @@ function readFSMC(){const o={};for(let i=1;i<=20;i++){const v=el("fsmc_"+i).valu
 function scoreFSMC(o){let ans=0,total=0,motor=0,cog=0;for(let i=1;i<=20;i++){const v=o[i];if(v!=null&&!isNaN(v)){ans++;total+=v;if(FSMC_MOTOR.indexOf(i)>=0)motor+=v;else cog+=v;}}return{answered:ans,total,motor,cognitive:cog};}
 function calcFSMC(){const o=readFSMC();const r=scoreFSMC(o);if(r.answered===0){el("fsmc_out").innerHTML="";return;}
   for(let i=1;i<=20;i++){const e=el("fsmc_"+i);if(e)e.classList.toggle("blank",e.value==="");}
+  // The Penner 2009 cut-offs are for the 20-item total and the two 10-item subscales: no total, band or colour until the form is complete (same as PHQ-9).
+  if(r.answered<20){ el("fsmc_out").innerHTML='<div class="scoreline"><div class="bigscore">&ndash;<small> / 100</small></div></div>'+interp("neutral","<b>"+r.answered+" of 20 items answered.</b> The total, the two subscales and the fatigue band are shown once all 20 items are answered (partial total so far: "+r.total+").")+'<div class="note">Total = sum of the 20 items (20&ndash;100). Higher = more fatigue.</div>'; return; }
   const cls=r.total>=63?"bad":r.total>=43?"warn":"good";
   const band=r.total>=63?"severe fatigue":r.total>=53?"moderate fatigue":r.total>=43?"mild fatigue":"no fatigue";
   const msg="Total "+r.total+"/100 - "+band+" (Penner 2009: &ge; 43 mild, &ge; 53 moderate, &ge; 63 severe).";
-  const note=(r.answered<20?("&#9888; "+r.answered+"/20 answered - scores use answered items only. "):"")+"Motor "+r.motor+"/50 ("+(r.motor>=32?"severe":r.motor>=27?"moderate":r.motor>=22?"mild":"below cut-off")+") &middot; Cognitive "+r.cognitive+"/50 ("+(r.cognitive>=34?"severe":r.cognitive>=28?"moderate":r.cognitive>=22?"mild":"below cut-off")+"). Subscale cut-offs (Penner 2009, Table 7): motor 22 / 27 / 32, cognitive 22 / 28 / 34 for mild / moderate / severe. Higher = more fatigue.";
+  const note="Motor "+r.motor+"/50 ("+(r.motor>=32?"severe":r.motor>=27?"moderate":r.motor>=22?"mild":"below cut-off")+") &middot; Cognitive "+r.cognitive+"/50 ("+(r.cognitive>=34?"severe":r.cognitive>=28?"moderate":r.cognitive>=22?"mild":"below cut-off")+"). Subscale cut-offs (Penner 2009, Table 7): motor 22 / 27 / 32, cognitive 22 / 28 / 34 for mild / moderate / severe. Higher = more fatigue.";
   el("fsmc_out").innerHTML='<div class="scoreline"><div class="bigscore">'+r.total+'<small> / 100</small></div></div>'+interp(cls,msg)+'<div class="note">'+note+'</div>';}
 function fillFSMC(v){for(let i=1;i<=20;i++)el("fsmc_"+i).value=v;calcFSMC();}
 function clearFSMC(){for(let i=1;i<=20;i++){el("fsmc_"+i).value="";const e=el("fsmc_"+i);if(e)e.classList.remove("blank");}el("fsmc_out").innerHTML="";}
