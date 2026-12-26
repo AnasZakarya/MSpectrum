@@ -19,7 +19,7 @@ npm test          # or: node tests/run.js
 - **mcdonald.test.js** — same load-without-throw check for `mcdonald.html`, then
   pathway checks (80 at v40) that drive `calculateDiagnosis()` and read the internal
   status it hands to `updateUI` (which the test replaces).
-- **review_v40_deep_mcd.test.js** — runs the real `updateUI` and `updatePrintLayout`
+- **review_v40_deep_mcd.test.js**: runs the real `updateUI` and `updatePrintLayout`
   of `mcdonald.html`, so the label, badge style, explanation, basis, next steps and
   print sheet are checked as the user sees them; also the k-FLC helper, the
   reference list and the licence and notice documents.
