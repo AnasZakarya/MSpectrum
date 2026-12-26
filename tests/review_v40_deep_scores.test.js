@@ -133,6 +133,40 @@ const text = s => s.replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;|&#\d+;/g, ' ').re
   ok('PIRA paste keeps real dates in both formats', iso('2024-02-29') === '2024-02-29' && iso('2025-12-31') === '2025-12-31' && iso('2/29/2024') === '2024-02-29' && iso('02/30/2025') === null && iso(' 2025-01-05 ') === '2025-01-05');
 }
 
+// Citations and sourced statements (each record re-opened in PubMed or in the PDF before the text was changed).
+{
+  const refs = sc.slice(sc.indexOf('<div class="ref-cat">Cognition</div>'), sc.indexOf('Proprietary instruments (BVMT-R, CVLT-II, SDMT)'));
+  ok('Balcer 2007 pages are 1299-304 (PMID 17438220)', (sc.match(/2007;68\(16\):1299&ndash;304/g) || []).length === 3 && !/1299&ndash;305/.test(sc));
+  ok('Marrie and Goldman 2007 (Performance Scales) is no longer given as the PDDS self-report source', !/Self-report version: Marrie RA, Goldman M/.test(sc) && (sc.match(/Disease Steps \(the clinician-rated original\): Hohol MJ/g) || []).length === 2);
+  ok('Check my MS credits the PDDS wording to NARCOMS, not Hohol 1995', /official PDDS wording \(NARCOMS Registry\)/.test(sc) && !/official PDDS wording \(Hohol 1995\)/.test(sc));
+  ok('the -1.5 cut-off is sourced to Parmenter 2010, not to Langdon 2012 or "across MS cognitive research"', /a commonly used impairment cut-off \(for example Parmenter BA et al\./.test(sc) && !/used across MS cognitive research/.test(sc));
+  ok('Kunchok 2021 cohort: "most of them" on the four DMTs; rituximab n = 5 named', /2,293 patients in MSBase, most of them on interferon-beta/.test(sc) && /very few patients on anti-CD20 or other newer DMTs were in the analysis \(5 on rituximab\)/.test(sc));
+  ok('timed tests: "slower than the reference value" (Muller 2023 roving reference), in the panel and in the result note', (sc.match(/more than 20% slower than the reference value/g) || []).length === 2 && !/20% slower than baseline/.test(sc));
+  ok('pain bands name the population they were derived in (Serlin 1995, cancer pain)', (sc.match(/derived in (people with )?cancer pain/g) || []).length === 4);
+  ok('22.8 s is shown as arithmetic, not as a cohort mean time', /\(1 \/ 0\.0439 = 22\.8 s; the manual gives the mean of 1\/time, not a mean time\)/.test(sc) && !/equivalent to ~22\.8 sec/.test(sc));
+  ok('ASCEND is cited by its trial paper (Kapoor 2018) and the registry number', /ASCEND counted an increase of 20% or more in the 9-HPT on either hand \(Kapoor R et al\. <em>Lancet Neurol<\/em> 2018;17\(5\):405&ndash;15; ClinicalTrials\.gov NCT01416181\)/.test(sc) && /ASCEND: Kapoor R, Ho PR, Campbell N et al\./.test(refs));
+  const neda = sc.slice(sc.indexOf('id="p_neda"'), sc.indexOf('</section>', sc.indexOf('id="p_neda"')));
+  ok('NEDA panel shows its sources (Havrdova 2009; Kappos 2016 for the 0.4% threshold)', /<b>Sources:<\/b> NEDA-3 \(disease-activity-free\): Havrdov&aacute; E et al\. <em>Lancet Neurol<\/em> 2009;8\(3\):254&ndash;60\. NEDA-4[^<]*Kappos L et al\. <em>Mult Scler<\/em> 2016;22\(10\):1297&ndash;305/.test(neda));
+  ok('ARR: no unsourced "every trial" or "standard endpoint" claim', !/core efficacy measure in every/.test(sc) && !/standard efficacy endpoint/.test(sc) && /plain arithmetic: there is no instrument, table or cut-off behind it/.test(refs));
+  ok('reference list holds Marrie 2021, Schwartz 2016, Erdodi 2018 and the MSFC manual', /Marrie RA, Whitehouse CE, Patel R et al\.[^<]*<em>Front Neurol<\/em> 2021;11:621010/.test(refs) && /Schwartz ES, Erdodi L, Rodriguez N et al\. <em>J Int Neuropsychol Soc<\/em> 2016;22\(8\):851&ndash;8/.test(refs) && /Erdodi LA, Abeare CA, Medoff B et al\. <em>Arch Clin Neuropsychol<\/em> 2018;33\(7\):845&ndash;60/.test(refs) && /Fischer JS, Jak AJ, Kniker JE, Rudick RA, Cutter G\. <em>Multiple Sclerosis Functional Composite \(MSFC\) Administration and Scoring Manual<\/em>\. Revised October 2001\. National Multiple Sclerosis Society/.test(refs));
+  // every "Name YYYY" source named in the visible text of these four has a full entry in the list
+  ok('in-text sources Marrie 2021, Schwartz 2016, Erdodi 2018 are still cited in the panels', /Marrie RA et al\. <em>Front Neurol<\/em> 2021/.test(sc) && /Schwartz ES et al\./.test(sc) && /Erdodi LA et al\./.test(sc));
+  ok('Benedict 2006 is not cited without an entry', !/Benedict RHB et al\. <em>J Int Neuropsychol Soc<\/em> 2006/.test(sc));
+  ok('ARMSS text names the three source countries, not "worldwide"', /26,058 patients in Sweden, Canada and the United Kingdom/.test(sc) && !/MS patients worldwide/.test(sc));
+  ok('MFIS 21-item version: published by Paralyzed Veterans of America, not the National MS Society', (sc.match(/Paralyzed Veterans of America; 1998/g) || []).length === 2 && !/Clinical Practice Guidelines, 1998 \(National MS Society\)/.test(sc) && !/NMSS Clinical Practice Guidelines 1998/.test(sc));
+
+  // MS severity tool: outside the tables it said nothing (age 80: no ARMSS and no reason; 35 years: the 30-year row, silently).
+  const src = cut(sc, 'function calcEDSSage()');
+  const run = (age, dur) => { const out = { innerHTML: '' }; const v = { edss_v: '3.0', edss_age: age, edss_dur: dur };
+    new Function('el', '_num', 'interp', 'EDSS_MEANING', 'computeARMSS', 'computeMSSSupd', 'computeMSSSorig', '_decileHTML', src + '; calcEDSSage();')(id => id === 'edss_out' ? out : { value: v[id] }, _num, interp, {},
+      (e, a) => (a == null || Math.floor(a) < 18 || Math.floor(a) > 75) ? null : 3.51, (e, d) => d == null ? null : 4.92, (e, d) => d == null ? null : 5.267, (rows, note) => '<i>' + note + '</i>');
+    return out.innerHTML; };
+  ok('MS severity: age 80 says why there is no ARMSS and prints no ARMSS number', src.length > 800 && /No ARMSS at this age: the published ARMSS table covers ages 18 to 75/.test(run('80', '')) && !/ARMSS \(severity by age\): /.test(run('80', '')) && /No ARMSS at this age/.test(run('17.9', '')));
+  ok('MS severity: ages 18 and 75.9 give ARMSS and no range note', [run('18', ''), run('75.9', '')].every(h => /ARMSS \(severity by age\): 3\.51/.test(h) && !/No ARMSS at this age/.test(h)));
+  ok('MS severity: a duration above 30 years says that the 30-year row is used', /Disease duration above 30 years: the published MSSS tables end at 30 years, so the 30-year row is used/.test(run('50', '35')) && !/30-year row/.test(run('50', '30')) && !/30-year row/.test(run('50', '10')));
+  ok('MS severity chart note names the plotted score (updated MSSS, Manouchehrinia 2017)', /updated MSSS, Manouchehrinia 2017\): 5 is the middle/.test(run('50', '10')) && !/MSSS, Roxburgh 2005\): 5 is/.test(sc));
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));
