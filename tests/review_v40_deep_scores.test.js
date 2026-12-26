@@ -58,6 +58,17 @@ const text = s => s.replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;|&#\d+;/g, ' ').re
   ok('Check my MS: MFIS 37 with FSS 5 gives a green MFIS row and one FSS flag', low.rows.some(r => r[0] === 'Fatigue (MFIS)' && r[2] === 'good') && low.flags.length === 1 && /FSS 5\.0\/7/.test(low.flags[0]));
 }
 
+// CVLT-II panel said regression norms "identify more impairment cases". Parmenter 2010 Table 6: CVLT-II total
+// impaired in 50 of 395 (12.66%) with the manual norms and 12 (3.04%) with the regression norms; delayed recall
+// 114 (28.86%) vs 129 (32.66%). The sentence is true for BVMT-R (120 vs 191) and stays there.
+{
+  const panel = id => { const a = sc.indexOf('<section class="panel" id="p_' + id + '">'); return sc.slice(a, sc.indexOf('</section>', a)); };
+  const cv = panel('cvlt'), bv = panel('bvmt');
+  ok('CVLT-II panel no longer says regression norms identify more impairment cases', cv.length > 2000 && !/identify more impairment/.test(cv));
+  ok('CVLT-II panel gives the Table 6 direction for the total and for delayed recall', /fewer MS patients as impaired on the CVLT-II total than the manual norms \(3% vs 13%\) and more on delayed recall \(33% vs 29%\)/.test(cv) && /12 vs 50 patients, 3% vs 13%\) and more on delayed recall \(129 vs 114 patients, 33% vs 29%\)/.test(cv));
+  ok('BVMT-R panel keeps the sentence (true there)', (bv.match(/identify more impairment cases/g) || []).length === 2);
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));
