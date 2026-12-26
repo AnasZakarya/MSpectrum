@@ -1530,6 +1530,12 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
       document.getElementById('mri-dis-group').style.display = hasMri ? 'block' : 'none';
       document.getElementById('mri-dit-group').style.display = hasMri ? 'block' : 'none';
       document.getElementById('optic-nerve-mri-container').style.display = (hasMri || hasVisual) ? 'block' : 'none';
+      // Each optic nerve evidence box is offered only when its test was selected in Step 2;
+      // a box left visible but not counted would silently drop the optic nerve region.
+      [['on_mri', hasMri], ['on_oct', hasVisual], ['on_vep', hasVisual]].forEach(function (p) {
+        var box = document.getElementById(p[0]), lab = box && box.parentNode;
+        if (lab && lab.style) lab.style.display = p[1] ? '' : 'none';
+      });
 
       // Step 5 subdivisions
       document.getElementById('bio-fluid-group').style.display = hasCsf ? 'block' : 'none';
@@ -2056,6 +2062,16 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
       const needsSpecific = isOlderOnset || hasVascularRisks;
       const specificWho = isOlderOnset ? (hasVascularRisks ? "age ≥ 50 with vascular risk factors" : "age ≥ 50") : "vascular risk factors";
 
+      // Red-flag warning (shown in every category, also before the early returns below).
+      const addRedFlags = () => {
+        if (hasRedFlags) {
+          const mimicMsg = `CAUTION: Mimic red flags detected (${activeFlags.join(', ')}). A cell-based assay for AQP4-IgG and MOG-IgG antibodies is strongly recommended to rule out NMOSD and MOGAD. The McDonald criteria assume a typical MS presentation, so atypical features warrant extra caution` + (status.includes("criteria met") ? "." : ", whatever the current category.");
+          alertMsg = alertMsg ? (mimicMsg + " " + alertMsg) : mimicMsg;
+          if (alertType !== "danger") alertType = "warn";
+          nextSteps.unshift("Order cell-based assay testing for AQP4-IgG and MOG-IgG antibodies.");
+        }
+      };
+
       // Paediatric MOG-IgG advice (2024 Panel 5): strongly recommended under 12 with incident CNS
       // demyelination, whatever the result category; at 12 to 17 only for presentations not typical of MS.
       const addPaediatricMog = () => {
@@ -2084,6 +2100,7 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
           nextSteps.push("Perform follow-up brain and spine MRI &gt; 90 days from onset to check for new T2 lesions.");
           nextSteps.push("Monitor clinically for any secondary non-encephalopathic relapse.");
           
+          addRedFlags();
           addPaediatricMog();
           updateUI(status, basis, alertMsg, alertType, nextSteps, disLocationsList, ageVal, course, needsSpecific, attacks, csfPositive, isDitMet, cvs, prl, complete);
           return;
@@ -2097,6 +2114,7 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
           basis.push("Radiologically Isolated Syndrome is defined by incidental MRI findings. Brain (&plusmn; spinal cord) MRI must be selected in Step 2 and lesion locations entered before RIS can be assessed.");
           nextSteps.push("Select 'Brain & Spine MRI' in Step 2 and record the affected regions.");
           complete = "Brain (&plusmn; spinal cord) MRI with the lesion locations entered.";
+          addRedFlags();
           addPaediatricMog();
           updateUI(status, basis, alertMsg, alertType, nextSteps, disLocationsList, ageVal, course, needsSpecific, attacks, csfPositive, isDitMet, cvs, prl, complete);
           return;
@@ -2140,6 +2158,7 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
           alertMsg = "Brain and spinal cord MRI are needed to apply the 2024 criteria to a progressive course.";
           alertType = "warn";
           nextSteps.push("Obtain brain and spinal cord MRI.");
+          addRedFlags();
           addPaediatricMog();
           updateUI(status, basis, alertMsg, alertType, nextSteps, disLocationsList, ageVal, course, needsSpecific, attacks, csfPositive, isDitMet, cvs, prl, complete);
           return;
@@ -2153,6 +2172,7 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
           nextSteps.push("Monitor progression and re-evaluate once 12 months are complete.");
           complete = `At least 12 months of steady progression (${progMonths} so far), then DIS (2 of 5 regions or &ge; 2 spinal cord lesions) plus one of: positive CSF, select-6 CVS, DIT, or lesions in &ge; 4 regions.`;
           
+          addRedFlags();
           addPaediatricMog();
           updateUI(status, basis, alertMsg, alertType, nextSteps, disLocationsList, ageVal, course, needsSpecific, attacks, csfPositive, isDitMet, cvs, prl, complete);
           return;
@@ -2332,12 +2352,7 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
       }
 
       // 5. Atypical Red Flags warning (shown in every category, not only when the criteria are met)
-      if (hasRedFlags) {
-        const mimicMsg = `CAUTION: Mimic red flags detected (${activeFlags.join(', ')}). A cell-based assay for AQP4-IgG and MOG-IgG antibodies is strongly recommended to rule out NMOSD and MOGAD. The McDonald criteria assume a typical MS presentation, so atypical features warrant extra caution` + (status.includes("criteria met") ? "." : ", whatever the current category.");
-        alertMsg = alertMsg ? (mimicMsg + " " + alertMsg) : mimicMsg;
-        if (alertType !== "danger") alertType = "warn";
-        nextSteps.unshift("Order cell-based assay testing for AQP4-IgG and MOG-IgG antibodies.");
-      }
+      addRedFlags();
 
       // 6. Pediatric MOGAD testing guidelines
       // (2024 Panel 5, p 858). Shown in every category: MOG-IgG testing is part of excluding a
@@ -2375,6 +2390,9 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
     function updateUI(status, basis, alertMsg, alertType, nextSteps, disLocationsList, ageVal, course, isVascCohort, attacks, csf, dit, cvs, prl, complete) {
       complete = complete || "";
       const isAdem = status === "Possible MS (ADEM Onset)";
+      // The display label for these is "2024 McDonald criteria not yet met", so the style and the
+      // explanation below are chosen from the internal status, not from the label text.
+      const isNotYet = status.indexOf("Possible") === 0;
       status = RESULT_LABELS[status] || status;
       const badge = document.getElementById('result-cat-badge');
       const alertBox = document.getElementById('result-alert');
@@ -2391,7 +2409,7 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
         badge.classList.add("confirmed");
       } else if (status.includes("Unlikely")) {
         badge.classList.add("unlikely");
-      } else if (status.includes("Possible")) {
+      } else if (isNotYet || status.includes("Possible")) {
         badge.classList.add("possible");
       } else {
         badge.classList.add("neutral");
@@ -2414,7 +2432,7 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
         itext = "Findings do not support MS. Pursue alternative diagnoses.";
       } else if (status.indexOf("Incomplete") !== -1) {
         itext = "More information is needed before a category can be assigned; see the recommended next steps.";
-      } else if (status.indexOf("Possible") !== -1) {
+      } else if (isNotYet || status.indexOf("Possible") !== -1) {
         itext = "Some criteria are met, but MS is not yet established. Completing the recommended tests may confirm or exclude it. The McDonald criteria are categorical, so no numeric probability of MS is assigned.";
       }
       if (interp) { interp.innerHTML = itext; interp.style.display = itext ? 'block' : 'none'; }
@@ -2467,7 +2485,7 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
         printBadge.style.borderColor = "#9b2c2c";
         printBadge.style.background = "#fdeaea";
         printBadge.style.color = "#9b2c2c";
-      } else if (status.includes("Possible") || status.includes("pending exclusion")) {
+      } else if (status.includes("Possible") || status.includes("not yet met") || status.includes("pending exclusion")) {
         printBadge.style.borderColor = "#9a6700";
         printBadge.style.background = "#fff6df";
         printBadge.style.color = "#9a6700";
