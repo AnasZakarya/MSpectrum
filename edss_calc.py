@@ -21,6 +21,7 @@ Conventions:
   from the input dict before calling calculate_full_edss (the web app does the same).
 """
 
+import re
 from typing import Optional, Dict, Any
 from dataclasses import dataclass
 
@@ -31,16 +32,25 @@ ENGINE_VERSION = "MSpectrum scoring rules v3.5 (Kurtzke EDSS; published standard
 # Helpers
 # ============================================================
 
+_PLAIN_NUMBER = re.compile(r"^[+-]?([0-9]+\.?[0-9]*|\.[0-9]+)(e[+-]?[0-9]+)?$", re.IGNORECASE)
+
+
 def _num(v):
-    """Coerce numeric strings to numbers; leave other values unchanged."""
+    """Coerce numeric strings to numbers; leave other values unchanged (same as _num in index.html).
+
+    Text made of spaces only counts as empty (""). Only plain numbers are converted, so "inf",
+    "nan" and "1_000" stay text, as in the JavaScript engine.
+    """
     if isinstance(v, str):
         t = v.strip()
         if t == "":
+            return ""
+        if not _PLAIN_NUMBER.match(t):
             return v
         try:
             f = float(t)
             return int(f) if f.is_integer() else f
-        except ValueError:
+        except (ValueError, OverflowError):
             return v
     return v
 
@@ -51,9 +61,10 @@ def _is_nan(v) -> bool:
 
 def _safe(v, default=0):
     """JS _safe: null/undefined/NaN -> default. "" is treated as missing too."""
+    v = _num(v)
     if v is None or _is_nan(v) or v == "":
         return default
-    return _num(v)
+    return v
 
 
 def _max_or_none(*values) -> Optional[int]:
@@ -81,10 +92,54 @@ SNELLEN_LOOKUP = {
 }
 
 
-def snellen_to_score(snellen) -> int:
-    if snellen is None or snellen == "" or snellen == "-":
+_ACUITY_FRACTION = re.compile(r"^([0-9]+(?:[.,][0-9]+)?)\s*/\s*([0-9]+(?:[.,][0-9]+)?)$")
+_ACUITY_DECIMAL = re.compile(r"^([0-9]+(?:[.,][0-9]+)?|[.,][0-9]+)$")
+
+
+def _js_str(v) -> str:
+    """Text of a value as the JS engine writes it (1.0 -> "1", True -> "true")."""
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    if isinstance(v, float) and v.is_integer():
+        return str(int(v))
+    return str(v)
+
+
+def acuity_grade(text) -> Optional[int]:
+    """One reader for every acuity entry (same as acuityGrade in index.html).
+
+    Accepts a fraction a/b (20 ft, 6 m or another test distance; spaces allowed), a decimal
+    acuity with a point or a comma, and CF / HM / LP / NLP in any letter case. Returns the
+    grade 0-5, or None when the text cannot be read (it is then never scored as normal).
+    """
+    t = _js_str(text).strip().upper()
+    if t in SNELLEN_LOOKUP:
+        return SNELLEN_LOOKUP[t]
+    num = lambda s: float(s.replace(",", "."))
+    m = _ACUITY_FRACTION.match(t)
+    if m:
+        a, b = num(m.group(1)), num(m.group(2))
+        if not (a > 0 and b > 0):
+            return None
+        x = 20 * b / a  # denominator of the equivalent 20/x fraction
+        return 0 if x <= 20 else 1 if x < 30 else 2 if x < 60 else 3 if x < 100 else 4 if x <= 200 else 5
+    m = _ACUITY_DECIMAL.match(t)
+    if m:
+        d = num(m.group(1))
+        if not (0 < d <= 2):
+            return None  # 0, or a number that is not a decimal acuity
+        return 0 if d >= 1 else 1 if d > 0.67 else 2 if d >= 0.34 else 3 if d >= 0.21 else 4 if d >= 0.10 else 5
+    return None
+
+
+def snellen_to_score(snellen) -> Optional[int]:
+    """Grade of one acuity entry: 0 when nothing is entered, None when it cannot be read."""
+    if snellen is None:
         return 0
-    return SNELLEN_LOOKUP.get(str(snellen).strip(), 0)
+    key = _js_str(snellen).strip()
+    if key in ("", "-"):
+        return 0
+    return acuity_grade(key)
 
 
 def calc_visual_fs(va_od=None, va_os=None, vf_od=None, vf_os=None,
@@ -92,11 +147,13 @@ def calc_visual_fs(va_od=None, va_os=None, vf_od=None, vf_os=None,
     # Fields: 0->0, 1->1, 2->3, 3->4. Scotoma: 0->0, 1->1, 2->3. Disc pallor present -> 1.
     field_conv = lambda v: [0, 1, 3, 4][min(_safe(v), 3)]
     scotoma_conv = lambda v: [0, 1, 3][min(_safe(v), 2)]
-    od = max(snellen_to_score(va_od), field_conv(vf_od), scotoma_conv(scotoma_od), 1 if _safe(pallor_od) > 0 else 0)
-    os_ = max(snellen_to_score(va_os), field_conv(vf_os), scotoma_conv(scotoma_os), 1 if _safe(pallor_os) > 0 else 0)
+    # An acuity entry that cannot be read (None) adds nothing here; calculate_full_edss reports it
+    # in visual_acuity_unread, and the caller must not use the score until it is corrected.
+    a_od, a_os = snellen_to_score(va_od) or 0, snellen_to_score(va_os) or 0
+    od = max(a_od, field_conv(vf_od), scotoma_conv(scotoma_od), 1 if _safe(pallor_od) > 0 else 0)
+    os_ = max(a_os, field_conv(vf_os), scotoma_conv(scotoma_os), 1 if _safe(pallor_os) > 0 else 0)
     worse = max(od, os_)
     # Kurtzke 1983: the bump depends on the ACUITY (20/60 or less) of the better (less affected) eye only.
-    a_od, a_os = snellen_to_score(va_od), snellen_to_score(va_os)
     better_acuity = a_os if od > os_ else a_od if os_ > od else min(a_od, a_os)
     if worse <= 2:
         return worse
@@ -475,9 +532,11 @@ def calculate_full_edss(inputs: Dict[str, Any]) -> Dict[str, Any]:
     """Same input keys and outputs as calculateFullEDSS in index.html."""
     g = lambda k: _num(inputs.get(k))
 
-    visual_fs = calc_visual_fs(inputs.get("v_va_od"), inputs.get("v_va_os"), g("v_vf_od"), g("v_vf_os"),
+    visual_fs = calc_visual_fs(g("v_va_od"), g("v_va_os"), g("v_vf_od"), g("v_vf_os"),
                                g("v_scotoma_R"), g("v_scotoma_L"), g("v_pallor_od"), g("v_pallor_os"))
     visual_fs_conv = visual_fs_converted(visual_fs)
+    # Acuity entries that could not be read (input ids). They are not scored; see acuity_grade.
+    visual_acuity_unread = [k for k in ("v_va_od", "v_va_os") if snellen_to_score(g(k)) is None]
 
     brainstem_fs = calc_brainstem_fs(g("b_eom"), g("b_nys"), g("b_trig"), g("b_face"), g("b_hear"),
                                      g("b_dysarth"), g("b_dysphag"), g("b_othercn"))
@@ -523,13 +582,13 @@ def calculate_full_edss(inputs: Dict[str, Any]) -> Dict[str, Any]:
     mood_only = cerebral_mood_only(cerebral_fs_step, g("m_depress"), g("m_euph"))
     cerebral_fs = cerebral_fs_step
 
-    manual_as = inputs.get("a_score")
+    manual_as = g("a_score")
     if manual_as is not None and manual_as != "":
         ambulation_score, ambulation_source = _safe(_num(manual_as), 0), "manual"
     else:
-        dm, dr = inputs.get("amb_distance_measured"), inputs.get("amb_distance_reported")
+        dm, dr = g("amb_distance_measured"), g("amb_distance_reported")
         dist = dm if (dm is not None and dm != "") else dr
-        auto = calc_ambulation_score(inputs.get("amb_assistance"), dist, _truthy(inputs.get("amb_is_normal")))
+        auto = calc_ambulation_score(inputs.get("amb_assistance"), dist, _truthy(g("amb_is_normal")))
         if auto is not None:
             ambulation_score, ambulation_source = auto, "auto"
         else:
@@ -545,7 +604,7 @@ def calculate_full_edss(inputs: Dict[str, Any]) -> Dict[str, Any]:
     edss = calc_edss_step(fs_bundle, ambulation_score)
 
     return {
-        "visual_fs": visual_fs, "visual_fs_conv": visual_fs_conv,
+        "visual_fs": visual_fs, "visual_fs_conv": visual_fs_conv, "visual_acuity_unread": visual_acuity_unread,
         "brainstem_fs": brainstem_fs, "pyramidal_fs": pyramidal_fs, "cerebellar_fs": cerebellar_fs,
         "cerebellar_x": x_manual or x_suggested, "cerebellar_x_suggested": x_suggested,
         "cerebellar_x_manual": x_manual,

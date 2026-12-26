@@ -2491,6 +2491,7 @@ html[data-theme="dark"] .exam-tip-header .tip-hint { color:#7fa6c9; }
 .sc-sheet-wrap .sc-box-input.optional { border-color:var(--border-color-muted);font-weight:500;background-color:#fcfcfc; }
 .sc-sheet-wrap .sc-box-input.ocr-verify { border-color:var(--ocr-verify-border) !important;background-color:var(--ocr-verify-bg) !important;color:#b75300; }
 .sc-sheet-wrap .sc-box-input.ocr-high { border-color:var(--ocr-high-border) !important;background-color:var(--ocr-high-bg) !important;color:#1b5e20; }
+.sc-sheet-wrap .sc-box-input.sc-entry-invalid { border-color:#dc3545 !important;background-color:#f8d7da !important;color:#7a1c24; }
 .sc-sheet-wrap .sc-fs-score-row { display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:6px; }
 .sc-sheet-wrap .sc-fs-label { font-size:9.5px;font-weight:800;color:#000000; }
 .sc-sheet-wrap .sc-fs-boxes { display:flex;align-items:center;gap:3px; }
@@ -3649,7 +3650,7 @@ try{(function(){
     <button type="button" class="back-to-explore" id="back-to-explore"><i class="nav-ic" aria-hidden="true"></i>Back to MSpectrum</button>
     <div class="tool-hero">
       <div class="tool-hero-frame"><h3><span class="tool-hero-icon" aria-hidden="true">🧠</span>AutoEDSSguide</h3></div>
-      <div class="tool-hero-desc">AutoEDSSguide scores the EDSS in real time from a full standardized neurological exam, with a print-ready sheet, OCR scanner and inconsistency flags. Choose how you want to work below: a guided exam, the classic system layout, a paper-sheet scanner, a fast clinical mode, a calculator for FS grades you already have, or a plain-language self-check for people with MS.</div>
+      <div class="tool-hero-desc">AutoEDSSguide scores the EDSS in real time from a full standardized neurological exam, with a print-ready sheet, OCR scanner and inconsistency flags. Choose how you want to work below: a guided exam, the classic system layout, a paper-sheet scanner, a fast clinical mode, a calculator for FS grades you already have, practice cases for raters (Train mode), or a plain-language self-check for people with MS.</div>
     </div>
     <div class="info-cards" role="note">
       <div class="info-card"><div class="info-card-head"><span class="info-title">Who can use each mode</span></div><p><b>Roadmap</b> and <b>System view</b> are for clinicians performing a full standardized EDSS exam. <b>Sheet Scanner</b> processes a completed paper form automatically. <b>Clinical EDSS</b> is the streamlined EDSS (sEDSS, Baldassari 2018), a shorter version for routine follow-up. <b>EDSS Calculator</b> takes Functional System grades you already have, plus walking, and applies the EDSS step rules. <b>Quick Check</b> is for <b>people with MS</b>: four published self-report questions that estimate an EDSS range without a clinical exam. <b>Train mode</b> lets raters practise the FS-to-EDSS step on reference cases.</p></div>
@@ -3841,12 +3842,12 @@ try{(function(){
       <p><b>No warranty.</b> MSpectrum is provided &ldquo;as is&rdquo;, without warranty of any kind, express or implied. To the maximum extent permitted by law, the authors accept no liability for any loss or harm arising from its use. Use is at your own discretion and risk.</p>
     </details>
     <details class="about-toggle" id="about-sources"><summary>References &amp; scoring sources</summary>
-    <p style="color:var(--ink-soft);font-size:13.5px;margin:8px 0 8px">Every score implements a published, peer-reviewed scoring rule. Primary sources, grouped by branch:</p>
+    <p style="color:var(--ink-soft);font-size:13.5px;margin:8px 0 8px">Every score implements a published scoring rule. Primary sources, grouped by branch:</p>
     <div class="ref-list">
       <div class="ref-cat">EDSS - AutoEDSSguide</div>
       <div class="ref-item"><span class="ref-name">How the EDSS engine is checked</span><span class="ref-cite">Every release runs the public test suite in the repository (<code>tests/</code>): engine checks of the Functional System and step rules (including the ten worked examples of Sen 2018, Table 3, and worked examples from Fouad et al. 2023), a second, independent Python implementation (<code>edss_calc.py</code>, with its own tests) that must give identical results to the JavaScript engine on 2000 random cases, and checks of each AutoEDSSguide mode, including the EDSS Calculator. Results are reproducible with <code>node tests/run.js</code>.</span></div>
       <div class="ref-item"><span class="ref-name">EDSS scoring</span><span class="ref-cite">Kurtzke JF. <em>Neurology</em> 1983;33:1444&ndash;52. &middot; Kurtzke JF. <em>Neurology</em> 1989;39:291&ndash;302. &middot; Kurtzke JF. On the origin of EDSS. <em>Mult Scler Relat Disord</em> 2015;4(2):95&ndash;103. &middot; Kurtzke JF. Further to the origin of EDSS. <em>Mult Scler Relat Disord</em> 2015;4(3):186. &middot; Kappos L, D&rsquo;Souza M, Lechner-Scott J, Lienert C. On the origin of Neurostatus. <em>Mult Scler Relat Disord</em> 2015;4(3):182&ndash;5. &middot; Sen S. Neurostatus and EDSS calculation with cases. <em>Arch Neuropsychiatry</em> 2018;55(Suppl 1):S80&ndash;S83. DOI:10.29399/npa.23412. &middot; Piri &Ccedil;&#305;nar B, G&uuml;ven Yorgun Y. What we learned from the history of multiple sclerosis measurement: Expanded Disability Status Scale. <em>Arch Neuropsychiatry</em> 2018;55(Suppl 1):S69&ndash;S75. DOI:10.29399/npa.23343. &middot; Fouad AM, Abdel Naseer M, Farghaly M, Hegazy MI. New algorithmic approach for easier and faster extended disability status scale calculation. <em>Mult Scler J Exp Transl Clin</em> 2023;9(1):20552173231155055. &middot; Open-source implementation: edss (Dobra&scaron;inovi&cacute; A, 2020; MIT licence). Kurtzke 1983 defines the Functional Systems and the EDSS steps (Kurtzke JF. <em>Neurology</em> 1983;33:1444&ndash;52). The later papers describe standardized scoring rules added for clinical trials (Visual and Bowel/Bladder conversion, optic disc pallor as Visual grade 1, fatigue in the Cerebral FS, walking-distance cut-offs); Kurtzke (2015) stated that these are not part of his scale, and their authors state that they claim no rights on the EDSS or its Functional Systems, only on their training and documentation tools (Kappos et al. 2015). MSpectrum applies them because current trials and raters use them, for every combination of Functional System grades and walking.</span></div>
-      <div class="ref-item"><span class="ref-name">Clinical (sEDSS)</span><span class="ref-cite">Baldassari LE et al. Streamlined EDSS for use in multiple sclerosis clinical practice: development and cross-sectional validation. <em>Mult Scler</em> 2018;24(10):1347&ndash;55 (Supplementary Appendix 1: sEDSS scoring, implemented as published).</span></div>
+      <div class="ref-item"><span class="ref-name">Clinical (sEDSS)</span><span class="ref-cite">Baldassari LE et al. Streamlined EDSS for use in multiple sclerosis clinical practice: development and cross-sectional comparison to EDSS. <em>Mult Scler</em> 2018;24(10):1347&ndash;55 (Supplementary Appendix 1: sEDSS scoring, implemented as published).</span></div>
       <div class="ref-item"><span class="ref-name">Quick Check (SRDSS + PDDS)</span><span class="ref-cite">Kaufmann M, Salmen A, Barin L et al. Development and validation of the self-reported disability status scale (SRDSS) to estimate EDSS-categories. <em>Mult Scler Relat Disord</em> 2020;42:102148 (CC BY-NC-ND 4.0; used unchanged). &middot; PDDS: Hohol MJ et al. <em>Neurology</em> 1995;45:251&ndash;5; Learmonth YC et al. <em>BMC Neurol</em> 2013;13:37. The PDDS is provided for use by the NARCOMS Registry (www.narcoms.org/pdds). NARCOMS is supported in part by the Consortium of Multiple Sclerosis Centers (CMSC) and the CMSC Foundation.</span></div>
       <div class="ref-cat">MS Score Hub</div>
       <div class="ref-item"><span class="ref-name">SDMT</span><span class="ref-cite">Smith A. Symbol Digit Modalities Test. Western Psychological Services, 1982. US norms: Strober LB et al. <em>Mult Scler Relat Disord</em> 2020;43:102154 (oral, stratified norms); Fellows RP, Schmitter-Edgecombe M. <em>Arch Clin Neuropsychol</em> 2020;35(1):105&ndash;115 (written, regression norms). Reliable change: Strober LB et al. <em>Mult Scler Relat Disord</em> 2022;57:103405.</span></div>
@@ -3855,7 +3856,7 @@ try{(function(){
       <div class="ref-item"><span class="ref-name">PDDS</span><span class="ref-cite">Hohol MJ, Orav EJ, Weiner HL. <em>Neurology</em> 1995; validated by Learmonth YC et al. <em>BMC Neurol</em> 2013.</span></div>
       <div class="ref-item"><span class="ref-name">MSWS-12</span><span class="ref-cite">Hobart JC, Riazi A, Lamping DL, Fitzpatrick R, Thompson AJ. <em>Neurology</em> 2003;60(1):31&ndash;6.</span></div>
       <div class="ref-item"><span class="ref-name">MSIS-29</span><span class="ref-cite">Hobart J, Lamping D, Fitzpatrick R, Riazi A, Thompson A. <em>Brain</em> 2001;124(Pt 5):962&ndash;73.</span></div>
-      <div class="ref-item"><span class="ref-name">MFIS</span><span class="ref-cite">Modified from Fisk JD et al. <em>Clin Infect Dis</em> 1994;18(Suppl 1):S79&ndash;83. 21-item MFIS: MS Council for Clinical Practice Guidelines, 1998 (National MS Society).</span></div>
+      <div class="ref-item"><span class="ref-name">MFIS</span><span class="ref-cite">Modified from Fisk JD et al. <em>Clin Infect Dis</em> 1994;18(Suppl 1):S79&ndash;83. 21-item MFIS: Multiple Sclerosis Council for Clinical Practice Guidelines. Fatigue and Multiple Sclerosis. Washington, DC: Paralyzed Veterans of America; 1998.</span></div>
       <div class="ref-item"><span class="ref-name">FSS</span><span class="ref-cite">Krupp LB, LaRocca NG, Muir-Nash J, Steinberg AD. <em>Arch Neurol</em> 1989;46(10):1121&ndash;3.</span></div>
       <div class="ref-item"><span class="ref-name">MSQOL-54</span><span class="ref-cite">Vickrey BG, Hays RD, Harooni R, Myers LW, Ellison GW. <em>Qual Life Res</em> 1995. &copy; UCLA.</span></div>
       <div class="ref-item"><span class="ref-name">PROMIS-29</span><span class="ref-cite">Cella D et al. <em>J Clin Epidemiol</em> 2010;63(11):1179&ndash;94. Profile v2.1, HealthMeasures (Northwestern); raw sums only.</span></div>
@@ -4014,6 +4015,7 @@ try{(function(){
     <!-- Review sheet: EDSS sheet component -->
     <div class="sc-review" id="sc-review">
       <div class="sc-review-banner" id="sc-review-banner" style="display:none;"></div>
+      <div class="no-print" id="sc-entry-issues" role="alert" style="display:none;margin:6px 0;padding:10px 14px;border:1px solid #dc3545;background:#f8d7da;border-radius:4px;font-size:13px;color:#444444;"></div>
       <div class="sc-ocr-legend no-print"><span class="lg"><span class="sw green"></span> read with high confidence</span><span class="lg"><span class="sw orange"></span> needs your review</span></div>
       <div class="sc-sheet-wrap">
         <div class="sc-sheet-card">
@@ -4022,12 +4024,12 @@ try{(function(){
             <!-- Uploaded image preview for Page 1 -->
             <div id="sc-img-preview-0" style="display:none;margin-bottom:12px;text-align:center;">
               <div style="font-size:12px;font-weight:700;color:#666666;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;">Uploaded Page 1 - for visual comparison</div>
-              <img id="sc-img-0" src="" alt="Page 1" style="max-width:100%;max-height:520px;width:auto;height:auto;border:1px solid #dddddd;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.1);">
+              <img id="sc-img-0" alt="Page 1" style="max-width:100%;max-height:520px;width:auto;height:auto;border:1px solid #dddddd;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.1);">
             </div>
             <!-- ================= PAGE 1 ================= -->
             <div id="sc-img-preview-1" style="display:none;margin-bottom:12px;text-align:center;">
               <div style="font-size:12px;font-weight:700;color:#666666;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;">Uploaded Page 2 - for visual comparison</div>
-              <img id="sc-img-1" src="" alt="Page 2" style="max-width:100%;max-height:520px;width:auto;height:auto;border:1px solid #dddddd;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.1);">
+              <img id="sc-img-1" alt="Page 2" style="max-width:100%;max-height:520px;width:auto;height:auto;border:1px solid #dddddd;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.1);">
             </div>
             <!-- ================= PAGE 2 ================= -->
             <div class="sc-page" id="sc-page-1">
@@ -4558,9 +4560,9 @@ try{(function(){
         <li><span class="es-step">2.5</span><span class="es-desc">Minimal disability in 2 FS (2 FS grade 2, others ≤1).</span></li>
         <li><span class="es-step">3.0</span><span class="es-desc">Moderate disability in 1 FS (grade 3), or mild in 3–4 FS grade 2; fully ambulatory.</span></li>
         <li><span class="es-step">3.5</span><span class="es-desc">Fully ambulatory; moderate in 1 FS grade 3 + 1–2 FS grade 2; or 2 FS grade 3 (others ≤1); or 5 FS grade 2.</span></li>
-        <li><span class="es-step">4.0</span><span class="es-desc">Fully ambulatory; relatively severe disability: 1 FS grade 4 (others ≤1), 3–4 FS grade 3, 2 FS grade 3 plus any grade 2, or 6–7 FS grade 2.</span></li>
-        <li><span class="es-step">4.5</span><span class="es-desc">Walks 300 m or more without aid (AS = 2); or 5 FS grade 3, or 1 FS grade 4 with 1–2 FS grade 3.</span></li>
-        <li><span class="es-step">5.0</span><span class="es-desc">Walks 200 m or more without aid (AS = 3); or 6–7 FS grade 3, 2 or more FS grade 4, or any FS grade 5–6.</span></li>
+        <li><span class="es-step">4.0</span><span class="es-desc">Fully ambulatory; relatively severe disability: 1 FS grade 4 (others ≤1), 3–4 FS grade 3, 2 FS grade 3 plus any grade 2, 1 FS grade 3 plus 3 or more grade 2, or 6–7 FS grade 2.</span></li>
+        <li><span class="es-step">4.5</span><span class="es-desc">Walks 300 to 499 m without aid (AS = 2); or 5 FS grade 3, or 1 FS grade 4 with any grade 2 or with 1–4 FS grade 3.</span></li>
+        <li><span class="es-step">5.0</span><span class="es-desc">Walks 200 to 299 m without aid (AS = 3); or 6–7 FS grade 3, 1 FS grade 4 with 5 or more FS grade 3, 2 or more FS grade 4, or any FS grade 5–6.</span></li>
         <li><span class="es-step">5.5</span><span class="es-desc">Walks 100 to 199 m without aid (AS = 4).</span></li>
         <li><span class="es-step">6.0</span><span class="es-desc">Walks less than 100 m without aid (AS 5); one aid, 50 m or more (AS 6); or two aids, 120 m or more (AS 7).</span></li>
         <li><span class="es-step">6.5</span><span class="es-desc">One aid, less than 50 m (AS 8); or two aids, about 5 to 119 m (AS 9).</span></li>
@@ -4632,10 +4634,36 @@ const SNELLEN_LOOKUP = {
     "20/400": 5, "CF": 5, "HM": 5, "LP": 5, "NLP": 5,
 };
 
+// One reader for every acuity entry (guided list, Sheet Scanner, batch CSV). It accepts a fraction a/b
+// (20 ft, 6 m or another test distance; spaces allowed), a decimal acuity with a point or a comma, and
+// CF / HM / LP / NLP in any letter case. The grade follows the same ranges as the table above; the
+// decimal limits are those ranges written with two decimals (1.0, 0.67, 0.34, 0.21, 0.10).
+// Returns the grade 0-5, or null when the text cannot be read. Unreadable text is never scored as normal.
+function acuityGrade(text) {
+    const t = String(text).trim().toUpperCase();
+    if (Object.prototype.hasOwnProperty.call(SNELLEN_LOOKUP, t)) return SNELLEN_LOOKUP[t];
+    const num = s => Number(s.replace(",", "."));
+    let m = t.match(/^([0-9]+(?:[.,][0-9]+)?)\s*\/\s*([0-9]+(?:[.,][0-9]+)?)$/);
+    if (m) {
+        const a = num(m[1]), b = num(m[2]);
+        if (!(a > 0 && b > 0)) return null;
+        const x = 20 * b / a;   // denominator of the equivalent 20/x fraction
+        return x <= 20 ? 0 : x < 30 ? 1 : x < 60 ? 2 : x < 100 ? 3 : x <= 200 ? 4 : 5;
+    }
+    m = t.match(/^([0-9]+(?:[.,][0-9]+)?|[.,][0-9]+)$/);
+    if (m) {
+        const d = num(m[1]);
+        if (!(d > 0 && d <= 2)) return null;   // 0, or a number that is not a decimal acuity
+        return d >= 1 ? 0 : d > 0.67 ? 1 : d >= 0.34 ? 2 : d >= 0.21 ? 3 : d >= 0.10 ? 4 : 5;
+    }
+    return null;
+}
+// Grade of one acuity entry: 0 when nothing is entered, null when the entry cannot be read.
 function snellenToScore(snellen) {
-    if (snellen === null || snellen === undefined || snellen === "" || snellen === "-") return 0;
+    if (snellen === null || snellen === undefined) return 0;
     const key = String(snellen).trim();
-    return SNELLEN_LOOKUP[key] ?? 0;
+    if (key === "" || key === "-") return 0;
+    return acuityGrade(key);
 }
 
 function calcVisualFS({ va_od, va_os, vf_od, vf_os, scotoma_od, scotoma_os, pallor_od, pallor_os } = {}) {
@@ -4647,14 +4675,16 @@ function calcVisualFS({ va_od, va_os, vf_od, vf_os, scotoma_od, scotoma_os, pall
     // signs-only 1->1, moderate 2->3, marked 3->4; scotoma: small 1->1, large 2->3.
     const _fieldConv   = v => [0, 1, 3, 4][Math.min(_safe(v), 3)];
     const _scotomaConv = v => [0, 1, 3][Math.min(_safe(v), 2)];
-    const od_score = Math.max(snellenToScore(va_od), _fieldConv(vf_od), _scotomaConv(scotoma_od), _safe(pallor_od) > 0 ? 1 : 0);
-    const os_score = Math.max(snellenToScore(va_os), _fieldConv(vf_os), _scotomaConv(scotoma_os), _safe(pallor_os) > 0 ? 1 : 0);
+    // An acuity entry that cannot be read (null) adds nothing here; calculateFullEDSS reports it in
+    // visual_acuity_unread, and every screen and export that shows a score must stop on it.
+    const aOD = snellenToScore(va_od) ?? 0, aOS = snellenToScore(va_os) ?? 0;
+    const od_score = Math.max(aOD, _fieldConv(vf_od), _scotomaConv(scotoma_od), _safe(pallor_od) > 0 ? 1 : 0);
+    const os_score = Math.max(aOS, _fieldConv(vf_os), _scotomaConv(scotoma_os), _safe(pallor_os) > 0 ? 1 : 0);
     const worse = Math.max(od_score, os_score);
     // Kurtzke 1983 grades 4-6: "grade 3 [4, 5] plus maximal ACUITY of better eye of 20/60
     // or less". The better eye is the less affected eye; only its visual ACUITY triggers
     // the bump (its fields, scotoma or pallor do not): 3->4, 4->5, 5->6. If both eyes have
     // the same grade, the eye with the better acuity is the better eye.
-    const aOD = snellenToScore(va_od), aOS = snellenToScore(va_os);
     const betterAcuity = od_score > os_score ? aOS : os_score > od_score ? aOD : Math.min(aOD, aOS);
     if (worse <= 2) return worse;
     return betterAcuity >= 3 ? Math.min(worse + 1, 6) : worse;
@@ -5067,8 +5097,17 @@ function calcEDSSStep(fs, ambulation_score) {
 // Top-level
 // ============================================================
 function _firstVal(...v) { return v.find(x => x !== undefined && x !== null && x !== ""); }
+// Input normalisation, the same as _num in edss_calc.py: text that is a plain number becomes that number,
+// and empty text counts as "not entered". Without it "3" was not equal to 3 and "" in a strength field
+// was read as grade 0. The page already passes numbers; this protects direct callers of the engine.
+function _num(v) {
+    if (typeof v !== "string") return v;
+    const t = v.trim();
+    if (t === "") return undefined;
+    return /^[+-]?([0-9]+\.?[0-9]*|\.[0-9]+)(e[+-]?[0-9]+)?$/i.test(t) ? Number(t) : v;
+}
 function calculateFullEDSS(inputs) {
-    const g = (k) => inputs[k];
+    const g = (k) => _num(inputs[k]);
 
     const visual_fs = calcVisualFS({
         va_od: g("v_va_od"), va_os: g("v_va_os"),
@@ -5077,6 +5116,8 @@ function calculateFullEDSS(inputs) {
         pallor_od: g("v_pallor_od"), pallor_os: g("v_pallor_os"),
     });
     const visual_fs_conv = visualFSConverted(visual_fs);
+    // Acuity entries that could not be read (input ids). They are not scored; see acuityGrade.
+    const visual_acuity_unread = ["v_va_od", "v_va_os"].filter(k => snellenToScore(g(k)) === null);
 
     const brainstem_fs = calcBrainstemFS({
         eom: g("b_eom"), nystagmus: g("b_nys"), trigeminal: g("b_trig"),
@@ -5190,7 +5231,7 @@ function calculateFullEDSS(inputs) {
     const edss = trace.edss;
 
     return {
-        visual_fs, visual_fs_conv,
+        visual_fs, visual_fs_conv, visual_acuity_unread,
         brainstem_fs, pyramidal_fs, cerebellar_fs,
         cerebellar_x, cerebellar_x_suggested, cerebellar_x_manual,
         sensory_fs,
@@ -5390,7 +5431,7 @@ function edssRuleNotes(inp, r) {
     const pos = [sa.pos_ue_R, sa.pos_ue_L, sa.pos_le_R, sa.pos_le_L].map(x => x || 0), vib = [sa.vib_ue_R, sa.vib_ue_L, sa.vib_le_R, sa.vib_le_L].map(x => x || 0);
     const nPos3 = pos.filter(x => x >= 3).length;
     if (deep === S && nPos3 >= 1 && nPos3 <= 2 && S === 4)
-        add("sensory", "Sensory FS 4: marked loss of position sense in one or two limbs is not placed by the FS definitions (moderate loss = FS 3). It is scored 4.");
+        add("sensory", "Sensory FS 4: marked loss of position sense in one or two limbs is grade 4 (Kurtzke 1983).");
     if (deep === S && nPos3 >= 3 && S === 4)
         add("sensory", "Sensory FS 4: marked loss of position sense in more than two limbs = FS 4. FS 5 from deep sensation needs position and vibration lost in all four limbs.");
     if (deep === S && S === 5 && sup < 5)
@@ -5428,7 +5469,7 @@ function edssRuleNotes(inp, r) {
 // Export for node testing
 if (false) {
     module.exports = {
-        snellenToScore, calcVisualFS, visualFSConverted,
+        snellenToScore, acuityGrade, _num, calcVisualFS, visualFSConverted,
         calcBrainstemFS, calcPyramidalFS, calcCerebellarFS, edssRuleNotes, edssStepGapNote,
         calcSensoryFS, calcBBFS, bbFSConverted, calcCerebralFS,
         calcAmbulationScore, shouldSuggestCerebellarX, cerebralMoodOnly,
@@ -5629,7 +5670,8 @@ const CARDS = {
           $(0, "0 - None"),
           $(1, "1 - Mild"),
           $(2, "2 - Moderate"),
-          $(3, "3 - Severe / loss"),
+          $(3, "3 - Severe"),
+          $(4, "4 - Loss of function"),
         ]},
     ],
     layout: "split-2",
@@ -5979,7 +6021,7 @@ const CARDS = {
       { type: "list-compact", id: "p_drift_L",     label: "Position test UE, downward drift - L *",  options: [$(0,"None"),$(1,"Mild"),$(2,"Clear")]},
       { type: "list-compact", id: "p_pos_test_R",  label: "Position test LE, sinking - R *",   options: [$(0,"None"),$(1,"Mild sinking"),$(2,"Evident"),$(3,"One leg only"),$(4,"Cannot lift")]},
       { type: "list-compact", id: "p_pos_test_L",  label: "Position test LE, sinking - L *",   options: [$(0,"None"),$(1,"Mild sinking"),$(2,"Evident"),$(3,"One leg only"),$(4,"Cannot lift")]},
-      { type: "list-compact", id: "p_palmomental", label: "Palmomental reflex *",     options: [$(0,"Normal"),$(1,"Weak"),$(2,"Absent")]},
+      { type: "list-compact", id: "p_palmomental", label: "Palmomental reflex *",     options: [$(0,"Absent"),$(1,"Present")]},
     ],
     layout: "split-2",
     tip: `<p><strong>While patient is standing/walking:</strong></p><ul>
@@ -6396,6 +6438,8 @@ document.addEventListener("change", ev => {
 });
 window.addEventListener("beforeprint", () => { document.querySelectorAll("details.card-optional").forEach(d => { d.open = true; }); });
 
+// Accessible name for a Right / Left select: the row label without markup.
+function _ariaText(label) { return escHtml(String(label == null ? "" : label).replace(/<[^>]*>/g, "").replace(/\s*\*\s*$/, "").trim()); }
 function renderBilateral(bl) {
   const headers = `<tr><th>Item</th><th>Right</th><th>Left</th></tr>`;
   const rows = bl.rows.map(([id, label]) => {
@@ -6403,8 +6447,8 @@ function renderBilateral(bl) {
       `<option value="${v}">${t}</option>`).join("");
     return `<tr>
       <td>${label}</td>
-      <td><select class="narrow-select" id="${id}_R" name="${id}_R">${opts}</select></td>
-      <td><select class="narrow-select" id="${id}_L" name="${id}_L">${opts}</select></td>
+      <td><select class="narrow-select" id="${id}_R" name="${id}_R" aria-label="${_ariaText(label)}, right">${opts}</select></td>
+      <td><select class="narrow-select" id="${id}_L" name="${id}_L" aria-label="${_ariaText(label)}, left">${opts}</select></td>
     </tr>`;
   }).join("");
   return `<table class="bilateral-table"><thead>${headers}</thead><tbody>${rows}</tbody></table>`;
@@ -6417,8 +6461,8 @@ function renderBMRC(rows) {
   const cells = rows.map(([key, label]) => `
     <div class="bmrc-row">
       <label>${label}</label>
-      <div><span class="side-mark">R</span><select id="p_str_${key}_R" name="p_str_${key}_R">${opts}</select></div>
-      <div><span class="side-mark">L</span><select id="p_str_${key}_L" name="p_str_${key}_L">${opts}</select></div>
+      <div><span class="side-mark">R</span><select id="p_str_${key}_R" name="p_str_${key}_R" aria-label="${_ariaText(label)}, strength right">${opts}</select></div>
+      <div><span class="side-mark">L</span><select id="p_str_${key}_L" name="p_str_${key}_L" aria-label="${_ariaText(label)}, strength left">${opts}</select></div>
     </div>`).join("");
   return `<div class="bmrc-grid">${cells}</div>`;
 }
@@ -6835,8 +6879,8 @@ function renderPTPanel(){
   else{
     var avail=abn.filter(function(a){return !PT_FLAGS[a.id];});
     var flagged=abn.filter(function(a){return PT_FLAGS[a.id];});
-    var opts='<option value="">- select a finding that is NOT due to MS -</option>'+avail.map(function(a){return '<option value="'+a.id+'">'+_ptLabel(a.id)+' ('+a.v+')</option>';}).join("");
-    var flist=flagged.length? '<div style="margin-top:8px">'+flagged.map(function(a){return '<div style="font-size:13px;padding:3px 0">- '+_ptLabel(a.id)+' <b>'+a.v+'</b> ('+PT_FLAGS[a.id]+', excluded) <button type="button" data-ptrm="'+a.id+'" style="font-size:12px;margin-left:6px;cursor:pointer">remove</button></div>';}).join("")+'</div>' : '';
+    var opts='<option value="">- select a finding that is NOT due to MS -</option>'+avail.map(function(a){return '<option value="'+escHtml(a.id)+'">'+escHtml(_ptLabel(a.id))+' ('+escHtml(a.v)+')</option>';}).join("");
+    var flist=flagged.length? '<div style="margin-top:8px">'+flagged.map(function(a){return '<div style="font-size:13px;padding:3px 0">- '+escHtml(_ptLabel(a.id))+' <b>'+escHtml(a.v)+'</b> ('+escHtml(PT_FLAGS[a.id])+', excluded) <button type="button" data-ptrm="'+escHtml(a.id)+'" style="font-size:12px;margin-left:6px;cursor:pointer">remove</button></div>';}).join("")+'</div>' : '';
     box.style.cssText="margin:16px 0;padding:12px 14px;border:1px solid #d7c9a8;background:#fbf7ec;border-radius:10px";
     box.innerHTML='<div style="font-weight:700;color:#6b5320;font-size:14px;margin-bottom:4px">Anything not caused by MS? (optional)</div><div style="font-size:12px;color:#6b6b6b;margin-bottom:8px">If a finding is <b>not</b> due to MS, pick it and mark <b>P</b> (permanent) or <b>T</b> (temporary). It is documented but <b>excluded</b> from the FS score and EDSS.</div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><select id="pt-pick" onchange="event.stopPropagation()" oninput="event.stopPropagation()" style="font-size:13px;flex:1;min-width:200px;padding:5px;border:1px solid #cbb98c;border-radius:6px">'+opts+'</select><button type="button" id="pt-add-P" style="font-size:12px;padding:5px 12px;cursor:pointer;border:1px solid #cbb98c;border-radius:6px;background:#ffffff;font-weight:600">Mark P</button><button type="button" id="pt-add-T" style="font-size:12px;padding:5px 12px;cursor:pointer;border:1px solid #cbb98c;border-radius:6px;background:#ffffff;font-weight:600">Mark T</button></div>'+flist;
     var add=function(kind){ var sel=document.getElementById("pt-pick"); if(sel&&sel.value) setPT(sel.value,kind); };
@@ -6959,7 +7003,7 @@ function recalc() {
   }
   const r = calculateFullEDSS(_calcIn);
   window.__lastResult = r;
-  try { v31RenderExtras(inputs, r); } catch (e) {}
+  try { v31RenderExtras(inputs, r); } catch (e) { try { console.warn("[severity line] not shown", e); const _fx = document.getElementById("fs-extras"); if (_fx) _fx.innerHTML = ""; } catch (e2) {} }
 
   // Header EDSS readout. A blank exam shows a dash, not "0.0": the engine scores an empty form as 0.0,
   // which read as a result before anything was examined.
@@ -7074,7 +7118,7 @@ function renderASDisplay(r) {
   }
   target.innerHTML = `
     <div class="as-display">
-      <div class="as-value">${r.ambulation_score != null ? r.ambulation_score : "-"}</div>
+      <div class="as-value">${r.ambulation_score != null ? escHtml(r.ambulation_score) : "-"}</div>
       <div class="as-info">
         <strong>Ambulation Score</strong>
         ${badge} <span style="margin-left:8px;">${desc}</span>
@@ -7116,7 +7160,7 @@ function _fsChip(raw, conv, x){
 const FS_SCORE_REF = {
   visual: [
     [0,"Normal"],
-    [1,"Disc pallor or small scotoma or VA 20/20–20/30 (worse eye)"],
+    [1,"Disc pallor or small scotoma or VA worse than 20/20 but better than 20/30 (worse eye)"],
     [2,"VA 20/30–20/59 worse eye"],
     [3,"Large scotoma, or moderate decrease in fields, or worse-eye VA 20/60–20/99"],
     [4,"Marked field loss or VA 20/100–20/200; or grade 3 + better eye ≤20/60"],
@@ -7145,7 +7189,7 @@ const FS_SCORE_REF = {
     [1,"Abnormal signs, no disability"],
     [2,"Mild ataxia, clear Romberg instability, or unable to tandem walk"],
     [3,"Moderate truncal or limb ataxia, or Romberg unstable with eyes open"],
-    [4,"Severe ataxia in 3–4 limbs"],
+    [4,"Severe ataxia in 3–4 limbs with severe gait or truncal ataxia"],
     [5,"Unable to perform coordinated movements due to ataxia"],
   ],
   sensory: [
@@ -7195,11 +7239,11 @@ const FS_SCORE_REF = {
 };
 // FS interpretation lookups for Roadmap summary boxes
 const FS_INTERP = {
-  visual: ["Normal","Disc pallor/scotoma or VA 20/20–20/30 worse eye","VA 20/30–20/59 worse eye","Large scotoma or moderate field loss, or VA 20/60–20/99 worse eye","Marked field loss or VA 20/100–20/200","Worse eye VA <20/200; grade 4 + better eye ≤20/60","Grade 5 + better eye VA ≤20/60"],
+  visual: ["Normal","Disc pallor/scotoma or VA worse than 20/20 but better than 20/30, worse eye","VA 20/30–20/59 worse eye","Large scotoma or moderate field loss, or VA 20/60–20/99 worse eye","Marked field loss or VA 20/100–20/200","Worse eye VA <20/200; grade 4 + better eye ≤20/60","Grade 5 + better eye VA ≤20/60"],
   brainstem: ["Normal","Signs only","Moderate nystagmus/EOM impairment or other mild CN disability","Severe nystagmus, marked EOM weakness, or moderate other CN disability","Marked dysarthria or other marked CN disability","Unable to swallow or speak"],
   pyramidal: ["Normal","Signs only - no disability","Minimal: motor fatigability or BMRC 4 in 1–2 groups","Mild-moderate paraparesis/hemiparesis or severe monoparesis (BMRC ≤2 in 1 group)","Marked paraparesis/hemiparesis (BMRC 2 in 2 limbs) or monoplegia or moderate tetraparesis","Paraplegia (BMRC 0–1 all LL groups), marked tetraparesis, or hemiplegia","Tetraplegia (BMRC 0–1 all UL and LL groups)"],
-  cerebellar: ["Normal","Abnormal signs, no disability","Mild ataxia, clear Romberg instability, or unable to tandem walk","Moderate truncal or limb ataxia, or Romberg unstable with eyes open","Severe ataxia in 3–4 limbs","Unable to perform coordinated movements due to ataxia"],
-  sensory: ["Normal","Mild vibration in 1–2 limbs only","Mild touch/pain/position or moderate vibration in 1–2 limbs; or mild vibration in >2 limbs","Moderate touch/pain/position or marked vibration in 1–2 limbs; or mild touch/pain and/or moderate loss in all proprioceptive tests in >2 limbs","Marked decrease in touch/pain or loss of proprioception in 1–2 limbs; or moderate touch/pain and/or marked proprioceptive loss in >2 limbs","Loss of sensation in 1–2 limbs; or moderate touch/pain and/or loss of proprioception for most of the body below the head","Sensation lost below the head"],
+  cerebellar: ["Normal","Abnormal signs, no disability","Mild ataxia, clear Romberg instability, or unable to tandem walk","Moderate truncal or limb ataxia, or Romberg unstable with eyes open","Severe ataxia in 3–4 limbs with severe gait or truncal ataxia","Unable to perform coordinated movements due to ataxia"],
+  sensory: ["Normal","Mild vibration/figure-writing/temp decrease in 1–2 limbs only","Mild touch/pain/position or moderate vibration in 1–2 limbs; or mild vibration in >2 limbs","Moderate touch/pain/position or marked vibration in 1–2 limbs; or mild touch/pain and/or moderate loss in all proprioceptive tests in >2 limbs","Marked decrease in touch/pain or loss of proprioception in 1–2 limbs; or moderate touch/pain and/or marked proprioceptive loss in >2 limbs","Loss of sensation in 1–2 limbs; or moderate touch/pain and/or loss of proprioception for most of the body below the head","Sensation lost below the head"],
   bb: ["Normal","Mild urinary hesitancy/urgency or constipation","Moderate hesitancy/urgency or rare incontinence (no more than once a week); or moderate bowel problem (pads or lifestyle change)","Frequent urinary incontinence, or intermittent self-catheterisation, or enemas/manual help for bowels","Almost constant catheterisation needed","Loss of bladder or bowel function","Loss of both bladder and bowel function"],
   cerebral: ["Normal","Mild fatigue, or a mentation change seen only on testing (depression or euphoria is recorded but not counted)","Mild mentation decrease; or moderate-severe fatigue","Moderate mentation decrease","Marked mentation decrease (disoriented in 1–2 spheres)","Dementia"],
   ambulation: ["Unrestricted","Fully ambulatory, 500 m or more, but walking is not fully normal","300–499 m unaided → EDSS ≥4.5","200–299 m unaided → EDSS 5.0","100–199 m unaided → EDSS 5.5","<100 m unaided → EDSS 6.0","Unilateral assistance 50 m or more → EDSS 6.0","Bilateral assistance 120 m or more → EDSS 6.0","Unilateral assistance <50 m → EDSS 6.5","Bilateral assistance about 5–119 m → EDSS 6.5","Wheelchair independent → EDSS 7.0","Wheelchair with help → EDSS 7.5","Bed/chair-bound, uses arms → EDSS 8.0","In bed much of the day, some arm use → EDSS 8.5","Helpless in bed, can communicate and eat → EDSS 9.0","Cannot communicate effectively or eat/swallow → EDSS 9.5"],
@@ -7526,6 +7570,12 @@ function runConsistencyCheck(inp, r) {
     }
   }
 
+  // ── 15. Visual acuity that could not be read (it is never scored as normal) ─
+  for (const _k of (r.visual_acuity_unread || [])) {
+    issues.push({ sev: "error", tab: "visual",
+      msg: `Visual acuity ${_k === "v_va_od" ? "OD" : "OS"} "${inp[_k]}" could not be read and is not scored. Enter it as 20/40, 6/12, a decimal such as 0.5, or CF, HM, LP, NLP.` });
+  }
+
   return issues;
 }
 
@@ -7632,7 +7682,7 @@ function applyChecks(inp, r) {
         : "";
       return `<li class="incon-item ${iss.sev}">
         <span class="incon-sev ${iss.sev}">${sevLabel}</span>
-        <span class="incon-msg">${iss.msg}</span>
+        <span class="incon-msg">${escHtml(iss.msg)}</span>
         ${jumpBtn}
       </li>`;
     }).join("");
@@ -7826,7 +7876,7 @@ function buildEdssRecordHTML(r, opts) {
   if (_erVal("sc-relapse-exam") === "1") p1 += '<div class="er-why" style="margin:-4px 0 10px"><span class="er-k">During relapse</span>Yes. ' + E(RELAPSE_EXAM_NOTE) + '</div>';
   let sevLine = "";
   try { const fx = document.getElementById("fs-extras"); if (fx && r && !(opts && opts.scanner)) { /* scanner export: guided-form extras do not belong to the scanned sheet */ const c = fx.cloneNode(true); c.querySelectorAll(".fs-x-dim, .fs-x-relapse").forEach(function (e) { e.remove(); }); const t = c.textContent.replace(/\s+/g, " ").trim(); if (t) sevLine = t; } } catch (e) {}
-  if (sevLine) p1 += '<div class="er-why" style="margin:-4px 0 10px"><span class="er-k">Severity and change</span>' + E(sevLine) + ' <span style="color:#6b7383">(' + [/ARMSS/.test(sevLine) ? "ARMSS: Manouchehrinia 2017" : "", /MSSS/.test(sevLine) ? "MSSS: Roxburgh 2005" : "", /Change vs baseline/.test(sevLine) ? "change thresholds: Kappos 2020" : ""].filter(Boolean).join("; ") + ')</span></div>';
+  if (sevLine) p1 += '<div class="er-why" style="margin:-4px 0 10px"><span class="er-k">Severity and change</span>' + E(sevLine) + ' <span style="color:#6b7383">(' + [/ARMSS/.test(sevLine) ? "ARMSS: Manouchehrinia 2017" : "", /MSSS/.test(sevLine) ? "MSSS: Roxburgh 2005" : "", /Change vs baseline/.test(sevLine) ? "change thresholds: Müller 2023" : ""].filter(Boolean).join("; ") + ')</span></div>';
   p1 += '<div class="er-h">Walking</div><div class="er-amb">' + amb.map(function (x) { return '<div><span class="er-k">' + E(x.label) + '</span>' + (E(x.vals[0]) || "&ndash;") + '</div>'; }).join("") + '<div><span class="er-k">Ambulation score</span>' + (E(as) || "&ndash;") + '</div></div>';
   p1 += '<div class="er-h">Functional systems (Kurtzke order)</div><div class="er-fs">' + ER_KURTZKE_ORDER.map(function (k, i) {
     const n = fsNum[i], pct = Math.max(0, Math.min(100, n / ER_FSMAX[k] * 100));
@@ -7854,7 +7904,7 @@ function buildEdssRecordHTML(r, opts) {
       list.map(function (x) { num++; return '<tr' + (x.abn ? ' class="ab"' : "") + '><td class="n">' + num + '</td><td>' + E(x.label) + '</td><td class="v">' + (E(x.vals[0]) || "&ndash;") + '</td>' + (anyTwo ? '<td class="v">' + (x.two ? (E(x.vals[1]) || "&ndash;") : "") + '</td>' : "") + '</tr>'; }).join("") + '</table></div>';
   };
   const left = ["V", "BS", "P"].map(secHTML).join(""), right = ["C", "S", "BB", "CB", "A"].map(secHTML).join("");
-  let p2 = top("Transcription list", (E(_erVal("patient-id")) || "") + (exam ? " · " + exam : ""));
+  let p2 = top("Transcription list", (E(_erVal("patient-id")) || "") + (exam ? " · " + E(exam) : ""));
   p2 += '<div class="er-intro">All entered values in the sequence used by common paper EDSS forms, to copy onto a paper record. Labels are MSpectrum&rsquo;s own. Shaded = abnormal. P / T = not due to MS (recorded, not scored). X = weakness or sensory loss limits cerebellar testing. &ldquo;&ndash;&rdquo; = not entered.</div>';
   p2 += '<div class="er-cols"><div>' + left + '</div><div>' + right + '</div></div>';
   p2 += '<div class="er-sum"><div><b>EDSS ' + E(step) + '</b></div><div>' + ER_PAPER_ORDER.filter(function (k) { return k !== "A"; }).map(function (k) { return ER_SEC[k] + " " + (fsv[k] === "" ? "&ndash;" : E(fsv[k])) + conv(k); }).join(" · ") + " · Walking " + (E(as) || "&ndash;") + '</div></div>';
@@ -8462,6 +8512,78 @@ function clearSystemForm() {
   _blankFormFields();
   recalc();
 }
+// Saved exam = { form, pt }: the answers and the P / T markers ("not due to MS"). Without the markers a
+// reloaded exam scored the excluded findings again. An exam saved by an earlier version is the answers
+// object alone; it loads with no markers, as before.
+function _packSavedExam(form, pt) {
+  const keep = {};
+  for (const k in (pt || {})) if (pt[k] === "P" || pt[k] === "T") keep[k] = pt[k];
+  return { form: form || {}, pt: keep };
+}
+function _unpackSavedExam(raw) {
+  const o = (raw && typeof raw === "object" && !Array.isArray(raw)) ? raw : {};
+  const isNew = !!o.form && typeof o.form === "object" && !Array.isArray(o.form);
+  const form = isNew ? o.form : o;
+  const ptIn = (isNew && o.pt && typeof o.pt === "object") ? o.pt : {};
+  const pt = {};
+  for (const k in ptIn) if ((ptIn[k] === "P" || ptIn[k] === "T") && Object.prototype.hasOwnProperty.call(form, k)) pt[k] = ptIn[k];
+  return { form, pt };
+}
+// Ids of the exam form, with the field type, read from the form definitions.
+function _examFieldTypes() {
+  const types = { c_x_marker: "checkbox" };
+  const walk = (node) => {
+    if (!node || typeof node !== "object") return;
+    if (Array.isArray(node)) { node.forEach(walk); return; }
+    if (typeof node.id === "string" && typeof node.type === "string") types[node.id] = node.type;
+    if (node.bilateral && Array.isArray(node.bilateral.rows)) node.bilateral.rows.forEach(rw => { const id = Array.isArray(rw) ? rw[0] : rw; types[id + "_R"] = "list"; types[id + "_L"] = "list"; });
+    if (Array.isArray(node.bmrc)) node.bmrc.forEach(rw => { const k = Array.isArray(rw) ? rw[0] : rw; types["p_str_" + k + "_R"] = "list"; types["p_str_" + k + "_L"] = "list"; });
+    for (const k in node) if (k !== "options" && k !== "bmrc") walk(node[k]);
+  };
+  walk(CARDS);
+  return types;
+}
+// Saved data comes from browser storage, which other pages of the same web address can write. Load keeps
+// only what the form itself can hold: a key that is an exam field, and a value of the kind that field
+// takes (one of its choices, a number, a date, true / false, or short text). Everything else is dropped.
+function _cleanSavedForm(form, inForm) {
+  const types = _examFieldTypes(), opts = v31FieldOptions(), out = {};
+  for (const k of Object.keys((form && typeof form === "object") ? form : {})) {
+    if (!/^[A-Za-z][A-Za-z0-9_]{0,59}$/.test(k)) continue;
+    const type = Object.prototype.hasOwnProperty.call(types, k) ? types[k] : null;
+    if (!type && !(inForm && inForm(k))) continue;
+    const v = form[k], t = typeof v;
+    if (t === "boolean") { out[k] = v; continue; }
+    if (type === "checkbox") continue;
+    if (t === "number" && isFinite(v)) { /* checked against the choices below */ }
+    else if (!(t === "string" && v.length <= 200)) continue;
+    if (v !== "") {
+      const allowed = /^p_str_/.test(k) ? [0, 1, 2, 3, 4, 5] : (opts[k] ? opts[k].map(o => o.v) : null);
+      if (allowed && !allowed.some(a => String(a) === String(v))) continue;
+      if (type === "number" && !/^-?[0-9]+(\.[0-9]+)?$/.test(String(v))) continue;
+      if (type === "date" && !/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(String(v))) continue;
+    }
+    out[k] = v;
+  }
+  return out;
+}
+// JSON export: the answers, the P / T markers, and the result with its engine version and source line.
+// The result is taken from the CSV record (buildFlatRecord), so both files carry the same numbers.
+function buildExportJSON() {
+  const rec = buildFlatRecord();
+  const result = {};
+  ["fs_visual_raw", "fs_visual_conv", "fs_brainstem", "fs_pyramidal", "fs_cerebellar", "fs_cerebellar_x", "fs_sensory", "fs_bowelbladder_raw", "fs_bowelbladder_conv",
+   "fs_cerebral", "fs_cerebral_mood_only", "ambulation_score", "ambulation_source", "edss_final"].forEach(k => { result[k] = rec[k]; });
+  return {
+    inputs: FORM_STATE,
+    excluded_pt_flags: _packSavedExam(null, (typeof PT_FLAGS !== "undefined") ? PT_FLAGS : {}).pt,
+    result,
+    tool_version: rec.tool_version,
+    export_timestamp: rec.export_timestamp,
+    engine_version: ENGINE_VERSION,
+    edss_source: EDSS_SOURCE,
+  };
+}
 
 document.addEventListener("click", (ev) => {
   const t = ev.target;
@@ -8469,12 +8591,12 @@ document.addEventListener("click", (ev) => {
   if (t.id === "btn-save") {
     try {
       FORM_STATE = { ...FORM_STATE, ...captureState() };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(FORM_STATE));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(_packSavedExam(FORM_STATE, (typeof PT_FLAGS !== "undefined") ? PT_FLAGS : {})));
       try { localStorage.setItem(STORAGE_KEY + "_savedAt", String(Date.now())); } catch (e) {}
       showToast("Saved to this browser only. Use \u2018Clear saved data\u2019 on shared computers.");
     } catch (e) { showToast("Could not save: " + e.message); }
   } else if (t.id === "btn-wipe") {
-    if (confirm("Erase ALL MSpectrum data saved in this browser on this device? This cannot be undone.")) {
+    if (confirm("Erase the exam saved in this browser on this device? This cannot be undone.")) {
       try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(STORAGE_KEY + "_savedAt"); } catch (e) {}
       showToast("Saved data cleared from this browser");
     }
@@ -8483,10 +8605,14 @@ document.addEventListener("click", (ev) => {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) { showToast("Nothing saved yet"); return; }
       FORM_STATE = JSON.parse(raw);
+      let _saved = _unpackSavedExam(FORM_STATE);   // { form, pt }; an older save is the answers alone
+      const _root = document.getElementById("form-root");
+      _saved = _unpackSavedExam({ form: _cleanSavedForm(_saved.form, k => { const el = document.getElementById(k); return !!(el && _root && _root.contains(el)); }), pt: _saved.pt });
+      FORM_STATE = _saved.form;
       // A saved exam holds no entry for a question that was left unanswered, so the form is emptied first.
       // Otherwise an answer of the exam on screen stayed selected and was scored into the loaded exam.
       _blankFormFields();
-      if (typeof PT_FLAGS !== "undefined") PT_FLAGS = {};
+      if (typeof PT_FLAGS !== "undefined") PT_FLAGS = _saved.pt;
       applyState();
       recalc();
       var _ts = null; try { _ts = Number(localStorage.getItem(STORAGE_KEY + "_savedAt")); } catch (e) {}
@@ -8496,7 +8622,7 @@ document.addEventListener("click", (ev) => {
     } catch (e) { showToast("Could not load: " + e.message); }
   } else if (t.id === "btn-export-json") {
     FORM_STATE = { ...FORM_STATE, ...captureState() };
-    const data = JSON.stringify(FORM_STATE, null, 2);
+    const data = JSON.stringify(buildExportJSON(), null, 2);
     const blob = new Blob([data], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -8553,7 +8679,7 @@ function fillExplainPanel(r) {
     ["Ambulation Score", `${r.ambulation_score} (${r.ambulation_source})`],
   ];
   list.innerHTML = items.map(([k, v]) =>
-    `<li><span class="fs-name">${k}</span><span class="fs-val">${v}</span></li>`).join("");
+    `<li><span class="fs-name">${escHtml(k)}</span><span class="fs-val">${escHtml(v)}</span></li>`).join("");
 
   const rule = document.getElementById("explain-rule");
   rule.textContent = explainRule(r);
@@ -8772,7 +8898,7 @@ const QC_QUESTIONS = [
   {
     id: "qc_pdds",
     title: "Patient Determined Disease Steps (PDDS)",
-    help: "Choose the step that best describes you.",
+    help: "Please read the choices listed below and choose the one that best describes your own situation. This scale focuses mainly on how well you walk. You might not find a description that reflects your condition exactly, but please mark the one category that describes your situation the closest.",
     options: [
       { icon: "", title: "0 \u00b7 Normal", desc: "I may have some mild symptoms, mostly sensory due to MS but they do not limit my activity. If I do have an attack, I return to normal when the attack has passed.", value: 0 },
       { icon: "", title: "1 \u00b7 Mild Disability", desc: "I have some noticeable symptoms from my MS but they are minor and have only a small effect on my lifestyle.", value: 1 },
@@ -8877,13 +9003,13 @@ function qcShowResult() {
         <strong>What this usually means</strong>
         ${meaning}
       </div>
-      ${r.pdds != null ? `<div class="qc-result-meaning"><strong>Your PDDS step</strong>${escHtml(r.pddsLabel)}. PDDS ranges from 0 (normal) to 8 (bedridden) and correlates closely with the EDSS.</div>` : ""}
+      ${r.pdds != null ? `<div class="qc-result-meaning"><strong>Your PDDS step</strong>${escHtml(r.pddsLabel)}. PDDS ranges from 0 (normal) to 8 (bedridden) and correlates with the EDSS (&rho; = 0.78; Learmonth 2013).</div>` : ""}
       <div class="qc-result-meaning"><strong>How to read the EDSS</strong>It runs from 0 (normal examination) to 10 in half steps; a higher number means more disability. The steps are not equal in size: up to 3.5 they mostly reflect findings on the examination, and from 4.0 upward mainly how far and with what help you walk (Kurtzke 1983). Only an examination by a trained clinician gives the exact step.</div>
       <div class="qc-disclaimer">
         <div class="qc-disclaimer-title">Important - please read</div>
         This is a <strong>self-reported estimate</strong>, not an examined EDSS. The EDSS range comes from the self-reported disability status scale (SRDSS), which matched the neurologist's EDSS category in 88% of people in its validation study (Kaufmann et al. 2020). Only a neurological examination gives an exact EDSS. Please discuss this result with your neurologist.
       </div>
-      <p style="font-size:12px;color:var(--ink-faint);margin:10px 0 0">${EDSS_SOURCE_HTML}. Sources: SRDSS - Kaufmann M et al. <em>Mult Scler Relat Disord</em> 2020;42:102148 (CC BY-NC-ND 4.0; questions used unchanged). PDDS - Hohol MJ et al. <em>Neurology</em> 1995; provided for use by the NARCOMS Registry (www.narcoms.org/pdds).</p>
+      <p style="font-size:12px;color:var(--ink-faint);margin:10px 0 0">${EDSS_SOURCE_HTML}. Sources: SRDSS - Kaufmann M et al. <em>Mult Scler Relat Disord</em> 2020;42:102148 (CC BY-NC-ND 4.0; questions used unchanged). PDDS - Hohol MJ et al. <em>Neurology</em> 1995. The PDDS is provided for use by the NARCOMS Registry (www.narcoms.org/pdds). NARCOMS is supported in part by the Consortium of Multiple Sclerosis Centers (CMSC) and the CMSC Foundation.</p>
       <div class="qc-result-actions">
         <button class="qc-btn qc-btn-primary" id="qc-save-img">Save as image</button>
         <button class="qc-btn" id="qc-restart">Start over</button>
@@ -8990,6 +9116,11 @@ function qcSaveAsImage(edssText, meaningText) {
   const dt = new Date();
   const monthName = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][dt.getMonth()];
   ctx.fillText(`Generated ${monthName} ${dt.getDate()}, ${dt.getFullYear()} · AutoEDSSguide`, W/2, H - 130);
+  // Source line and PDDS credit (on every result and export), below the card.
+  ctx.font = "400 12px 'IBM Plex Sans', sans-serif";
+  ctx.fillText(`${EDSS_SOURCE}. SRDSS: Kaufmann M et al. Mult Scler Relat Disord 2020;42:102148 (CC BY-NC-ND 4.0).`, W/2, H - 66);
+  ctx.fillText("The PDDS is provided for use by the NARCOMS Registry (www.narcoms.org/pdds).", W/2, H - 48);
+  ctx.fillText("NARCOMS is supported in part by the Consortium of Multiple Sclerosis Centers (CMSC) and the CMSC Foundation.", W/2, H - 30);
 
   // Trigger download
   canvas.toBlob(blob => {
@@ -9059,7 +9190,7 @@ const TRAIN_CASES = [
   { title: "Isolated mild sign", fs: { visual: 0, brainstem: 0, pyramidal: 1, cerebellar: 0, sensory: 0, bb: 0, cerebral: 0 }, as: 0, note: "Brisk reflexes with a Babinski sign, no functional deficit." },
   { title: "Two systems, signs only", fs: { visual: 1, brainstem: 0, pyramidal: 0, cerebellar: 0, sensory: 1, bb: 0, cerebral: 0 }, as: 0, note: "Disc pallor on one side and reduced vibration sense at the toes." },
   { title: "One system at grade 2", fs: { visual: 0, brainstem: 0, pyramidal: 0, cerebellar: 2, sensory: 1, bb: 0, cerebral: 0 }, as: 0, note: "Mild limb ataxia; walking is unrestricted." },
-  { title: "Two systems at grade 2", fs: { visual: 0, brainstem: 2, pyramidal: 0, cerebellar: 0, sensory: 2, bb: 0, cerebral: 1 }, as: 0, note: "Moderate nystagmus and moderate sensory loss in two limbs." },
+  { title: "Two systems at grade 2", fs: { visual: 0, brainstem: 2, pyramidal: 0, cerebellar: 0, sensory: 2, bb: 0, cerebral: 1 }, as: 0, note: "Moderate nystagmus and moderate vibration loss in two limbs." },
   { title: "Four systems at grade 2", fs: { visual: 0, brainstem: 2, pyramidal: 2, cerebellar: 2, sensory: 2, bb: 1, cerebral: 0 }, as: 0, note: "Minimal disability in four systems, still fully ambulatory." },
   { title: "Five systems at grade 2", fs: { visual: 2, brainstem: 2, pyramidal: 2, cerebellar: 2, sensory: 2, bb: 0, cerebral: 0 }, as: 0, note: "Five FS at grade 2, nothing higher, no walking restriction." },
   { title: "One system at grade 3, walking unrestricted", fs: { visual: 0, brainstem: 0, pyramidal: 3, cerebellar: 1, sensory: 1, bb: 0, cerebral: 0 }, as: 0, note: "Mild paraparesis; walks 500 m or more without restriction." },
@@ -9069,7 +9200,7 @@ const TRAIN_CASES = [
   { title: "Walks 200 to 299 m", fs: { visual: 0, brainstem: 1, pyramidal: 3, cerebellar: 2, sensory: 1, bb: 1, cerebral: 0 }, as: 3, note: "Without aid or rest for about 250 m." },
   { title: "Unilateral aid, 50 m or more", fs: { visual: 0, brainstem: 1, pyramidal: 3, cerebellar: 3, sensory: 2, bb: 2, cerebral: 0 }, as: 6, note: "Needs one cane to walk about 100 m." },
   { title: "Wheelchair, transfers alone", fs: { visual: 1, brainstem: 2, pyramidal: 4, cerebellar: 3, sensory: 3, bb: 3, cerebral: 1 }, as: 10, note: "Cannot walk more than about 5 m even with aid; wheels the chair and transfers without help." },
-  { title: "Brainstem grade 3 alone (Sen 2018 Table 3, row 1)", fs: { visual: 0, brainstem: 3, pyramidal: 0, cerebellar: 0, sensory: 0, bb: 0, cerebral: 0 }, as: 0, src: "Sen 2018", note: "Marked cranial-nerve findings, every other system normal, walking unrestricted." },
+  { title: "Brainstem grade 3 alone (Sen 2018 Table 3, row 1)", fs: { visual: 0, brainstem: 3, pyramidal: 0, cerebellar: 0, sensory: 0, bb: 0, cerebral: 0 }, as: 0, src: "Sen 2018", note: "Severe nystagmus, every other system normal, walking unrestricted." },
   { title: "Brainstem 3 with minimal signs elsewhere (Sen 2018 Table 3, row 3)", fs: { visual: 1, brainstem: 3, pyramidal: 1, cerebellar: 1, sensory: 0, bb: 0, cerebral: 1 }, as: 0, src: "Sen 2018", note: "Grade 1 signs in visual, pyramidal, cerebellar and cerebral systems next to the brainstem grade 3." },
   { title: "Pyramidal 4 with cerebellar 2 (Sen 2018 Table 3, row 8)", fs: { visual: 0, brainstem: 1, pyramidal: 4, cerebellar: 2, sensory: 1, bb: 0, cerebral: 0 }, as: 0, src: "Sen 2018", note: "Marked paraparesis plus mild ataxia; still walks 500 m or more without aid or rest." },
   { title: "Two systems at grade 4 (Sen 2018 Table 3, row 10)", fs: { visual: 0, brainstem: 1, pyramidal: 4, cerebellar: 3, sensory: 4, bb: 1, cerebral: 1 }, as: 0, src: "Sen 2018", note: "Pyramidal 4, sensory 4 and cerebellar 3 with unrestricted walking. The FS pattern alone never exceeds 5.0; steps 5.5 and above are set by ambulation." },
@@ -9127,7 +9258,7 @@ function trainAnswer(v) {
   TRAIN_ANSWERS[TRAIN_INDEX] = { given: v, expected: tr.edss, correct, reason: tr.reason };
   document.querySelectorAll("#train-pick .train-chip").forEach(b => { b.disabled = true; b.classList.toggle("is-picked", parseFloat(b.getAttribute("data-v")) === v); b.classList.toggle("is-answer", Math.abs(parseFloat(b.getAttribute("data-v")) - tr.edss) < 0.01); });
   const fb = document.getElementById("train-feedback");
-  fb.innerHTML = `<div class="train-result ${correct ? "ok" : "miss"}"><b>${correct ? "Correct." : "Engine says " + tr.edss.toFixed(1) + "."}</b> ${tr.reason} <span class="train-src">[Kurtzke 1983; published FS combination rules]</span></div>
+  fb.innerHTML = `<div class="train-result ${correct ? "ok" : "miss"}"><b>${correct ? "Correct." : "Engine says " + tr.edss.toFixed(1) + "."}</b> ${tr.reason} <span class="train-src">${tr.branch === "fs_pattern" ? "[Kurtzke 1983; published FS combination rules]" : tr.branch === "as_fixed" ? "[ambulation rules: Sen 2018; Fouad 2023]" : "[ambulation rules: Sen 2018; FS combinations: Kurtzke 1983]"}</span></div>
     <div class="qc-nav" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn-cta" onclick="TRAIN_INDEX++; trainRender(); window.scrollTo({top:0,behavior:'smooth'});">${TRAIN_INDEX + 1 < TRAIN_CASES.length ? "Next case \u2192" : "See results"}</button></div>`;
 }
 document.getElementById("train-home-btn")?.addEventListener("click", backToEdssModes);
@@ -9524,7 +9655,8 @@ function clinRender() {
   const stepOptions = step.dynamicOptions ? step.dynamicOptions(CLIN_STATE) : step.options;
 
   const opts = step.subs ? "" : stepOptions.map((o, i) => `
-    <div class="clinical-opt${CLIN_STATE[step.id] === o.score ? " selected" : ""}"
+    <div class="clinical-opt${CLIN_STATE[step.id] === o.score ? " selected" : ""}" role="button" tabindex="0" aria-pressed="${CLIN_STATE[step.id] === o.score ? "true" : "false"}"
+         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"
          onclick="clinSelect('${step.id}', ${o.score}, ${i})">
       <div class="clinical-opt-key">${o.key}</div>
       <div class="clinical-opt-body">
@@ -9540,7 +9672,8 @@ function clinRender() {
     subsHTML = step.subs.map(sb => {
       const sel = CLIN_STATE[sb.id] ?? null;
       const so = sb.options.map(o => `
-        <div class="clinical-opt${sel === o.score ? " selected" : ""}" style="padding:10px 14px;"
+        <div class="clinical-opt${sel === o.score ? " selected" : ""}" style="padding:10px 14px;" role="button" tabindex="0" aria-pressed="${sel === o.score ? "true" : "false"}"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"
              onclick="clinSelectSub('${step.id}', '${sb.id}', ${o.score})">
           <div class="clinical-opt-key" style="width:22px;height:22px;font-size:12px;">${o.key}</div>
           <div class="clinical-opt-body"><div class="clinical-opt-title" style="font-size:13px;">${o.title}</div></div>
@@ -9563,7 +9696,8 @@ function clinRender() {
   if (step.optional && CLIN_STATE[step.id] !== null && CLIN_STATE[step.id] !== undefined) {
     const selOpt = CLIN_STATE[step.optional.id] ?? null;
     const subOpts = step.optional.options.map(o => `
-      <div class="clinical-opt${selOpt === o.score ? " selected" : ""}" style="padding:10px 14px;"
+      <div class="clinical-opt${selOpt === o.score ? " selected" : ""}" style="padding:10px 14px;" role="button" tabindex="0" aria-pressed="${selOpt === o.score ? "true" : "false"}"
+           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"
            onclick="clinSelect('${step.optional.id}', ${o.score})">
         <div class="clinical-opt-key" style="width:22px;height:22px;font-size:12px;">${o.key}</div>
         <div class="clinical-opt-body"><div class="clinical-opt-title" style="font-size:13px;">${o.title}</div></div>
@@ -10168,7 +10302,7 @@ function buildFlatRecord() {
     sex:                 g("pt_sex")     || "",
     rater:               g("pt_rater")   || "",
     ms_type:             g("pt_ms_type") || "",
-    disease_duration_yr: g("pt_dd")      || "",
+    disease_duration_yr: (_sev.duration != null ? _sev.duration : ""),   // exam year minus year of first symptoms (the value on the severity line); there is no separate form field
     // FS scores (calculated)
     fs_visual_raw:       _sc(r.visual_fs),
     fs_visual_conv:      _sc(r.visual_fs_conv),
@@ -10256,6 +10390,30 @@ function buildFlatRecord() {
     export_timestamp: new Date().toISOString(),
     engine_version: ENGINE_VERSION,
     edss_source: EDSS_SOURCE,
+    // v40 review additions (appended after every earlier column, so none of them moves).
+    // Scored inputs that were missing: without them a row re-scored by the Batch scorer could give a lower EDSS.
+    v_pallor_od: g("v_pallor_od"), v_pallor_os: g("v_pallor_os"),
+    p_refl_biceps_r: g("p_refl_biceps_R"),   p_refl_biceps_l: g("p_refl_biceps_L"),
+    p_refl_triceps_r: g("p_refl_triceps_R"), p_refl_triceps_l: g("p_refl_triceps_L"),
+    p_refl_brach_r: g("p_refl_brach_R"),     p_refl_brach_l: g("p_refl_brach_L"),
+    p_refl_knee_r: g("p_refl_knee_R"),       p_refl_knee_l: g("p_refl_knee_L"),
+    p_refl_ankle_r: g("p_refl_ankle_R"),     p_refl_ankle_l: g("p_refl_ankle_L"),
+    p_plantar_r: g("p_plantar_R"), p_plantar_l: g("p_plantar_L"),
+    p_cutaneous: g("p_cutaneous"),
+    amb_is_normal: g("amb_is_normal"),
+    // Items that are entered and recorded but not scored.
+    amb_time_reported: g("amb_time_reported"), v_cc: g("v_cc"), bb_sexual: g("bb_sexual"),
+    s_par_ue_r: g("s_par_ue_R"), s_par_ue_l: g("s_par_ue_L"),
+    s_par_trunk_r: g("s_par_trunk_R"), s_par_trunk_l: g("s_par_trunk_L"),
+    s_par_le_r: g("s_par_le_R"), s_par_le_l: g("s_par_le_L"),
+    p_walk_heels: g("p_walk_heels"), p_walk_toes: g("p_walk_toes"),
+    p_hop_r: g("p_hop_R"), p_hop_l: g("p_hop_L"),
+    p_pronator_r: g("p_pronator_R"), p_pronator_l: g("p_pronator_L"),
+    p_drift_r: g("p_drift_R"), p_drift_l: g("p_drift_L"),
+    p_pos_test_r: g("p_pos_test_R"), p_pos_test_l: g("p_pos_test_L"),
+    p_palmomental: g("p_palmomental"),
+    c_rebound_arm_r: g("c_rebound_arm_R"), c_rebound_arm_l: g("c_rebound_arm_L"),
+    c_rebound_leg_r: g("c_rebound_leg_R"), c_rebound_leg_l: g("c_rebound_leg_L"),
   };
 }
 
@@ -10341,18 +10499,18 @@ function v31RenderExtras(inp, r) {
   const sev = v31Severity(inp, edss), ch = v31Change(inp, edss);
   const parts = [];
   if (sev.armss != null) parts.push(`<b>ARMSS</b> ${sev.armss.toFixed(2)} / 10 <span class="fs-x-dim">(age ${sev.age}; higher = more severe than peers of the same age)</span>`);
-  else parts.push(`<span class="fs-x-dim">ARMSS: add year of birth in Identification.</span>`);
+  else parts.push(sev.age != null ? `<span class="fs-x-dim">ARMSS: no value for age ${sev.age} (the reference table covers ages 18 to 75).</span>` : `<span class="fs-x-dim">ARMSS: add year of birth in Identification.</span>`);
   if (sev.msss_upd != null) parts.push(`<b>MSSS</b> ${sev.msss_upd.toFixed(2)} / 10 updated, ${sev.msss_orig != null ? sev.msss_orig.toFixed(2) : "-"} original <span class="fs-x-dim">(${sev.duration} y since first symptoms)</span>`);
   else parts.push(`<span class="fs-x-dim">MSSS: add year of first symptoms in Identification.</span>`);
   let chHtml = "";
   if (ch) {
     const sign = ch.delta > 0 ? "+" : "";
     const msg = ch.flag === "worsening" ? `worsening threshold met (+${ch.thr.toFixed(1)}): <b>${ch.type}</b>. Needs a confirming visit at least 3 months later (preferably 6 or 12; Müller 2023) before it counts as confirmed disability progression.`
-      : ch.flag === "improvement" ? `improvement of at least ${ch.thr.toFixed(1)}.` : `below the worsening threshold (+${ch.thr.toFixed(1)}).`;
+      : ch.flag === "improvement" ? `decrease of at least ${ch.thr.toFixed(1)} (the size of the worsening threshold).` : `below the worsening threshold (+${ch.thr.toFixed(1)}).`;
     chHtml = `<div><b>Change vs baseline</b> ${ch.base.toFixed(1)} &rarr; ${edss.toFixed(1)} (${sign}${ch.delta.toFixed(1)}): ${msg}</div>`;
   }
   if (_duringRelapse(inp)) chHtml += `<div class="fs-x-relapse"><b>During relapse</b> ${escHtml(RELAPSE_EXAM_NOTE)}</div>`;
-  el.innerHTML = `<div>${parts.join(" &middot; ")}</div>${chHtml}<div class="fs-x-dim" style="margin-top:2px">ARMSS: Manouchehrinia 2017; MSSS: Roxburgh 2005 (updated global matrix; Manouchehrinia 2017, CC BY-NC 4.0). Change thresholds: Kappos 2020 (PIRA). Research aid; not a diagnosis.</div>`;
+  el.innerHTML = `<div>${parts.join(" &middot; ")}</div>${chHtml}<div class="fs-x-dim" style="margin-top:2px">ARMSS: Manouchehrinia 2017; MSSS: Roxburgh 2005 (updated global matrix; Manouchehrinia 2017, CC BY-NC 4.0). Change thresholds: Müller 2023; RAW / PIRA terms: Kappos 2020. Research aid; not a diagnosis.</div>`;
 }
 
 // ---------- EMR note ----------
@@ -10374,11 +10532,19 @@ function v31BuildEMRNote() {
   if (inp.amb_assistance && inp.amb_assistance !== "none") amb.push(String(inp.amb_assistance).replace(/_/g, " "));
   const dist = _firstVal(inp.amb_distance_measured, inp.amb_distance_reported);
   if (dist != null) amb.push(dist + " m");
+  // Walking not entered: the engine assumes unrestricted walking, so the step is provisional. The note
+  // says so, as the header and the record do; it used to print a final EDSS with "AS 0 (unrestricted walking)".
+  const _prov = r.ambulation_source === "incomplete";
+  // Systems with no entry at all are counted as 0; the note names them (same rule as the on-screen notes).
+  let _noEntry = [];
+  try { if (typeof edssNoEntryNotes === "function") _noEntry = edssNoEntryNotes(inp).map(n => String(n.msg).replace(/^No entries for (.+?);.*$/, "$1")); } catch (e) {}
   const lines = [
-    `EDSS ${r.edss_step != null ? r.edss_step.toFixed(1) : "-"} (exam ${d}; Kurtzke EDSS with published standardized scoring rules)`,
+    `EDSS ${r.edss_step != null ? r.edss_step.toFixed(1) : "-"}${_prov ? " provisional, walking not entered" : ""} (exam ${d}; Kurtzke EDSS with published standardized scoring rules)`,
     `FS: Visual ${r.visual_fs} (converted ${r.visual_fs_conv}), Brainstem ${r.brainstem_fs}, Pyramidal ${r.pyramidal_fs}, Cerebellar ${r.cerebellar_fs}${x}, Sensory ${r.sensory_fs}, Bowel/Bladder ${r.bb_fs} (converted ${r.bb_fs_conv}), Cerebral ${r.cerebral_fs}${mood}.`,
-    `Ambulation: AS ${r.ambulation_score} (${AS_LABEL[Math.min(r.ambulation_score, 15)] || ""})${amb.length ? "; " + amb.join(", ") : ""}.`,
+    _prov ? `Ambulation: not entered. The step assumes unrestricted walking (AS 0) and is provisional until the walking distance or aid is entered.`
+          : `Ambulation: AS ${r.ambulation_score} (${AS_LABEL[Math.min(r.ambulation_score, 15)] || ""})${amb.length ? "; " + amb.join(", ") : ""}.`,
   ];
+  if (_noEntry.length) lines.push(`Not entered, counted as normal (FS 0): ${_noEntry.join(", ")}.`);
   if (pts.length) lines.push(`Not attributed to MS (P/T), excluded from FS/EDSS: ${pts.map(k => (typeof _ptLabel === "function" ? _ptLabel(k) : k) + " " + PT_FLAGS[k]).join("; ")}.`);
   const sev = v31Severity(inp, r.edss_step), ch = v31Change(inp, r.edss_step);
   const sv = [];
@@ -10425,6 +10591,33 @@ function v31FieldOptions() {
 }
 function _csvCell(v) { const s = _csvNoFormula(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
 
+// ---------- Entry check for typed or imported exam values (Sheet Scanner, Batch scorer) ----------
+// The valid values of each field are read from the guided form definitions, so there is one list.
+// Returns [{ id, msg }] (plain text) for values that must not be scored as they stand.
+function edssInputProblems(inp) {
+  const opts = v31FieldOptions(), out = [];
+  const span = a => a.every(x => typeof x === "number") ? Math.min(...a) + " to " + Math.max(...a) : a.join(", ");
+  for (const id in inp) {
+    const v = inp[id];
+    if (v === undefined || v === null || v === "" || /^pt_/.test(id)) continue;
+    if (id === "v_va_od" || id === "v_va_os") {
+      if (snellenToScore(v) === null) out.push({ id, msg: `Visual acuity ${id === "v_va_od" ? "OD" : "OS"} "${v}" could not be read. Enter it as 20/40, 6/12, a decimal such as 0.5, or CF, HM, LP, NLP.` });
+      continue;
+    }
+    if (id === "amb_distance_reported" || id === "amb_distance_measured") {
+      if (typeof v !== "number" || !isFinite(v) || v < 0) out.push({ id, msg: `Walking distance "${v}" is not a number of metres (0 or more).` });
+      continue;
+    }
+    let allowed = null;
+    if (/^p_str_/.test(id)) allowed = [0, 1, 2, 3, 4, 5];
+    else { const o = opts[id] || opts[id.replace(/^p_gait_spast_[RL]$/, "p_gait_spast")]; if (o) allowed = o.map(x => x.v); }
+    if (!allowed) continue;
+    if (typeof v === "boolean" && allowed.length === 2) continue;   // yes / no for a 0 / 1 item
+    if (!allowed.some(a => String(a) === String(v))) out.push({ id, msg: `${_ptLabel(id)} = ${v} is not a valid value (allowed: ${span(allowed)}).` });
+  }
+  return out;
+}
+
 // ---------- Batch CSV scorer ----------
 function _v31ParseCSV(text) {
   const first = (text.split(/\r?\n/).find(l => l.trim()) || "");
@@ -10455,6 +10648,7 @@ function v31ScoreBatch(text) {
   const out = [["record_id", "edss", "fs_visual_raw", "fs_visual_conv", "fs_brainstem", "fs_pyramidal", "fs_cerebellar", "fs_cerebellar_x", "fs_sensory",
     "fs_bowelbladder_raw", "fs_bowelbladder_conv", "fs_cerebral", "ambulation_score", "ambulation_source", "armss", "msss_updated",
     "edss_change", "worsening_flag", "consistency_issues", "consistency_notes", "excluded_pt_flags", "engine_version", "edss_source"]];
+  let rejected = 0;
   for (let i = 1; i < rows.length; i++) {
     const inp = {};
     col.forEach((id, j) => {
@@ -10467,15 +10661,18 @@ function v31ScoreBatch(text) {
     delete inp.excluded_pt_flags;
     ptRaw.split(/[;|]/).map(s => s.trim()).filter(Boolean).forEach(p => { const k = p.split("=")[0].trim(); delete inp[k]; });
     let r, issues = [];
+    // A value outside its range, an acuity that cannot be read or an unknown walking aid is reported, never scored.
+    const bad = edssInputProblems(inp);
+    if (bad.length) { rejected++; out.push([inp.pt_id || ("row " + i), "ERROR: not scored. " + bad.map(b => b.msg).join(" ")]); continue; }
     try { r = calculateFullEDSS(inp); try { issues = runConsistencyCheck(inp, r) || []; } catch (e) {} }
-    catch (e) { out.push([inp.pt_id || ("row " + i), "ERROR: " + e.message]); continue; }
+    catch (e) { rejected++; out.push([inp.pt_id || ("row " + i), "ERROR: " + e.message]); continue; }
     const sev = v31Severity(inp, r.edss_step), ch = v31Change(inp, r.edss_step);
     out.push([inp.pt_id || ("row " + i), r.edss_step != null ? r.edss_step.toFixed(1) : "", r.visual_fs, r.visual_fs_conv, r.brainstem_fs, r.pyramidal_fs,
       r.cerebellar_fs, r.cerebellar_x ? 1 : 0, r.sensory_fs, r.bb_fs, r.bb_fs_conv, r.cerebral_fs, r.ambulation_score, r.ambulation_source,
       sev.armss != null ? sev.armss.toFixed(2) : "", sev.msss_upd != null ? sev.msss_upd.toFixed(2) : "",
       ch ? ch.delta.toFixed(1) : "", ch ? ch.flag : "", issues.length, issues.slice(0, 3).map(x => x.msg).join(" | "), ptRaw, ENGINE_VERSION, EDSS_SOURCE]);
   }
-  return { csv: out.map(r => r.map(_csvCell).join(",")).join("\n"), n: rows.length - 1, unknown };
+  return { csv: out.map(r => r.map(_csvCell).join(",")).join("\n"), n: rows.length - 1, unknown, rejected };
 }
 function v31BatchTemplate() {
   const alias = v31ExportAliasMap();
@@ -10504,7 +10701,7 @@ function v31OpenBatch() {
       try {
         const res = v31ScoreBatch(m.querySelector("#v31-batch-text").value);
         downloadBlob(res.csv, "mspectrum_batch_scored.csv", "text/csv");
-        msg.innerHTML = `Scored ${res.n} row(s).` + (res.unknown.length ? ` <span style="color:#9a6700">Ignored unknown columns: ${res.unknown.map(escHtml).join(", ")}</span>` : "");
+        msg.innerHTML = `Scored ${res.n - res.rejected} of ${res.n} row(s).` + (res.rejected ? ` <span style="color:#9b2c2c">${res.rejected} row(s) not scored: see the ERROR text in the downloaded file.</span>` : "") + (res.unknown.length ? ` <span style="color:#9a6700">Ignored unknown columns: ${res.unknown.map(escHtml).join(", ")}</span>` : "");
       } catch (e) { msg.innerHTML = `<span style="color:#9b2c2c">${escHtml(e.message)}</span>`; }
     };
   }
@@ -10530,8 +10727,8 @@ function exportREDCapDictionary() {
     year_of_birth:        ["text","Year of birth","","integer","","","",""],
     sex:                  ["dropdown","Sex","M, Male | F, Female | O, Other","","","","",""],
     rater:                ["text","Rater name / ID","","","","","",""],
-    ms_type:              ["text","MS type (RRMS/SPMS/PPMS)","","","","","",""],
-    disease_duration_yr:  ["text","Disease duration (years)","","number","0","50","",""],
+    ms_type:              ["text","MS type (RRMS/SPMS/PPMS); not collected by the form, left empty","","","","","",""],
+    disease_duration_yr:  ["text","Disease duration (years; exam year minus year of first symptoms)","","number","0","","",""],
     fs_visual_raw:        ["text","Visual FS (raw 0–6)","","integer","0","6","",""],
     fs_visual_conv:       ["text","Visual FS converted (0–4, EDSS input)","","integer","0","4","",""],
     fs_brainstem:         ["text","Brainstem FS (0–5)","","integer","0","5","",""],
@@ -10562,6 +10759,9 @@ function exportREDCapDictionary() {
     relapse_last_90d:     ["yesno","Relapse in the last 90 days","","","","","",""],
     during_relapse:       ["yesno","Exam done during a relapse (1=yes; recorded only, does not change the score)","","","","","",""],
     edss_source:          ["text","EDSS source (Kurtzke 1983)","","","","","",""],
+    amb_is_normal:        ["text","Walks fully normally, no restriction (true/false; true sets Ambulation Score 0)","","","","","",""],
+    amb_time_reported:    ["text","Time walked, reported (min; recorded only)","","number","0","","",""],
+    v_cc:                 ["text","Acuity tested with correction (true/false; recorded only)","","","","","",""],
   };
 
   // v31: item fields get REDCap dropdown choices with the form's own coding; every cell is CSV-quoted.
@@ -11018,7 +11218,7 @@ function scUpdateReviewBanner(nReview,nFilled){
       +'<div style="margin-top:6px;font-size:12px;color:#555555">Tip: open <b>OCR debug</b> to see exactly what each box was read as.</div>'
       +'<div style="margin-top:6px;font-size:12px;color:#555555">This check screen follows the layout of the sheet you scanned only so you can compare each value with it. MSpectrum uses the numbers alone: scores are calculated from them, and the downloads are the MSpectrum EDSS record and summary table, not a copy of the sheet.</div>';
   } else { b.classList.add("clean");
-    b.innerHTML='<svg class="sc-done-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><b>'+nFilled+'</b> field'+(nFilled===1?'':'s')+' read, none low-confidence. Still confirm the values against your sheet, then download the Full sheet or Summary table below.';
+    b.innerHTML='<svg class="sc-done-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><b>'+nFilled+'</b> field'+(nFilled===1?'':'s')+' read, none low-confidence. Still confirm the values against your sheet, then download the EDSS record or Summary table below.';
   }
 }
 function scRecountReview(){
@@ -11051,6 +11251,7 @@ async function scLoadTesseract() {
 function scCalculate() {
   calculateSectionScores();
   let _r = null; try { _r = calculateFullEDSS(scSheetToEngineInputs()); } catch (e) {}
+  if (SC_SHEET_ISSUES.length) _r = null;   // entries that cannot be read: no score
   const edss = (_r && _r.edss_step != null) ? _r.edss_step.toFixed(1) : (document.getElementById("edss-step-val")?.value || "-");
   const resEl = document.getElementById("sc-res-edss");
   if (resEl) resEl.textContent = edss;
@@ -11093,6 +11294,7 @@ function scCalculate() {
 
 function scRunFlags(fs, edss, ambScore) {
   const flags = [];
+  SC_SHEET_ISSUES.filter(p => !/^v-acuity-/.test(p.id)).forEach(p => flags.push({ type:"warn", title:"Entry not scored", body:p.msg + " No score is shown until it is corrected.", targetId:p.id }));
   const [vFS,bFS,pFS,cFS,sFS,bbFS,mFS] = fs;
   if (cFS > 0) {
     // Cerebellar sheet fields
@@ -11143,7 +11345,7 @@ function scRunOCRInconsistencyCheck(fs, edss) {
     const tabField = { visual:"v-acuity-od", brainstem:"b-eom", pyramidal:"p-str-deltoids-r", cerebellar:"c-tremor-ue-r", sensory:"s-sup-ue-r", bowelbladder:"bb-hesitancy", cerebral:"cb-mentation", ambulation:"amb-meters-reported" };
     const fid = tabField[it.tab];
     const jump = fid ? '<button onclick="scJumpToField(\'' + fid + '\')" style="margin-left:8px;font-size:12px;padding:2px 8px;border:1px solid #aaaaaa;border-radius:4px;background:#ffffff;cursor:pointer;">Go to field</button>' : '';
-    return '<div style="margin:6px 0;padding:10px 14px;border:1px solid ' + border + ';background:' + color + ';border-radius:4px;"><strong>' + icon + ' ' + title + '</strong>' + jump + '<div style="margin-top:4px;font-size:13px;color:#444444;">' + it.msg + '</div></div>';
+    return '<div style="margin:6px 0;padding:10px 14px;border:1px solid ' + border + ';background:' + color + ';border-radius:4px;"><strong>' + icon + ' ' + title + '</strong>' + jump + '<div style="margin-top:4px;font-size:13px;color:#444444;">' + escHtml(it.msg) + '</div></div>';
   }).join("");
   container.innerHTML += html;
 }
@@ -11176,6 +11378,7 @@ function scExportSheet(){
   var wrap=document.querySelector("#sc-review .sc-sheet-wrap");
   if(!wrap){ alert("Read or fill a sheet first."); return; }
   var r=null; try{ r=calculateFullEDSS(scSheetToEngineInputs()); }catch(e){}
+  if(SC_SHEET_ISSUES.length){ alert("Some entries on the sheet cannot be read (marked in red). Correct them first; the record is made once the sheet can be scored."); return; }
   var w=window.open("","_blank","width=920,height=1040"); if(!w){ alert("Allow pop-ups to export the sheet."); return; }
   var fonts=document.getElementById("mspectrum-fonts"); var fontCss=fonts?fonts.outerHTML:"";
   w.document.write("<!DOCTYPE html><html><head><meta charset=utf-8><base href=\""+location.href.replace(/[^/]*$/,"")+"\"><title>EDSS record</title>"+fontCss+ER_CSS+"<style>@page{size:A4;margin:0}body{margin:0;background:#ffffff}</style></head><body>"+buildEdssRecordHTML(r, { scanner: true })+"<scr"+"ipt>window.onload=function(){setTimeout(function(){window.print();},300);};</scr"+"ipt></body></html>");
@@ -11205,6 +11408,7 @@ function scExportTableImage() {
     <h2>AutoEDSSguide - EDSS Scores</h2>
     <div class="sub">Generated ${dateStr}</div>
     ${tableWrap.outerHTML}
+    <div class="sub" style="margin-top:12px">${escHtml(EDSS_SOURCE)}.</div>
     <script>window.onload=function(){window.print();}<\/script>
     </body></html>`;
   const w = window.open("","_blank","width=560,height=680");
@@ -11239,7 +11443,7 @@ function scReset() {
     const prev = document.getElementById("sc-img-preview-" + p);
     if (prev) prev.style.display = "none";
     const img = document.getElementById("sc-img-" + p);
-    if (img) img.src = "";
+    if (img) img.removeAttribute("src");
   }
 }
 
@@ -11317,39 +11521,48 @@ function scDecimalToSnellen(v) {
 // v37.1: one mapper for the sheet's assistance text. The most specific bed levels are checked
 // before "bed" (they were all read as bed/chair-bound, AS 12). A brace alone is not an aid
 // (an ankle-foot orthosis alone counts as no aid, as in the guided exam).
+// Text that is not understood returns null: it is flagged on the sheet and nothing is scored until it
+// is corrected (it used to count as "no aid"). Help from another person counts as bilateral, as in the
+// guided exam. "Normal" and "unrestricted" count only as the whole answer, not inside other words.
 function _scAssistFromText(t) {
-  t = String(t || "").toLowerCase().trim();
+  t = _scAssistNorm(t);
   if (!t) return "none";
   if (t === "0") return "none";
   if (t === "1") return "unilateral";
   if (t === "2") return "bilateral";
+  if (_scAssistIsNormal(t)) return "none";
+  if (/^(none|no|no aids?|no assistance|no help|unaided|without (aid|help|assistance)|(none\s*[-:,]?\s*)?unaided but restricted( \(distance sets the score\))?|(afo |ankle[- ]foot )?(brace|orthosis|afo)( alone)?)$/.test(t)) return "none";
+  if (/\b(no|not|without|abnormal)\b/.test(t) && !t.includes("cannot communicate")) return null;
   if (t.includes("cannot communicate") || t.includes("communicate or eat")) return "bed_nocomm";
   if (t.includes("helpless")) return "bed_helpless";
   if (t.includes("much of the day")) return "bed_much";
-  if (t.includes("bilateral") || t.includes("walker") || t.includes("two")) return "bilateral";
-  if (t.includes("unilateral") || t.includes("cane") || t.includes("crutch")) return "unilateral";
+  if (/\b(bilateral|walker|rollator|frame|two|2|both|crutches|canes|sticks|person)\b/.test(t)) return "bilateral";
+  if (/\b(unilateral|cane|crutch|stick)\b/.test(t)) return "unilateral";
   if (t.includes("wheelchair") && t.includes("help")) return "wheelchair_help";
   if (t.includes("wheelchair")) return "wheelchair_indep";
   if (t.includes("bed") || t.includes("chair-bound")) return "bedbound";
-  return "none";
+  return null;
 }
+function _scAssistNorm(t) { return String(t || "").toLowerCase().replace(/wheel[\s-]+chair/g, "wheelchair").replace(/\s+/g, " ").trim(); }
+function _scAssistIsNormal(t) { return /^(none\s*[-:,]?\s*)?(walks? )?(fully )?(normal|unrestricted|unrestricted \(normal\))$/.test(_scAssistNorm(t)); }
 
 // ============================================================
 // Ambulation sheet sync - simplified sheet → EDSS engine
 // ============================================================
 // Called from the oninput handlers of the sheet's assistance and distance fields.
 function scAmbSync() {
-  const distReported = document.getElementById("amb-meters-reported")?.value || "";
-  const distActual   = document.getElementById("amb-meters-actual")?.value || "";
   const assistText   = (document.getElementById("amb-assistance-text")?.value || "").toLowerCase();
 
   // Map assistance text to engine keys (v37.1: the shared mapper, same as scSheetToEngineInputs)
   const assist = _scAssistFromText(assistText);
 
-  // Prefer measured distance for AS calc
-  const d = parseFloat(distActual || distReported || "");
+  // Distances are read as in scSheetToEngineInputs (a plain number of metres), so this box and the
+  // engine cannot disagree. Prefer measured distance for AS calc.
+  const _in = scSheetToEngineInputs();
+  const d = _in.amb_distance_measured != null ? _in.amb_distance_measured : (_in.amb_distance_reported != null ? _in.amb_distance_reported : null);
 
-  const AS = calcAmbulationScore({ assistance: assist, distance_m: isNaN(d) ? null : d, is_normal: /unrestrict|normal/.test(assistText) });
+  // No Ambulation Score while one of the three boxes cannot be read.
+  const AS = SC_SHEET_ISSUES.some(x => /^amb-/.test(x.id)) ? null : calcAmbulationScore({ assistance: assist, distance_m: d, is_normal: _scAssistIsNormal(assistText) });
   const el = document.getElementById("sc-amb-score-display");
   if (el) el.value = AS !== null ? AS : "-";
 
@@ -11360,31 +11573,59 @@ function scAmbSync() {
     if (document.getElementById("sc-results")?.classList.contains("active")) {
       const _r = calculateFullEDSS(scSheetToEngineInputs());
       const _re = document.getElementById("sc-res-edss");
-      if (_re && _r.edss_step != null) _re.textContent = _r.edss_step.toFixed(1);
+      if (_re && _r.edss_step != null && !SC_SHEET_ISSUES.length) _re.textContent = _r.edss_step.toFixed(1);
       const _ae = document.getElementById("sc-tbl-as");
-      if (_ae) _ae.textContent = (_r.ambulation_score != null ? String(_r.ambulation_score) : "-");
+      if (_ae) _ae.textContent = (_r.ambulation_score != null && !SC_SHEET_ISSUES.length ? String(_r.ambulation_score) : "-");
+    }
+  } catch (e) {}
+}
+// Entries on the review sheet that cannot be scored as typed: [{ id: box id, msg: plain text }].
+// Filled by scSheetToEngineInputs(). While it is not empty, no FS and no EDSS are shown.
+let SC_SHEET_ISSUES = [];
+function scMarkSheetIssues() {
+  try {
+    document.querySelectorAll("#sc-review .sc-sheet-wrap .sc-entry-invalid").forEach(e => { e.classList.remove("sc-entry-invalid"); e.removeAttribute("aria-invalid"); });
+    SC_SHEET_ISSUES.forEach(p => { const e = document.getElementById(p.id); if (e && e.classList) { e.classList.add("sc-entry-invalid"); e.setAttribute("aria-invalid", "true"); } });
+    const box = document.getElementById("sc-entry-issues");
+    if (box) {
+      box.style.display = SC_SHEET_ISSUES.length ? "" : "none";
+      box.innerHTML = SC_SHEET_ISSUES.length ? "<b>No score yet.</b> Correct the entries marked in red; the scores appear when every entry can be read.<ul style=\"margin:4px 0 0 18px;padding:0\">" + SC_SHEET_ISSUES.map(p => "<li>" + escHtml(p.msg) + "</li>").join("") + "</ul>" : "";
     }
   } catch (e) {}
 }
 function scSheetToEngineInputs() {
   const inp = {};
+  const issues = [];   // entries that cannot be scored as typed
+  const src = {};      // engine input id -> sheet box id
   const val = id => { const e = document.getElementById(id); return e ? e.value : ""; };
-  const setn = (key, id) => { const e = document.getElementById(id); if (!e) return;
-    const n = parseInt(e.value, 10); if (!isNaN(n)) inp[key] = n; };
+  // One grade box. Empty or a lone X = no grade. A grade with X keeps the grade (X is only a marker).
+  // A grade with P or T is a finding not due to MS: recorded, not counted (sheet footnote).
+  const grade = (id) => { const e = document.getElementById(id); if (!e) return null;
+    const t = String(e.value == null ? "" : e.value).trim(); if (t === "" || /^x$/i.test(t)) return null;
+    const m = t.match(/^([0-9]{1,2})\s*([PTX])?$/i);
+    if (!m) { issues.push({ id, msg: `"${t}" is not a grade. Enter a number (add P or T for a finding not due to MS).` }); return null; }
+    if (m[2] && /[PT]/i.test(m[2])) return null;
+    return parseInt(m[1], 10); };
+  const setn = (key, id) => { const n = grade(id); if (n !== null) { inp[key] = n; src[key] = id; } };
+  // Walking distance: a plain number of metres ("300", "300 m"). Signs and other text are not guessed.
+  const setd = (key, id) => { const t = String(val(id) || "").trim(); if (t === "") return;
+    const m = t.match(/^([0-9]+(?:\.[0-9]+)?)\s*(m|meters?|metres?)?\.?$/i);
+    if (!m) { issues.push({ id, msg: `Walking distance "${t}" could not be read. Enter the metres as a number, for example 300.` }); return; }
+    inp[key] = Number(m[1]); src[key] = id; };
 
   // Visual (acuity is decimal on the sheet -> Snellen for the engine)
   // Acuity may be entered as a DECIMAL (0.5) or directly as Snellen ("20/40") or a letter
   // code (CF/HM/LP/NLP). Accept all three so a Snellen entry is not silently scored 0.
+  // The text goes to the engine as typed: its acuity reader (acuityGrade) takes all three forms, and
+  // text it cannot read (also the reader's "20/?") is flagged below instead of being left out.
   const _acuityToSnellen = (raw) => {
     if (raw == null) return null;
     const t = String(raw).trim();
-    if (t === "" || t.indexOf("?") >= 0) return null;
-    if (t.indexOf("/") >= 0 || /^(CF|HM|LP|NLP)$/i.test(t)) return t.toUpperCase();   // already Snellen / letter code
-    try { return scDecimalToSnellen(t); } catch (e) { return null; }                   // otherwise decimal -> Snellen
+    return t === "" ? null : t;
   };
   { const _rx = document.getElementById("sc-relapse-exam"); if (_rx && _rx.checked) inp.pt_relapse_exam = true; }
-  { const s = _acuityToSnellen(val("v-acuity-od")); if (s != null) inp.v_va_od = s; }
-  { const s = _acuityToSnellen(val("v-acuity-os")); if (s != null) inp.v_va_os = s; }
+  { const s = _acuityToSnellen(val("v-acuity-od")); if (s != null) { inp.v_va_od = s; src.v_va_od = "v-acuity-od"; } }
+  { const s = _acuityToSnellen(val("v-acuity-os")); if (s != null) { inp.v_va_os = s; src.v_va_os = "v-acuity-os"; } }
   setn("v_vf_od","v-fields-od");   setn("v_vf_os","v-fields-os");
   setn("v_scotoma_R","v-scotoma-od"); setn("v_scotoma_L","v-scotoma-os");
   setn("v_pallor_od","v-pallor-od"); setn("v_pallor_os","v-pallor-os");
@@ -11415,8 +11656,8 @@ function scSheetToEngineInputs() {
   setn("p_refl_knee_R","p-ref-knee-r");        setn("p_refl_knee_L","p-ref-knee-l");
   setn("p_refl_ankle_R","p-ref-ankle-r");      setn("p_refl_ankle_L","p-ref-ankle-l");
   setn("p_plantar_R","p-ref-plantar-r");       setn("p_plantar_L","p-ref-plantar-l");
-  { const cr=parseInt(val("p-ref-cut-r"),10), cl=parseInt(val("p-ref-cut-l"),10);
-    if(!isNaN(cr)||!isNaN(cl)) inp.p_cutaneous=Math.max(isNaN(cr)?0:cr, isNaN(cl)?0:cl); }
+  { const cr=grade("p-ref-cut-r"), cl=grade("p-ref-cut-l");
+    if(cr!==null||cl!==null){ inp.p_cutaneous=Math.max(cr===null?0:cr, cl===null?0:cl); src.p_cutaneous=(cl!==null&&(cr===null||cl>cr))?"p-ref-cut-l":"p-ref-cut-r"; } }
 
   // Cerebellar
   setn("c_head","c-head-tremor");  setn("c_trunc","c-truncal-ataxia");
@@ -11445,15 +11686,18 @@ function scSheetToEngineInputs() {
   // Ambulation: map the free-text assistance field to the engine enum, accepting BOTH words
   // and numeric codes (0=none, 1=unilateral, 2=bilateral) as written on the paper sheet.
   (function(){
-    const distReported = val("amb-meters-reported");
-    const distActual   = val("amb-meters-actual");
-    const rawAssist    = (val("amb-assistance-text") || "").toLowerCase().trim();
-    inp.amb_assistance = _scAssistFromText(rawAssist);
-    if (distReported !== "") inp.amb_distance_reported = distReported;
-    if (distActual   !== "") inp.amb_distance_measured = distActual;
-    inp.amb_is_normal = /unrestrict|normal/.test(rawAssist);   // "none - unrestricted (normal)" -> AS 0
+    const rawAssist    = (val("amb-assistance-text") || "").trim();
+    const assist = _scAssistFromText(rawAssist);
+    if (assist === null) issues.push({ id: "amb-assistance-text", msg: `Assistance "${rawAssist}" was not understood. Use one of: none, unrestricted, unilateral, bilateral, wheelchair, wheelchair with help, bedbound.` });
+    else { inp.amb_assistance = assist; src.amb_assistance = "amb-assistance-text"; }
+    setd("amb_distance_reported", "amb-meters-reported");
+    setd("amb_distance_measured", "amb-meters-actual");
+    inp.amb_is_normal = _scAssistIsNormal(rawAssist);   // "none - unrestricted (normal)" -> AS 0
   })();
 
+  // Every grade must be one of the values the guided exam offers for that item (same list).
+  if (typeof edssInputProblems === "function") edssInputProblems(inp).forEach(p => issues.push({ id: src[p.id] || p.id, msg: p.msg }));
+  SC_SHEET_ISSUES = issues;
   return inp;
 }
 
@@ -11461,7 +11705,10 @@ function scSheetToEngineInputs() {
 // populate the Functional-System + EDSS fields (never overwriting a manual edit).
 function calculateSectionScores() {
   let r;
-  try { r = calculateFullEDSS(scSheetToEngineInputs()); } catch (e) { return; }
+  // If the calculation fails, the sheet must not keep the FS and EDSS of the previous entries.
+  try { r = calculateFullEDSS(scSheetToEngineInputs()); } catch (e) { try { console.warn("[scanner] scores not calculated", e); } catch (e2) {} r = {}; }
+  scMarkSheetIssues();
+  if (SC_SHEET_ISSUES.length) r = {};   // no FS and no EDSS until the marked entries are corrected
   const setv = (id, v) => { const e = document.getElementById(id); if (e && !e.classList.contains("manual-override")) e.value = (v == null ? "" : v); };
   setv("fs-visual-raw", r.visual_fs);
   setv("fs-visual-conv", r.visual_fs_conv);
@@ -11525,7 +11772,9 @@ function ruleFor(z){
   if(id.startsWith('p_refl_')||id.startsWith('p_plantar_')||id.startsWith('p_cut_')||id.startsWith('p_palm_'))
                                   return {type:'single', wl:'012345'};         // reflex grade 0-5
   if(id.startsWith('p_spast_')||id==='p_gait_spast') return {type:'single', wl:'01234'}; // spasticity 0-4
+  if(id.startsWith('s_sup_'))     return {type:'single', wl:'012345'};         // superficial sensation 0-5
   if(id.startsWith('s_'))         return {type:'single', wl:'01234'};          // sensory 0-4
+  if(id==='b_dysarth'||id==='b_dysphag') return {type:'single', wl:'012345'};  // dysarthria, dysphagia 0-5
   if(id.startsWith('b_'))         return {type:'single', wl:'01234'};          // brainstem 0-4
   if(id.startsWith('v_vf'))       return {type:'single', wl:'0123'};           // visual fields 0-3
   if(id.startsWith('v_scotoma')||id.startsWith('v_pallor')) return {type:'single', wl:'0123'};
