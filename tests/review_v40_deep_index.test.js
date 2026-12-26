@@ -381,6 +381,21 @@ function E_esc() { return new Function(cut(idx, 'function escHtml(v)') + '; retu
   ok('CSV: disease_duration_yr carries the duration used on the severity line (was always empty)', withDur.disease_duration_yr === 12 && page({ b_nys: '1' }).buildFlatRecord().disease_duration_yr === '' && /ms_type:\s+\["text","MS type \(RRMS\/SPMS\/PPMS\); not collected by the form, left empty"/.test(idx), withDur.disease_duration_yr);
 }
 
+// Accessible names for the Right / Left selects of the guided exam (code-quality Minor 4), and no stale numbers after a failed calculation (Minor 18).
+{
+  const R = new Function('escHtml', cut(idx, 'function _ariaText(label)') + ';' + cut(idx, 'function renderBilateral(bl)') + ';' + cut(idx, 'function renderBMRC(rows)') + '; return { renderBilateral, renderBMRC };')(E_esc());
+  const bl = R.renderBilateral({ rows: [['c_rebound_arm', 'Arm rebound *']], options: [[0, 'None'], [1, 'Mild']] }), bm = R.renderBMRC([['biceps', 'Biceps (elbow flex)']]);
+  ok('guided exam: Right / Left selects have an accessible name', /id="c_rebound_arm_R" name="c_rebound_arm_R" aria-label="Arm rebound, right"/.test(bl) && /id="c_rebound_arm_L"[^>]*aria-label="Arm rebound, left"/.test(bl) && /id="p_str_biceps_R"[^>]*aria-label="Biceps \(elbow flex\), strength right"/.test(bm) && /id="p_str_biceps_L"[^>]*aria-label="Biceps \(elbow flex\), strength left"/.test(bm), bl.slice(0, 300));
+  const s = sheet({ 'b-facial': '3' }); s.api.calc();
+  const before = s.els['sc-res-edss'].textContent;
+  const src = idx.slice(idx.indexOf('function _scAssistFromText'), idx.indexOf('function calculateEDSS()'));
+  const els = s.els, doc = { getElementById: id => s.el(id), querySelectorAll: () => [], querySelector: () => null };
+  const calc = new Function('document', 'calculateFullEDSS', 'calcAmbulationScore', 'snellenToScore', 'escHtml', 'console', FIELD_HELPERS + src + '; return calculateSectionScores;')(doc, () => { throw new Error('boom'); }, E.calcAmbulationScore, E.snellenToScore, E_esc(), { warn() {} });
+  calc();
+  ok('scanner: when the calculation fails the sheet does not keep the previous FS and EDSS', before === '3.0' && els['sc-res-edss'].textContent === '-' && els['fs-brainstem'].value === '', before + ' -> ' + els['sc-res-edss'].textContent);
+  ok('guided exam: a failed severity line is cleared, not left from the previous entries', /catch \(e\) \{ try \{ console\.warn\("\[severity line\] not shown", e\); const _fx = document\.getElementById\("fs-extras"\); if \(_fx\) _fx\.innerHTML = "";/.test(idx));
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));

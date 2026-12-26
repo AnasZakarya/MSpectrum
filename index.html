@@ -6438,6 +6438,8 @@ document.addEventListener("change", ev => {
 });
 window.addEventListener("beforeprint", () => { document.querySelectorAll("details.card-optional").forEach(d => { d.open = true; }); });
 
+// Accessible name for a Right / Left select: the row label without markup.
+function _ariaText(label) { return escHtml(String(label == null ? "" : label).replace(/<[^>]*>/g, "").replace(/\s*\*\s*$/, "").trim()); }
 function renderBilateral(bl) {
   const headers = `<tr><th>Item</th><th>Right</th><th>Left</th></tr>`;
   const rows = bl.rows.map(([id, label]) => {
@@ -6445,8 +6447,8 @@ function renderBilateral(bl) {
       `<option value="${v}">${t}</option>`).join("");
     return `<tr>
       <td>${label}</td>
-      <td><select class="narrow-select" id="${id}_R" name="${id}_R">${opts}</select></td>
-      <td><select class="narrow-select" id="${id}_L" name="${id}_L">${opts}</select></td>
+      <td><select class="narrow-select" id="${id}_R" name="${id}_R" aria-label="${_ariaText(label)}, right">${opts}</select></td>
+      <td><select class="narrow-select" id="${id}_L" name="${id}_L" aria-label="${_ariaText(label)}, left">${opts}</select></td>
     </tr>`;
   }).join("");
   return `<table class="bilateral-table"><thead>${headers}</thead><tbody>${rows}</tbody></table>`;
@@ -6459,8 +6461,8 @@ function renderBMRC(rows) {
   const cells = rows.map(([key, label]) => `
     <div class="bmrc-row">
       <label>${label}</label>
-      <div><span class="side-mark">R</span><select id="p_str_${key}_R" name="p_str_${key}_R">${opts}</select></div>
-      <div><span class="side-mark">L</span><select id="p_str_${key}_L" name="p_str_${key}_L">${opts}</select></div>
+      <div><span class="side-mark">R</span><select id="p_str_${key}_R" name="p_str_${key}_R" aria-label="${_ariaText(label)}, strength right">${opts}</select></div>
+      <div><span class="side-mark">L</span><select id="p_str_${key}_L" name="p_str_${key}_L" aria-label="${_ariaText(label)}, strength left">${opts}</select></div>
     </div>`).join("");
   return `<div class="bmrc-grid">${cells}</div>`;
 }
@@ -7001,7 +7003,7 @@ function recalc() {
   }
   const r = calculateFullEDSS(_calcIn);
   window.__lastResult = r;
-  try { v31RenderExtras(inputs, r); } catch (e) {}
+  try { v31RenderExtras(inputs, r); } catch (e) { try { console.warn("[severity line] not shown", e); const _fx = document.getElementById("fs-extras"); if (_fx) _fx.innerHTML = ""; } catch (e2) {} }
 
   // Header EDSS readout. A blank exam shows a dash, not "0.0": the engine scores an empty form as 0.0,
   // which read as a result before anything was examined.
@@ -11703,7 +11705,8 @@ function scSheetToEngineInputs() {
 // populate the Functional-System + EDSS fields (never overwriting a manual edit).
 function calculateSectionScores() {
   let r;
-  try { r = calculateFullEDSS(scSheetToEngineInputs()); } catch (e) { return; }
+  // If the calculation fails, the sheet must not keep the FS and EDSS of the previous entries.
+  try { r = calculateFullEDSS(scSheetToEngineInputs()); } catch (e) { try { console.warn("[scanner] scores not calculated", e); } catch (e2) {} r = {}; }
   scMarkSheetIssues();
   if (SC_SHEET_ISSUES.length) r = {};   // no FS and no EDSS until the marked entries are corrected
   const setv = (id, v) => { const e = document.getElementById(id); if (e && !e.classList.contains("manual-override")) e.value = (v == null ? "" : v); };
