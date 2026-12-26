@@ -187,6 +187,17 @@ if (load.ok) {
   }
 }
 
+// ---- References (mcdonald.md minor 14, 16, 17; citations.md minor 12, 18). Each record was opened in PubMed. ----
+{
+  const refs = html.slice(html.indexOf('id="references-sec"'), html.indexOf('<!-- CVS Calculator Modal -->'));
+  ok('Solomon 2023 has issue, full pages and DOI (PMID 37479377)', /Solomon AJ, Arrambide G, Brownlee WJ et al\.[^<]*<em>The Lancet Neurology<\/em> 2023;22\(8\):750-768\. doi:10\.1016\/S1474-4422\(23\)00148-5\./.test(refs) && !/2023;22:750/.test(refs));
+  ok('Montalban 2025 and Saidha 2025 name their published correction (PMID 41005340, 40976251)', (refs.match(/Correction: <em>The Lancet Neurology<\/em> 2025;24\(11\):e13\./g) || []).length === 2);
+  ok('CSF companion paper is listed (Deisenhammer 2025, PMID 40967951): source of the band number and of "6.1 or more"', /Deisenhammer F, Hegen H, Arrambide G et al\. Positive cerebrospinal fluid in the 2024 McDonald criteria for multiple sclerosis\. <em>EBioMedicine<\/em> 2025;120:105905\. doi:10\.1016\/j\.ebiom\.2025\.105905/.test(refs));
+  ok('2017 criteria are listed for the definition of a clinical attack (Thompson 2018, PMID 29275977)', /Thompson AJ, Banwell BL, Barkhof F et al\. Diagnosis of multiple sclerosis: 2017 revisions of the McDonald criteria\. <em>The Lancet Neurology<\/em> 2018;17\(2\):162-173\. doi:10\.1016\/S1474-4422\(17\)30470-2/.test(refs));
+  ok('About text names only sources that are in the list', !/companion consensus papers/.test(html) && /companion papers on MRI, the visual system, and cerebrospinal fluid\./.test(html) && /Barkhof 2025/.test(refs) && /Saidha 2025/.test(refs));
+  ok('k-FLC helper note uses the same page ranges as the list', /2023;29\(2\):169&ndash;181, meta-analysis/.test(html) && /2019;497:153&ndash;162\)/.test(html) && /2023;29\(2\):169-181/.test(refs) && /2019;497:153-162/.test(refs));
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) console.log(`  ${c.ok ? 'ok  ' : 'FAIL'} ${c.name}${c.ok || !c.info ? '' : '  [' + c.info + ']'}`);
