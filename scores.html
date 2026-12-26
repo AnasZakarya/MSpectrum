@@ -3175,7 +3175,8 @@ function buildReport(){
                     "Your fatigue score is 4 or more, the usual cut-off for clinically significant fatigue (Krupp 1989). Fatigue is one of the most common symptoms of MS.";
     rows.push(["Fatigue (FSS)", m.toFixed(1)+"/7", m>=4?"warn":"good", d]);
     if(m>=4) flags.push("Fatigue (FSS "+m.toFixed(1)+"/7): at or above 4, the usual cut-off for clinically significant fatigue (Krupp 1989).");
-  } else if(mfisScore){
+  }
+  if(mfisScore){   // shown with or without the FSS: they are two different questionnaires
     const tot=mfisScore.total;
     const d = tot<38 ? "Your fatigue impact score is below 38, the cut-off for clinically significant fatigue impact (Flachenecker 2002)." :
                        "Your fatigue impact score is 38 or more, the cut-off for clinically significant fatigue impact (Flachenecker 2002).";

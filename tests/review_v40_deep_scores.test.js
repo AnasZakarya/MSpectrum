@@ -40,6 +40,24 @@ const text = s => s.replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;|&#\d+;/g, ' ').re
   ok('FSS and FSMC: the score-position bar has no number to read on a partial form', /const v=parseFloat\(t\); if\(isNaN\(v\)\) return;/.test(sc));
 }
 
+// Check my MS: with the FSS complete, the MFIS total row and its flag were skipped ("else if"), so an MFIS of
+// 38 or more with an FSS below 4 showed only a green fatigue row.
+{
+  const rep = cut(sc, 'function buildReport()');
+  const a = rep.indexOf('let mfisScore=null;'), b = rep.indexOf('// MFIS cognitive subscale');
+  const block = rep.slice(a, b);
+  const run = (mfisTotal, fssVals) => { const rows = [], flags = [];
+    new Function('rows', 'flags', 'readMFIS', 'scoreMFIS', 'readFSS', 'scoreFSS', block)(rows, flags,
+      () => Object.fromEntries(Array.from({ length: 21 }, (_, k) => [k + 1, mfisTotal == null ? null : 0])), () => ({ total: mfisTotal, cog: 0 }),
+      () => fssVals, new Function(cut(sc, 'function scoreFSS(items)') + '; return scoreFSS;')());
+    return { rows, flags }; };
+  const nine = v => Object.fromEntries(Array.from({ length: 9 }, (_, k) => [k + 1, v]));
+  const both = run(38, nine(3)), mfisOnly = run(38, nine(null)), fssOnly = run(null, nine(5)), low = run(37, nine(5));
+  ok('Check my MS: MFIS row and flag are shown when the FSS is also complete', a > 0 && b > a && both.rows.some(r => r[0] === 'Fatigue (FSS)' && r[2] === 'good') && both.rows.some(r => r[0] === 'Fatigue (MFIS)' && r[1] === '38/84' && r[2] === 'warn') && both.flags.some(f => /MFIS 38\/84/.test(f)), JSON.stringify(both.rows.map(r => r[0])));
+  ok('Check my MS: MFIS alone and FSS alone are unchanged', mfisOnly.rows.length === 1 && mfisOnly.rows[0][0] === 'Fatigue (MFIS)' && fssOnly.rows.length === 1 && fssOnly.rows[0][0] === 'Fatigue (FSS)' && fssOnly.flags.length === 1);
+  ok('Check my MS: MFIS 37 with FSS 5 gives a green MFIS row and one FSS flag', low.rows.some(r => r[0] === 'Fatigue (MFIS)' && r[2] === 'good') && low.flags.length === 1 && /FSS 5\.0\/7/.test(low.flags[0]));
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));
