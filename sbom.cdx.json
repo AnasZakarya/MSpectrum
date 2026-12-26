@@ -241,6 +241,24 @@
       ]
     },
     {
+      "type": "machine-learning-model",
+      "name": "MSpectrum Sheet Scanner character classifier",
+      "version": "unversioned",
+      "description": "ONNX model (exported from PyTorch 2.13.0), 12 classes: digits 0-9, X and slash. The classes are the marks written on an EDSS sheet; CHANGELOG.md (v29) records that the author's local file paths were removed from its metadata. Training data and training script are not recorded in the repository.",
+      "properties": [
+        {
+          "name": "mspectrum:delivery",
+          "value": "embedded: index.html, constant MODEL_B64 (base64, 833239 bytes decoded)"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7eac4b97adb316ce0e096d1fdc70841fa789c6b7361ffc06a1ffd8dc7f9ef246"
+        }
+      ]
+    },
+    {
       "type": "file",
       "name": "Fraunces font",
       "version": "standard",
