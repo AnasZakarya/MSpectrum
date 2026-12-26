@@ -234,6 +234,14 @@ if (load.ok) {
   ok('tests/README.md: no stale counts or folder; the v40 suites and this file are described', !/64-case|all 29 tools|Codes\//.test(tr) && V40_SUITES.every(n => tr.includes(n) && fs.existsSync(path.join(__dirname, n))), V40_SUITES.filter(n => !tr.includes(n)).join(' '));
 }
 
+// ---- 404 page (code-quality.md minor 20): same content security policy as the Criteria Checker ----
+{
+  const nf = read('404.html');
+  const csp = s => (s.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/) || [])[1] || '';
+  ok('404.html has a CSP meta tag, placed before its first script', csp(nf).length > 0 && nf.indexOf('Content-Security-Policy') < nf.indexOf('<script'), csp(nf).slice(0, 40));
+  ok('404.html CSP is the Criteria Checker policy (no remote origin, no eval)', csp(nf) === csp(html) && /base-uri 'self'/.test(csp(nf)) && !/https?:|unsafe-eval/.test(csp(nf)));
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) console.log(`  ${c.ok ? 'ok  ' : 'FAIL'} ${c.name}${c.ok || !c.info ? '' : '  [' + c.info + ']'}`);
