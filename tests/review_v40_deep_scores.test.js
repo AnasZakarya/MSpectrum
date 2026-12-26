@@ -212,6 +212,19 @@ const text = s => s.replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;|&#\d+;/g, ' ').re
   ok('patient summary card replaces the item 9 message with the patient wording', i9.innerHTML === 'PATIENT TEXT' && els.pc_title.textContent === 'PHQ-9: your result');
 }
 
+// Number boxes: a typed decimal comma was dropped by the browser, so "5,2" became 52 (T25FW 52.00 s).
+{
+  const a = sc.indexOf('// Number boxes reject Arabic-Indic and Persian digits'), block = sc.slice(a, sc.indexOf('</script>', a));
+  let handler = null; const ins = [];
+  const doc = { addEventListener: (ev, fn) => { if (ev === 'beforeinput') handler = fn; }, execCommand: (c, u, txt) => { ins.push(txt); return true; } };
+  new Function('document', 'Event', block)(doc, function () {});
+  const type = (data, value, type) => { ins.length = 0; let stopped = false; handler({ target: { tagName: 'INPUT', type: type || 'number', value: value, dispatchEvent() {} }, data, preventDefault() { stopped = true; } }); return (stopped ? 'stopped:' : 'default:') + ins.join('|'); };
+  ok('a typed comma in a number box is entered as the decimal point', a > 0 && typeof handler === 'function' && type(',', '5') === 'stopped:.' && type('\u060C', '5') === 'stopped:.');
+  ok('a second decimal mark is not added', type(',', '5.2') === 'stopped:');
+  ok('text boxes and ordinary digits are left to the browser', type(',', '5', 'text') === 'default:' && type('7', '5') === 'default:' && type('.', '5') === 'default:');
+  ok('Arabic-Indic and Persian digits and the Arabic decimal mark still convert', type('\u0665', '') === 'stopped:5' && type('\u06F5\u066B\u06F2', '') === 'stopped:5.2');
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));

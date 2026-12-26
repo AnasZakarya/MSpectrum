@@ -4386,6 +4386,8 @@ function clearMAS(){ MAS_MUSCLES.forEach(function(m){ ["R","L"].forEach(function
 try{document.addEventListener("beforeinput",function(e){
   var t=e.target; if(!t||t.tagName!=="INPUT"||t.type!=="number") return;
   var d=e.data; if(d==null&&e.dataTransfer){try{d=e.dataTransfer.getData("text/plain")}catch(_){}}
+  // A decimal comma is dropped by the browser in a number box, so 5,2 became 52. A typed comma (Latin or Arabic) is entered as the decimal point when the box has none yet.
+  if(d===","||d==="\u060C"){ e.preventDefault(); if(String(t.value).indexOf(".")<0){ try{document.execCommand("insertText",false,".")}catch(_){} } return; }
   if(!d||!/[\u0660-\u0669\u06F0-\u06F9\u066B]/.test(d)) return;
   var s=d.replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-0x660}).replace(/[\u06F0-\u06F9]/g,function(c){return c.charCodeAt(0)-0x6F0}).replace(/\u066B/g,".");
   e.preventDefault();
