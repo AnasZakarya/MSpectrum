@@ -242,6 +242,11 @@ if (load.ok) {
   ok('404.html CSP is the Criteria Checker policy (no remote origin, no eval)', csp(nf) === csp(html) && /base-uri 'self'/.test(csp(nf)) && !/https?:|unsafe-eval/.test(csp(nf)));
 }
 
+{
+  const lic = read('LICENSES-INSTRUMENTS.md');
+  ok('LICENSES: the PROMIS row carries the trademark line it names (copyright.md m8)', /\| PROMIS-29 v2\.1, PROMIS Cognitive Function 4a, PROMIS pain intensity \| HealthMeasures \/ PROMIS Health Organization\. PROMIS is a registered trademark of the U\.S\. Department of Health and Human Services \|/.test(lic));
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) console.log(`  ${c.ok ? 'ok  ' : 'FAIL'} ${c.name}${c.ok || !c.info ? '' : '  [' + c.info + ']'}`);

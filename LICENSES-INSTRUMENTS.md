@@ -44,7 +44,7 @@ How to read the "Use in MSpectrum" column:
 | TUG | Podsiadlo D, Richardson S. J Am Geriatr Soc 1991;39(2):142-8 | Published method | Method only; MS reference values from Kalron 2017 and Nilsagård 2007 | Citation |
 | 2MWT, 6MWT | Published methods; Scalzitti DA et al. Int J MS Care 2018;20(4):158-63; 6MWT % predicted: Enright PL, Sherrill DL. Am J Respir Crit Care Med 1998;158(5):1384-7 | Published method | Method only | Citation |
 | FSS, MSWS-12, MSIS-29, MSQOL-54, ABC, FSMC | Their authors or publishers | Copyrighted | Numbers only (short topic labels) | Citation |
-| PROMIS-29 v2.1, PROMIS Cognitive Function 4a, PROMIS pain intensity | HealthMeasures / PROMIS Health Organization | Item text and T-score tables copyrighted | Numbers only; raw sums only, no T-scores | PROMIS trademark line |
+| PROMIS-29 v2.1, PROMIS Cognitive Function 4a, PROMIS pain intensity | HealthMeasures / PROMIS Health Organization. PROMIS is a registered trademark of the U.S. Department of Health and Human Services | Item text and T-score tables copyrighted | Numbers only; raw sums only, no T-scores | PROMIS trademark line |
 | LCVA (Sloan) | Balcer LJ et al. Mult Scler 2017;23(5):734-47 | Charts are commercial products | Numbers only | Citation |
 | Modified Ashworth Scale | Bohannon RW, Smith MB. Phys Ther 1987;67(2):206-7 | Published method | Grade definitions summarized, with citation | Citation |
 | ARR, NEDA-3/4 | Published methods | Published method | Method only | Citation |
