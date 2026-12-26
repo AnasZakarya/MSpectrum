@@ -2491,6 +2491,7 @@ html[data-theme="dark"] .exam-tip-header .tip-hint { color:#7fa6c9; }
 .sc-sheet-wrap .sc-box-input.optional { border-color:var(--border-color-muted);font-weight:500;background-color:#fcfcfc; }
 .sc-sheet-wrap .sc-box-input.ocr-verify { border-color:var(--ocr-verify-border) !important;background-color:var(--ocr-verify-bg) !important;color:#b75300; }
 .sc-sheet-wrap .sc-box-input.ocr-high { border-color:var(--ocr-high-border) !important;background-color:var(--ocr-high-bg) !important;color:#1b5e20; }
+.sc-sheet-wrap .sc-box-input.sc-entry-invalid { border-color:#dc3545 !important;background-color:#f8d7da !important;color:#7a1c24; }
 .sc-sheet-wrap .sc-fs-score-row { display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:6px; }
 .sc-sheet-wrap .sc-fs-label { font-size:9.5px;font-weight:800;color:#000000; }
 .sc-sheet-wrap .sc-fs-boxes { display:flex;align-items:center;gap:3px; }
@@ -4014,6 +4015,7 @@ try{(function(){
     <!-- Review sheet: EDSS sheet component -->
     <div class="sc-review" id="sc-review">
       <div class="sc-review-banner" id="sc-review-banner" style="display:none;"></div>
+      <div class="no-print" id="sc-entry-issues" role="alert" style="display:none;margin:6px 0;padding:10px 14px;border:1px solid #dc3545;background:#f8d7da;border-radius:4px;font-size:13px;color:#444444;"></div>
       <div class="sc-ocr-legend no-print"><span class="lg"><span class="sw green"></span> read with high confidence</span><span class="lg"><span class="sw orange"></span> needs your review</span></div>
       <div class="sc-sheet-wrap">
         <div class="sc-sheet-card">
@@ -11118,6 +11120,7 @@ async function scLoadTesseract() {
 function scCalculate() {
   calculateSectionScores();
   let _r = null; try { _r = calculateFullEDSS(scSheetToEngineInputs()); } catch (e) {}
+  if (SC_SHEET_ISSUES.length) _r = null;   // entries that cannot be read: no score
   const edss = (_r && _r.edss_step != null) ? _r.edss_step.toFixed(1) : (document.getElementById("edss-step-val")?.value || "-");
   const resEl = document.getElementById("sc-res-edss");
   if (resEl) resEl.textContent = edss;
@@ -11160,6 +11163,7 @@ function scCalculate() {
 
 function scRunFlags(fs, edss, ambScore) {
   const flags = [];
+  SC_SHEET_ISSUES.filter(p => !/^v-acuity-/.test(p.id)).forEach(p => flags.push({ type:"warn", title:"Entry not scored", body:p.msg + " No score is shown until it is corrected.", targetId:p.id }));
   const [vFS,bFS,pFS,cFS,sFS,bbFS,mFS] = fs;
   if (cFS > 0) {
     // Cerebellar sheet fields
@@ -11243,6 +11247,7 @@ function scExportSheet(){
   var wrap=document.querySelector("#sc-review .sc-sheet-wrap");
   if(!wrap){ alert("Read or fill a sheet first."); return; }
   var r=null; try{ r=calculateFullEDSS(scSheetToEngineInputs()); }catch(e){}
+  if(SC_SHEET_ISSUES.length){ alert("Some entries on the sheet cannot be read (marked in red). Correct them first; the record is made once the sheet can be scored."); return; }
   var w=window.open("","_blank","width=920,height=1040"); if(!w){ alert("Allow pop-ups to export the sheet."); return; }
   var fonts=document.getElementById("mspectrum-fonts"); var fontCss=fonts?fonts.outerHTML:"";
   w.document.write("<!DOCTYPE html><html><head><meta charset=utf-8><base href=\""+location.href.replace(/[^/]*$/,"")+"\"><title>EDSS record</title>"+fontCss+ER_CSS+"<style>@page{size:A4;margin:0}body{margin:0;background:#ffffff}</style></head><body>"+buildEdssRecordHTML(r, { scanner: true })+"<scr"+"ipt>window.onload=function(){setTimeout(function(){window.print();},300);};</scr"+"ipt></body></html>");
@@ -11384,39 +11389,48 @@ function scDecimalToSnellen(v) {
 // v37.1: one mapper for the sheet's assistance text. The most specific bed levels are checked
 // before "bed" (they were all read as bed/chair-bound, AS 12). A brace alone is not an aid
 // (an ankle-foot orthosis alone counts as no aid, as in the guided exam).
+// Text that is not understood returns null: it is flagged on the sheet and nothing is scored until it
+// is corrected (it used to count as "no aid"). Help from another person counts as bilateral, as in the
+// guided exam. "Normal" and "unrestricted" count only as the whole answer, not inside other words.
 function _scAssistFromText(t) {
-  t = String(t || "").toLowerCase().trim();
+  t = _scAssistNorm(t);
   if (!t) return "none";
   if (t === "0") return "none";
   if (t === "1") return "unilateral";
   if (t === "2") return "bilateral";
+  if (_scAssistIsNormal(t)) return "none";
+  if (/^(none|no|no aids?|no assistance|no help|unaided|without (aid|help|assistance)|(none\s*[-:,]?\s*)?unaided but restricted( \(distance sets the score\))?|(afo |ankle[- ]foot )?(brace|orthosis|afo)( alone)?)$/.test(t)) return "none";
+  if (/\b(no|not|without|abnormal)\b/.test(t) && !t.includes("cannot communicate")) return null;
   if (t.includes("cannot communicate") || t.includes("communicate or eat")) return "bed_nocomm";
   if (t.includes("helpless")) return "bed_helpless";
   if (t.includes("much of the day")) return "bed_much";
-  if (t.includes("bilateral") || t.includes("walker") || t.includes("two")) return "bilateral";
-  if (t.includes("unilateral") || t.includes("cane") || t.includes("crutch")) return "unilateral";
+  if (/\b(bilateral|walker|rollator|frame|two|2|both|crutches|canes|sticks|person)\b/.test(t)) return "bilateral";
+  if (/\b(unilateral|cane|crutch|stick)\b/.test(t)) return "unilateral";
   if (t.includes("wheelchair") && t.includes("help")) return "wheelchair_help";
   if (t.includes("wheelchair")) return "wheelchair_indep";
   if (t.includes("bed") || t.includes("chair-bound")) return "bedbound";
-  return "none";
+  return null;
 }
+function _scAssistNorm(t) { return String(t || "").toLowerCase().replace(/wheel[\s-]+chair/g, "wheelchair").replace(/\s+/g, " ").trim(); }
+function _scAssistIsNormal(t) { return /^(none\s*[-:,]?\s*)?(walks? )?(fully )?(normal|unrestricted|unrestricted \(normal\))$/.test(_scAssistNorm(t)); }
 
 // ============================================================
 // Ambulation sheet sync - simplified sheet → EDSS engine
 // ============================================================
 // Called from the oninput handlers of the sheet's assistance and distance fields.
 function scAmbSync() {
-  const distReported = document.getElementById("amb-meters-reported")?.value || "";
-  const distActual   = document.getElementById("amb-meters-actual")?.value || "";
   const assistText   = (document.getElementById("amb-assistance-text")?.value || "").toLowerCase();
 
   // Map assistance text to engine keys (v37.1: the shared mapper, same as scSheetToEngineInputs)
   const assist = _scAssistFromText(assistText);
 
-  // Prefer measured distance for AS calc
-  const d = parseFloat(distActual || distReported || "");
+  // Distances are read as in scSheetToEngineInputs (a plain number of metres), so this box and the
+  // engine cannot disagree. Prefer measured distance for AS calc.
+  const _in = scSheetToEngineInputs();
+  const d = _in.amb_distance_measured != null ? _in.amb_distance_measured : (_in.amb_distance_reported != null ? _in.amb_distance_reported : null);
 
-  const AS = calcAmbulationScore({ assistance: assist, distance_m: isNaN(d) ? null : d, is_normal: /unrestrict|normal/.test(assistText) });
+  // No Ambulation Score while one of the three boxes cannot be read.
+  const AS = SC_SHEET_ISSUES.some(x => /^amb-/.test(x.id)) ? null : calcAmbulationScore({ assistance: assist, distance_m: d, is_normal: _scAssistIsNormal(assistText) });
   const el = document.getElementById("sc-amb-score-display");
   if (el) el.value = AS !== null ? AS : "-";
 
@@ -11427,31 +11441,59 @@ function scAmbSync() {
     if (document.getElementById("sc-results")?.classList.contains("active")) {
       const _r = calculateFullEDSS(scSheetToEngineInputs());
       const _re = document.getElementById("sc-res-edss");
-      if (_re && _r.edss_step != null) _re.textContent = _r.edss_step.toFixed(1);
+      if (_re && _r.edss_step != null && !SC_SHEET_ISSUES.length) _re.textContent = _r.edss_step.toFixed(1);
       const _ae = document.getElementById("sc-tbl-as");
-      if (_ae) _ae.textContent = (_r.ambulation_score != null ? String(_r.ambulation_score) : "-");
+      if (_ae) _ae.textContent = (_r.ambulation_score != null && !SC_SHEET_ISSUES.length ? String(_r.ambulation_score) : "-");
+    }
+  } catch (e) {}
+}
+// Entries on the review sheet that cannot be scored as typed: [{ id: box id, msg: plain text }].
+// Filled by scSheetToEngineInputs(). While it is not empty, no FS and no EDSS are shown.
+let SC_SHEET_ISSUES = [];
+function scMarkSheetIssues() {
+  try {
+    document.querySelectorAll("#sc-review .sc-sheet-wrap .sc-entry-invalid").forEach(e => { e.classList.remove("sc-entry-invalid"); e.removeAttribute("aria-invalid"); });
+    SC_SHEET_ISSUES.forEach(p => { const e = document.getElementById(p.id); if (e && e.classList) { e.classList.add("sc-entry-invalid"); e.setAttribute("aria-invalid", "true"); } });
+    const box = document.getElementById("sc-entry-issues");
+    if (box) {
+      box.style.display = SC_SHEET_ISSUES.length ? "" : "none";
+      box.innerHTML = SC_SHEET_ISSUES.length ? "<b>No score yet.</b> Correct the entries marked in red; the scores appear when every entry can be read.<ul style=\"margin:4px 0 0 18px;padding:0\">" + SC_SHEET_ISSUES.map(p => "<li>" + escHtml(p.msg) + "</li>").join("") + "</ul>" : "";
     }
   } catch (e) {}
 }
 function scSheetToEngineInputs() {
   const inp = {};
+  const issues = [];   // entries that cannot be scored as typed
+  const src = {};      // engine input id -> sheet box id
   const val = id => { const e = document.getElementById(id); return e ? e.value : ""; };
-  const setn = (key, id) => { const e = document.getElementById(id); if (!e) return;
-    const n = parseInt(e.value, 10); if (!isNaN(n)) inp[key] = n; };
+  // One grade box. Empty or a lone X = no grade. A grade with X keeps the grade (X is only a marker).
+  // A grade with P or T is a finding not due to MS: recorded, not counted (sheet footnote).
+  const grade = (id) => { const e = document.getElementById(id); if (!e) return null;
+    const t = String(e.value == null ? "" : e.value).trim(); if (t === "" || /^x$/i.test(t)) return null;
+    const m = t.match(/^([0-9]{1,2})\s*([PTX])?$/i);
+    if (!m) { issues.push({ id, msg: `"${t}" is not a grade. Enter a number (add P or T for a finding not due to MS).` }); return null; }
+    if (m[2] && /[PT]/i.test(m[2])) return null;
+    return parseInt(m[1], 10); };
+  const setn = (key, id) => { const n = grade(id); if (n !== null) { inp[key] = n; src[key] = id; } };
+  // Walking distance: a plain number of metres ("300", "300 m"). Signs and other text are not guessed.
+  const setd = (key, id) => { const t = String(val(id) || "").trim(); if (t === "") return;
+    const m = t.match(/^([0-9]+(?:\.[0-9]+)?)\s*(m|meters?|metres?)?\.?$/i);
+    if (!m) { issues.push({ id, msg: `Walking distance "${t}" could not be read. Enter the metres as a number, for example 300.` }); return; }
+    inp[key] = Number(m[1]); src[key] = id; };
 
   // Visual (acuity is decimal on the sheet -> Snellen for the engine)
   // Acuity may be entered as a DECIMAL (0.5) or directly as Snellen ("20/40") or a letter
   // code (CF/HM/LP/NLP). Accept all three so a Snellen entry is not silently scored 0.
+  // The text goes to the engine as typed: its acuity reader (acuityGrade) takes all three forms, and
+  // text it cannot read (also the reader's "20/?") is flagged below instead of being left out.
   const _acuityToSnellen = (raw) => {
     if (raw == null) return null;
     const t = String(raw).trim();
-    if (t === "" || t.indexOf("?") >= 0) return null;
-    if (t.indexOf("/") >= 0 || /^(CF|HM|LP|NLP)$/i.test(t)) return t.toUpperCase();   // already Snellen / letter code
-    try { return scDecimalToSnellen(t); } catch (e) { return null; }                   // otherwise decimal -> Snellen
+    return t === "" ? null : t;
   };
   { const _rx = document.getElementById("sc-relapse-exam"); if (_rx && _rx.checked) inp.pt_relapse_exam = true; }
-  { const s = _acuityToSnellen(val("v-acuity-od")); if (s != null) inp.v_va_od = s; }
-  { const s = _acuityToSnellen(val("v-acuity-os")); if (s != null) inp.v_va_os = s; }
+  { const s = _acuityToSnellen(val("v-acuity-od")); if (s != null) { inp.v_va_od = s; src.v_va_od = "v-acuity-od"; } }
+  { const s = _acuityToSnellen(val("v-acuity-os")); if (s != null) { inp.v_va_os = s; src.v_va_os = "v-acuity-os"; } }
   setn("v_vf_od","v-fields-od");   setn("v_vf_os","v-fields-os");
   setn("v_scotoma_R","v-scotoma-od"); setn("v_scotoma_L","v-scotoma-os");
   setn("v_pallor_od","v-pallor-od"); setn("v_pallor_os","v-pallor-os");
@@ -11482,8 +11524,8 @@ function scSheetToEngineInputs() {
   setn("p_refl_knee_R","p-ref-knee-r");        setn("p_refl_knee_L","p-ref-knee-l");
   setn("p_refl_ankle_R","p-ref-ankle-r");      setn("p_refl_ankle_L","p-ref-ankle-l");
   setn("p_plantar_R","p-ref-plantar-r");       setn("p_plantar_L","p-ref-plantar-l");
-  { const cr=parseInt(val("p-ref-cut-r"),10), cl=parseInt(val("p-ref-cut-l"),10);
-    if(!isNaN(cr)||!isNaN(cl)) inp.p_cutaneous=Math.max(isNaN(cr)?0:cr, isNaN(cl)?0:cl); }
+  { const cr=grade("p-ref-cut-r"), cl=grade("p-ref-cut-l");
+    if(cr!==null||cl!==null){ inp.p_cutaneous=Math.max(cr===null?0:cr, cl===null?0:cl); src.p_cutaneous=(cl!==null&&(cr===null||cl>cr))?"p-ref-cut-l":"p-ref-cut-r"; } }
 
   // Cerebellar
   setn("c_head","c-head-tremor");  setn("c_trunc","c-truncal-ataxia");
@@ -11512,15 +11554,18 @@ function scSheetToEngineInputs() {
   // Ambulation: map the free-text assistance field to the engine enum, accepting BOTH words
   // and numeric codes (0=none, 1=unilateral, 2=bilateral) as written on the paper sheet.
   (function(){
-    const distReported = val("amb-meters-reported");
-    const distActual   = val("amb-meters-actual");
-    const rawAssist    = (val("amb-assistance-text") || "").toLowerCase().trim();
-    inp.amb_assistance = _scAssistFromText(rawAssist);
-    if (distReported !== "") inp.amb_distance_reported = distReported;
-    if (distActual   !== "") inp.amb_distance_measured = distActual;
-    inp.amb_is_normal = /unrestrict|normal/.test(rawAssist);   // "none - unrestricted (normal)" -> AS 0
+    const rawAssist    = (val("amb-assistance-text") || "").trim();
+    const assist = _scAssistFromText(rawAssist);
+    if (assist === null) issues.push({ id: "amb-assistance-text", msg: `Assistance "${rawAssist}" was not understood. Use one of: none, unrestricted, unilateral, bilateral, wheelchair, wheelchair with help, bedbound.` });
+    else { inp.amb_assistance = assist; src.amb_assistance = "amb-assistance-text"; }
+    setd("amb_distance_reported", "amb-meters-reported");
+    setd("amb_distance_measured", "amb-meters-actual");
+    inp.amb_is_normal = _scAssistIsNormal(rawAssist);   // "none - unrestricted (normal)" -> AS 0
   })();
 
+  // Every grade must be one of the values the guided exam offers for that item (same list).
+  if (typeof edssInputProblems === "function") edssInputProblems(inp).forEach(p => issues.push({ id: src[p.id] || p.id, msg: p.msg }));
+  SC_SHEET_ISSUES = issues;
   return inp;
 }
 
@@ -11529,6 +11574,8 @@ function scSheetToEngineInputs() {
 function calculateSectionScores() {
   let r;
   try { r = calculateFullEDSS(scSheetToEngineInputs()); } catch (e) { return; }
+  scMarkSheetIssues();
+  if (SC_SHEET_ISSUES.length) r = {};   // no FS and no EDSS until the marked entries are corrected
   const setv = (id, v) => { const e = document.getElementById(id); if (e && !e.classList.contains("manual-override")) e.value = (v == null ? "" : v); };
   setv("fs-visual-raw", r.visual_fs);
   setv("fs-visual-conv", r.visual_fs_conv);

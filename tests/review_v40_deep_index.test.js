@@ -77,6 +77,86 @@ const batchRows = csv => { const res = BATCH.v31ScoreBatch(csv); const lines = B
   ok('batch: a valid row is scored as before and the rejected rows are counted', b.row(10).edss === '6.5' && b.row(10).fs_brainstem === '3' && b.res.rejected === 6 && b.res.n === 10, b.row(10).edss + ' ' + b.res.rejected);
 }
 
+// ---------------------------------------------------------------------------------------------
+// 2. Sheet Scanner: typed values. The review sheet is read through scSheetToEngineInputs().
+// Text that is not understood is flagged and nothing is scored until it is corrected.
+// ---------------------------------------------------------------------------------------------
+function sheet(values) {
+  const els = {};
+  const mk = id => els[id] || (els[id] = { id, value: values[id] == null ? '' : String(values[id]), textContent: '', innerHTML: '', style: {}, checked: false, attrs: {}, cls: new Set(),
+    classList: { add(c) { els[id].cls.add(c); }, remove() { for (const c of arguments) els[id].cls.delete(c); }, contains(c) { return els[id].cls.has(c); } },
+    setAttribute(k, v) { els[id].attrs[k] = v; }, removeAttribute(k) { delete els[id].attrs[k]; } });
+  const document = { getElementById: mk, querySelectorAll: () => Object.values(els).filter(e => e.cls.has('sc-entry-invalid')), querySelector: () => null };
+  const src = idx.slice(idx.indexOf('function _scAssistFromText'), idx.indexOf('function calculateEDSS()'));
+  const api = new Function('document', 'calculateFullEDSS', 'calcAmbulationScore', 'snellenToScore', 'escHtml', FIELD_HELPERS + src + ';' + cut(idx, 'function scRunFlags(fs, edss, ambScore)')
+    + '; return { inputs: scSheetToEngineInputs, issues: () => SC_SHEET_ISSUES, calc: calculateSectionScores, amb: scAmbSync, assist: _scAssistFromText, normal: _scAssistIsNormal, flags: scRunFlags };')(
+    document, E.calculateFullEDSS, E.calcAmbulationScore, E.snellenToScore, v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'));
+  return { api, els, el: mk };
+}
+const scan = values => { const s = sheet(values); const inp = s.api.inputs(); return { inp, issues: s.api.issues(), r: E.calculateFullEDSS(inp) }; };
+{
+  // Acuity boxes
+  for (const [t, fs] of [['20/125', 4], ['20/160', 4], ['20/800', 5], ['6/60', 4], ['20/32', 2], ['20/63', 3], ['20/ 200', 4], ['0,1', 4], ['0,5', 2], ['0.8', 1], ['0,8', 1], ['cf', 5]]) {
+    const s = scan({ 'v-acuity-od': t });
+    ok('scanner acuity "' + t + '" is Visual FS ' + fs, s.issues.length === 0 && s.r.visual_fs === fs, s.r.visual_fs + ' ' + JSON.stringify(s.issues));
+  }
+  for (const t of ['FC', '0', '20/?', '2040']) {
+    const s = scan({ 'v-acuity-os': t });
+    ok('scanner acuity "' + t + '" is flagged on its box and not scored', s.issues.length === 1 && s.issues[0].id === 'v-acuity-os' && /could not be read/.test(s.issues[0].msg), JSON.stringify(s.issues));
+  }
+  // Assistance text
+  const A = sheet({}).api;
+  const want = { rollator: 'bilateral', stick: 'unilateral', 'one stick': 'unilateral', '2 sticks': 'bilateral', 'walking frame': 'bilateral', 'another person': 'bilateral', 'wheel chair': 'wheelchair_indep',
+    crutches: 'bilateral', 'two crutches': 'bilateral', crutch: 'unilateral', cane: 'unilateral', none: 'none', 'no aid': 'none', unaided: 'none', 'none - unaided but restricted (distance sets the score)': 'none',
+    'none - unrestricted (normal)': 'none', unrestricted: 'none', normal: 'none', 'unilateral (cane/crutch)': 'unilateral', 'bilateral (walker/two canes)': 'bilateral', 'wheelchair (independent)': 'wheelchair_indep',
+    'wheelchair (with help)': 'wheelchair_help', bedbound: 'bedbound', scooter: null, '3': null, 'abnormal gait': null, 'not normal': null, 'no wheelchair': null, xyz: null };
+  const badA = Object.keys(want).filter(k => A.assist(k) !== want[k]);
+  ok('scanner assistance: aids are mapped, unknown text gives null (not "no aid")', badA.length === 0, badA.map(k => k + '=' + A.assist(k)).join(' | '));
+  ok('scanner assistance: "normal" / "unrestricted" count only as the whole answer', A.normal('normal') && A.normal('Unrestricted') && A.normal('None - unrestricted (normal)') && !A.normal('abnormal gait') && !A.normal('not normal') && !A.normal('normal with cane') && !A.normal('unrestricted with stick'));
+  const roll = scan({ 'amb-assistance-text': 'scooter', 'amb-meters-reported': '100' });
+  ok('scanner: assistance that is not understood is flagged and not sent to the engine as "none"', roll.issues.length === 1 && roll.issues[0].id === 'amb-assistance-text' && roll.inp.amb_assistance === undefined, JSON.stringify(roll.issues));
+  const rol2 = scan({ 'amb-assistance-text': 'rollator', 'amb-meters-reported': '100' });
+  ok('scanner: rollator for 100 m is Ambulation Score 9 (EDSS 6.5), not 4 (5.5)', rol2.issues.length === 0 && rol2.r.ambulation_score === 9 && rol2.r.edss_step === 6.5, rol2.r.ambulation_score);
+  const abn = scan({ 'amb-assistance-text': 'abnormal gait', 'amb-meters-reported': '100' });
+  ok('scanner: "abnormal gait" is not "walks fully normally"', abn.inp.amb_is_normal === false && abn.issues.length === 1);
+  // Distances
+  for (const [t, as] of [['300', 2], ['300 m', 2], ['300m', 2], ['120 metres', 4], ['99.5', 5]]) {
+    const s = scan({ 'amb-meters-reported': t });
+    ok('scanner distance "' + t + '" is read as a number (AS ' + as + ')', s.issues.length === 0 && s.r.ambulation_score === as && typeof s.inp.amb_distance_reported === 'number', s.r.ambulation_score + ' ' + JSON.stringify(s.issues));
+  }
+  for (const t of ['-100', '>500', '~200', 'far', '1,000']) {
+    const s = scan({ 'amb-meters-actual': t });
+    ok('scanner distance "' + t + '" is flagged, not scored', s.issues.length === 1 && s.issues[0].id === 'amb-meters-actual' && s.inp.amb_distance_measured === undefined, JSON.stringify(s.issues));
+  }
+  // The small Ambulation Score box and the engine read the same number.
+  { const s = sheet({ 'amb-meters-reported': '300 m' }); s.api.amb(); s.api.calc(); ok('scanner: the Ambulation Score box and the engine agree for "300 m"', String(s.els['sc-amb-score-display'].value) === '2' && String(s.els['syn-ambulation'].value) === '2', s.els['sc-amb-score-display'].value + ' / ' + s.els['syn-ambulation'].value); }
+  { const s = sheet({ 'amb-meters-reported': '>500' }); s.api.amb(); s.api.calc(); ok('scanner: no Ambulation Score while the distance cannot be read', s.els['sc-amb-score-display'].value === '-' && s.els['syn-ambulation'].value === ''); }
+  // Grades outside the range of the item
+  for (const [id, t, re] of [['cb-mentation', '9', /Cerebral ment = 9/], ['b-eom', '7', /Brainstem eom = 7/], ['bb-hesitancy', '44', /hes = 44/], ['s-sup-ue-r', '9', /sup ue R = 9/], ['b-nystagmus', '8', /nys = 8/], ['p-str-biceps-l', '6', /Strength biceps L = 6/], ['c-romberg', '2.5', /not a grade/], ['b-facial', 'abc', /not a grade/], ['p-ref-cut-l', '5', /cutaneous = 5/]]) {
+    const s = scan({ [id]: t });
+    ok('scanner: ' + id + ' "' + t + '" is flagged on its box', s.issues.length === 1 && s.issues[0].id === id && re.test(s.issues[0].msg), JSON.stringify(s.issues));
+  }
+  ok('scanner: valid top grades are accepted (dysarthria 5, superficial sensation 5, mentation 5, strength 0)', scan({ 'b-dysarthria': '5', 's-sup-le-l': '5', 'cb-mentation': '5', 'p-str-dorsi-r': '0' }).issues.length === 0);
+  // P / T: recorded, not counted (sheet footnote). X keeps the grade.
+  const pt = scan({ 'p-str-hipflex-r': '3P', 'b-facial': '3T', 'c-tremor-ue-r': '2X', 'c-gait-ataxia': 'X', 's-vib-le-r': '2 p' });
+  ok('scanner: a value with P or T is not counted; a grade with X is', pt.issues.length === 0 && pt.inp.p_str_hipflex_R === undefined && pt.inp.b_face === undefined && pt.inp.s_vib_le_R === undefined && pt.inp.c_tremor_ue_R === 2 && pt.inp.c_gait_ataxia === undefined
+    && pt.r.pyramidal_fs === 0 && pt.r.brainstem_fs === 0 && pt.r.cerebellar_fs === 2, JSON.stringify([pt.inp, pt.issues]));
+  ok('scanner: the same values without P / T are counted', (() => { const s = scan({ 'p-str-hipflex-r': '3', 'b-facial': '3' }); return s.r.pyramidal_fs === 3 && s.r.brainstem_fs === 3 && s.r.edss_step === 3.5; })());
+  // No FS and no EDSS on the sheet while an entry cannot be read; scores come back when it is corrected.
+  {
+    const s = sheet({ 'b-facial': '3', 'cb-mentation': '9' });
+    s.api.calc();
+    ok('scanner: with an invalid entry the sheet shows no FS and no EDSS, and the box is marked', s.els['fs-brainstem'].value === '' && s.els['edss-step-val'].value === '' && s.els['sc-res-edss'].textContent === '-' && s.els['cb-mentation'].cls.has('sc-entry-invalid') && s.els['cb-mentation'].attrs['aria-invalid'] === 'true'
+      && /No score yet/.test(s.els['sc-entry-issues'].innerHTML) && s.els['sc-entry-issues'].style.display === '', JSON.stringify([s.els['fs-brainstem'].value, s.els['sc-res-edss'].textContent]));
+    ok('scanner: the problem is listed with a jump to its box', s.api.flags([0, 0, 0, 0, 0, 0, 0], '-', 0).some(f => f.targetId === 'cb-mentation' && /Entry not scored/.test(f.title)));
+    s.els['cb-mentation'].value = '2'; s.api.calc();
+    ok('scanner: after the correction the scores are shown and the mark is gone', String(s.els['fs-brainstem'].value) === '3' && s.els['sc-res-edss'].textContent === '3.5' && !s.els['cb-mentation'].cls.has('sc-entry-invalid') && s.els['sc-entry-issues'].style.display === 'none' && s.els['sc-entry-issues'].innerHTML === '', s.els['sc-res-edss'].textContent);
+  }
+  { const s = sheet({ 'v-acuity-od': '<img src=x onerror=1>' }); s.api.calc(); ok('scanner: the typed text is escaped in the message', !/<img/.test(s.els['sc-entry-issues'].innerHTML) && /&lt;img/.test(s.els['sc-entry-issues'].innerHTML)); }
+  ok('scanner: the export stops while entries cannot be read', /function scExportSheet\(\)\{[\s\S]{0,400}if\(SC_SHEET_ISSUES\.length\)\{ alert\(/.test(idx));
+  ok('scanner: scCalculate shows no score while entries cannot be read', /if \(SC_SHEET_ISSUES\.length\) _r = null;/.test(idx));
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));
