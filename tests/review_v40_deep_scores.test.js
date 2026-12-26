@@ -225,6 +225,23 @@ const text = s => s.replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;|&#\d+;/g, ' ').re
   ok('Arabic-Indic and Persian digits and the Arabic decimal mark still convert', type('\u0665', '') === 'stopped:5' && type('\u06F5\u066B\u06F2', '') === 'stopped:5.2');
 }
 
+// Keyboard and accessible names. The nine PDDS steps were divs with a click handler only: Tab skipped them and a
+// screen reader did not announce them as choices. The PIRA paste box had no accessible name.
+{
+  const opts = sc.match(/<div class="item pdds-opt"[^>]*>/g) || [];
+  ok('each of the 9 PDDS steps is a focusable radio choice', opts.length === 9 && opts.every((o, i) => o.includes('role="radio"') && o.includes('tabindex="0"') && o.includes('aria-checked="false"') && o.includes('data-v="' + i + '"') && o.includes('onclick="setPdds(' + i + ')"')) && /role="radiogroup" aria-label="PDDS step, 0 to 8"/.test(sc));
+  const a = sc.indexOf('function setPdds(n)'), src = sc.slice(a, sc.indexOf('\n', sc.indexOf('document.addEventListener("keydown"', a)));
+  let key = null; const calls = []; const els = [0, 1, 2].map(v => ({ v, cls: {}, attr: {}, classList: { toggle(c, on) { els[v].cls[c] = on; }, contains: c => c === 'pdds-opt' }, getAttribute: () => String(v), setAttribute(k, x) { els[v].attr[k] = x; } }));
+  const hidden = { value: '' };
+  new Function('el', 'document', 'calcPDDS', src)(() => hidden, { querySelectorAll: () => els, addEventListener: (ev, fn) => { if (ev === 'keydown') key = fn; } }, () => calls.push(hidden.value));
+  const press = (k, target) => { let stopped = false; key({ key: k, target, preventDefault() { stopped = true; } }); return stopped; };
+  ok('Enter and Space select the focused PDDS step', typeof key === 'function' && press('Enter', els[2]) && hidden.value === 2 && press(' ', els[1]) && hidden.value === 1 && calls.length === 2);
+  ok('the selected step is announced (aria-checked) and the others are not', els[1].attr['aria-checked'] === 'true' && els[0].attr['aria-checked'] === 'false' && els[2].attr['aria-checked'] === 'false' && els[1].cls.sel === true && els[2].cls.sel === false);
+  ok('other keys and other elements are left alone', !press('a', els[0]) && !press('Enter', { classList: { contains: () => false } }) && !press('Tab', els[0]) && hidden.value === 1);
+  ok('the keyboard focus on a PDDS step is visible', /\.pdds-opt:focus-visible\{outline:2px solid #1e4a6e;outline-offset:2px\}/.test(sc));
+  ok('the PIRA paste box has an accessible name', /<textarea id="pira_paste"[^>]*aria-label="Visits to paste, one per line"/.test(sc));
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));
