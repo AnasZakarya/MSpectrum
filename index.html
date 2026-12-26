@@ -343,6 +343,9 @@ body {
   min-width: 0;
 }
 .patient-quickref .qr-item { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.patient-quickref .qr-item.qr-toggle { flex: none; overflow: visible; } /* the Roadmap / System switch must never be cut */
+@media (max-width: 1320px) { .patient-quickref .qr-item:not(.qr-toggle) { display: none; } } /* no room: the same values are in the first tab */
+@media (max-width: 1080px) { .patient-quickref { display: none; } } /* narrower: the view is chosen on the mode picker */
 .patient-quickref .qr-label {
   color: var(--ink-faint);
   margin-right: 4px;
@@ -768,6 +771,7 @@ html[data-theme="dark"] .clinical-brand em { color:#e65c00; }
 .clinical-opt-desc { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
 .clinical-opt-badge { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: var(--r-card); margin-left: auto; flex-shrink: 0; }
 .clinical-opt-badge.normal { background:#e6f4ea; color:#2a6e2a; }
+html:not([data-theme="dark"]) .clinical-fs-nc { color:#5f6573 !important; }
 .clinical-fs-nc { color:#94a3b8 !important; font-size: 12px !important; font-weight: 500 !important; }
 .clinical-earlyexit-banner {
   background:#fdf6ff; border: 1.5px solid #c084fc; border-radius: var(--r-card);
@@ -1168,7 +1172,7 @@ html[data-theme="dark"] .fsc-grade { color: #bcd6f0 !important; }
 }
 .tab-btn .fs-pill[data-fs="0"] { background: var(--severity-0); }
 .tab-btn .fs-pill[data-fs="1"] { background: var(--severity-1); }
-.tab-btn .fs-pill[data-fs="2"] { background: var(--severity-2); }
+.tab-btn .fs-pill[data-fs="2"] { background: var(--severity-2); color: #1a1205; } /* white on this gold is 2.9:1 */
 .tab-btn .fs-pill[data-fs="3"] { background: var(--severity-3); }
 .tab-btn .fs-pill[data-fs="4"] { background: var(--severity-4); }
 .tab-btn .fs-pill[data-fs="5"] { background: var(--severity-5); }
@@ -2940,7 +2944,8 @@ html[data-theme="dark"] .way-card.checker-card:hover .way-cta{color:#bcd6f0 !imp
 ============================================================ */
 
 .edss-readout { transition: background-color .35s ease, border-color .35s ease; flex-wrap: wrap; row-gap: 0; }
-.edss-provisional { font-size: 12px; line-height: 1.3; color: var(--warn, #9a6700); max-width: 260px; margin-top: 2px; }
+.edss-provisional { font-size: 12px; line-height: 1.3; color: #7d5200; max-width: 260px; margin-top: 2px; }
+html[data-theme="dark"] .edss-provisional { color: #f0c987; }
 .edss-readout.is-provisional .edss-readout-value::after { content: "*"; font-size: .6em; vertical-align: super; opacity: .7; }
 .explain-wwc { margin-top: 10px; font-size: 13px; }
 .explain-wwc summary { cursor: pointer; color: var(--accent); font-weight: 600; }
@@ -2948,6 +2953,8 @@ html[data-theme="dark"] .way-card.checker-card:hover .way-cta{color:#bcd6f0 !imp
 .edss-readout > div:first-child { min-width: 64px; }
 .edss-readout[data-band] .edss-readout-value { color: var(--band); transition: color .35s ease; }
 .edss-readout[data-band="4"] .edss-readout-value { color: color-mix(in srgb, var(--band) 90%, #000); } /* 4.48:1 on the tint at phone sizes without this */
+.edss-readout[data-band="2"] .edss-readout-value { color: color-mix(in srgb, var(--band) 82%, #000); } /* 2.6:1 on the tint without this */
+html[data-theme="dark"] .edss-readout[data-band="2"] .edss-readout-value,
 html[data-theme="dark"] .edss-readout[data-band="4"] .edss-readout-value { color: var(--band); }
 .edss-readout[data-band="0"] { --band: var(--severity-0); }
 .edss-readout[data-band="1"] { --band: var(--severity-1); }
@@ -4108,7 +4115,7 @@ try{(function(){
                     <div class="sc-edss-box-container">
                       <div class="sc-edss-label font-sans-bold">EDSS Step</div>
                       <div class="sc-edss-relative">
-                        <input type="text" class="sc-edss-value-input" id="edss-step-val" placeholder="0.0">
+                        <input type="text" class="sc-edss-value-input" id="edss-step-val" placeholder="-">
                         <button class="sc-edss-reset-btn" id="edss-reset" title="Recalculate automatically" onclick="resetEDSSOverride()"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.8-4.1M2.5 2.5v3h3"/></svg></button>
                       </div>
                     </div>
@@ -4492,7 +4499,7 @@ try{(function(){
       <div class="patient-quickref">
         <div class="qr-item"><span class="qr-label">Patient</span><span class="qr-value" id="qr-patient">-</span></div>
         <div class="qr-item"><span class="qr-label">Exam</span><span class="qr-value" id="qr-date">-</span></div>
-        <div class="qr-item">
+        <div class="qr-item qr-toggle">
           <div class="view-toggle" id="view-toggle">
             <button data-view="roadmap" class="active" aria-label="Roadmap view">Roadmap</button>
             <button data-view="system" aria-label="System view">System</button>
@@ -6748,7 +6755,7 @@ function renderFinalSheet() {
 
       <!-- Inconsistency / Bilateral warnings (no-print) -->
       <div id="incon-banner" class="incon-banner no-print">
-        <div class="incon-banner-header" onclick="document.getElementById('incon-list-wrap').hidden=!document.getElementById('incon-list-wrap').hidden;this.querySelector('.incon-toggle-icon').textContent=document.getElementById('incon-list-wrap').hidden?'▶':'▼'">
+        <div class="incon-banner-header" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" onclick="document.getElementById('incon-list-wrap').hidden=!document.getElementById('incon-list-wrap').hidden;this.querySelector('.incon-toggle-icon').textContent=document.getElementById('incon-list-wrap').hidden?'▶':'▼'">
           <span class="incon-icon"></span>
           <span>Inconsistencies detected - review before saving</span>
           <span class="incon-count" id="incon-count">0</span>
@@ -6882,7 +6889,7 @@ function renderPTPanel(){
     var opts='<option value="">- select a finding that is NOT due to MS -</option>'+avail.map(function(a){return '<option value="'+escHtml(a.id)+'">'+escHtml(_ptLabel(a.id))+' ('+escHtml(a.v)+')</option>';}).join("");
     var flist=flagged.length? '<div style="margin-top:8px">'+flagged.map(function(a){return '<div style="font-size:13px;padding:3px 0">- '+escHtml(_ptLabel(a.id))+' <b>'+escHtml(a.v)+'</b> ('+escHtml(PT_FLAGS[a.id])+', excluded) <button type="button" data-ptrm="'+escHtml(a.id)+'" style="font-size:12px;margin-left:6px;cursor:pointer">remove</button></div>';}).join("")+'</div>' : '';
     box.style.cssText="margin:16px 0;padding:12px 14px;border:1px solid #d7c9a8;background:#fbf7ec;border-radius:10px";
-    box.innerHTML='<div style="font-weight:700;color:#6b5320;font-size:14px;margin-bottom:4px">Anything not caused by MS? (optional)</div><div style="font-size:12px;color:#6b6b6b;margin-bottom:8px">If a finding is <b>not</b> due to MS, pick it and mark <b>P</b> (permanent) or <b>T</b> (temporary). It is documented but <b>excluded</b> from the FS score and EDSS.</div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><select id="pt-pick" onchange="event.stopPropagation()" oninput="event.stopPropagation()" style="font-size:13px;flex:1;min-width:200px;padding:5px;border:1px solid #cbb98c;border-radius:6px">'+opts+'</select><button type="button" id="pt-add-P" style="font-size:12px;padding:5px 12px;cursor:pointer;border:1px solid #cbb98c;border-radius:6px;background:#ffffff;font-weight:600">Mark P</button><button type="button" id="pt-add-T" style="font-size:12px;padding:5px 12px;cursor:pointer;border:1px solid #cbb98c;border-radius:6px;background:#ffffff;font-weight:600">Mark T</button></div>'+flist;
+    box.innerHTML='<div style="font-weight:700;color:#6b5320;font-size:14px;margin-bottom:4px">Anything not caused by MS? (optional)</div><div style="font-size:12px;color:#6b6b6b;margin-bottom:8px">If a finding is <b>not</b> due to MS, pick it and mark <b>P</b> (permanent) or <b>T</b> (temporary). It is documented but <b>excluded</b> from the FS score and EDSS.</div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><select id="pt-pick" aria-label="Finding not caused by MS" onchange="event.stopPropagation()" oninput="event.stopPropagation()" style="font-size:13px;flex:1;min-width:200px;padding:5px;border:1px solid #cbb98c;border-radius:6px">'+opts+'</select><button type="button" id="pt-add-P" style="font-size:12px;padding:5px 12px;cursor:pointer;border:1px solid #cbb98c;border-radius:6px;background:#ffffff;font-weight:600">Mark P</button><button type="button" id="pt-add-T" style="font-size:12px;padding:5px 12px;cursor:pointer;border:1px solid #cbb98c;border-radius:6px;background:#ffffff;font-weight:600">Mark T</button></div>'+flist;
     var add=function(kind){ var sel=document.getElementById("pt-pick"); if(sel&&sel.value) setPT(sel.value,kind); };
     var bP=document.getElementById("pt-add-P"), bT=document.getElementById("pt-add-T");
     if(bP) bP.onclick=function(){add("P");}; if(bT) bT.onclick=function(){add("T");};
@@ -7573,7 +7580,7 @@ function runConsistencyCheck(inp, r) {
   // ── 15. Visual acuity that could not be read (it is never scored as normal) ─
   for (const _k of (r.visual_acuity_unread || [])) {
     issues.push({ sev: "error", tab: "visual",
-      msg: `Visual acuity ${_k === "v_va_od" ? "OD" : "OS"} "${inp[_k]}" could not be read and is not scored. Enter it as 20/40, 6/12, a decimal such as 0.5, or CF, HM, LP, NLP.` });
+      msg: `Visual acuity ${_k === "v_va_od" ? "OD" : "OS"} "${inp[_k]}" could not be read and is not scored. Enter it as 20/40, 6/12, a decimal such as 0.5, or CF, HM, LP, NLP; clear it if it was not tested.` });
   }
 
   return issues;
@@ -10601,7 +10608,7 @@ function edssInputProblems(inp) {
     const v = inp[id];
     if (v === undefined || v === null || v === "" || /^pt_/.test(id)) continue;
     if (id === "v_va_od" || id === "v_va_os") {
-      if (snellenToScore(v) === null) out.push({ id, msg: `Visual acuity ${id === "v_va_od" ? "OD" : "OS"} "${v}" could not be read. Enter it as 20/40, 6/12, a decimal such as 0.5, or CF, HM, LP, NLP.` });
+      if (snellenToScore(v) === null) out.push({ id, msg: `Visual acuity ${id === "v_va_od" ? "OD" : "OS"} "${v}" could not be read. Enter it as 20/40, 6/12, a decimal such as 0.5, or CF, HM, LP, NLP; clear it if it was not tested.` });
       continue;
     }
     if (id === "amb_distance_reported" || id === "amb_distance_measured") {

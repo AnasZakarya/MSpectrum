@@ -1,5 +1,34 @@
 # Changelog
 
+## v41 (2026-12-26): deep review of v40
+
+The scoring-rules version stays v3.5: no EDSS rule changed. Every item below came from a line-by-line review against the source papers; each has a test.
+
+**Results that could be wrong or missing**
+- Visual acuity: any fraction (20/125, 6/60), decimal (0.5 or 0,5) and CF / HM / LP / NLP is read and graded by the same ranges as before. Text that cannot be read is no longer scored as normal; it is marked in red (Sheet Scanner) or the row is reported (batch scorer).
+- Sheet Scanner: an assistance text that is not understood is no longer "no aid"; grades marked P or T are not counted; distances and grades outside their range are marked, and no score is shown until they are corrected.
+- P / T markers are saved and loaded with the exam.
+- EMR note: says "provisional" when walking was not entered and names the systems with no entry.
+- CSV / REDCap export: 41 more columns at the end (16 of them scored inputs that were missing), so a row scored again by the batch scorer gives the same EDSS. JSON export now has the shape { inputs, excluded_pt_flags, result, tool_version, export_timestamp, engine_version, edss_source }.
+- FSS and FSMC: no band or verdict until every item is answered. Check my MS shows the MFIS total also when the FSS is complete.
+- Criteria Checker: "2024 McDonald criteria not yet met" has its explanation and amber style again; the red-flag caution also appears for ADEM onset, missing MRI and progression under 12 months; the OCT, VEP and orbital MRI boxes appear only when the test was selected in Step 2.
+- Number boxes: a typed decimal comma is the decimal point (5,2 used to become 52); Arabic-Indic and Persian digits also work in Safari's engine.
+- Guided exam header: the Roadmap / System switch is no longer cut off.
+
+**Text and sources**
+- CVLT-II panel: Parmenter 2010 found fewer impaired patients with regression norms on the total score and more on delayed recall; the panel said the opposite for the total.
+- T25FW: the two Goldman 2013 benchmarks are stated without the labels "typical" and "reduced" and without colours.
+- Change thresholds are labelled Muller 2023. Corrections to Balcer 2007 pages, Baldassari 2018 subtitle, MFIS publisher, PDDS wording source, Kunchok 2021 cohort, ASCEND, NEDA, ARMSS cohort, pain bands (cancer pain population), and new entries for sources that were cited without a full reference.
+- PHQ-9, GAD-7, PDDS, MFIS item 10, MSQOL-54 labels and MSQLI instructions follow the forms word for word.
+
+**Security, privacy, offline**
+- "Load" accepts only real exam fields with valid values, and saved data is escaped before it is shown (a value planted in browser storage could run as code).
+- The service worker deletes only MSpectrum's own old caches and does not store addresses with a query.
+- `PRIVACY-and-HIPAA.md` lists everything the browser keeps and the e-mail path. `tools/fetch-vendor.mjs` checks every library against the SBOM. Deploy samples corrected.
+
+**Accessibility**
+- Clinical mode and PDDS options work with the keyboard; names for the Right / Left selects; contrast fixes. axe finds no serious or critical issue in any view or tool with results filled, light and dark.
+
 ## v40 (2026-12-15): end-to-end review and design pass
 
 The scoring-rules version stays v3.5: no EDSS rule changed.

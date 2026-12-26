@@ -395,6 +395,7 @@ body.patient-flow .panel .actions.fill-row{display:none}
 html[data-theme="dark"] .chip{background:#1e2c3e;color:#e8ebf2}html[data-theme="dark"] .chip-pira{background:#4a2326!important;color:#f6c4c4!important}html[data-theme="dark"] .chip-raw{background:#4a3a1c!important;color:#f0d49a!important}
 html[data-theme="dark"] .pira-rel{fill:#3a3020}html[data-theme="dark"] .pira-ev-pira{fill:#4a2326}html[data-theme="dark"] .pira-ev-raw{fill:#463718}
 .chip small{color:var(--ink-faint)}
+html[data-theme="dark"] .chip small{color:#b4becc!important}
 .interp{margin-top:14px;padding:12px 14px;border-radius:var(--radius-sm);font-size:var(--fs-14)}
 .interp.good{background:var(--good-bg);color:var(--good)} .interp.warn{background:var(--warn-bg);color:var(--warn)} .interp.bad{background:var(--bad-bg);color:var(--bad)} .interp.neutral{background:#eef2f6;color:var(--ink-soft)}
 .note{font-size:var(--fs-12);color:var(--ink-faint);margin-top:10px}
@@ -1094,7 +1095,7 @@ Higher score = greater MS impact on that domain. Items are rated 1 (not at all) 
   <section class="panel" id="p_sixmwt">
     <button class="tool-back" onclick="goBack()"><i class="nav-ic" aria-hidden="true"></i>Back to Score Hub</button>
     <h2>6MWT</h2><p class="lead">Six-Minute Walk Test &ndash; total distance walked in 6 minutes (metres). Higher = better walking endurance. Optionally add age, sex, height and weight for an estimated % of predicted.</p>
-    <div class="row"><div class="fld ms-time-wrap-fld"><label for="sixmwt_dist">Distance walked (metres) <span class="hint">&gt; 0</span></label><input type="number" id="sixmwt_dist" min="0" step="1" oninput="calc6MWT()"><button type="button" class="ms-countdown no-print" data-mins="6" title="6-minute countdown for the walk" aria-label="6 minute countdown">&#9201; 6:00</button></div></div>
+    <div class="row"><div class="fld ms-time-wrap-fld"><label for="sixmwt_dist">Distance walked (metres) <span class="hint">&gt; 0</span></label><input type="number" id="sixmwt_dist" min="0" step="1" oninput="calc6MWT()"><button type="button" class="ms-countdown no-print" data-mins="6" title="6-minute countdown for the walk">&#9201; 6:00</button></div></div>
     <div class="row">
       <div class="fld"><label for="sixmwt_age">Age (years) <span class="hint">optional</span></label><input type="number" id="sixmwt_age" min="0" step="1" oninput="calc6MWT()"></div>
       <div class="fld"><label for="sixmwt_sex">Sex <span class="hint">optional</span></label><select id="sixmwt_sex" oninput="calc6MWT()"><option value="">- select -</option><option value="M">Male</option><option value="F">Female</option></select></div>

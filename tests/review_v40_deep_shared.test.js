@@ -54,6 +54,10 @@ ok('every vendored file has its SHA-256 in sbom.cdx.json', bad.length === 0, bad
 const calls = rd('index.html').match(/getDocument\([^;]{0,200}/g) || [];
 ok('every pdf.js getDocument call has isEvalSupported: false', calls.length > 0 && calls.every(c => /isEvalSupported:\s*false/.test(c)));
 
+// Header of the guided exam: the Roadmap / System switch is not inside a clipping box.
+ok('Roadmap / System switch has its own unclipped item', /qr-item qr-toggle">\s*<div class="view-toggle"/.test(rd('index.html')) && /\.qr-item\.qr-toggle \{ flex: none; overflow: visible; \}/.test(rd('index.html')));
+ok('unread sheet shows a dash, not 0.0, in the EDSS box', /id="edss-step-val" placeholder="-"/.test(rd('index.html')));
+
 // 5. Deploy samples and privacy document.
 const ng = rd('deploy/nginx-security.conf');
 ok('nginx sample: security headers also inside the fonts / vendor location', /location ~ \^\/\(fonts\|vendor\)\/ \{[^}]*Content-Security-Policy[^}]*nosniff/.test(ng));
