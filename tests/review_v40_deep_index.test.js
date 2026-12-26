@@ -370,6 +370,17 @@ function E_esc() { return new Function(cut(idx, 'function escHtml(v)') + '; retu
   ok('every clinical-opt template in the page has a role and a tabindex', [...idx.matchAll(/<div class="clinical-opt\$\{/g)].length === [...idx.matchAll(/<div class="clinical-opt\$\{[^>]*?role="button" tabindex="0"/g)].length);
 }
 
+// Small corrections (edss-modes Minor 2, 14c, 16, 18).
+{
+  const opts = page().v31FieldOptions();
+  ok('sexual dysfunction (recorded only) has grades 0 to 4', JSON.stringify(opts.bb_sexual.map(o => o.v)) === '[0,1,2,3,4]' && /\$\(3, "3 - Severe"\),\s*\$\(4, "4 - Loss of function"\)/.test(idx));
+  ok('severity line: with a year of birth outside the table it no longer asks for the year of birth', /sev\.age != null \? `<span class="fs-x-dim">ARMSS: no value for age \$\{sev\.age\} \(the reference table covers ages 18 to 75\)\.<\/span>`/.test(idx));
+  ok('"Clear saved data" names what it erases', /confirm\("Erase the exam saved in this browser on this device\? This cannot be undone\."\)/.test(idx) && !/Erase ALL MSpectrum data/.test(idx));
+  const withDur = new Function('calculateFullEDSS', 'ENGINE_VERSION', 'EDSS_SOURCE', 'todayLocalISO', 'v31Severity', 'v31Change', 'examStarted', 'readForm', 'captureState', 'FORM_STATE', 'PT_FLAGS', cut(idx, 'function buildFlatRecord()') + '; return buildFlatRecord();')(
+    E.calculateFullEDSS, 'v', 's', () => '2026-12-26', () => ({ duration: 12, armss: 3.21 }), () => null, () => true, () => ({ b_nys: 1, a_score: 0 }), () => ({}), { b_nys: '1', a_score: '0', pt_onset: '2014' }, {});
+  ok('CSV: disease_duration_yr carries the duration used on the severity line (was always empty)', withDur.disease_duration_yr === 12 && page({ b_nys: '1' }).buildFlatRecord().disease_duration_yr === '' && /ms_type:\s+\["text","MS type \(RRMS\/SPMS\/PPMS\); not collected by the form, left empty"/.test(idx), withDur.disease_duration_yr);
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));

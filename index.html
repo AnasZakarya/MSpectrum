@@ -5670,7 +5670,8 @@ const CARDS = {
           $(0, "0 - None"),
           $(1, "1 - Mild"),
           $(2, "2 - Moderate"),
-          $(3, "3 - Severe / loss"),
+          $(3, "3 - Severe"),
+          $(4, "4 - Loss of function"),
         ]},
     ],
     layout: "split-2",
@@ -8593,7 +8594,7 @@ document.addEventListener("click", (ev) => {
       showToast("Saved to this browser only. Use \u2018Clear saved data\u2019 on shared computers.");
     } catch (e) { showToast("Could not save: " + e.message); }
   } else if (t.id === "btn-wipe") {
-    if (confirm("Erase ALL MSpectrum data saved in this browser on this device? This cannot be undone.")) {
+    if (confirm("Erase the exam saved in this browser on this device? This cannot be undone.")) {
       try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(STORAGE_KEY + "_savedAt"); } catch (e) {}
       showToast("Saved data cleared from this browser");
     }
@@ -10299,7 +10300,7 @@ function buildFlatRecord() {
     sex:                 g("pt_sex")     || "",
     rater:               g("pt_rater")   || "",
     ms_type:             g("pt_ms_type") || "",
-    disease_duration_yr: g("pt_dd")      || "",
+    disease_duration_yr: (_sev.duration != null ? _sev.duration : ""),   // exam year minus year of first symptoms (the value on the severity line); there is no separate form field
     // FS scores (calculated)
     fs_visual_raw:       _sc(r.visual_fs),
     fs_visual_conv:      _sc(r.visual_fs_conv),
@@ -10496,7 +10497,7 @@ function v31RenderExtras(inp, r) {
   const sev = v31Severity(inp, edss), ch = v31Change(inp, edss);
   const parts = [];
   if (sev.armss != null) parts.push(`<b>ARMSS</b> ${sev.armss.toFixed(2)} / 10 <span class="fs-x-dim">(age ${sev.age}; higher = more severe than peers of the same age)</span>`);
-  else parts.push(`<span class="fs-x-dim">ARMSS: add year of birth in Identification.</span>`);
+  else parts.push(sev.age != null ? `<span class="fs-x-dim">ARMSS: no value for age ${sev.age} (the reference table covers ages 18 to 75).</span>` : `<span class="fs-x-dim">ARMSS: add year of birth in Identification.</span>`);
   if (sev.msss_upd != null) parts.push(`<b>MSSS</b> ${sev.msss_upd.toFixed(2)} / 10 updated, ${sev.msss_orig != null ? sev.msss_orig.toFixed(2) : "-"} original <span class="fs-x-dim">(${sev.duration} y since first symptoms)</span>`);
   else parts.push(`<span class="fs-x-dim">MSSS: add year of first symptoms in Identification.</span>`);
   let chHtml = "";
@@ -10724,8 +10725,8 @@ function exportREDCapDictionary() {
     year_of_birth:        ["text","Year of birth","","integer","","","",""],
     sex:                  ["dropdown","Sex","M, Male | F, Female | O, Other","","","","",""],
     rater:                ["text","Rater name / ID","","","","","",""],
-    ms_type:              ["text","MS type (RRMS/SPMS/PPMS)","","","","","",""],
-    disease_duration_yr:  ["text","Disease duration (years)","","number","0","50","",""],
+    ms_type:              ["text","MS type (RRMS/SPMS/PPMS); not collected by the form, left empty","","","","","",""],
+    disease_duration_yr:  ["text","Disease duration (years; exam year minus year of first symptoms)","","number","0","","",""],
     fs_visual_raw:        ["text","Visual FS (raw 0–6)","","integer","0","6","",""],
     fs_visual_conv:       ["text","Visual FS converted (0–4, EDSS input)","","integer","0","4","",""],
     fs_brainstem:         ["text","Brainstem FS (0–5)","","integer","0","5","",""],
