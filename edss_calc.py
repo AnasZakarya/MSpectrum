@@ -32,16 +32,25 @@ ENGINE_VERSION = "MSpectrum scoring rules v3.5 (Kurtzke EDSS; published standard
 # Helpers
 # ============================================================
 
+_PLAIN_NUMBER = re.compile(r"^[+-]?([0-9]+\.?[0-9]*|\.[0-9]+)(e[+-]?[0-9]+)?$", re.IGNORECASE)
+
+
 def _num(v):
-    """Coerce numeric strings to numbers; leave other values unchanged."""
+    """Coerce numeric strings to numbers; leave other values unchanged (same as _num in index.html).
+
+    Text made of spaces only counts as empty (""). Only plain numbers are converted, so "inf",
+    "nan" and "1_000" stay text, as in the JavaScript engine.
+    """
     if isinstance(v, str):
         t = v.strip()
         if t == "":
+            return ""
+        if not _PLAIN_NUMBER.match(t):
             return v
         try:
             f = float(t)
             return int(f) if f.is_integer() else f
-        except ValueError:
+        except (ValueError, OverflowError):
             return v
     return v
 
@@ -52,9 +61,10 @@ def _is_nan(v) -> bool:
 
 def _safe(v, default=0):
     """JS _safe: null/undefined/NaN -> default. "" is treated as missing too."""
+    v = _num(v)
     if v is None or _is_nan(v) or v == "":
         return default
-    return _num(v)
+    return v
 
 
 def _max_or_none(*values) -> Optional[int]:
@@ -522,11 +532,11 @@ def calculate_full_edss(inputs: Dict[str, Any]) -> Dict[str, Any]:
     """Same input keys and outputs as calculateFullEDSS in index.html."""
     g = lambda k: _num(inputs.get(k))
 
-    visual_fs = calc_visual_fs(inputs.get("v_va_od"), inputs.get("v_va_os"), g("v_vf_od"), g("v_vf_os"),
+    visual_fs = calc_visual_fs(g("v_va_od"), g("v_va_os"), g("v_vf_od"), g("v_vf_os"),
                                g("v_scotoma_R"), g("v_scotoma_L"), g("v_pallor_od"), g("v_pallor_os"))
     visual_fs_conv = visual_fs_converted(visual_fs)
     # Acuity entries that could not be read (input ids). They are not scored; see acuity_grade.
-    visual_acuity_unread = [k for k in ("v_va_od", "v_va_os") if snellen_to_score(inputs.get(k)) is None]
+    visual_acuity_unread = [k for k in ("v_va_od", "v_va_os") if snellen_to_score(g(k)) is None]
 
     brainstem_fs = calc_brainstem_fs(g("b_eom"), g("b_nys"), g("b_trig"), g("b_face"), g("b_hear"),
                                      g("b_dysarth"), g("b_dysphag"), g("b_othercn"))
@@ -572,13 +582,13 @@ def calculate_full_edss(inputs: Dict[str, Any]) -> Dict[str, Any]:
     mood_only = cerebral_mood_only(cerebral_fs_step, g("m_depress"), g("m_euph"))
     cerebral_fs = cerebral_fs_step
 
-    manual_as = inputs.get("a_score")
+    manual_as = g("a_score")
     if manual_as is not None and manual_as != "":
         ambulation_score, ambulation_source = _safe(_num(manual_as), 0), "manual"
     else:
-        dm, dr = inputs.get("amb_distance_measured"), inputs.get("amb_distance_reported")
+        dm, dr = g("amb_distance_measured"), g("amb_distance_reported")
         dist = dm if (dm is not None and dm != "") else dr
-        auto = calc_ambulation_score(inputs.get("amb_assistance"), dist, _truthy(inputs.get("amb_is_normal")))
+        auto = calc_ambulation_score(inputs.get("amb_assistance"), dist, _truthy(g("amb_is_normal")))
         if auto is not None:
             ambulation_score, ambulation_source = auto, "auto"
         else:

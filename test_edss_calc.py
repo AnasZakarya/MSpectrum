@@ -873,6 +873,14 @@ class TestV40DeepReview(unittest.TestCase):
         r = calculate_full_edss({"v_va_od": "20/125", "v_va_os": "20/20"})
         self.assertEqual((r["visual_fs"], r["visual_fs_conv"], r["edss_step"], r["visual_acuity_unread"]), (4, 3, 3.0, []))
 
+    def test_text_numbers_and_blanks(self):
+        a = calculate_full_edss({"b_nys": "2", "c_gait_ataxia": " 3 ", "s_pos_le_R": "2", "m_ment": "2", "a_score": "4", "p_str_hipflex_R": "3", "p_str_hipflex_L": ""})
+        b = calculate_full_edss({"b_nys": 2, "c_gait_ataxia": 3, "s_pos_le_R": 2, "m_ment": 2, "a_score": 4, "p_str_hipflex_R": 3})
+        self.assertEqual(a, b)
+        r = calculate_full_edss({"a_score": "  ", "amb_distance_reported": "250", "p_str_biceps_L": "  "})
+        self.assertEqual((r["ambulation_source"], r["ambulation_score"], r["pyramidal_fs"]), ("auto", 3, 0))
+        self.assertEqual(calculate_full_edss({"amb_is_normal": "1", "amb_distance_reported": "600"})["ambulation_score"], 0)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

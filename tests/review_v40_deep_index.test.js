@@ -14,7 +14,7 @@ function cut(src, head, open, close) { open = open || '{'; close = close || '}';
 // Run the Python twin on a JSON value; returns null when python is not installed.
 function py(code, arg) {
   for (const exe of ['python3', 'python']) {
-    try { return JSON.parse(execFileSync(exe, ['-c', 'import sys, json\nsys.path.insert(0, sys.argv[1])\nimport edss_calc as P\narg = json.loads(sys.argv[2])\n' + code, root, JSON.stringify(arg)], { encoding: 'utf8' })); }
+    try { return JSON.parse(execFileSync(exe, ['-c', 'import sys, json\nsys.path.insert(0, sys.argv[1])\nimport edss_calc as P\narg = json.loads(sys.stdin.read())\n' + code, root], { encoding: 'utf8', input: JSON.stringify(arg), maxBuffer: 64 * 1024 * 1024 })); }
     catch (e) { if (e.code === 'ENOENT') continue; throw e; }
   }
   return null;
@@ -297,6 +297,41 @@ function page(form, pt) {
   ok('scanner page images have no empty src attribute', !/<img id="sc-img-[01]" src=""/.test(idx) && /<img id="sc-img-0" alt="Page 1"/.test(idx) && /if \(img\) img\.removeAttribute\("src"\);/.test(idx));
 }
 function E_esc() { return new Function(cut(idx, 'function escHtml(v)') + '; return escHtml;')(); }
+
+// ---------------------------------------------------------------------------------------------
+// Engine input normalisation (edss-engine Minor 1): numbers given as text, and empty text, are read by
+// the page engine as edss_calc.py reads them.
+// ---------------------------------------------------------------------------------------------
+{
+  ok('engine: "3" in a strength field is BMRC 3, and "" is "not entered" (was grade 0)', E.calculateFullEDSS({ p_str_hipflex_R: '3', p_str_hipflex_L: '' }).pyramidal_fs === E.calculateFullEDSS({ p_str_hipflex_R: 3 }).pyramidal_fs && E.calculateFullEDSS({ p_str_hipflex_R: '', p_str_hipflex_L: '' }).pyramidal_fs === 0);
+  ok('engine: text numbers score like numbers', JSON.stringify(E.calculateFullEDSS({ b_nys: '2', c_gait_ataxia: ' 3 ', s_pos_le_R: '2', bb_urg: '3', m_ment: '2', a_score: '4', m_fat_excl: '1' })) === JSON.stringify(E.calculateFullEDSS({ b_nys: 2, c_gait_ataxia: 3, s_pos_le_R: 2, bb_urg: 3, m_ment: 2, a_score: 4, m_fat_excl: 1 })));
+  ok('engine: empty or blank a_score is not a manual Ambulation Score', E.calculateFullEDSS({ a_score: '', amb_distance_reported: '250' }).ambulation_source === 'auto' && E.calculateFullEDSS({ a_score: '  ', amb_distance_reported: '250' }).ambulation_score === 3);
+  ok('_num leaves other text alone', E._num('20/40') === '20/40' && E._num('none') === 'none' && E._num('1_000') === '1_000' && E._num('inf') === 'inf' && E._num(true) === true && E._num(null) === null && E._num('') === undefined && E._num('.5') === 0.5 && E._num('-2') === -2);
+  // Random exams written as text (as a CSV or a form gives them), with blanks: page engine = Python engine on every output.
+  let seed = 4242; const rnd = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff; const pick = a => a[Math.floor(rnd() * a.length)];
+  const opts = page().v31FieldOptions(); const ids = Object.keys(opts).filter(k => /^(v_|b_|p_|c_|s_|bb_|m_)/.test(k));
+  const txt = v => { const r = rnd(); return r < 0.08 ? '' : r < 0.12 ? '  ' : r < 0.2 ? ' ' + v + ' ' : r < 0.3 ? Number(v) === Number(v) && !/\//.test(v) ? v + '.0' : String(v) : String(v); };
+  const exams = [];
+  for (let i = 0; i < 1500; i++) {
+    const c = {};
+    for (const id of ids) if (rnd() < 0.3) c[id] = txt(pick(opts[id]).v);
+    for (const m of E.MUSCLE_KEYS) for (const sd of ['R', 'L']) if (rnd() < 0.35) c['p_str_' + m + '_' + sd] = txt(pick([5, 5, 4, 3, 2, 1, 0]));
+    if (rnd() < 0.2) c.m_fat_excl = pick(['1', 'true', true, '0', '']);
+    if (rnd() < 0.2) c.c_x_marker = pick(['1', 'true', true, '']);
+    if (rnd() < 0.3) c.a_score = txt(Math.floor(rnd() * 16));
+    if (rnd() < 0.6) c.amb_assistance = pick(opts.amb_assistance).v;
+    if (rnd() < 0.6) c.amb_distance_reported = txt(pick([3, 20, 49, 50, 100, 119, 120, 250, 300, 499, 500, 800]));
+    if (rnd() < 0.2) c.amb_distance_measured = txt(pick([40, 150, 600, '300 m']));
+    if (rnd() < 0.2) c.amb_is_normal = pick([true, 'true', '1', 1, 'false']);
+    exams.push(c);
+  }
+  const keys = ['visual_fs', 'visual_fs_conv', 'visual_acuity_unread', 'brainstem_fs', 'pyramidal_fs', 'cerebellar_fs', 'cerebellar_x', 'cerebellar_x_suggested', 'cerebellar_x_manual', 'sensory_fs', 'bb_fs', 'bb_fs_conv', 'cerebral_fs', 'cerebral_fs_step', 'cerebral_mood_only', 'ambulation_score', 'ambulation_source', 'edss_step'];
+  const pyOut = py('print(json.dumps([P.calculate_full_edss(c) for c in arg]))', exams);
+  if (pyOut) {
+    const diff = exams.map((c, i) => { const j = E.calculateFullEDSS(c); const d = keys.filter(k => JSON.stringify(j[k]) !== JSON.stringify(pyOut[i][k])); return d.length ? JSON.stringify([c, d.map(k => k + ':' + j[k] + '/' + pyOut[i][k])]) : null; }).filter(Boolean);
+    ok('engine: 1500 random exams given as text (with blanks and spaces) give identical results in the page and in edss_calc.py', diff.length === 0, diff.length + ' differ; first: ' + (diff[0] || '').slice(0, 500));
+  }
+}
 
 module.exports = { cases };
 if (require.main === module) {
