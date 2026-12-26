@@ -8500,6 +8500,40 @@ function clearSystemForm() {
   _blankFormFields();
   recalc();
 }
+// Saved exam = { form, pt }: the answers and the P / T markers ("not due to MS"). Without the markers a
+// reloaded exam scored the excluded findings again. An exam saved by an earlier version is the answers
+// object alone; it loads with no markers, as before.
+function _packSavedExam(form, pt) {
+  const keep = {};
+  for (const k in (pt || {})) if (pt[k] === "P" || pt[k] === "T") keep[k] = pt[k];
+  return { form: form || {}, pt: keep };
+}
+function _unpackSavedExam(raw) {
+  const o = (raw && typeof raw === "object" && !Array.isArray(raw)) ? raw : {};
+  const isNew = !!o.form && typeof o.form === "object" && !Array.isArray(o.form);
+  const form = isNew ? o.form : o;
+  const ptIn = (isNew && o.pt && typeof o.pt === "object") ? o.pt : {};
+  const pt = {};
+  for (const k in ptIn) if ((ptIn[k] === "P" || ptIn[k] === "T") && Object.prototype.hasOwnProperty.call(form, k)) pt[k] = ptIn[k];
+  return { form, pt };
+}
+// JSON export: the answers, the P / T markers, and the result with its engine version and source line.
+// The result is taken from the CSV record (buildFlatRecord), so both files carry the same numbers.
+function buildExportJSON() {
+  const rec = buildFlatRecord();
+  const result = {};
+  ["fs_visual_raw", "fs_visual_conv", "fs_brainstem", "fs_pyramidal", "fs_cerebellar", "fs_cerebellar_x", "fs_sensory", "fs_bowelbladder_raw", "fs_bowelbladder_conv",
+   "fs_cerebral", "fs_cerebral_mood_only", "ambulation_score", "ambulation_source", "edss_final"].forEach(k => { result[k] = rec[k]; });
+  return {
+    inputs: FORM_STATE,
+    excluded_pt_flags: _packSavedExam(null, (typeof PT_FLAGS !== "undefined") ? PT_FLAGS : {}).pt,
+    result,
+    tool_version: rec.tool_version,
+    export_timestamp: rec.export_timestamp,
+    engine_version: ENGINE_VERSION,
+    edss_source: EDSS_SOURCE,
+  };
+}
 
 document.addEventListener("click", (ev) => {
   const t = ev.target;
@@ -8507,7 +8541,7 @@ document.addEventListener("click", (ev) => {
   if (t.id === "btn-save") {
     try {
       FORM_STATE = { ...FORM_STATE, ...captureState() };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(FORM_STATE));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(_packSavedExam(FORM_STATE, (typeof PT_FLAGS !== "undefined") ? PT_FLAGS : {})));
       try { localStorage.setItem(STORAGE_KEY + "_savedAt", String(Date.now())); } catch (e) {}
       showToast("Saved to this browser only. Use \u2018Clear saved data\u2019 on shared computers.");
     } catch (e) { showToast("Could not save: " + e.message); }
@@ -8520,11 +8554,12 @@ document.addEventListener("click", (ev) => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) { showToast("Nothing saved yet"); return; }
-      FORM_STATE = JSON.parse(raw);
+      const _saved = _unpackSavedExam(JSON.parse(raw));
+      FORM_STATE = _saved.form;
       // A saved exam holds no entry for a question that was left unanswered, so the form is emptied first.
       // Otherwise an answer of the exam on screen stayed selected and was scored into the loaded exam.
       _blankFormFields();
-      if (typeof PT_FLAGS !== "undefined") PT_FLAGS = {};
+      if (typeof PT_FLAGS !== "undefined") PT_FLAGS = _saved.pt;
       applyState();
       recalc();
       var _ts = null; try { _ts = Number(localStorage.getItem(STORAGE_KEY + "_savedAt")); } catch (e) {}
@@ -8534,7 +8569,7 @@ document.addEventListener("click", (ev) => {
     } catch (e) { showToast("Could not load: " + e.message); }
   } else if (t.id === "btn-export-json") {
     FORM_STATE = { ...FORM_STATE, ...captureState() };
-    const data = JSON.stringify(FORM_STATE, null, 2);
+    const data = JSON.stringify(buildExportJSON(), null, 2);
     const blob = new Blob([data], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");

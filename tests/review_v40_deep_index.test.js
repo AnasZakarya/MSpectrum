@@ -164,6 +164,39 @@ const scan = values => { const s = sheet(values); const inp = s.api.inputs(); re
   ok('OCR value lists: the other brainstem and sensory boxes are unchanged', ['b_eom', 'b_nys', 'b_face', 's_vib_ue_R', 's_pos_le_L'].every(id => ruleFor({ id }).wl === '01234'));
 }
 
+// ---------------------------------------------------------------------------------------------
+// 3. P / T markers ("not due to MS") are saved, loaded and written to the JSON export.
+// ---------------------------------------------------------------------------------------------
+// A guided exam in memory: FORM_STATE holds what the form holds (strings and booleans), PT_FLAGS the markers.
+function page(form, pt) {
+  return new Function('calculateFullEDSS', 'snellenToScore', 'ENGINE_VERSION', 'EDSS_SOURCE', 'todayLocalISO', 'v31Severity', 'v31Change', 'window', 'AS_LABEL', '_firstVal', '_duringRelapse', 'RELAPSE_EXAM_NOTE', 'edssNoEntryNotes', 'runConsistencyCheck',
+    'var FORM_STATE = ' + JSON.stringify(form || {}) + ', PT_FLAGS = ' + JSON.stringify(pt || {}) + '; function captureState() { return {}; }'
+    + FIELD_HELPERS + ['function examStarted(inputs)', 'function readForm()', 'function buildFlatRecord()', 'function _packSavedExam(form, pt)', 'function _unpackSavedExam(raw)', 'function buildExportJSON()',
+      'function _csvNoFormula(v)', 'function objToCSV(obj)', 'function v31ExportAliasMap()', 'function _csvCell(v)', 'function _v31ParseCSV(text)', 'function v31ScoreBatch(text)', 'function v31BatchTemplate()', 'function _v31Inputs()', 'function v31BuildEMRNote()'].map(h => cut(idx, h)).join(';')
+    + ';' + cut(idx, 'const V31_BATCH_EXTRA = {') + '; return { buildFlatRecord, buildExportJSON, objToCSV, v31ScoreBatch, v31BatchTemplate, v31ExportAliasMap, _v31ParseCSV, _packSavedExam, _unpackSavedExam, v31BuildEMRNote, readForm, v31FieldOptions };')(
+    E.calculateFullEDSS, E.snellenToScore, E.ENGINE_VERSION, E.EDSS_SOURCE, () => '2026-12-26', () => ({}), () => null, {}, E.AS_LABEL, (...v) => v.find(x => x !== undefined && x !== null && x !== ''), E._duringRelapse, E.RELAPSE_EXAM_NOTE, E.edssNoEntryNotes, () => []);
+}
+{
+  const P = page();
+  const form = { p_str_hipflex_R: '3', b_face: '3', pt_id: 'A1' }, pt = { p_str_hipflex_R: 'P', b_face: 'T' };
+  const saved = JSON.parse(JSON.stringify(P._packSavedExam(form, pt)));
+  ok('save: the stored exam holds the answers and the P / T markers', JSON.stringify(saved) === JSON.stringify({ form, pt }));
+  const back = P._unpackSavedExam(saved);
+  ok('load: answers and markers come back', JSON.stringify(back) === JSON.stringify({ form, pt }));
+  const score = u => { const c = Object.assign({}, u.form); Object.keys(u.pt).forEach(k => delete c[k]); Object.keys(c).forEach(k => { if (/^\d+$/.test(c[k])) c[k] = Number(c[k]); }); return E.calculateFullEDSS(c).edss_step; };
+  ok('load: the reloaded exam scores as it was saved (excluded findings stay excluded)', score(back) === 0 && score({ form, pt: {} }) === 3.5);
+  const old = P._unpackSavedExam({ p_str_hipflex_R: '3', pt_id: 'A1' });
+  ok('load: an exam saved by an earlier version (answers only) still loads, with no markers', JSON.stringify(old) === JSON.stringify({ form: { p_str_hipflex_R: '3', pt_id: 'A1' }, pt: {} }));
+  ok('load: markers for a field that is not in the exam, or with another value than P / T, are dropped', JSON.stringify(P._unpackSavedExam({ form: { b_face: '2' }, pt: { b_face: 'X', b_nys: 'P', c_head: '<b>' } }).pt) === '{}');
+  ok('load: a broken stored value gives an empty exam, not an exception', JSON.stringify([P._unpackSavedExam(null), P._unpackSavedExam('x'), P._unpackSavedExam([1])]) === JSON.stringify([{ form: {}, pt: {} }, { form: {}, pt: {} }, { form: {}, pt: {} }]));
+  ok('Save and Load use the two functions', /localStorage\.setItem\(STORAGE_KEY, JSON\.stringify\(_packSavedExam\(FORM_STATE, /.test(idx) && /const _saved = _unpackSavedExam\(JSON\.parse\(raw\)\);\s*FORM_STATE = _saved\.form;/.test(idx) && /PT_FLAGS = _saved\.pt;/.test(idx));
+  // JSON export
+  const J = page({ p_str_hipflex_R: '3', b_face: '3', p_plantar_L: '1', amb_assistance: 'none', amb_distance_reported: '600', pt_id: 'A1' }, { b_face: 'T' }).buildExportJSON();
+  ok('JSON export: inputs, P / T list, result, engine version and source line', J.inputs.p_str_hipflex_R === '3' && JSON.stringify(J.excluded_pt_flags) === '{"b_face":"T"}' && J.result.edss_final === '3.0' && J.result.fs_pyramidal === 3 && J.result.fs_brainstem === 0
+    && J.result.ambulation_score === 1 && J.result.ambulation_source === 'auto' && J.engine_version === E.ENGINE_VERSION && J.edss_source === E.EDSS_SOURCE && /^MSpectrum-v/.test(J.tool_version) && !!J.export_timestamp, JSON.stringify(J.result));
+  ok('JSON export button writes that object', /const data = JSON\.stringify\(buildExportJSON\(\), null, 2\);/.test(idx));
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));
