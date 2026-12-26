@@ -167,6 +167,51 @@ const text = s => s.replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;|&#\d+;/g, ' ').re
   ok('MS severity chart note names the plotted score (updated MSSS, Manouchehrinia 2017)', /updated MSSS, Manouchehrinia 2017\): 5 is the middle/.test(run('50', '10')) && !/MSSS, Roxburgh 2005\): 5 is/.test(sc));
 }
 
+// Questionnaire wording against the published forms (PHQ-9 and GAD-7: Pfizer forms, University of Washington copies;
+// PDDS: NARCOMS form; MFIS and the MSQLI scales: MSQLI manual 1997; MSQOL-54: instrument pages).
+{
+  ok('PHQ-9 stem as on the form', /bothered by any of the following problems\?&rdquo;/.test(sc));
+  ok('GAD-7 stem as on the form', /anxiety screen\. &ldquo;Over the last 2 weeks, how often have you been bothered by the following problems\?&rdquo;/.test(sc));
+  ok('PHQ-9 items 8 and 9 as on the form', /could have noticed\? Or the opposite - being so fidgety or restless/.test(sc) && /9:"Thoughts that you would be better off dead or of hurting yourself in some way"/.test(sc));
+  ok('GAD-7 items 1 and 7 as on the form', /1:"Feeling nervous, anxious or on edge"/.test(sc) && /7:"Feeling afraid as if something awful might happen"/.test(sc));
+  ok('PDDS shows the instruction of the form', /This scale focuses mainly on how well you walk\./.test(sc) && !/Tap the step that best describes you/.test(sc));
+  ok('MFIS item 10 as in the MSQLI manual (1997)', /10:"I have had trouble maintaining physical effort for long periods\."/.test(sc));
+  ok('MSQOL-54 topic labels 49, 51 and 52 name the item topic', /49:"Sexual - satisfying partner"/.test(sc) && /51:"Bowel \/ bladder and social activities"/.test(sc) && /52:"Pain and enjoyment of life"/.test(sc));
+  ok('MSQOL-54 composite sentence says what the code does (one answered item per subscale)', !/subscales must be complete/.test(sc) && /Each of the 8 subscales needs at least one answered item/.test(sc) && /Each of the 5 subscales needs at least one answered item/.test(sc));
+  const comp = new Function(cut(sc, 'function _msqComposite(parts)') + '; return _msqComposite;')();
+  ok('MSQOL-54 composite: a missing subscale gives no composite', comp([[0.5, 80], [0.5, null]]) === null && comp([[0.5, 80], [0.5, 60]]) === 70);
+  ok('PROMIS answer label "A little bit"; card description lists the four topics', /\[2,"A little bit"\]/.test(sc) && /desc:"PROMIS-4a: mental sharpness, memory, keeping track, thinking speed\."/.test(sc));
+  ok('MSQLI: PES, BLCS, BWCS and IVIS keep the two closing sentences of the form', (sc.match(/Please answer every question\. If you are not sure which answer to select, please choose the one answer that comes closest to describing you\./g) || []).length >= 8 && ['interfered with that aspect of your life during the past 4 weeks', 'based on your bladder function during the past 4 weeks', 'based on your bowel function during the past 4 weeks', 'based on how your vision has been during the past 4 weeks'].every(t => sc.includes(t + '. Please answer every question.')));
+  ok('HealthMeasures note names the instrument and the file limit', /choose the instrument PROMIS-29 Profile v2\.1; a file holds one instrument only and may be up to 200 KB \(about 4,000 rows\)/.test(sc));
+
+  // PDDS result: green / amber / red by step was a self-made band (no published cut-off).
+  const pd = cut(sc, 'function calcPDDS()');
+  const pdds = v => { const out = { innerHTML: '' }; new Function('el', '_num', 'interp', 'PDDS_LABELS', 'pmsss', '_ord', pd + '; calcPDDS();')(id => id === 'pdds_out' ? out : { value: id === 'pdds_v' ? String(v) : '' }, _num, interp, {}, () => null, x => x); return out.innerHTML; };
+  ok('PDDS result is neutral at every step', pd.length > 300 && [0, 1, 2, 4, 6, 7, 8].every(v => /interp neutral/.test(pdds(v)) && !/interp (good|warn|bad)/.test(pdds(v))), pdds(8).slice(0, 160));
+
+  // Paste box: ABC values that are not multiples of 10 were dropped while the message said "Filled 16 answers".
+  const qf = cut(sc, 'function qpasteFill(id)');
+  const paste = (vals, opts) => { const set = {}; const msg = { textContent: '' };
+    new Function('QPASTE', 'el', '_convRangeErr', '_convFieldErr', 'setScale', 'window', qf + '; qpasteFill("abc");')({ abc: { px: 'abc_', n: vals.length, rng: 'abc', calc: 'calcABC' } },
+      id => id === 'qp_abc' ? { value: vals.join(', ') } : id === 'qpm_abc' ? msg : { tagName: 'SELECT', options: opts.map(o => ({ value: String(o) })) }, () => null, () => null, (px, i, v) => { set[i] = v; }, { calcABC() {} });
+    return { msg: msg.textContent, n: Object.keys(set).length }; };
+  const tens = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+  const mixed = paste([80, 85, 90, 95, 88, 100], tens), clean = paste([80, 90, 100, 0, 50, 60], tens);
+  ok('paste box counts only the answers it filled and names the items it skipped', mixed.n === 3 && /^Filled 3 answers\. Not filled: items 2, 4, 5 \(the value is not one of the answer options on this page\)\. Check them against the form\.$/.test(mixed.msg), mixed.msg);
+  ok('paste box message is unchanged when every value is an answer option', clean.n === 6 && clean.msg === 'Filled 6 answers. Check them against the form.', clean.msg);
+
+  // PHQ-9 item 9: the tool message is written for a clinician; the patient card and the guided patient flow showed it to the patient.
+  const phqSrc = [cut(sc, 'function scorePHQ(items)'), cut(sc, 'function readPHQ()'), cut(sc, 'function calcPHQ()')].join(';');
+  const phq = flow => { const out = { innerHTML: '' }; new Function('el', '_num', 'interp', 'document', 'PHQ9_I9_PATIENT', phqSrc + '; calcPHQ();')(id => id === 'phq9_out' ? out : { value: id === 'phq_9' ? '1' : '0', parentNode: { classList: { toggle() {} } } }, _num, interp, { body: { classList: { contains: c => flow && c === 'patient-flow' } } }, 'PATIENT TEXT'); return out.innerHTML; };
+  ok('PHQ-9 item 9 in the tool: clinician wording, marked for the card', /<div class="interp bad phq9-i9"><b>Item 9 endorsed\.<\/b>[^<]*Talk with the person directly/.test(phq(false)));
+  ok('PHQ-9 item 9 in the guided patient flow: patient wording', /<div class="interp bad phq9-i9">PATIENT TEXT<\/div>/.test(phq(true)) && !/Talk with the person directly/.test(phq(true)));
+  ok('patient wording addresses the patient and keeps 988 and the no-monitoring sentence', /var PHQ9_I9_PATIENT="<b>You reported thoughts of being better off dead or of self-harm\.<\/b> Please reach out for support now\.[^"]*<b>988<\/b>[^"]*MSpectrum does not monitor answers or alert anyone\."/.test(sc));
+  const ps = cut(sc, 'function patientSummary(toolId,name)');
+  const i9 = { innerHTML: 'clinician text' }; const els = {}; const g = id => els[id] || (els[id] = { textContent: '', innerHTML: '', classList: { add() {} }, appendChild() {} });
+  new Function('el', 'TOOL_INFO', 'PHQ9_I9_PATIENT', 'window', 'document', ps + '; patientSummary("phq9","PHQ-9");')(id => id === 'phq9_out' ? { textContent: 'x', cloneNode: () => ({ innerHTML: 'body', querySelectorAll: sel => sel === '.phq9-i9' ? [i9] : [] }) } : id === 'p_phq9' ? null : g(id), {}, 'PATIENT TEXT', {}, { createElement: () => ({}) });
+  ok('patient summary card replaces the item 9 message with the patient wording', i9.innerHTML === 'PATIENT TEXT' && els.pc_title.textContent === 'PHQ-9: your result');
+}
+
 module.exports = { cases };
 if (require.main === module) {
   for (const c of cases) if (!c.ok) console.log('  FAIL ' + c.name + (c.info ? '  [' + c.info + ']' : ''));
