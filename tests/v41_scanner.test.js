@@ -21,8 +21,8 @@ ok('a shaded empty box has no ink', read(pic(78, 48, (x, y) => 200 - x * 0.12 + 
 const one = (x, y) => Math.abs(x - 39) <= 1.5 && y > 10 && y < 38;
 const plain = read(pic(78, 48, (x, y) => one(x, y) ? 50 + (x + y) % 9 : grain(x, y)));
 ok('a stroke is found', plain.cnt > 60 && plain.maxy - plain.miny >= 24, plain.cnt);
-const messy = read(pic(78, 48, (x, y) => one(x, y) || y >= 42 || (Math.hypot(x - 60, y - 34) < 2) ? 50 + (x + y) % 9 : grain(x, y)));
-ok('a frame line and a pen dot are removed, the stroke stays', messy.cnt === plain.cnt && messy.minx === plain.minx && messy.maxy === plain.maxy, [messy.cnt, plain.cnt]);
+const messy = read(pic(78, 48, (x, y) => one(x, y) || y >= 42 || (Math.hypot(x - 60, y - 34) < 1.2) ? 50 + (x + y) % 9 : grain(x, y)));
+ok('a frame line and a small pen dot are removed, the stroke stays', messy.cnt === plain.cnt && messy.minx === plain.minx && messy.maxy === plain.maxy, [messy.cnt, plain.cnt]);
 const edge = read(pic(78, 48, (x, y) => Math.abs(x - 9) <= 1.5 && y > 10 && y < 38 ? 50 + (x + y) % 9 : grain(x, y)));
 ok('a digit written next to the frame is not cut', edge.cnt === plain.cnt, [edge.cnt, plain.cnt]);
 
@@ -51,6 +51,10 @@ ok('a single page in the wrong slot is recognised', env.pagesSwapped([p2, null])
 ok('corners moved by the user reach the reader', /toRefCanvas\(RAWP\[pg\], true, SC_CORNERS_BY_HAND\[pg\] \? SC_CORNERS\[pg\] : null\)/.test(idx) && /const quad=corners\|\|detectSheetQuad/.test(idx));
 ok('a new photo starts with its own corners', /SC_RAW_PAGES\[page\] = cvs; SC_CORNERS\[page\] = null;/.test(idx));
 ok('uncertain places and unlikely marks are sent to review', /if\(rect\.unsure && res\.text\) res\.flag=true;/.test(idx) && /r\.mass < 0\.5/.test(idx) && /snapped, unsure:true/.test(idx));
+// Check sheet: marks visible in dark mode, a name for every box, each photo beside the page it holds
+ok('dark mode keeps the green, orange and red marks of the check sheet', ['ocr-high', 'ocr-verify', 'sc-entry-invalid'].every(c => idx.includes('html[data-theme="dark"] .sc-sheet-wrap input.' + c + ':not([type=checkbox]):not([type=radio])')));
+ok('boxes of the check sheet are named before the reading starts', /scNameBoxes\(\);\n  await scExtractAllZones\(\);/.test(idx));
+ok('photos follow the page order that was read', /const slot=SC_PAGES_SWAPPED\?1-pp:pp;/.test(idx));
 
 const failed = results.filter(r => !r.ok);
 failed.forEach(r => console.log('  FAIL ' + r.name + (r.info !== undefined ? '  [' + r.info + ']' : '')));

@@ -2689,7 +2689,11 @@ html[data-theme="dark"] #sc-fs-table-body td{color:var(--ink)!important;}
     /* form controls go dark (light text needs a dark field) - but the printable EDSS sheet stays light paper */
     html[data-theme="dark"] input:not([type=checkbox]):not([type=radio]), html[data-theme="dark"] select, html[data-theme="dark"] textarea { background:#141b28 !important; color: var(--ink) !important; border-color: var(--rule-strong) !important; }
     html[data-theme="dark"] input::placeholder, html[data-theme="dark"] textarea::placeholder { color: var(--ink-faint) !important; }
-    html[data-theme="dark"] .sc-sheet-wrap input, html[data-theme="dark"] .sc-sheet-wrap select, html[data-theme="dark"] .sc-sheet-wrap textarea { background:#ffffff !important; color:#000000 !important; border-color:#cbd5e1 !important; }
+    /* The check sheet stays paper-white in dark mode. The :not() pair gives these rules more weight than the general dark input rule above; without it the green, orange and red marks were lost. */
+    html[data-theme="dark"] .sc-sheet-wrap input:not([type=checkbox]):not([type=radio]), html[data-theme="dark"] .sc-sheet-wrap select, html[data-theme="dark"] .sc-sheet-wrap textarea { background:#ffffff !important; color:#000000 !important; border-color:#94a3b8 !important; }
+    html[data-theme="dark"] .sc-sheet-wrap input.ocr-high:not([type=checkbox]):not([type=radio]) { background:var(--ocr-high-bg) !important; border-color:var(--ocr-high-border) !important; color:#1b5e20 !important; }
+    html[data-theme="dark"] .sc-sheet-wrap input.ocr-verify:not([type=checkbox]):not([type=radio]) { background:var(--ocr-verify-bg) !important; border-color:var(--ocr-verify-border) !important; color:#b75300 !important; }
+    html[data-theme="dark"] .sc-sheet-wrap input.sc-entry-invalid:not([type=checkbox]):not([type=radio]) { background:#f8d7da !important; border-color:#dc3545 !important; color:#7a1c24 !important; }
     /* remaining light container surfaces */
     html[data-theme="dark"] .clinical-fs-item, html[data-theme="dark"] .clinical-disclaimer, html[data-theme="dark"] .qc-ee-result-note,
     html[data-theme="dark"] .about-toggle, html[data-theme="dark"] .back-to-explore, html[data-theme="dark"] .report-link-banner,
@@ -2886,6 +2890,11 @@ html[data-theme="dark"] .sc-progress-bar-wrap{background:#141b28!important;}
 html[data-theme="dark"] .sc-align-panel{background:#1a2130!important;}
 html[data-theme="dark"] .sc-align-stage{background:#1a2130!important;}
 html[data-theme="dark"] .sc-review-banner{background:#322611!important;border-color:#5c4000!important;color:#f0c987!important;}
+html[data-theme="dark"] #sc-review-banner div[style*="color:#555555"]{color:#d9c7a3!important;}
+html[data-theme="dark"] #sc-flags-list > div[style*="#d1ecf1"]{background:#16283a!important;border-color:#2f5d86!important;color:#cfe0f2!important;}
+html[data-theme="dark"] #sc-flags-list > div > div{color:var(--ink)!important;}
+html[data-theme="dark"] #sc-tbl-readcount{color:var(--ink-soft)!important;}
+html[data-theme="dark"] #sc-tbl-readcount b{color:#a5d6a7!important;}
 html[data-theme="dark"] .sc-review-banner.clean{background:#14271a!important;border-color:var(--rule)!important;color:#a5d6a7!important;}
 html[data-theme="dark"] .about-toggle{background:#1a2130!important;}
 html[data-theme="dark"] .back-to-explore{background:#1a2130!important;}
@@ -4043,7 +4052,7 @@ try{(function(){
             <div class="sc-page" id="sc-page-1">
               <div class="sc-page-header">
                 <div class="sc-logo-area">
-                  <div style="font-family:Georgia,serif;font-size:22px;font-weight:700;letter-spacing:-0.5px;line-height:1;"><span style="color:#1a1a1a;">Auto</span><span style="color:#e07b00;">EDSS</span><span style="color:#1a1a1a;">guide</span></div>
+                  <div style="font-family:Georgia,serif;font-size:22px;font-weight:700;letter-spacing:-0.5px;line-height:1;"><span style="color:#1a1a1a;">Auto</span><span style="color:#c96a00;">EDSS</span><span style="color:#1a1a1a;">guide</span></div>
                   <div class="sc-logo-sub">EDSS Examination Record<br><span style="font-size:9px;color:#555555;font-weight:400;">Kurtzke EDSS with standardized scoring rules from published sources</span></div>
                 </div>
               </div>
@@ -4355,7 +4364,7 @@ try{(function(){
 
       <!-- Actions -->
       <div class="sc-actions" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-        <button class="sc-btn" id="sc-verify-btn" onclick="verifyAllOCR()" style="background:#2f8f4e;color:#ffffff;border:1px solid #2f8f4e;">&#10003; Verify all fields</button>
+        <button class="sc-btn" id="sc-verify-btn" onclick="verifyAllOCR()" style="background:#237a3f;color:#ffffff;border:1px solid #237a3f;">&#10003; Verify all fields</button>
         <button class="sc-btn sc-btn-secondary" onclick="scShowDebug()">OCR debug</button>
         <button class="sc-btn sc-btn-danger" onclick="scReset()">Reset / new scan</button>
       </div>
@@ -11197,17 +11206,33 @@ function scAutoDetectCorners(src){
   return [tl[1],tr[1],br[1],bl[1]].map(pt=>[pt[0]/scale, pt[1]/scale]);
 }
 
+// Screen-reader names for the boxes of the check sheet: section, row, and side or eye from the id.
+function scNameBoxes(){
+  const side={R:"right",L:"left",od:"right eye",os:"left eye",raw:"raw",conv:"converted",asym:"right against left"};
+  const bars=[...document.querySelectorAll("#sc-review .sc-section-bar")];
+  document.querySelectorAll("#sc-review .sc-sheet-wrap input").forEach(e=>{
+    if(e.getAttribute("aria-label")||(e.labels&&e.labels.length)) return;
+    const row=e.closest(".sc-field-row,.sc-fs-score-row,.sc-syn-row")||e.parentElement;
+    const lab=row&&row.querySelector(".sc-row-label,.sc-label,.sc-fs-label,.sc-syn-label");
+    const ttl=bars.filter(b=>b.compareDocumentPosition(e)&4).pop(); const t=n=>n?n.textContent.replace(/\s+/g," ").trim():"";
+    const end=(e.id.match(/[-_](R|L|od|os|raw|conv|asym)$/i)||[])[1]; const box=(e.id.match(/-([dmy])(\d)$/)||[]);
+    const name=[t(ttl),t(lab)||t(row).slice(0,60)||e.id.replace(/[-_]/g," "),end?(side[end]||side[end.toUpperCase()]||side[end.toLowerCase()]):"",box[1]?({d:"day",m:"month",y:"year"})[box[1]]+" character "+box[2]:""].filter(Boolean).join(", ");
+    e.setAttribute("aria-label",name);
+  });
+}
 // Progress wrapper: read all zones, then reveal the review sheet.
 async function scRunExtraction(){
   const progress=document.getElementById("sc-progress");
   const bar=document.getElementById("sc-progress-bar");
   const lbl=document.getElementById("sc-progress-label");
   progress.classList.add("active"); bar.style.width="40%"; lbl.textContent="Reading fields…";
+  scNameBoxes();
   await scExtractAllZones();
   bar.style.width="100%"; lbl.textContent="Done";
   for(let pp=0;pp<2;pp++){
     if(SC_PDF_CANVASES[pp]){
-      const imgEl=document.getElementById("sc-img-"+pp); const pv=document.getElementById("sc-img-preview-"+pp);
+      const slot=SC_PAGES_SWAPPED?1-pp:pp;   // show each photo next to the page it holds
+      const imgEl=document.getElementById("sc-img-"+slot); const pv=document.getElementById("sc-img-preview-"+slot);
       if(imgEl&&pv){ imgEl.src=SC_PDF_CANVASES[pp].toDataURL("image/jpeg",0.85); pv.style.display="block"; }
     }
   }
@@ -11306,7 +11331,7 @@ function scRecountReview(){
   scUpdateReviewBanner(n, filled);
   // If new uncertain fields appear after a "Verified" click, revert the button so it is not misleading.
   const b=document.getElementById("sc-verify-btn");
-  if(b && n>0 && b.classList.contains("is-verified")){ b.innerHTML="&#10003; Verify all fields"; b.style.background="#2f8f4e"; b.style.borderColor="#2f8f4e"; b.classList.remove("is-verified"); }
+  if(b && n>0 && b.classList.contains("is-verified")){ b.innerHTML="&#10003; Verify all fields"; b.style.background="#237a3f"; b.style.borderColor="#237a3f"; b.classList.remove("is-verified"); }
 }
 
 // Lazily load Tesseract.js (needs internet on first load, then cached).

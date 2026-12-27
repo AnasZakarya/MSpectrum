@@ -38,6 +38,7 @@ Every item below came from a line-by-line review against the source papers; each
 - The form is found from its printed boxes as well as its labels, with perspective. On one sample photo the earlier reader read parts of page 2 one row or one column off.
 - A slanted digit is now straightened; the earlier code doubled the slant. Empty boxes stay empty (paper grain could be read as a digit). Pen dots and pieces of the frame are ignored, and digits written at the edge of a box are not cut.
 - Pages uploaded in the wrong order are recognised and read in the right order. Corners moved by the user are now used by the reader; before, they had no effect. A new photo no longer keeps the corners of the last one.
+- Dark mode: the green, orange and red marks of the check sheet were lost, so a doubtful value looked like any other; they are shown again. Every box has a name for screen readers.
 - When the place of a box is not certain, or the mark does not look like a value of that field, the value is orange. When most of a page is uncertain, a message says so.
 - On the three sample sheets 295 of 297 values are read correctly (v40: 246), and no wrong value is shown as confident (v40: 20). On 12 computer-filled test sheets with handwriting the model never saw: 96.0% (v40: 68.6%), none confident and wrong (v40: 166). Every value still has to be checked.
 
