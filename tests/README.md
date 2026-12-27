@@ -10,8 +10,8 @@ npm test          # or: node tests/run.js
 - **engine.test.js** — loads the EDSS engine straight out of `index.html`
   (via the `module.exports` hook) and runs a battery (139 checks at v40) covering every
   Functional System, the visual/BB conversions, the FS-combination table, and
-  the ambulation-score → EDSS mapping. Expected values follow the audited
-  Neurostatus (Kappos 2011 / Fouad 2023) rules.
+  the ambulation-score → EDSS mapping. Expected values follow Kurtzke 1983
+  and the standardized rules published in Sen 2018 and Fouad 2023.
 - **scorehub.test.js** — loads every inline script of `scores.html` under a DOM
   stub. Catches the "stray `,,`" class of crash that passes `node --check` but
   breaks the hub at runtime. Also verifies that every tool in `TOOLS` (47 at v40) has a panel and that

@@ -214,11 +214,11 @@ eq('E10e V: 20/400 both = 4', VC('20/400', '20/400'), 4);
   eq('E11 PHQ/GAD status', /Copyright Pfizer Inc\.; no permission required to reproduce, translate, display or distribute/.test(lic), true);
   eq('E11 MFIS status', /Free; distributed in the National MS Society MSQLI manual \(1997\)/.test(lic), true);
   eq('E11 PDDS status', /Free to use; NARCOMS credit line/.test(lic) && !/Not copyrighted/i.test(lic), true);
-  eq('E11 SymptoMScreen status', /Free to use \(symptomscreen\.org\), with attribution/.test(lic) && !/CC BY 4\.0/.test(lic), true);
+  eq('E11 SymptoMScreen status', /SymptoMScreen[^\n]*CC BY 4\.0 \(stated in the article/.test(lic), true);  // Green 2016, last paragraph (PDF in the folder since December 2026)
   eq('E11 SRDSS unchanged', /CC BY-NC-ND 4\.0/.test(lic), true);
   eq('E11 Sen/Piri Cinar', /Free-to-read articles \(copyright Turkish Neuropsychiatric Society\)/.test(lic) && !/Open-access/.test(lic), true);
   eq('E11 RAND line', (lic.match(/free for non-commercial use \(RAND\)/gi) || []).length >= 2, true);
-  eq('E11 scores.html: no CC BY 4.0 for SymptoMScreen', /SymptoMScreen[^\n]{0,300}CC BY 4\.0/.test(sc), false);
+  eq('E11 scores.html: CC BY 4.0 for SymptoMScreen', /SymptoMScreen[^\n]{0,300}CC BY 4\.0/.test(sc), true);
   eq('E11 scores.html: no "not copyrighted"', /not copyrighted/i.test(sc), false);
   // No Neurostatus text added in v37 user-visible strings
   // v37.1 literature pass: no unsourced raw-SDMT bands; ABC bands worded as balance confidence (Myers 1998)

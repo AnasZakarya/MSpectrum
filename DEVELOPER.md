@@ -54,8 +54,10 @@ CHANGELOG.md          release notes
   All paths (System view, Roadmap, OCR scanner) build their own input dict and
   funnel through it. Per-FS functions (`calcVisualFS`, `calcPyramidalFS`, ...)
   are pure and node-testable.
-- Reference: `Literature search & scheme/Original EDSS neurostatus.pdf`
-  (Kappos/Kurtzke). Audited letter-by-letter.
+- References: Kurtzke 1983 (Functional Systems and EDSS steps) and the
+  standardized rules published in Sen 2018 and Fouad 2023. Checked again in
+  December 2026 against an independent version written from these papers
+  (8,297,856 combinations of grades and walking, no difference).
 - `calcEDSSStepTrace(fs, AS)` returns the EDSS step **and** the branch it took
   (`fs_pattern`, `as_floor`, `as_fixed`) with a plain-language reason. The
   "How was this scored?" panel, `edssWhatWouldChange` (one grade up or down) and
@@ -66,7 +68,7 @@ CHANGELOG.md          release notes
   changes. `edss_calc.py` mirrors the engine (131 unittest cases; `tests/parity_check.py` locks JS-Python parity).
 - FS combination table (`_fsOnlyStep`, mirrored in `edss_calc._fs_only_step`):
   the FS pattern alone never exceeds 5.0 (steps 5.5 to 8.0 depend on
-  ambulation alone, per the published Neurostatus conventions)
+  ambulation alone, per the published standardized rules)
   and a FS grade of 5 or 6 gives 5.0, as in the step table, also when the
   Ambulation Score is 4 or lower (AS 4 then sets 5.5). Engine 3.2 fixed this
   (3.1 returned 5.5/6.0 from FS alone). Verified against the Sen 2018 worked examples.

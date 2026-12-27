@@ -200,8 +200,8 @@ ok('Strober 2022 reliable change values', JSON.stringify(A.SDMT_RCI) === JSON.st
   ok('McDonald: 2 attacks + 2 exam sites without MRI is not met; diagnosis without MRI is for exceptional circumstances (Panel 1)', /The 2024 revision asks for paraclinical confirmation \(MRI first\); a diagnosis without it is for exceptional circumstances/.test(mcd) && !/Met clinically:/.test(mcd));
   // Baldassari 2018 Appendix 1: pace 100 / 50 / 30 m/min; nystagmus 2 = "at 30 degrees but not primary gaze"
   ok('sEDSS: walking pace 100/50/30 m/min (Baldassari 2018 Appendix 1)', /<option value="100">Brisk pace \(100 m\/min\)<\/option><option value="50" selected>Leisurely pace \(50 m\/min\)<\/option><option value="30">/.test(idx));
-  ok('sEDSS: nystagmus grade 2 wording follows Appendix 1 (no "sustained")', /"Nystagmus at 30° gaze, none in primary gaze"/.test(idx) && !/Sustained nystagmus on 30/.test(idx));
-  ok('sEDSS: indwelling catheter = bladder subscore 4 (Appendix 1)', /"Severe: requires intermittent catheterization",\s*"Indwelling catheter",/.test(idx));
+  ok('sEDSS: nystagmus grade 2 wording follows Appendix 1 (no "sustained")', /"Present at 30° of gaze but not looking straight ahead"/.test(idx) && !/Sustained nystagmus on 30/.test(idx));
+  ok('sEDSS: indwelling catheter = bladder subscore 4 (Appendix 1)', /"Severe: uses intermittent catheterization",\s*"Indwelling catheter",/.test(idx));
 }
 
 // ---------- v37.2 text sweep (claude/MSpectrum_v37.2_text_sweep_issues.md) ----------

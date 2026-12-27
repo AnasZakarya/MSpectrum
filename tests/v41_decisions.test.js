@@ -46,6 +46,16 @@ ok('Clear also clears it', /_clearScale\("phqd_",1,1\)/.test(cut(sc, 'function c
 // Criteria Checker: CIS is a first attack only
 ok('two attacks without lesions are not called CIS', /attacks >= 2 \|\| historical/.test(mc) && /"Criteria not met: no typical lesions entered"/.test(mc));
 
+// Sheet Scanner check screen: MSpectrum's own labels, same order; the user answers for the licence of the scanned form
+{ const a = idx.indexOf('<div class="sc-review" id="sc-review">'), sheet = idx.slice(a, idx.indexOf('<!-- Results -->', a));
+  const form = ['FUNCTIONAL SYSTEM SCORE', 'CRANIAL NERVE EXAMINATION', 'Extraocular movements (EOM) impairment', 'Trigeminal damage', 'Rapid alternating movements UE', 'Superficial sensation', 'Urinary hesitancy/retention', 'MENTAL STATUS EXAMINATION', 'Decrease in mentation', 'Position test UE', 'OVERALL MOTOR PERFORMANCE', '* = optional'];
+  ok('check screen carries none of the paper form phrases', form.every(x => !sheet.includes(x)), form.filter(x => sheet.includes(x)).join());
+  ok('every box of the check screen is still there', ['v-fields-od', 'b-eom', 'p-ref-biceps-r', 'p-str-hipflex-l', 'c-ram-le-r', 's-', 'bb-', 'cb-mentation', 'amb-assistance-text'].every(x => sheet.includes('id="' + x)));
+}
+ok('scanner page: licence notice before the upload', idx.indexOf('Your form, your licence.') > 0 && idx.indexOf('Your form, your licence.') < idx.indexOf('id="sc-slot-0"') && /by scanning one, you confirm that you are allowed to use it/.test(idx));
+ok('LICENSES names what the AGPL does not cover', /does not cover third-party content embedded in the pages/.test(rd('LICENSES-INSTRUMENTS.md')));
+ok('developer notes cite the published papers', !/neurostatus/i.test(rd('DEVELOPER.md') + rd('tests/README.md')));
+
 const failed = results.filter(r => !r.ok);
 failed.forEach(r => console.log('  FAIL ' + r.name + (r.info !== undefined ? '  [' + r.info + ']' : '')));
 console.log(`v41 decisions: ${results.length - failed.length}/${results.length} passed`);
