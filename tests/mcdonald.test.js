@@ -37,7 +37,8 @@ if (load.ok && typeof calculateDiagnosis === 'function') {
   // M2 (2024 p 851, Panel 1, Figure 3): no clinical-only route; paraclinical confirmation is required.
   const m2a = is('M2: 2 attacks + 2 exam sites, no MRI = incomplete', { ...rel, attacks: '2', clinical_lesions: '2', avail_mri: false }, 'Incomplete - brain MRI required');
   results.push({ name: 'M2: no-MRI result explains the 2024 change', ok: /paraclinical confirmation/.test(m2a.basis), info: m2a.basis.slice(0, 90) });
-  is('M2: 2 attacks + 2 exam sites, MRI normal = CIS, not met', { ...rel, attacks: '2', clinical_lesions: '2' }, 'Criteria not met (clinically isolated syndrome)');
+  is('M2: 2 attacks + 2 exam sites, MRI normal = not met, not called CIS', { ...rel, attacks: '2', clinical_lesions: '2' }, 'Criteria not met (no typical lesions)');
+  is('M2b: 1 attack + a documented earlier attack, MRI normal = not called CIS', { ...rel, attacks: '1', dit_historical: true }, 'Criteria not met (no typical lesions)');
   is('M2: 2 attacks + 2 regions = met (attack is DIT)', { ...rel, attacks: '2', dis_pv: true, dis_it: true }, '2024 McDonald criteria met');
   results.push({ name: 'M2: Quick Calculate shortcut is gone', ok: !/btn-quick-calculate|Quick Calculate|confirmed MS/.test(html) });
   is('RIS: 2 regions alone = RIS', { ...ris, dis_pv: true, dis_jc: true }, 'Radiologically Isolated Syndrome (RIS)');

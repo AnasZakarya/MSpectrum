@@ -81,7 +81,7 @@ ok('no export path feeds raw captureState() to the engine', !/calcIn = Object\.a
 // Cognitive norm functions return no score for impossible input (negative age, education or raw score).
 {
   const sc = read('scores.html');
-  ok('norm functions guard age, education and raw range', ['cvltNormPar', 'bvmtNormPar', 'bvmtDrT', 'ldfrT'].every(f => new RegExp('function ' + f + '\\(raw,age,sex,edu\\)\\{ if\\(raw==null\\|\\|age==null\\|\\|!sex\\|\\|edu==null\\|\\|raw<0\\|\\|raw>\\d+\\|\\|age<=0\\|\\|age>120\\|\\|edu<0\\|\\|edu>30\\) return null;').test(sc)));
+  ok('norm functions guard age, education and raw range', ['cvltNormPar', 'bvmtNormPar', 'bvmtDrT', 'ldfrT'].every(f => new RegExp('function ' + f + '\\(raw,age,sex,edu\\)\\{ if\\(raw==null\\|\\|age==null\\|\\|!sex\\|\\|edu==null\\|\\|raw<0\\|\\|raw>\\d+\\|\\|_parAgeOut\\(age\\)\\|\\|edu<0\\|\\|edu>30\\) return null;').test(sc)));
   ok('oral SDMT norms: 663 adults, stratified (not regression-based)', /663 healthy adults stratified/.test(sc) && !/675 healthy adults stratified/.test(sc) && !/Strober 2020 US regression-based/.test(sc));
 }
 

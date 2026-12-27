@@ -201,7 +201,7 @@ const text = s => s.replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;|&#\d+;/g, ' ').re
   ok('paste box message is unchanged when every value is an answer option', clean.n === 6 && clean.msg === 'Filled 6 answers. Check them against the form.', clean.msg);
 
   // PHQ-9 item 9: the tool message is written for a clinician; the patient card and the guided patient flow showed it to the patient.
-  const phqSrc = [cut(sc, 'function twoItem(o)'), cut(sc, 'function _twoItemNote('), cut(sc, 'function scorePHQ(items)'), cut(sc, 'function readPHQ()'), cut(sc, 'function calcPHQ()')].join(';');
+  const phqSrc = ['function _diffNote(){return "";}', cut(sc, 'function twoItem(o)'), cut(sc, 'function _twoItemNote('), cut(sc, 'function scorePHQ(items)'), cut(sc, 'function readPHQ()'), cut(sc, 'function calcPHQ()')].join(';');
   const phq = flow => { const out = { innerHTML: '' }; new Function('el', '_num', 'interp', 'document', 'PHQ9_I9_PATIENT', phqSrc + '; calcPHQ();')(id => id === 'phq9_out' ? out : { value: id === 'phq_9' ? '1' : '0', parentNode: { classList: { toggle() {} } } }, _num, interp, { body: { classList: { contains: c => flow && c === 'patient-flow' } } }, 'PATIENT TEXT'); return out.innerHTML; };
   ok('PHQ-9 item 9 in the tool: clinician wording, marked for the card', /<div class="interp bad phq9-i9"><b>Item 9 endorsed\.<\/b>[^<]*Talk with the person directly/.test(phq(false)));
   ok('PHQ-9 item 9 in the guided patient flow: patient wording', /<div class="interp bad phq9-i9">PATIENT TEXT<\/div>/.test(phq(true)) && !/Talk with the person directly/.test(phq(true)));

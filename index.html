@@ -4603,7 +4603,7 @@ function _maxOrNone(...values) {
     return vals.length ? Math.max(...vals) : null;
 }
 // Engine version: printed on the Final Sheet and written into every export (G5).
-const ENGINE_VERSION = "MSpectrum scoring rules v3.5 (Kurtzke EDSS; published standardized rules)";
+const ENGINE_VERSION = "MSpectrum scoring rules v3.6 (Kurtzke EDSS; published standardized rules)";
 // v37: EDSS attribution shown on every result, record and export (WSU OTC condition).
 const EDSS_SOURCE = "EDSS: Kurtzke JF. Neurology 1983;33:1444-52";
 const EDSS_SOURCE_HTML = "EDSS: Kurtzke JF. <em>Neurology</em> 1983;33:1444&ndash;52";
@@ -4879,13 +4879,15 @@ function _deepScore({ vib_ue_R, vib_ue_L, vib_le_R, vib_le_L, pos_ue_R, pos_ue_L
     // Marked loss of position sense = 4, also in more than two limbs (FS 4 definition).
     // 5 ("most of the body below the head") only when position AND vibration are lost in all four limbs.
     if (pos_max >= 3) return (n_pos_severe === 4 && n_vib_severe === 4) ? 5 : 4;
-    if (pos_max === 2) return 3;
-    if (pos_max === 1) return 2;
+    const pos_grade = pos_max === 2 ? 3 : (pos_max === 1 ? 2 : 0);
 
-    if (vib_max >= 3) return n_vib_severe <= 2 ? 3 : 4;
-    if (vib_max === 2) return 2; // moderate vibration ALONE = FS2 (FS3 needs ALL proprioceptive tests, i.e. position too)
-    if (vib_max === 1) return n_vib_max >= 3 ? 2 : 1; // published rule FS2(b): mild vibration alone in 3-4 limbs
-    return 0;
+    let vib_grade = 0;
+    if (vib_max >= 3) vib_grade = n_vib_severe <= 2 ? 3 : 4;
+    else if (vib_max === 2) vib_grade = 2; // moderate vibration ALONE = FS2 (FS3 needs ALL proprioceptive tests, i.e. position too)
+    else if (vib_max === 1) vib_grade = n_vib_max >= 3 ? 2 : 1; // published rule FS2(b): mild vibration alone in 3-4 limbs
+    // v3.6: position and vibration are graded separately and the higher grade counts. Lost vibration in one or two
+    // limbs is grade 3 by itself (Kurtzke 1983, App. A), so a mild position finding must not lower it.
+    return Math.max(pos_grade, vib_grade);
 }
 
 function calcSensoryFS(args = {}) {
@@ -5191,7 +5193,7 @@ function calculateFullEDSS(inputs) {
         exclude_fatigue: g("m_fat_excl") === true || g("m_fat_excl") === "true" || g("m_fat_excl") === 1,
     });
     const cerebral_mood_only = cerebralMoodOnly(cerebral_fs_step, g("m_depress"), g("m_euph"));
-    const cerebral_fs = cerebral_fs_step; // mood change alone is recorded but not used for the FS or the step
+    const cerebral_fs = cerebral_mood_only ? 1 : cerebral_fs_step; // v3.6: mood change alone is recorded as grade 1 and not counted in the step (Kurtzke 1983; Sen 2018)
 
     // Ambulation: prefer manual override; otherwise auto-calc from inputs
     let ambulation_score;
@@ -8806,7 +8808,7 @@ function edssPlainLanguage(r) {
     ["visual", Number(r.visual_fs_conv) || 0], ["brainstem", Number(r.brainstem_fs) || 0],
     ["pyramidal (motor)", Number(r.pyramidal_fs) || 0], ["cerebellar (coordination)", Number(r.cerebellar_fs) || 0],
     ["sensory", Number(r.sensory_fs) || 0], ["bowel/bladder", Number(r.bb_fs_conv) || 0],
-    ["cerebral (cognition/fatigue)", Number(r.cerebral_fs) || 0]
+    ["cerebral (cognition/fatigue)", Number(r.cerebral_fs_step != null ? r.cerebral_fs_step : r.cerebral_fs) || 0]
   ];
   var maxv = Math.max.apply(null, axes.map(function (a) { return a[1]; }));
   var drivers = axes.filter(function (a) { return a[1] === maxv && maxv > 0; }).map(function (a) { return a[0]; });
@@ -8852,7 +8854,7 @@ function explainRule(r) {
             : tr.branch === "as_fixed" ? "[ambulation rules: Sen 2018; Fouad 2023]"
             : "[ambulation rules: Sen 2018; FS combinations: Kurtzke 1983]";
   let extra = "";
-  if (r.cerebral_mood_only) extra += " Depression or euphoria is recorded but is not used for the Cerebral FS or the step.";
+  if (r.cerebral_mood_only) extra += " Depression or euphoria alone is recorded as Cerebral grade 1 and is not counted in the step.";
   if (r.ambulation_source === "incomplete") extra += " Ambulation not entered: assumed unrestricted (AS 0); the step is provisional.";
   const _mx = Math.max(_safe(r.visual_fs_conv), _safe(r.brainstem_fs), _safe(r.pyramidal_fs), _safe(r.cerebellar_fs), _safe(r.sensory_fs), _safe(r.bb_fs_conv), _safe(r.cerebral_fs_step != null ? r.cerebral_fs_step : r.cerebral_fs));
   if (tr.branch === "fs_pattern" && (tr.edss === 4.0 || tr.edss === 4.5) && (_mx <= 3 || (_mx === 4 && tr.edss === 4.5)))
@@ -10592,7 +10594,7 @@ function v31BuildEMRNote() {
     return blank.join("\n");
   }
   const x = r.cerebellar_x ? " (X)" : "";
-  const mood = r.cerebral_mood_only ? " (mood change recorded; not counted)" : "";
+  const mood = r.cerebral_mood_only ? " (mood change only; not counted in the step)" : "";
   const amb = [];
   if (inp.amb_assistance && inp.amb_assistance !== "none") amb.push(String(inp.amb_assistance).replace(/_/g, " "));
   const dist = _firstVal(inp.amb_distance_measured, inp.amb_distance_reported);
@@ -10803,8 +10805,8 @@ function exportREDCapDictionary() {
     fs_sensory:           ["text","Sensory FS (0–6)","","integer","0","6","",""],
     fs_bowelbladder_raw:  ["text","Bowel/Bladder FS raw (0–6)","","integer","0","6","",""],
     fs_bowelbladder_conv: ["text","Bowel/Bladder FS converted (EDSS input)","","integer","0","5","",""],
-    fs_cerebral:          ["text","Cerebral FS (0–5); mood change is not counted, see fs_cerebral_mood_only","","integer","0","5","",""],
-    fs_cerebral_mood_only:["text","Depression/euphoria recorded with no other cerebral finding (1=yes; not counted in the FS or the EDSS step)","","integer","0","1","",""],
+    fs_cerebral:          ["text","Cerebral FS (0–5); grade 1 from mood change alone is not counted in the EDSS step, see fs_cerebral_mood_only","","integer","0","5","",""],
+    fs_cerebral_mood_only:["text","Depression/euphoria recorded with no other cerebral finding (1=yes; recorded as Cerebral FS 1, not counted in the EDSS step)","","integer","0","1","",""],
     ambulation_score:     ["text","Ambulation Score AS (0–15)","","integer","0","15","",""],
     ambulation_source:    ["text","AS source (manual/auto/incomplete)","","","","","",""],
     edss_final:           ["text","Final EDSS step (0.0–10.0)","","number","0","10","",""],
@@ -11374,10 +11376,8 @@ function scRunFlags(fs, edss, ambScore) {
   if (mFS >= 2 && !fs.slice(0,6).some(v=>v>=2)) flags.push({ type:"info", title:"Cerebral-only disability", body:"Cerebral FS ≥2 with no other FS ≥2. Ensure depression/fatigue items (+) are not driving this unintentionally.", targetId:"fs-cerebral" });
   // Cerebral sheet sub-fields
   const ment = parseInt(document.getElementById("cb-mentation")?.value)||0;
-  const dep  = parseInt(document.getElementById("cb-depression")?.value)||0;
-  const euph = parseInt(document.getElementById("cb-euphoria")?.value)||0;
   const fat  = parseInt(document.getElementById("cb-fatigue")?.value)||0;
-  if (ment === 0 && (dep>=1||euph>=1||fat>=1) && mFS===0) flags.push({ type:"info", title:"Mood/fatigue present, FS=0", body:"Depression, euphoria or fatigue is marked but Cerebral FS is 0. Check whether fatigue is excluded for this study; a single mild fatigue grade, or depression/euphoria alone, normally gives Cerebral FS 1 (mood alone does not change the EDSS step).", targetId:"cb-depression" });
+  if (ment === 0 && fat >= 1 && mFS === 0) flags.push({ type:"info", title:"Fatigue present, FS=0", body:"Fatigue is marked but Cerebral FS is 0. Check whether fatigue is excluded for this study; a single mild fatigue grade normally gives Cerebral FS 1.", targetId:"cb-depression" });
   // v29: >=500 m with the Assistance box empty is ambiguous (AS 0 unrestricted vs AS 1 restricted). The engine assumes AS 1; ask the reviewer.
   { const _at=(document.getElementById("amb-assistance-text")?.value||"").trim();
     const _d=Math.max(parseFloat(document.getElementById("amb-meters-reported")?.value)||0, parseFloat(document.getElementById("amb-meters-actual")?.value)||0);

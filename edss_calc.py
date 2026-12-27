@@ -4,7 +4,7 @@ MSpectrum AutoEDSSguide - EDSS calculation engine (Python reference)
 
 Pure Python port of the JavaScript engine in index.html (calculateFullEDSS and
 the functions it calls). Kept line-by-line in sync with the JS engine (currently
-"MSpectrum scoring rules v3.5", MSpectrum v37) and locked by tests/parity_check.py, which runs
+"MSpectrum scoring rules v3.6", MSpectrum v41) and locked by tests/parity_check.py, which runs
 the same inputs through both engines and requires identical results.
 
 Scoring sources:
@@ -25,7 +25,7 @@ import re
 from typing import Optional, Dict, Any
 from dataclasses import dataclass
 
-ENGINE_VERSION = "MSpectrum scoring rules v3.5 (Kurtzke EDSS; published standardized rules)"
+ENGINE_VERSION = "MSpectrum scoring rules v3.6 (Kurtzke EDSS; published standardized rules)"
 
 
 # ============================================================
@@ -338,17 +338,16 @@ def _deep_score(vib_ue_R=None, vib_ue_L=None, vib_le_R=None, vib_le_L=None,
     n_vib_severe = len([x for x in vib if x >= 3])
     if pos_max >= 3:
         return 5 if (n_pos_severe == 4 and n_vib_severe == 4) else 4
-    if pos_max == 2:
-        return 3
-    if pos_max == 1:
-        return 2
+    pos_grade = 3 if pos_max == 2 else (2 if pos_max == 1 else 0)
+    vib_grade = 0
     if vib_max >= 3:
-        return 3 if n_vib_severe <= 2 else 4
-    if vib_max == 2:
-        return 2
-    if vib_max == 1:
-        return 2 if n_vib_max >= 3 else 1
-    return 0
+        vib_grade = 3 if n_vib_severe <= 2 else 4
+    elif vib_max == 2:
+        vib_grade = 2
+    elif vib_max == 1:
+        vib_grade = 2 if n_vib_max >= 3 else 1
+    # v3.6: position and vibration are graded separately; the higher grade counts (Kurtzke 1983, App. A).
+    return max(pos_grade, vib_grade)
 
 
 def calc_sensory_fs(sup_ue_R=None, sup_ue_L=None, sup_trunk_R=None, sup_trunk_L=None,
@@ -580,7 +579,7 @@ def calculate_full_edss(inputs: Dict[str, Any]) -> Dict[str, Any]:
 
     cerebral_fs_step = calc_cerebral_fs(g("m_ment"), g("m_fat"), exclude_fatigue=_truthy(g("m_fat_excl")))
     mood_only = cerebral_mood_only(cerebral_fs_step, g("m_depress"), g("m_euph"))
-    cerebral_fs = cerebral_fs_step
+    cerebral_fs = 1 if mood_only else cerebral_fs_step  # v3.6: mood alone is recorded as 1, not counted in the step
 
     manual_as = g("a_score")
     if manual_as is not None and manual_as != "":

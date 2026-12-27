@@ -1116,6 +1116,7 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
                 <input type="checkbox" id="dit_historical">
                 <label for="dit_historical">A documented earlier clinical relapse involving a different CNS site</label>
               </div>
+              <p class="hint">Every lesion enhances on a first scan? The 2024 paper can be read two ways: the footnote of Figure 3 accepts one or more enhancing lesions, the text asks for enhancing and non-enhancing lesions together. This page uses the stricter reading.</p>
             </div>
           </div>
 
@@ -2335,8 +2336,12 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
           }
         } 
         else {
-          status = "Criteria not met (clinically isolated syndrome)";
-          basis.push("No typical demyelinating lesions entered for the 5 CNS topographies, so dissemination in space is not met. A clinical attack with a normal or non-specific MRI remains a clinically isolated syndrome.");
+          // "Clinically isolated syndrome" is the name of a FIRST attack (Thompson 2018, glossary), so it is not used after a second one.
+          const moreThanOneAttack = attacks >= 2 || historical;
+          status = moreThanOneAttack ? "Criteria not met (no typical lesions)" : "Criteria not met (clinically isolated syndrome)";
+          basis.push("No typical demyelinating lesions entered for the 5 CNS topographies, so dissemination in space is not met. " + (moreThanOneAttack
+            ? "More than one attack gives dissemination in time only; the 2024 criteria still need typical lesions."
+            : "A first clinical attack with a normal or non-specific MRI remains a clinically isolated syndrome."));
           nextSteps.push("Review the MRI for typical lesions (periventricular, juxtacortical/cortical, infratentorial, spinal cord, optic nerve) and repeat imaging if the clinical suspicion persists.");
           nextSteps.push("Investigate alternative neurological diagnoses (e.g. structural, vascular, inflammatory, functional).");
           complete = "Typical lesions in &ge; 2 of the 5 topographies plus one of DIT, positive CSF or select-6 CVS; or a single typical lesion with a time marker (CSF or DIT) paired with select-6 CVS or &ge; 1 PRL.";
@@ -2413,6 +2418,7 @@ html.is-scrolled header.top{box-shadow:0 6px 18px -12px rgba(20,35,60,.45)}
       "Possible MS (Under Evaluation)": "2024 McDonald criteria not yet met",
       "Possible MS (ADEM Onset)": "2024 McDonald criteria not yet met",
       "Criteria not met (clinically isolated syndrome)": "Criteria not met: clinically isolated syndrome",
+      "Criteria not met (no typical lesions)": "Criteria not met: no typical lesions entered",
       "Criteria not met (non-specific incidental lesions)": "Criteria not met: typical lesions in fewer than 2 regions",
       "Incomplete - brain MRI required": "Incomplete: brain MRI required"
     };

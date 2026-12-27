@@ -285,9 +285,9 @@ class TestCerebral(unittest.TestCase):
     def test_depression_does_not_count(self):
         # Depression doesn't add to FS
         self.assertEqual(calc_cerebral_fs(mentation=0, depression=1), 0)
-        # mood alone: recorded, sheet 0, step unaffected
+        # mood alone: recorded as grade 1 (Kurtzke 1983), step unaffected
         r = calculate_full_edss({"m_depress": 1})
-        self.assertEqual(r["cerebral_fs"], 0)
+        self.assertEqual(r["cerebral_fs"], 1)
         self.assertEqual(r["cerebral_fs_step"], 0)
         self.assertTrue(r["cerebral_mood_only"])
         self.assertEqual(r["edss_step"], 0.0)

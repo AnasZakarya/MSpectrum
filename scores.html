@@ -983,7 +983,7 @@ input[type=date]{padding-left:10px;padding-right:10px}
     <div class="items" id="phq_items"></div>
     <div class="result" id="phq9_out"></div>
     <details class="howto-read" open><summary>Scoring and sources</summary><div>
-<b>Scoring:</b> 9 items rated 0 (not at all) to 3 (nearly every day); total 0&ndash;27. Higher = more depressive symptoms.<br>
+<b>Scoring:</b> 9 items rated 0 (not at all) to 3 (nearly every day); total 0&ndash;27. Higher = more depressive symptoms. The last question (difficulty) is part of the form and is not scored.<br>
 <b>Severity bands:</b> 0&ndash;4 = Minimal &nbsp;&bull;&nbsp; 5&ndash;9 = Mild &nbsp;&bull;&nbsp; 10&ndash;14 = Moderate &nbsp;&bull;&nbsp; 15&ndash;19 = Moderately severe &nbsp;&bull;&nbsp; 20&ndash;27 = Severe (Kroenke K et al. <em>J Gen Intern Med</em> 2001).<br>
 <b>Screening cut-off:</b> &ge; 10 = likely clinically significant depression (sensitivity 88%, specificity 88% for major depressive disorder; Kroenke 2001).<br>
 <b>Item 9 (thoughts of death / self-harm):</b> Any response &gt; 0 requires direct clinical assessment regardless of the total score.<br>
@@ -1000,7 +1000,7 @@ input[type=date]{padding-left:10px;padding-right:10px}
     <div class="items" id="gad_items"></div>
     <div class="result" id="gad7_out"></div>
     <details class="howto-read" open><summary>Scoring and sources</summary><div>
-<b>Scoring:</b> 7 items rated 0 (not at all) to 3 (nearly every day); total 0&ndash;21. Higher = more anxiety symptoms.<br>
+<b>Scoring:</b> 7 items rated 0 (not at all) to 3 (nearly every day); total 0&ndash;21. Higher = more anxiety symptoms. The last question (difficulty) is part of the form and is not scored.<br>
 <b>Severity bands:</b> 0&ndash;4 = Minimal &nbsp;&bull;&nbsp; 5&ndash;9 = Mild &nbsp;&bull;&nbsp; 10&ndash;14 = Moderate &nbsp;&bull;&nbsp; 15&ndash;21 = Severe (Spitzer RL et al. <em>Arch Intern Med</em> 2006).<br>
 <b>Screening cut-off:</b> &ge; 10 = likely clinically significant anxiety (sensitivity 89%, specificity 82% for generalised anxiety disorder; Spitzer 2006).<br>
 <b>Clinically meaningful change:</b> a change of about 4 points is the estimated minimal clinically important difference (Toussaint A et al. <em>J Affect Disord</em> 2020;265:395&ndash;401).<br>
@@ -2378,30 +2378,37 @@ function calcPDDS(){ const v=el("pdds_v").value;
 function cvltScaledPar(r){ if(r<32)return 2; if(r<=35)return 4; if(r<=43)return 5; if(r<=46)return 6; if(r<=48)return 7; if(r<=51)return 8; if(r<=53)return 9; if(r<=57)return 10; if(r<=60)return 11; if(r<=63)return 12; if(r<=66)return 13; if(r<=70)return 14; if(r<=73)return 15; if(r<=74)return 16; return 18; }
 // BVMT-R Total Learning: Parmenter 2010 Table 1 has no raw range for scaled 16 or 17 (gaps are in the paper): 34-35 = 15, 36 = 18.
 function bvmtScaledPar(r){ /* Parmenter 2010 Table 1, BVMT-R Total Learning raw to scaled */ if(r<=12)return 2; if(r<=13)return 3; if(r<=15)return 4; if(r<=16)return 5; if(r<=19)return 6; if(r<=22)return 7; if(r<=24)return 8; if(r<=26)return 9; if(r<=28)return 10; if(r<=30)return 11; if(r<=31)return 12; if(r<=32)return 13; if(r<=33)return 14; if(r<=35)return 15; return 18; }
-function cvltNormPar(raw,age,sex,edu){ if(raw==null||age==null||!sex||edu==null||raw<0||raw>80||age<=0||age>120||edu<0||edu>30) return null; const sc=cvltScaledPar(raw); const pred=5.533+(-0.038)*age+0*age*age+2.451*sex+0.093*edu; const sd=2.8248; return {scaled:sc, z:(sc-pred)/sd}; }
-function bvmtNormPar(raw,age,sex,edu){ if(raw==null||age==null||!sex||edu==null||raw<0||raw>36||age<=0||age>120||edu<0||edu>30) return null; const sc=bvmtScaledPar(raw); const pred=(-3.216)+0.437*age+(-0.006)*age*age+0.844*sex+0.391*edu; const sd=2.70744; return {scaled:sc, z:(sc-pred)/sd}; }
+function cvltNormPar(raw,age,sex,edu){ if(raw==null||age==null||!sex||edu==null||raw<0||raw>80||_parAgeOut(age)||edu<0||edu>30) return null; const sc=cvltScaledPar(raw); const pred=5.533+(-0.038)*age+0*age*age+2.451*sex+0.093*edu; const sd=2.8248; return {scaled:sc, z:(sc-pred)/sd}; }
+function bvmtNormPar(raw,age,sex,edu){ if(raw==null||age==null||!sex||edu==null||raw<0||raw>36||_parAgeOut(age)||edu<0||edu>30) return null; const sc=bvmtScaledPar(raw); const pred=(-3.216)+0.437*age+(-0.006)*age*age+0.844*sex+0.391*edu; const sd=2.70744; return {scaled:sc, z:(sc-pred)/sd}; }
 function _zT(z){ return 50+10*z; }
 // Parmenter 2010 healthy controls: N=100, age 20-60 years (mean 44.8), education 12-18 years (Methods).
+// v41: no z or T outside that age range. The age terms are fitted on ages 20 to 60 only; carried further, the BVMT-R
+// curve falls so fast that a very low score looks normal (total 13 of 36: z about -2.8 at age 45, +0.3 at age 75).
+function _parAgeOut(age){ return age<20||age>60; }
+function _parNoZ(age,scaled){ return '<div class="note"><b>Scaled score '+scaled+'</b> (Parmenter 2010, Table 1; not adjusted for age, sex or education). No z or T at age '+age+': the Parmenter 2010 control group was aged 20&ndash;60, and its age formula does not hold outside that range.</div>'; }
 function _parRange(age,edu){ const o=[]; if(age!=null&&(age<20||age>60)) o.push("age "+age+" is outside 20-60"); if(edu!=null&&(edu<12||edu>18)) o.push("education "+edu+" y is outside 12-18"); return o.join("; "); }
 function _parNote(age,edu){ const r=_parRange(age,edu); return r?'<div class="note">Parmenter 2010 controls were aged 20&ndash;60 with 12&ndash;18 years of education; here '+r+', so the Parmenter z/T is an extrapolation. Interpret with caution.</div>':""; }
 // v28: BVMT-R Delayed Recall T from Parmenter 2010 (MACFIMS) Table 1 raw->scaled and Table 4 regression (SD 2.37938).
 // Replaces the BVMT-R manual (PAR) age tables. The Learning Index has no published free norm, so it is shown raw only.
 // BVMT-R Delayed Recall: Parmenter 2010 Table 1; no raw range for scaled 4, 7, 11 or 12 (gaps are in the paper): <6 = 3, 6-7 = 5, 8 = 6, 9 = 8, 10 = 9, 11 = 10, 12 = 13.
 function _bvmtDrScaled(r){ if(r<6)return 3; if(r<=7)return 5; if(r<=8)return 6; if(r<=9)return 8; if(r<=10)return 9; if(r<=11)return 10; return 13; }
-function bvmtDrT(raw,age,sex,edu){ if(raw==null||age==null||!sex||edu==null||raw<0||raw>12||age<=0||age>120||edu<0||edu>30) return null; var sc=_bvmtDrScaled(raw); var pred=5.333+0.279*age-0.004*age*age+0.458*sex+0.01*edu; var z=(sc-pred)/2.37938; return z*10+50; }
+function bvmtDrT(raw,age,sex,edu){ if(raw==null||age==null||!sex||edu==null||raw<0||raw>12||_parAgeOut(age)||edu<0||edu>30) return null; var sc=_bvmtDrScaled(raw); var pred=5.333+0.279*age-0.004*age*age+0.458*sex+0.01*edu; var z=(sc-pred)/2.37938; return z*10+50; }
 function calcBVMT(){ const a=_num(el("bv1").value),b=_num(el("bv2").value),c=_num(el("bv3").value);
   var _be=[a,b,c].filter(x=>x!==null).length; _flagIds(["bv1","bv2","bv3"], _be>0&&_be<3);
   if(a===null||b===null||c===null){el("bvmt_out").innerHTML="";return;}
   const r=scoreBVMT(a,b,c);
   const age=_num(el("bvmt_age").value), sex=_num(el("bvmt_sex").value), edu=_num(el("bvmt_edu").value);
   const nmP=bvmtNormPar(r.total,age,sex,edu);
-  _flagIds(["bvmt_age","bvmt_sex","bvmt_edu"], nmP===null);
+  const ageOut=age!=null&&_parAgeOut(age);
+  _flagIds(["bvmt_age","bvmt_sex","bvmt_edu"], nmP===null&&!ageOut);
   let zhtml="";
   if(nmP){
     const pri=nmP, cls=pri.z<=-1.5?"bad":(pri.z<=-0.5?"warn":"good");
     zhtml=interp(cls,"Parmenter 2010 MACFIMS (MS-validated; published paper, not the test manual): <b>z = "+pri.z.toFixed(2)+"</b> &middot; T = "+_zT(pri.z).toFixed(0)+" (scaled "+pri.scaled+")"+(pri.z<=-1.5?" - impaired range":"")+".");
     zhtml+='<div class="note"><b>Norms:</b> Primary = Parmenter BA et al. <em>J Int Neuropsychol Soc</em> 2010;16:6-16 (MACFIMS regression, N=100 healthy controls, MS-validated in N=395). Norms from this published paper, not from the test manual. T = 50 + 10&times;z.</div>';
     zhtml+=_parNote(age,edu)+'<div class="note">'+_zPlain(pri.z)+'</div>';
+  } else if(ageOut){
+    zhtml=_parNoZ(age,bvmtScaledPar(r.total));
   } else {
     zhtml='<div class="note">Enter age, sex &amp; education above for the Parmenter 2010 z &amp; T scores.</div>';
   }
@@ -2426,13 +2433,16 @@ function calcCVLT(){ const ts=["cv1","cv2","cv3","cv4","cv5"].map(id=>_num(el(id
   const r=scoreCVLT(ts);
   const age=_num(el("cvlt_age").value), sex=_num(el("cvlt_sex").value), edu=_num(el("cvlt_edu").value);
   const nmP=cvltNormPar(r.total,age,sex,edu);
-  _flagIds(["cvlt_age","cvlt_sex","cvlt_edu"], nmP===null);
+  const ageOut=age!=null&&_parAgeOut(age);
+  _flagIds(["cvlt_age","cvlt_sex","cvlt_edu"], nmP===null&&!ageOut);
   let zhtml="";
   if(nmP){
     const pri=nmP, cls=pri.z<=-1.5?"bad":(pri.z<=-0.5?"warn":"good");
     zhtml=interp(cls,"Parmenter 2010 MACFIMS (MS-validated; published paper, not the test manual): <b>z = "+pri.z.toFixed(2)+"</b> &middot; T = "+_zT(pri.z).toFixed(0)+" (scaled "+pri.scaled+")"+(pri.z<=-1.5?" - impaired range":"")+".");
     zhtml+='<div class="note"><b>Norms:</b> Primary = Parmenter BA et al. <em>J Int Neuropsychol Soc</em> 2010;16:6-16 (MACFIMS regression, N=100 healthy controls, MS-validated in N=395). Norms from this published paper, not from the test manual. T = 50 + 10&times;z (mean=50, SD=10), shown rounded. The range is decided on the z-score (impaired at z &le; -1.5), not on the rounded T.</div>';
     zhtml+=_parNote(age,edu)+'<div class="note">'+_zPlain(pri.z)+'</div>';
+  } else if(ageOut){
+    zhtml=_parNoZ(age,cvltScaledPar(r.total));
   } else {
     zhtml='<div class="note">Enter age, sex &amp; education above for the Parmenter 2010 z &amp; T scores.</div>';
   }
@@ -2440,7 +2450,7 @@ function calcCVLT(){ const ts=["cv1","cv2","cv3","cv4","cv5"].map(id=>_num(el(id
 }
 // CVLT-II Delayed Recall: Parmenter 2010 Table 1; no raw range for scaled 11, 14 or 15 (gaps are in the paper): 13 = 10, 14 = 12, 15 = 13, 16 = 16.
 function _ldfrScaled(r){ if(r<6)return 3; if(r<=6)return 4; if(r<=8)return 5; if(r<=9)return 6; if(r<=10)return 7; if(r<=11)return 8; if(r<=12)return 9; if(r<=13)return 10; if(r<=14)return 12; if(r<=15)return 13; return 16; }
-function ldfrT(raw,age,sex,edu){ if(raw==null||age==null||!sex||edu==null||raw<0||raw>16||age<=0||age>120||edu<0||edu>30) return null; var sc=_ldfrScaled(raw); var pred=1.648+0.245*age-0.003*age*age+1.661*sex+0.073*edu; var z=(sc-pred)/2.93344; return z*10+50; }
+function ldfrT(raw,age,sex,edu){ if(raw==null||age==null||!sex||edu==null||raw<0||raw>16||_parAgeOut(age)||edu<0||edu>30) return null; var sc=_ldfrScaled(raw); var pred=1.648+0.245*age-0.003*age*age+1.661*sex+0.073*edu; var z=(sc-pred)/2.93344; return z*10+50; }
 function _cvltSub(){ var sdfr=_num(el("cvlt_sdfr").value),ldfr=_num(el("cvlt_ldfr").value),hits=_num(el("cvlt_hits").value),fp=_num(el("cvlt_fp").value),intr=_num(el("cvlt_intr").value),fc=_num(el("cvlt_fc").value);
   var c=[];
   if(sdfr!=null)c.push('<span class="chip">SDFR <b>'+sdfr+'</b>/16</span>');
@@ -2449,7 +2459,7 @@ function _cvltSub(){ var sdfr=_num(el("cvlt_sdfr").value),ldfr=_num(el("cvlt_ldf
   var fcflag="";
   if(fc!=null){ c.push('<span class="chip">Forced Choice <b>'+fc+'</b>/16</span>'); if(fc<15) fcflag=interp("warn","Forced Choice "+fc+"/16 - at or below the commonly used validity cut-off (&le;14; Schwartz 2016). Consider performance validity. The CVLT-II manual endorses no specific cut-off; &le;15 is a more liberal alternative (Erdodi 2018)."); }
   if(!c.length) return "";
-  if(ldfr!=null){ var _pn=_parNote(_num(el("cvlt_age").value),_num(el("cvlt_edu").value)); if(_pn) fcflag+=_pn; }
+  if(ldfr!=null){ var _ag=_num(el("cvlt_age").value), _pn=(_ag!=null&&_parAgeOut(_ag))?"":_parNote(_ag,_num(el("cvlt_edu").value)); if(_pn) fcflag+=_pn; }
   return '<div class="subhead">Recognition &amp; delayed sub-scores</div><div class="chips">'+c.join("")+'</div>'+fcflag+'<div class="note">Abbreviations - SDFR: Short-Delay Free Recall; LDFR: Long-Delay Free Recall; d&prime; (d-prime): recognition discriminability from hits out of 16 targets and false positives out of 32 distractors (CVLT-II manual, Delis 2000); compare with the manual\'s norms. LDFR T-score: Parmenter 2010 (CVLT-II MS norms; T = 50 &plusmn; 10, &le; 35 ~ impaired). SDFR has no published MS T-norm (raw only).</div>'; }
 function readMFIS(){ const o={}; for(let i=1;i<=21;i++){o[i]=_num(el("mf_"+i).value);} return o; }
 // MFIS-5: sum of items 1, 9, 10, 17 and 19 (MSQLI User's Manual 1997, MFIS section, "Scoring (5-item version)"; 0 to 20).
@@ -2718,7 +2728,7 @@ function _download(fn,txt,mime){ const b=new Blob([txt],{type:mime}); const u=UR
 // A text cell that starts that way gets a leading apostrophe; plain numbers are left unchanged.
 function _csvNoFormula(v) { const s = String(v == null ? "" : v); return (/^[=+\-@\t\r]/.test(s) && !/^[+-]?(\d+(\.\d*)?|\.\d+)(e[+-]?\d+)?$/i.test(s)) ? "'" + s : s; }
 function _csvSan(v){ return _csvNoFormula(String(v).replace(/\u2265/g,">=").replace(/\u2264/g,"<=").replace(/\u2212/g,"-").replace(/\u00b1/g,"+/-").replace(/\u2248/g,"~").replace(/\u2192/g,"->").replace(/\u00b7/g,"-").replace(/\u2013/g,"-").replace(/\u2014/g,"-").replace(/\u2032/g,"'").replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/\u00d7/g,"x").replace(/\u2026/g,"...")); }
-function _csvHeader(id){ var mm=id.match(/^([a-z]+)_(\d+)$/); if(mm){ var _CSV_TEXTMAP={mq:MSQOL_Q,pr:PROMIS_Q,mf:MFIS_TEXT,fss:FSS_TEXT,phq:PHQ_TEXT,gad:GAD_TEXT,msws:MSWS_TEXT,msis:MSIS_TEXT}; var t=_CSV_TEXTMAP[mm[1]]; if(t&&t[+mm[2]]){ var ss=String(t[+mm[2]]).replace(/<[^>]+>/g,"").replace(/&[a-z]+;/g," ").trim(); if(ss.length>50)ss=ss.slice(0,50)+"..."; return "Q"+mm[2]+" "+ss; } } return id; }
+function _csvHeader(id){ if(id==="phqd_1"||id==="gadd_1") return "Difficulty (0-3, not scored)"; var mm=id.match(/^([a-z]+)_(\d+)$/); if(mm){ var _CSV_TEXTMAP={mq:MSQOL_Q,pr:PROMIS_Q,mf:MFIS_TEXT,fss:FSS_TEXT,phq:PHQ_TEXT,gad:GAD_TEXT,msws:MSWS_TEXT,msis:MSIS_TEXT}; var t=_CSV_TEXTMAP[mm[1]]; if(t&&t[+mm[2]]){ var ss=String(t[+mm[2]]).replace(/<[^>]+>/g,"").replace(/&[a-z]+;/g," ").trim(); if(ss.length>50)ss=ss.slice(0,50)+"..."; return "Q"+mm[2]+" "+ss; } } return id; }
 function exportCSV(toolId,name){ const res=_resultText(toolId); const inp=_collectInputs(toolId);
   if(!res && !Object.keys(inp).length){alert("Enter the scores and view the result first.");return;}
   const esc=c=>'"'+_csvSan(c).replace(/"/g,'""')+'"';
@@ -2796,8 +2806,8 @@ const CONV={
  fesi:{label:"FES-I - fear of falling", n:16, fmt:"16 answers, each 1-4 (up to 4 may be blank: write NA).", score:v=>{let t=0,nn=0; for(let i=0;i<16;i++){const x=_cvNum(v[i]); if(x!=null){ if(x<1||x>4||x%1) return {_err:"every answer must be 1-4"}; t+=x; nn++; }} if(nn<12) return {_err:"5 or more items missing: FES-I cannot be scored"}; if(nn<16) t=Math.ceil(t/nn*16); return {"Total (16-64)":t, Concern:(t>=28?"High":t>=20?"Moderate":"Low")};}},
  sdmt:{label:"SDMT (oral) - processing speed", n:4, fmt:"raw, age, sex (M/F), education years - e.g. <code>45, 52, F, 16</code>. Strober 2020 US norms (stratified by age × sex × education, ages 18-74; published paper, not test manual).", score:v=>{const raw=_cvNum(v[0]),age=_cvNum(v[1]),sex=_cvSex(v[2]),edu=_cvNum(v[3]); if(raw==null||age==null)return{Raw:(raw==null?"":raw),z:"?",Percentile:"",Norms:""}; if(sex&&edu!=null&&age>=18&&age<=74){const eb=edu<16?"lo":"hi";const ms=SDMT_NORM[eb][sex.s][_ageBand(age)];const z=(raw-ms[0])/ms[1];const pct=Math.max(1,Math.min(99,Math.round(_normCDF(z)*100)));return {Raw:raw, z:_fx(z,2), T:_fx(50+10*z,0), Percentile:pct, Norms:"Strober 2020 (published paper; not test manual)"};} if(age<18||age>74)return{Raw:raw,z:"age 18-74 only",Percentile:"",Norms:""}; return{Raw:raw,z:"need sex & education",Percentile:"",Norms:""};}},
  sdmt_w:{label:"SDMT (written) - processing speed", n:4, fmt:"raw, age, sex (M/F), education years - e.g. <code>45, 52, F, 16</code>. Fellows 2020 US regression norms (ages 18-91; published paper, not test manual).", score:v=>{const raw=_cvNum(v[0]),age=_cvNum(v[1]),sx=_cvSex(v[2]),edu=_cvNum(v[3]); if(raw==null||age==null||!sx||edu==null)return{Raw:(raw==null?"":raw),z:"?",Percentile:"",Norms:""}; const r=sdmtWrittenFellows(raw,age,sx.s,edu); if(!r||r.oor)return{Raw:raw,z:"age 18-91 only",Percentile:"",Norms:""}; return {Raw:raw, z:_fx(r.z,2), T:_fx(50+10*r.z,0), Percentile:r.pct, Norms:"Fellows 2020 (published paper; not test manual)"};}},
- bvmt:{label:"BVMT-R - visual memory", n:7, fmt:"trial1, trial2, trial3, delayed, age, sex (M/F), education - e.g. <code>10,11,12,10,40,F,16</code>. Parmenter 2010 MACFIMS (MS-validated US norms; published paper, not test manual).", score:v=>{const t1=_cvNum(v[0]),t2=_cvNum(v[1]),t3=_cvNum(v[2]),dl=_cvNum(v[3]),age=_cvNum(v[4]),sx=_cvSex(v[5]),edu=_cvNum(v[6]); if([t1,t2,t3,age].some(x=>x==null)||!sx)return{Total:"","z (Parmenter)":"?"}; const total=t1+t2+t3, learn=Math.max(t2,t3)-t1; const nmP=bvmtNormPar(total,age,sx.n,edu); return {Total:total, "z (Parmenter)":nmP?_fx(nmP.z,2):"", "T (Parmenter)":nmP?_fx(_zT(nmP.z),0):"", "Learning (raw)":learn, "Delayed T (Parmenter)":(dl!=null&&edu!=null)?_fx(bvmtDrT(dl,age,sx.n,edu),0):"", "Parmenter range":_parRange(age,edu)};}},
- cvlt:{label:"CVLT-II - verbal memory", n:9, fmt:"trial1..trial5, LDFR, age, sex (M/F), education - e.g. <code>8,10,11,12,13,12,40,F,16</code>. Parmenter 2010 MACFIMS (MS-validated US norms; published paper, not test manual).", score:v=>{const t=[0,1,2,3,4].map(i=>_cvNum(v[i])); const ldfr=_cvNum(v[5]),age=_cvNum(v[6]),sx=_cvSex(v[7]),edu=_cvNum(v[8]); if(t.some(x=>x==null)||age==null||!sx)return{Total:"","z (Parmenter)":"?"}; const total=t.reduce((a,b)=>a+b,0); const nmP=cvltNormPar(total,age,sx.n,edu); return {Total:total, "z (Parmenter)":nmP?_fx(nmP.z,2):"", "T (Parmenter)":nmP?_fx(_zT(nmP.z),0):"", "LDFR T":(ldfr!=null)?_fx(ldfrT(ldfr,age,sx.n,edu),0):"", "Parmenter range":_parRange(age,edu)};}},
+ bvmt:{label:"BVMT-R - visual memory", n:7, fmt:"trial1, trial2, trial3, delayed, age, sex (M/F), education - e.g. <code>10,11,12,10,40,F,16</code>. Parmenter 2010 MACFIMS (MS-validated US norms; published paper, not test manual).", score:v=>{const t1=_cvNum(v[0]),t2=_cvNum(v[1]),t3=_cvNum(v[2]),dl=_cvNum(v[3]),age=_cvNum(v[4]),sx=_cvSex(v[5]),edu=_cvNum(v[6]); if([t1,t2,t3,age].some(x=>x==null)||!sx)return{Total:"","z (Parmenter)":"?"}; const total=t1+t2+t3, learn=Math.max(t2,t3)-t1; const nmP=bvmtNormPar(total,age,sx.n,edu); return {Total:total, "z (Parmenter)":nmP?_fx(nmP.z,2):"", "T (Parmenter)":nmP?_fx(_zT(nmP.z),0):"", "Scaled (Parmenter)":bvmtScaledPar(total), "Learning (raw)":learn, "Delayed T (Parmenter)":(dl!=null&&edu!=null)?_fx(bvmtDrT(dl,age,sx.n,edu),0):"", "Parmenter range":_parRange(age,edu)};}},
+ cvlt:{label:"CVLT-II - verbal memory", n:9, fmt:"trial1..trial5, LDFR, age, sex (M/F), education - e.g. <code>8,10,11,12,13,12,40,F,16</code>. Parmenter 2010 MACFIMS (MS-validated US norms; published paper, not test manual).", score:v=>{const t=[0,1,2,3,4].map(i=>_cvNum(v[i])); const ldfr=_cvNum(v[5]),age=_cvNum(v[6]),sx=_cvSex(v[7]),edu=_cvNum(v[8]); if(t.some(x=>x==null)||age==null||!sx)return{Total:"","z (Parmenter)":"?"}; const total=t.reduce((a,b)=>a+b,0); const nmP=cvltNormPar(total,age,sx.n,edu); return {Total:total, "z (Parmenter)":nmP?_fx(nmP.z,2):"", "T (Parmenter)":nmP?_fx(_zT(nmP.z),0):"", "Scaled (Parmenter)":cvltScaledPar(total), "LDFR T":(ldfr!=null)?_fx(ldfrT(ldfr,age,sx.n,edu),0):"", "Parmenter range":_parRange(age,edu)};}},
  pasat:{label:"PASAT-3 - working memory", n:1, fmt:"1 value: number correct (0-60).", score:v=>{const r=_cvNum(v[0]); return {Raw:(r==null?"":r), z:_fx(zPasat(r),2)};}},
  t25fw:{label:"T25FW - timed walk", n:2, fmt:"2 trial times in seconds - e.g. <code>6.2, 6.8</code>", score:v=>{const avg=scoreT25(_cvNum(v[0]),_cvNum(v[1])); return {"Mean (s)":_fx(avg,2), z:_fx(zWalk(avg),2)};}},
  nhpt:{label:"9-HPT - hand dexterity", n:4, fmt:"dominant t1, dominant t2, non-dominant t1, non-dominant t2 (seconds, 0.1 to 300). Enter 777 for a hand that cannot complete the test (MSFC manual code).", score:v=>{const nh=scoreNHPT(_cvNum(v[0]),_cvNum(v[1]),_cvNum(v[2]),_cvNum(v[3])); return {"Mean (s)":_fx(nh.mean,1), z:_fx(zPeg(nh),2)};}},
@@ -3023,9 +3033,14 @@ const PHQ_TEXT={1:"Little interest or pleasure in doing things",2:"Feeling down,
 var _PHQL={0:"Not at all",1:"Several days",2:"More than half the days",3:"Nearly every day"};
 // Item 9 message written for the patient (same wording as the Check my MS report); used in the guided flow and on the patient summary card.
 var PHQ9_I9_PATIENT="<b>You reported thoughts of being better off dead or of self-harm.</b> Please reach out for support now. In the US you can call or text <b>988</b> (Suicide &amp; Crisis Lifeline); outside the US, contact your local emergency number or crisis line. Tell your care team or someone you trust. If you are in immediate danger, contact emergency services. MSpectrum does not monitor answers or alert anyone.";
+// Last question of the PHQ-9 and GAD-7 forms: shown and exported as on the form, never scored.
+const DIFF_TEXT="If you checked off any problems, how difficult have these problems made it for you to do your work, take care of things at home, or get along with other people?";
+const DIFF_OPT=["Not difficult at all","Somewhat difficult","Very difficult","Extremely difficult"];
+function _diffRow(prefix,calcFn){ return '<div class="item item-diff"><div>'+DIFF_TEXT+' <span class="hint">Not scored</span></div><div class="scale"><input type="hidden" id="'+prefix+'1">'+DIFF_OPT.map(function(t,v){return '<button type="button" data-v="'+v+'" onclick="setScale(\''+prefix+'\',1,'+v+','+calcFn+')"><span class="sc-t">'+t+'</span></button>';}).join("")+'</div></div>'; }
+function _diffNote(prefix){ var e=el(prefix+"1"), v=e?_num(e.value):null; return v==null?"":'<div class="note">Difficulty at work, at home or with other people: <b>'+DIFF_OPT[v]+'</b> (not scored).</div>'; }
 el("phq_items").innerHTML=Array.from({length:9},(_,k)=>{const i=k+1;
   var btns=[0,1,2,3].map(v=>'<button type="button" data-v="'+v+'" onclick="setScale(\'phq_\','+i+','+v+',calcPHQ)"><span class="sc-n">'+v+'</span><span class="sc-t">'+_PHQL[v]+'</span></button>').join("");
-  return '<div class="item"><div><span class="qn">'+i+'.</span>'+PHQ_TEXT[i]+'</div><div class="scale"><input type="hidden" id="phq_'+i+'">'+btns+'</div></div>';}).join("");
+  return '<div class="item"><div><span class="qn">'+i+'.</span>'+PHQ_TEXT[i]+'</div><div class="scale"><input type="hidden" id="phq_'+i+'">'+btns+'</div></div>';}).join("")+_diffRow("phqd_","calcPHQ");
 function readPHQ(){const o={};for(let i=1;i<=9;i++)o[i]=_num(el("phq_"+i).value);return o;}
 // PHQ-2 and GAD-2 are the first two items of each form (0 to 6). Cut point 3 for the PHQ-2: Kroenke 2003.
 function twoItem(o){ return (o[1]==null||o[2]==null)?null:o[1]+o[2]; }
@@ -3038,23 +3053,23 @@ function calcPHQ(){const o=readPHQ();const ans=Object.values(o).filter(v=>v!=nul
     extra=interp("bad phq9-i9", _pt?PHQ9_I9_PATIENT:"<b>Item 9 endorsed.</b> Thoughts of being better off dead or of self-harm were reported. Talk with the person directly and help connect them to appropriate support. If there is any immediate danger, contact local emergency services; in the US you can call or text <b>988</b> (Suicide &amp; Crisis Lifeline), and outside the US contact the local emergency number or crisis line. MSpectrum does not monitor answers or alert anyone.");}
   const note="PHQ-9 is a screening questionnaire, not a diagnosis. Cut-points: 5 mild, 10 moderate, 15 moderately severe, 20 severe; &ge;10 has good sensitivity/specificity for major depression.";
   const bandLine = ans<9 ? interp("neutral","<b>"+ans+" of 9 items answered.</b> The severity band is shown once all nine items are answered (partial total so far: "+t+").") : interp(band[0],"Depressive symptoms on screening: <b>"+band[1]+"</b>.");
-  el("phq9_out").innerHTML='<div class="scoreline"><div class="bigscore">'+(ans<9?"&ndash;":t)+'<small> / 27</small></div></div>'+bandLine+extra+_twoItemNote("PHQ-2",twoItem(o),"A PHQ-2 of 3 or more was the best cut point for further screening in primary care (Kroenke 2003).")+'<div class="note keep">'+note+'</div>';}
+  el("phq9_out").innerHTML='<div class="scoreline"><div class="bigscore">'+(ans<9?"&ndash;":t)+'<small> / 27</small></div></div>'+bandLine+extra+_twoItemNote("PHQ-2",twoItem(o),"A PHQ-2 of 3 or more was the best cut point for further screening in primary care (Kroenke 2003).")+_diffNote("phqd_")+'<div class="note keep">'+note+'</div>';}
 function fillPHQ(v){for(let i=1;i<=9;i++)setScale("phq_",i,v,null);calcPHQ();}
-function clearPHQ(){for(let i=1;i<=9;i++){var _e=el("phq_"+i); if(_e){_e.value="";if(_e.parentNode){_e.parentNode.classList.remove("blank");_e.parentNode.querySelectorAll("button").forEach(function(b){b.classList.remove("on");});}}}el("phq9_out").innerHTML="";}
+function clearPHQ(){for(let i=1;i<=9;i++){var _e=el("phq_"+i); if(_e){_e.value="";if(_e.parentNode){_e.parentNode.classList.remove("blank");_e.parentNode.querySelectorAll("button").forEach(function(b){b.classList.remove("on");});}}}_clearScale("phqd_",1,1);el("phq9_out").innerHTML="";}
 
 // ===== GAD-7 =====
 const GAD_TEXT={1:"Feeling nervous, anxious or on edge",2:"Not being able to stop or control worrying",3:"Worrying too much about different things",4:"Trouble relaxing",5:"Being so restless that it is hard to sit still",6:"Becoming easily annoyed or irritable",7:"Feeling afraid as if something awful might happen"};
 el("gad_items").innerHTML=Array.from({length:7},(_,k)=>{const i=k+1;
-  return _scaleRow("gad_",i,GAD_TEXT[i],[[0,"Not at all"],[1,"Several days"],[2,"More than half the days"],[3,"Nearly every day"]],"calcGAD");}).join("");
+  return _scaleRow("gad_",i,GAD_TEXT[i],[[0,"Not at all"],[1,"Several days"],[2,"More than half the days"],[3,"Nearly every day"]],"calcGAD");}).join("")+_diffRow("gadd_","calcGAD");
 function readGAD(){const o={};for(let i=1;i<=7;i++)o[i]=_num(el("gad_"+i).value);return o;}
 function calcGAD(){const o=readGAD();const ans=Object.values(o).filter(v=>v!=null).length;if(ans===0){el("gad7_out").innerHTML="";return;} _flagScale("gad_",1,7,ans<7);
   const r=scoreGAD(o);const t=r.total;
   const band=t<=4?["good","Minimal"]:t<=9?["neutral","Mild"]:t<=14?["warn","Moderate"]:["bad","Severe"];
   const note="GAD-7 is a screening questionnaire, not a diagnosis. Cut-points: 5 mild, 10 moderate, 15 severe; &ge;10 is a reasonable threshold for further assessment of generalized anxiety.";
   const bandLine = ans<7 ? interp("neutral","<b>"+ans+" of 7 items answered.</b> The severity band is shown once all seven items are answered (partial total so far: "+t+").") : interp(band[0],"Anxiety symptoms on screening: <b>"+band[1]+"</b>.");
-  el("gad7_out").innerHTML='<div class="scoreline"><div class="bigscore">'+(ans<7?"&ndash;":t)+'<small> / 21</small></div></div>'+bandLine+_twoItemNote("GAD-2",twoItem(o),"Core items of the GAD-7 (Kroenke 2007).")+'<div class="note keep">'+note+'</div>';}
+  el("gad7_out").innerHTML='<div class="scoreline"><div class="bigscore">'+(ans<7?"&ndash;":t)+'<small> / 21</small></div></div>'+bandLine+_twoItemNote("GAD-2",twoItem(o),"Core items of the GAD-7 (Kroenke 2007).")+_diffNote("gadd_")+'<div class="note keep">'+note+'</div>';}
 function fillGAD(v){_fillScale("gad_",1,7,v);calcGAD();}
-function clearGAD(){_clearScale("gad_",1,7);el("gad7_out").innerHTML="";}
+function clearGAD(){_clearScale("gad_",1,7);_clearScale("gadd_",1,1);el("gad7_out").innerHTML="";}
 
 // ===== MSWS-12 =====
 const MSWS_TEXT={1:"Walking ability",2:"Running",3:"Stairs",4:"Standing",5:"Balance",6:"Walking distance",7:"Walking effort",8:"Support indoors",9:"Support outdoors",10:"Walking speed",11:"Walking smoothness",12:"Concentration on walking"};  // v28: topic labels only; MSWS-12 wording (© 2000 Neurological Outcome Measures Unit) not reproduced
@@ -3447,12 +3462,12 @@ function calcBICAMS(){
     if(t.oor){ have++; rows+='<div class="rep-row"><div class="rep-dom">'+t.n+'</div><div class="rep-val">-</div><div class="rep-mean">'+_SRC_OOR_TXT+'</div></div>'; continue; }
     if(t.v==null){ rows+='<div class="rep-row"><div class="rep-dom">'+t.n+'</div><div class="rep-val">-</div><div class="rep-mean">not entered (open its tool)</div></div>'; continue; }
     have++; const z=t.z;
-    if(z==null){ rows+='<div class="rep-row"><div class="rep-dom">'+t.n+'</div><div class="rep-val">raw '+t.v+'</div><div class="rep-mean">'+((t===tests[0]&&sdVer!=="written"&&sx&&edu!=null&&age!=null&&(age<18||age>74))?"the oral norms cover ages 18 to 74: no z-score at this age":"enter age, sex &amp; education above for a z-score")+'</div></div>'; }
+    if(z==null){ rows+='<div class="rep-row"><div class="rep-dom">'+t.n+'</div><div class="rep-val">raw '+t.v+'</div><div class="rep-mean">'+((t===tests[0]&&sdVer!=="written"&&sx&&edu!=null&&age!=null&&(age<18||age>74))?"the oral norms cover ages 18 to 74: no z-score at this age":(t!==tests[0]&&age!=null&&_parAgeOut(age))?"scaled score "+(t===tests[1]?cvltScaledPar(cvT):bvmtScaledPar(bvT))+"; the norms cover ages 20 to 60: no z-score at this age":"enter age, sex &amp; education above for a z-score")+'</div></div>'; }
     else{ zc++; const im=z<=-1.5, bo=!im&&z<=-0.5; if(im)imp++;   // same three ranges and words as _zPlain in the single tools (Parmenter 2010)
       rows+='<div class="rep-row '+(im?"bad":bo?"warn":"good")+'"><div class="rep-dom">'+t.n+'</div><div class="rep-val">raw '+t.v+' &middot; z '+z.toFixed(2)+'</div><div class="rep-mean">'+(im?"Impaired (z &le; -1.5)":bo?"Borderline (z between -1.5 and -0.5)":"Within normal range")+'</div></div>'; }
   }
   if(have===0){ el("bicams_out").innerHTML=interp("neutral","Open the SDMT, CVLT-II and BVMT-R tools and enter the raw scores, plus the demographics above, then it computes here."); return; }
-  const summary= zc>0 ? (imp+" of "+zc+" cognitive domain(s) impaired (z &le; -1.5).") : "Raw scores captured. Enter age, sex &amp; education above to get z-scores and impairment flags.";
+  const summary= zc>0 ? (imp+" of "+zc+" cognitive domain(s) impaired (z &le; -1.5).") : (sd==null&&age!=null&&_parAgeOut(age)) ? "Raw scores captured. No z-score at this age: the CVLT-II and BVMT-R norms cover ages 20 to 60." : "Raw scores captured. Enter age, sex &amp; education above to get z-scores and impairment flags.";
   const oorNote=(oorS||oorB||oorC)?interp("warn","A test with a value outside its valid range is not scored or counted here. Correct it in its tool."):"";
   el("bicams_out").innerHTML='<div class="subhead">BICAMS cognitive battery</div>'+_zStripHTML(tests.map(x=>({label:x.n.split(" (")[0],z:x.z})),{title:"z-scores vs matched healthy adults",cut:-1.5,note:"Dashed line: z = -1.5, the impairment cut-off used here; shaded area = impaired range."})+rows+interp(imp>0?"warn":"good",summary)+oorNote+((cvz!=null||bvz!=null)?_parNote(age,edu):"")+'<div class="note">Norms (all peer-reviewed, regression-based or age-stratified): SDMT = Strober 2020 US (oral, age × sex × education) or Fellows 2020 US (written, regression on age, sex and education). CVLT-II &amp; BVMT-R = <b>Parmenter 2010 MACFIMS</b> (US, MS-validated regression). These norms come from the published papers, not from the test manuals. Impaired at z &le; &minus;1.5 per domain. Published norms can misclassify impairment when applied to a different population (Marrie RA et al. <em>Front Neurol</em> 2021;11:621010); interpret z-scores with clinical context. They are not a diagnosis. Research use only.</div>'; }
 

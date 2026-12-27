@@ -114,7 +114,7 @@ eq('AS 15 (cannot communicate/eat) -> 9.5', full({ amb_assistance: 'bed_nocomm' 
 eq('manual AS 14 -> 9.0', full({ a_score: 14 }).edss_step, 9.0);
 eq('bedbound stays 8.0', full({ amb_assistance: 'bedbound' }).edss_step, 8.0);
 const rm = full({ m_depress: 1 });
-eq('mood alone: sheet cerebral 0 (recorded only)', rm.cerebral_fs, 0);
+eq('mood alone: recorded as cerebral 1 (Kurtzke 1983; v3.6)', rm.cerebral_fs, 1);
 eq('mood alone: step cerebral 0', rm.cerebral_fs_step, 0);
 eq('mood alone: EDSS 0.0', rm.edss_step, 0.0);
 eq('mood alone flag', rm.cerebral_mood_only, true);
