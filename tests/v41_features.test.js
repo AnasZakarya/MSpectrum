@@ -66,6 +66,9 @@ ok('exam file: goes through the same cleaning as Load', /_cleanSavedForm/.test(c
 ok('export has the entry timing and the dictionary knows it', /exam_entry_minutes:   \["text"/.test(idx) && /examEntryTiming\(\)/.test(cut(idx, 'function buildFlatRecord(')));
 
 ok('converter page stays one full-width column', /pn\.id==="p_batch"/.test(sc));
+// "All normal", Clear and Save write to every field of #form-root; a file field there throws and stops the button.
+{ const form = idx.slice(idx.indexOf('function renderCard('), idx.indexOf('function clearSystemForm('));
+  ok('no file field is drawn inside the exam form', !/type="file"/.test(form) && idx.indexOf('id="open-json-file"') < idx.indexOf('id="explain-overlay"'), 'open-json-file'); }
 const failed = results.filter(r => !r.ok);
 failed.forEach(r => console.log('  FAIL ' + r.name + (r.info ? '  [' + r.info + ']' : '')));
 console.log(`v41 additions: ${results.length - failed.length}/${results.length} passed`);

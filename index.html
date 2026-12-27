@@ -4550,6 +4550,8 @@ try{(function(){
 <!-- ========================================================== -->
 <!-- Explain modal                                               -->
 <!-- ========================================================== -->
+<!-- Kept outside #form-root: the exam buttons (All normal, Clear) and Save write to every field in there, and a file field refuses a value. -->
+<input type="file" id="open-json-file" accept=".json,application/json" hidden aria-label="Exam file">
 <div class="explain-overlay" id="explain-overlay" role="dialog" aria-modal="true" aria-labelledby="explain-title">
   <div class="explain-panel">
     <h3 id="explain-title">EDSS calculation breakdown</h3>
@@ -6754,7 +6756,7 @@ function renderFinalSheet() {
             <span class="fs-act-label">Saved data</span>
             <button class="btn" id="btn-save">Save to browser</button>
             <button class="btn" id="btn-load">Load from browser</button>
-            <button class="btn" id="btn-open-json" title="Open an exam saved with the JSON button. The file stays on this device.">Open exam file</button><input type="file" id="open-json-file" accept=".json,application/json" hidden aria-label="Exam file">
+            <button class="btn" id="btn-open-json" title="Open an exam saved with the JSON button. The file stays on this device.">Open exam file</button>
           </div>
           <div class="fs-act-group fs-act-danger" role="group" aria-label="Erase">
             <span class="fs-act-label">Erase</span>
