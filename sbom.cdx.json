@@ -243,18 +243,18 @@
     {
       "type": "machine-learning-model",
       "name": "MSpectrum Sheet Scanner character classifier",
-      "version": "unversioned",
-      "description": "ONNX model (exported from PyTorch 2.13.0), 12 classes: digits 0-9, X and slash. The classes are the marks written on an EDSS sheet; CHANGELOG.md (v29) records that the author's local file paths were removed from its metadata. Training data and training script are not recorded in the repository.",
+      "version": "2 (2026-12-27)",
+      "description": "ONNX model trained for MSpectrum on 2026-12-27; 12 classes: digits 0-9, X and not-a-digit. Trained on handwritten digits from https://github.com/kensanata/numbers (CC0 1.0) and on marks drawn by the training script. Script and test results: tools/digit-model/.",
       "properties": [
         {
           "name": "mspectrum:delivery",
-          "value": "embedded: index.html, constant MODEL_B64 (base64, 833239 bytes decoded)"
+          "value": "embedded: index.html, constant MODEL_B64 (base64, 656790 bytes decoded)"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "7eac4b97adb316ce0e096d1fdc70841fa789c6b7361ffc06a1ffd8dc7f9ef246"
+          "content": "224e5aeabd9d6ee2113ed647745e9f2ba6023273a81fb44cb8bcf4493c3824e5"
         }
       ]
     },

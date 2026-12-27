@@ -25,6 +25,7 @@ test_edss_calc.py     Python parity/UI tests
 tests/                Node test harness (zero-dep): `node tests/run.js`
 fonts/                self-hosted woff2 + OFL licenses (replaces Google Fonts)
 vendor/               self-hosted html2canvas / jsPDF (MIT) and the OCR libraries (vendor/ocr)
+tools/digit-model/     how the scanner's digit model was trained and tested
 tools/fetch-vendor.mjs  downloads the export libraries at their pinned versions (its OCR
                       section is still commented out; the OCR libraries are already in vendor/ocr)
 deploy/               nginx + apache security-header samples

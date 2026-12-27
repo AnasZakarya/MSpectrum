@@ -8,14 +8,7 @@ This list covers software libraries and fonts only. The clinical instruments (qu
 
 | Library | Version | Licence | Copyright | Files | Licence text |
 |---|---|---|---|---|---|
-| jsPDF | 4.2.1 | MIT | (c) 2010-2025 James Hall; (c) 2015-2025 yWorks GmbH | `vendor/jspdf.umd.min.js` | `vendor/LICENSE-jspdf.txt` |
-| html2canvas | 1.4.1 | MIT | (c) 2012 Niklas von Hertzen | `vendor/html2canvas.min.js` | `vendor/LICENSE-html2canvas.txt` |
-| pdf.js (pdfjs-dist) | 3.11.174 | Apache-2.0 | Mozilla Foundation | `vendor/ocr/pdfjs/` | `vendor/ocr/pdfjs/LICENSE` |
-| tesseract.js | 5.1.0 | Apache-2.0 | tesseract.js contributors (Project Naptha) | `vendor/ocr/tesseract/` | `vendor/ocr/tesseract/LICENSE.md` |
-| tesseract.js-core | 5.1.0 | Apache-2.0 | tesseract.js-core contributors; Tesseract OCR authors | `vendor/ocr/tesseract-core/` | `vendor/ocr/tesseract-core/LICENSE` |
-| Tesseract English data (tessdata_best, integer build) | 4.0.0, packaged as `@tesseract.js-data/eng` 1.0.0 | Apache-2.0 (data); the npm wrapper is MIT | Tesseract OCR authors | `vendor/ocr/tessdata/` | `vendor/ocr/tessdata/LICENSE` |
-| ONNX Runtime Web | 1.19.2 | MIT | (c) Microsoft Corporation | `vendor/ocr/ort/` | `vendor/ocr/ort/LICENSE` |
-| OpenCV.js | 4.13.0 | Apache-2.0 | OpenCV team and contributors | `vendor/ocr/opencv/` | `vendor/ocr/opencv/LICENSE` |
+| Handwritten-digit classifier (digits 0-9, X and "not a digit"; 12 classes) | ONNX file of 656,790 bytes, trained for MSpectrum on 2026-12-27; five convolution layers and two dense layers. Training data: handwritten digits from https://github.com/kensanata/numbers (Alex Schroeder and contributors) and marks drawn by the training script. Data steps, script and test results are in `tools/digit-model/` | Model and script: AGPL-3.0-or-later, as MSpectrum. Training data: CC0 1.0 (public domain), not included here | `index.html`, constant `MODEL_B64` (SHA-256 of the decoded file: `224e5aeabd9d6ee2113ed647745e9f2ba6023273a81fb44cb8bcf4493c3824e5`) |
 
 The licence texts were copied from the official packages at the versions above (npm for jsPDF, html2canvas, pdf.js, tesseract.js and tesseract.js-core; the projects' GitHub repositories for ONNX Runtime, OpenCV and the Tesseract data). None of these libraries is modified. File hashes are in `sbom.cdx.json`.
 

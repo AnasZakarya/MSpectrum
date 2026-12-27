@@ -1,8 +1,17 @@
 # Changelog
 
-## v41 (2026-12-26): deep review of v40
+## v41 (2026-12-27): deep review of v40
 
-The scoring-rules version stays v3.5: no EDSS rule changed. Every item below came from a line-by-line review against the source papers; each has a test.
+**Scoring rules v3.6: two EDSS rules changed (JavaScript and Python together)**
+- Deep sensation: position and vibration are graded separately and the higher grade counts. Before, some combinations gave a lower grade than the same finding alone. In all 65,536 combinations of the deep-sensation items, 3,470 now grade higher and none lower.
+- Mood change alone is recorded as Cerebral 1. As before, it is not counted in the EDSS step (Kurtzke 1983; Sen 2018).
+
+**Other rules**
+- BVMT-R and CVLT-II: the Parmenter 2010 norms cover ages 20 to 60. Outside that range the page shows the scaled score and says why there is no z or T score; it used to carry the age formula further, where a very low BVMT-R score could look normal.
+- Criteria Checker: two or more attacks with no typical lesion now read "Criteria not met: no typical lesions entered". CIS is used for a first attack only (Thompson 2018).
+- PHQ-9 and GAD-7: the difficulty question of the published forms is added. It is not scored and is exported in its own column.
+
+Every item below came from a line-by-line review against the source papers; each has a test.
 
 **Results that could be wrong or missing**
 - Visual acuity: any fraction (20/125, 6/60), decimal (0.5 or 0,5) and CF / HM / LP / NLP is read and graded by the same ranges as before. Text that cannot be read is no longer scored as normal; it is marked in red (Sheet Scanner) or the row is reported (batch scorer).
@@ -23,6 +32,19 @@ The scoring-rules version stays v3.5: no EDSS rule changed. Every item below cam
 - MFIS-5, PHQ-2, GAD-2 and walking speed from answers already entered. OCT inter-eye difference helper in the Criteria Checker (informs only).
 - Fixed on the way: "Reset all" now also clears the P / T markers; a marker of one exam could exclude a finding of the next.
 - Dark mode: the dark strip behind neutral result sentences in the Score Hub is gone.
+
+**Sheet Scanner**
+- New digit model, trained for MSpectrum on public-domain handwriting (CC0); data, script and results are in `tools/digit-model/`. The earlier model had no training record in the repository.
+- The form is found from its printed boxes as well as its labels, with perspective. On one sample photo the earlier reader read parts of page 2 one row or one column off.
+- A slanted digit is now straightened; the earlier code doubled the slant. Empty boxes stay empty (paper grain could be read as a digit). Pen dots and pieces of the frame are ignored, and digits written at the edge of a box are not cut.
+- Pages uploaded in the wrong order are recognised and read in the right order. Corners moved by the user are now used by the reader; before, they had no effect. A new photo no longer keeps the corners of the last one.
+- When the place of a box is not certain, or the mark does not look like a value of that field, the value is orange. When most of a page is uncertain, a message says so.
+- On the three sample sheets 295 of 297 values are read correctly (v40: 246), and no wrong value is shown as confident (v40: 20). On 12 computer-filled test sheets with handwriting the model never saw: 96.0% (v40: 68.6%), none confident and wrong (v40: 166). Every value still has to be checked.
+
+**Wording and licences**
+- The check screen uses MSpectrum's own labels in the order of a paper form, and a notice says that the person who scans a form is responsible for the licence of that form. MSpectrum supplies the calculation, not a form.
+- Clinical mode options are in our own words; the thresholds are the same.
+- `LICENSES-INSTRUMENTS.md`: the AGPL covers MSpectrum's code, not third-party text or tables; the EDSS row cites Kappos 2015 and Kurtzke 2015; SymptoMScreen is listed as CC BY 4.0.
 
 **Text and sources**
 - CVLT-II panel: Parmenter 2010 found fewer impaired patients with regression norms on the total score and more on delayed recall; the panel said the opposite for the total.

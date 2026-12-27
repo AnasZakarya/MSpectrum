@@ -218,8 +218,8 @@ if (load.ok) {
   const m = (read('index.html').match(/MODEL_B64\s*=\s*["']([A-Za-z0-9+/=]+)["']/) || [])[1] || '';
   const bytes = Buffer.from(m, 'base64'); const sha = require('crypto').createHash('sha256').update(bytes).digest('hex');
   const sbom = JSON.parse(read('sbom.cdx.json')); const mc = sbom.components.find(c => c.type === 'machine-learning-model');
-  ok('embedded scanner model is listed in THIRD_PARTY_NOTICES.md with its size and hash', bytes.length > 0 && tp.includes(sha) && tp.includes(bytes.length.toLocaleString('en-US') + ' bytes') && /training data and the training script are not recorded/.test(tp), sha.slice(0, 12) + ' ' + bytes.length);
-  ok('embedded scanner model is an SBOM component with the same hash', mc && mc.hashes[0].content === sha && /not recorded in the repository/.test(mc.description) && sbom.metadata.component.licenses[0].license.id === spdx);
+  ok('embedded scanner model is listed in THIRD_PARTY_NOTICES.md with its size and hash', bytes.length > 0 && tp.includes(sha) && tp.includes(bytes.length.toLocaleString('en-US') + ' bytes') && /kensanata\/numbers/.test(tp) && /CC0 1\.0/.test(tp) && fs.existsSync(path.join(__dirname, '..', 'tools/digit-model/train_digit_model.py')), sha.slice(0, 12) + ' ' + bytes.length);
+  ok('embedded scanner model is an SBOM component with the same hash', mc && mc.hashes[0].content === sha && /CC0 1\.0/.test(mc.description) && sbom.metadata.component.licenses[0].license.id === spdx);
 }
 
 // ---- Developer notes (code-quality.md minor 13, 14): statements that no longer matched the repository ----
