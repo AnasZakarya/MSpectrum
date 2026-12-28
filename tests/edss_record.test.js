@@ -17,6 +17,7 @@ ok(/container\.innerHTML = buildEdssRecordHTML\(r[,)]/.test(s), 'Final Sheet use
 ok(/function scExportSheet\(\)\{[\s\S]{0,1500}buildEdssRecordHTML\(r(, \{ scanner: true \})?\)/.test(s), 'scanner export uses the same record');
 ok(!/legacyCloneFinalSheet|scExportSheetLegacy|_syncExplainSheetPage|source\.cloneNode\(true\)/.test(s), 'legacy paper-form output removed from the public file (kept locally)');
 ok(/cerebellar_x && fsv\.C/.test(s) && /not due to MS; not scored/.test(s) && /Severity and change/.test(s) && /buildEdssRecordHTML\(r, \{ scanner: true \}\)/.test(s), 'record shows X, P/T note and severity/change line (guided only, not scanner)');
+ok(/c\.textContent\.split\("·"\)/.test(s), 'severity line is left out when only hints were there (no empty "· ()")');
 ok(!/tandem walking not possible|tandem not possible|clinically detectable dysarthria|misses many movements|Not stable with eyes|unable to discriminate sharp/.test(s), 'second wording pass applied');
 ok(!/Centre Nr\/Country|Name of EDSS rater|v04\/10\.2|Kappos 2011/.test(s), 'no form header labels or booklet citation');
 const ns = (s.match(/neurostatus/gi) || []).length;
